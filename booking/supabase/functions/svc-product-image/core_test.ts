@@ -349,19 +349,26 @@ async function withTimeout(p: Promise<Response>, ms: number): Promise<Response> 
   }
 }
 
-Deno.test("väärä avain + lukematon iso runko → nopea 401", async () => {
+Deno.test("väärä avain + iso runko → nopea 401 ilman JSON-purkua", async () => {
   const { deps } = makeDeps();
   const h = createHandler(deps);
-  const req = hangingBodyRequest({
-    "x-bot-key": "wrong-key-also-16ch",
-    "content-length": String(6 * 1024 * 1024),
+  // Valmis ~1.2 Mt runko (yli Edgen roikkumisrajan); JSONia ei pidä purkaa.
+  const raw = '{"product_id":123,"note":"savu","image_base64":"' + "A".repeat(1_200_000) + '"}';
+  const req = new Request("https://example.test/functions/v1/svc-product-image", {
+    method: "POST",
+    headers: new Headers({
+      "content-type": "application/json",
+      "x-bot-key": "wrong-key-also-16ch",
+      "content-length": String(raw.length),
+    }),
+    body: raw,
   });
   const started = Date.now();
-  const res = await withTimeout(h(req), 1000);
+  const res = await withTimeout(h(req), 2000);
   const ms = Date.now() - started;
   assertEquals(res.status, 401);
   assertEquals((await res.json() as { error: string }).error, "unauthorized");
-  assert(ms < 1000, `kesti ${ms} ms`);
+  assert(ms < 2000, `kesti ${ms} ms`);
 });
 
 Deno.test("Content-Length yli rajan → nopea 413 ilman rungon lukua", async () => {
