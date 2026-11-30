@@ -217,6 +217,8 @@ jobs:
       # booking_286: Pikakassan kortti puhelimella (CheckoutX / Surfboard demo, vain testitila). Edge-logiikka Surfboard-mockilla yllä (checkoutx_test.ts).
       # t286 (booking/supabase/tests/pos/t286_checkoutx_pos.sql) ei ole tässä ajossa: työnkulussa ei ole Postgresia. Bottiavustus ajaa sen psql:llä migraation jälkeen.
       - run: node --test booking/tests/checkoutx-pikakassa.test.mjs
+      # booking_358: pikakassan kuitti sähköpostilla (SumUp vapaaehtoinen, maksulinkki automaattinen). SQL: t358 ajetaan paikallisessa PG:ssä.
+      - run: node --test booking/tests/pikakassa-kuitti.test.mjs
       # booking_309 (verkkokaupan maksamatta vanhentuneet tilaukset poistuvat näkyvistä = automaattinen arkistointi; #15210 Vanhentunut+Maksettu-merkkikorjaus).
       # SQL-testi booking/supabase/tests/checkout/t309_expired_web_orders_auto_archive.sql VAIN paikalliseen kertakäyttökantaan (rollback).
       - run: node --test booking/tests/vanhentuneet-poisto-309.test.mjs
