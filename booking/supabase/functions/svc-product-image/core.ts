@@ -70,11 +70,10 @@ export function resolveProductLookup(
 }
 
 export function abandonBody(req: Request): void {
-  try {
-    const b = req.body;
-    if (b && !b.locked) void b.cancel();
-    else if (b) void b.cancel().catch(() => {});
-  } catch { /* vastaus lähtee silti */ }
+  // Älä kutsu body.cancel() äläkä lue runkoa. Tunnistus ja Content-Length
+  // tapahtuvat ennen lukua; cancel() sai Supabase Edgessä ~1 Mt+ rungon
+  // 401-vastauksen roikkumaan (runko oli jo vastaanotettu, vastausta ei lähtenyt).
+  void req;
 }
 
 export async function readBodyCapped(
