@@ -13,6 +13,7 @@ import { gtText } from '../booking/shop/src/gift-texts.js';
 import { privacyAnalyticsHtml, policyHasAnalyticsSection } from './privacy-analytics.mjs';
 import { policyText, privacyDocFor, linkContacts } from './policy-lang.mjs';
 import { weekGrid, trainingUrl } from './week-grid.mjs';
+import { annualHomeHtml, annualRowHtml, annualGiftHtml, annualT, annualInfoHref } from './annual-promo.mjs'; // MOCKUP vuosikortti A–D
 import { experienceHtml, traditionHtml, infoStrip, companyStrip, homeText, homeBookCta } from './home-front.mjs';
 import { mustaViikkoActive, mustaViikkoBannerHtml, mustaViikkoCardHtml, mustaViikkoBootScript } from './musta-viikko.mjs';
 import { treatmentsBody } from './treatments-page.mjs';
@@ -287,7 +288,8 @@ export function layout({ lang, key, meta, body, preload = '', robotsOnly = false
   const an = articlesNav(lang);
   const nav = u.nav.map(([k, label]) => {
     const h = k === 'training' ? trainingUrl(lang) : pageHref(k, lang);
-    return `<a href="${e(h)}"${k === 'training' ? ' rel="noopener"' : ''}${k === key ? ' aria-current="page"' : ''}>${e(label)}${k === 'training' ? NEW(lang) : ''}</a>`;
+    const a = `<a href="${e(h)}"${k === 'training' ? ' rel="noopener"' : ''}${k === key ? ' aria-current="page"' : ''}>${e(label)}${k === 'training' ? NEW(lang) : ''}</a>`;
+    return k === 'sauna' ? a + `<a class="nav-annual" href="${e(annualInfoHref(lang))}">${e(annualT(lang).nav)}</a>` : a; // MOCKUP B
   }).join('') + (an ? `<a href="${e(an.href)}"${seo?.navCurrent === 'articles' ? ' aria-current="page"' : ''}>${e(an.label)}</a>` : '');
   const bookHref = pageHref('book', lang);
   const langSw = `<div class="lang" role="group" aria-label="${e(u.langLabel)}">${['fi', 'en'].map((l) => (l === lang ? `<span aria-current="true">${l.toUpperCase()}</span>` : `<a href="${e(switchHref)}" hreflang="${l}" lang="${l}">${l.toUpperCase()}</a>`)).join('')}</div>`;
@@ -325,7 +327,7 @@ ${body}
 <footer class="site-footer"><div class="wrap">
 <div class="fgrid">
 <div class="fbrand"><img src="${href('/img/favicon.svg')}" width="34" height="47" alt="" loading="lazy"><div><b>SAUNOTUS</b><small>${e(u.brandTitle)}</small><p>${e(u.footerTag)}</p>${footerHours(lang)}</div></div>
-<div><h2>${e(u.footerServices)}</h2><ul><li><a href="${fl('sauna', lang)}">${e(u.nav[0][1])}</a></li><li><a href="${fl('treatments', lang)}">${e(u.nav[1][1])}</a></li><li><a href="${fl('gift', lang)}">${e(u.nav[3][1])}</a></li>${an ? `<li><a href="${e(an.href)}">${e(an.label)}</a></li>` : ''}<li><a href="${fl('companies', lang)}">${e(u.companies)}</a></li><li><a href="${e(trainingUrl(lang))}" rel="noopener">${e(u.nav[2][1])}${NEW(lang)}</a></li><li><a href="${fl('book', lang)}">${e(u.bookFull)}</a></li></ul></div>
+<div><h2>${e(u.footerServices)}</h2><ul><li><a href="${fl('sauna', lang)}">${e(u.nav[0][1])}</a></li><li><a href="${fl('treatments', lang)}">${e(u.nav[1][1])}</a></li><li><a href="${fl('gift', lang)}">${e(u.nav[3][1])}</a></li><li><a href="${e(annualInfoHref(lang))}">${e(annualT(lang).nav)}</a></li>${an ? `<li><a href="${e(an.href)}">${e(an.label)}</a></li>` : ''}<li><a href="${fl('companies', lang)}">${e(u.companies)}</a></li><li><a href="${e(trainingUrl(lang))}" rel="noopener">${e(u.nav[2][1])}${NEW(lang)}</a></li><li><a href="${fl('book', lang)}">${e(u.bookFull)}</a></li></ul></div>
 <div><h2>${e(u.footerInfo)}</h2><ul>${u.infoLinks.map(([id, l]) => `<li><a href="${pageHref('info', lang, id)}">${e(l)}</a></li>`).join('')}</ul></div>
 <div><h2>${e(u.footerContact)}</h2><ul><li><address style="all:unset">${e(site.contact.street)}<br>${e(site.contact.postal)} ${e(site.contact.city)}</address></li><li><a href="tel:${site.contact.phoneTel}">${e(phoneDisplay(lang))}</a></li><li><a href="mailto:${site.contact.email}">${e(site.contact.email)}</a></li><li><a href="${e(site.contact.mapsUrl)}" rel="noopener">${e(ui(lang).directions)}${NEW(lang)}</a></li>${site.social.map((s) => `<li><a href="${e(s.url)}" rel="noopener">${e(s.name)}${NEW(lang)}</a></li>`).join('')}</ul></div>
 </div>
@@ -358,7 +360,7 @@ export function home(lang, opt = {}) {
   const faq = sec('faq home-tight', `<header class="center"><h2 class="sec-title">${e(u.faqKicker)}</h2></header><div class="narrow faq">${faqs}</div>`);
   const pre = heroPreload();
   const now = opt.now ?? Date.now();
-  const body = (opt.previewNote ? `<p class="prev-note" role="note">${e(opt.previewNote)}</p>` : '') + hero + choose + wk + mustaViikkoCardHtml(lang, now) + tradition + reviewsSection(lang) + homeBookCta(lang) + ev + infoStripSec + comp + faq;
+  const body = (opt.previewNote ? `<p class="prev-note" role="note">${e(opt.previewNote)}</p>` : '') + hero + choose + wk + sec('home-tight', annualHomeHtml(lang), 'vuosikortti') + mustaViikkoCardHtml(lang, now) + tradition + reviewsSection(lang) + homeBookCta(lang) + ev + infoStripSec + comp + faq;
   return layout({ lang, key: 'home', meta: opt.meta || d.meta, preload: pre, body, seo: opt.seo || null, extraCss: art && String(art).includes('home-art') ? homeArticlesCss : '', now });
 }
 
@@ -367,7 +369,7 @@ export function sauna(lang) {
   const pub = ['yleinen', 'miehet', 'naiset', 'hiljainen'].map((k) => C('sauna.' + k)).concat([C('treatments.turvetorstai')]);
   const priv = ['oma-vuoro', 'jalkiloylyt'].map((k) => C('sauna.' + k));
   const body = pageHero(d.hero, lang, 'sauna')
-    + sec('', `${head('', d.publicTitle, d.publicIntro, { orn: true })}${weekGrid(lang)}<div style="height:36px"></div>${cardList(pub, lang, 'three')}`, 'yleiset')
+    + sec('', `${head('', d.publicTitle, d.publicIntro, { orn: true })}${weekGrid(lang)}<div style="height:36px"></div>${cardList(pub, lang, 'three')}${annualRowHtml(lang)}`, 'yleiset')
     + sec('tint', `${head('', d.privateTitle, d.privateIntro, { orn: true })}${cardList(priv, lang, 'two')}<p class="center" style="margin-top:26px"><a class="btn light sm" href="${pageHref('companies', lang)}">${e(d.companyLink)}</a></p>`, 'yksityisvuorot')
     + sec('', `<p class="center lead"><a href="${pageHref('treatments', lang)}">${e(d.bridge)}</a></p>`);
   return layout({ lang, key: 'sauna', meta: d.meta, body });
@@ -434,6 +436,7 @@ export function gift(lang) {
   const openIm = productCardInner({ slug: ap.slug, alt: openPkg[lang === 'en' ? 'name_en' : 'name'], fallbackHtml: pic(C('gift.avoin').img, lang, { sizes: openSizes, alt: '' }), sizes: openSizes });
   const body = pageHero(d.hero, lang, 'gift')
     + sec('', `<div class="company"><div><p class="kicker">${e(d.openTitle)}</p><h2 class="sec-title">${e(openPkg[lang === 'en' ? 'name_en' : 'name'])}</h2><p>${e(d.openText)}</p><p class="price" style="color:var(--gold)">${e(`${u.fromWord} ${money(from, lang)}`)}</p><a class="btn" href="${e(bookingUrl(ap.booking_url, lang))}" target="_blank" rel="noopener">${e(C('gift.avoin')[lang].cta)}${NEW(lang)}</a></div><div class="im"${openIm.attrs}>${openIm.html}</div></div>`, 'avoin')
+    + sec('', annualGiftHtml(lang), 'vuosikortti')
     + sec('tint', `${head('', d.packTitle, '', { orn: true })}<ul class="cards five">${pack}</ul><p class="center" style="margin-top:24px"><a class="btn light sm" href="${e(jk('giftAll', lang))}" target="_blank" rel="noopener">${e(d.allGift)}${NEW(lang)}</a></p>`, 'paketit')
     + sec('', `${head('', d.haveTitle, d.haveText, { orn: true })}<div class="cards two" style="display:grid;gap:22px">
 <article class="card"><div class="bd"><p class="kicker">${e(d.own.kicker)}</p><h3 style="font-family:var(--head);font-size:26px">${e(d.own.title)}</h3><p>${e(d.own.how || d.own.text)}</p><p><a class="btn" href="${e(jk('giftReservation', lang))}" target="_blank" rel="noopener">${e(d.own.cta)}${NEW(lang)}</a></p></div></article>

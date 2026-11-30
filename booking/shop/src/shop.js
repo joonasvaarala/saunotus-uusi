@@ -464,7 +464,40 @@ async function viewAnnualPurchase() {
     h('p', { class: 'bk-note bk-reqnote', text: t.requiredNote }), qtyBox, modeBox, startBox, fld('name', t.name, 'text', 'name'), fld('email', t.email, 'email', 'email'), fld('phone', t.phone, 'tel', 'tel'),
     holdersBox, legal.nodes.slice(1), msg, submit);
   sync();
-  mount(back, h('h2', { text: t.annualBuyTitle }), h('p', { class: 'lead', text: t.annualBuyLead }),
+  // MOCKUP (ÄLÄ MERGEÄ): esittelyosio ennen lomaketta. Tekstit luonnoksia (toteutuksessa ui.shop.annual_intro_*).
+  const fi = S.lang !== 'en';
+  const X = fi ? {
+    kicker: 'Säännölliselle saunojalle', title: 'Vuosikortti – koko vuosi savusaunaa',
+    lead: 'Rajattomasti yleisiä saunavuoroja 12 kuukauden ajan. Kortti maksaa saman kuin kymmenen yleistä vuoroa.',
+    per: '/ 12 kk · sis. ALV', incTitle: 'Mitä kortti sisältää',
+    inc: ['Kaikki yleiset vuorot: yleinen, naisten, miesten ja hiljainen sauna', 'Sauna-alue, kylmä- ja lämminvesialtaat sekä laavu, kuten kertalipullakin', 'Voimassa 12 kk – heti tai valitsemastasi alkupäivästä (enintään 180 pv)', 'Henkilökohtainen kortti ja oma koodi'],
+    howTitle: 'Näin käytät korttia',
+    how: ['Osta kortti ja valitse, alkaako se heti vai myöhemmin.', 'Saat koodin tilaussivulle. Kortinhaltija saa koodin myös sähköpostiinsa.', 'Varaa vuoro varauskalenterissa ja syötä koodi kassalla – varaus on maksuton.', 'Kun vuoro on käytetty, varaa seuraava. Tulevia varauksia voi olla yksi kerrallaan.'],
+    faqTitle: 'Usein kysyttyä',
+    faq: [['Voiko vuosikortin antaa lahjaksi?', 'Voi. Valitse ”Oma koodi jokaiselle” ja anna kortinhaltijan tiedot. Kortti on haltijan henkilökohtainen, ja haltija saa koodin omaan sähköpostiinsa. Alkupäiväksi voit valita vaikka lahjan antopäivän.'],
+      ['Voinko ostaa kortin useammalle?', 'Kerralla voi ostaa 1–10 vuosikorttia. Voit valita yhden yhteisen koodin tai oman koodin jokaiselle kortinhaltijalle.'],
+      ['Mihin vuoroihin kortti ei käy?', 'Kortti ei käy turvetorstaihin eikä muihin seremonioihin, tapahtumiin tai yksityisvuoroihin. Vuosikorttivaraukseen ei voi lisätä lisäpalveluita.']],
+    formTitle: 'Osta vuosikortti',
+  } : {
+    kicker: 'For the regular sauna-goer', title: 'Annual pass – a year of smoke sauna',
+    lead: 'Unlimited public sauna sessions for 12 months, for the price of ten public sessions.',
+    per: '/ 12 months · incl. VAT', incTitle: 'What’s included',
+    inc: ['All public sessions: public, women’s, men’s and silent sauna', 'Sauna area, cold and hot pools and the lean-to, as with a single ticket', 'Valid for 12 months – from today or a start date you choose (up to 180 days)', 'A personal card and code'],
+    howTitle: 'How it works', how: ['Buy the pass and choose when it starts.', 'Your code appears on the order page. The cardholder also gets it by email.', 'Book a session in the booking calendar and enter the code at checkout – the booking is free.', 'Once the session is used, book the next one. One upcoming booking at a time.'],
+    faqTitle: 'FAQ', faq: [['Can I give an annual pass as a gift?', 'Yes. Choose “Own code for each” and enter the cardholder’s details. The cardholder gets the code by email.'], ['Can I buy several?', 'You can buy 1–10 passes at once, with one shared code or a code for each cardholder.'], ['Where is the pass not valid?', 'Not for Peat Thursday, other ceremonies, events or private sessions. No add-ons on annual pass bookings.']],
+    formTitle: 'Buy an annual pass',
+  };
+  const intro = h('section', { class: 'ak-intro', 'data-testid': 'annual-intro' },
+    h('div', { class: 'ak-hero' },
+      h('div', { class: 'ak-hero-im' }, h('img', { src: '/img/j-vuosikortti-800.webp', alt: '', width: 800, height: 530 })),
+      h('div', { class: 'ak-hero-bd' }, h('p', { class: 'ak-kicker', text: X.kicker }), h('h2', { text: X.title }), h('p', { class: 'lead', text: X.lead }),
+        h('p', { class: 'ak-price' }, h('strong', { text: money(o.price) }), h('small', { text: X.per })),
+        h('p', {}, h('a', { class: 'btn gold', href: '#bk-ac-form', onclick: (ev) => { ev.preventDefault(); document.getElementById('bk-ac-form')?.scrollIntoView({ behavior: 'smooth' }); }, text: X.formTitle })))),
+    h('div', { class: 'ak-cols' },
+      h('div', { class: 'ak-box' }, h('h3', { text: X.incTitle }), h('ul', { class: 'ak-inc' }, ...X.inc.map((x) => h('li', { text: x })))),
+      h('div', { class: 'ak-box' }, h('h3', { text: X.howTitle }), h('ol', { class: 'ak-how' }, ...X.how.map((x) => h('li', { text: x }))))),
+    h('div', { class: 'ak-faq' }, h('h3', { text: X.faqTitle }), ...X.faq.map(([q, a]) => h('details', {}, h('summary', { text: q }), h('p', { text: a })))));
+  mount(back, intro, h('h2', { id: 'bk-ac-form', class: 'ak-form-title', text: X.formTitle }), h('p', { class: 'lead', text: t.annualBuyLead }),
     h('div', { class: 'bk-checkout' }, form,
       h('aside', { class: 'bk-aside', 'aria-label': t.summary }, h('h3', { text: t.summary }),
         h('dl', { class: 'bk-sum' }, h('dt', { text: t.what }), h('dd', { text: S.lang === 'en' && o.name_en ? o.name_en : o.name }), qtyDt, qtyRow, modeDt, modeRow, startDt, startRow),

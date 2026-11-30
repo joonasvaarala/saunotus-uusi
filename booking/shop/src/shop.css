@@ -829,3 +829,29 @@ div.bk-ev-date.is-full{cursor:default}
 .bk-ritual-msg:empty{display:none}
 .bk-addon-ritual .bk-rit-time[hidden],.bk-addon-ritual .bk-rit-err[hidden],.bk-addon-ritual .bk-rit-annual[hidden]{display:none}
 .bk-addon-ritual .bk-rit-select option:checked{background:#2B3A30 linear-gradient(#2B3A30,#2B3A30);color:#F4EFE7}
+
+/* MOCKUP vuosikortin esittely (ÄLÄ MERGEÄ) */
+.ak-intro{display:grid;gap:22px;margin:6px 0 34px}
+.ak-hero{display:grid;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 14px 32px rgba(60,45,30,.1)}
+.ak-hero-im img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover}
+.ak-hero-bd{padding:22px 20px 24px}
+.ak-hero-bd h2{margin:0 0 .35em;font-size:clamp(28px,4vw,40px)}
+.ak-kicker{font:600 11px/1.4 var(--label,Montserrat,Arial,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.ak-price{margin:6px 0 18px;color:var(--gold)}
+.ak-price strong{font:400 40px/1 var(--head);display:block}
+.ak-price small{font:500 11px/1.3 var(--label,Arial);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ak-cols{display:grid;gap:16px}
+.ak-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.ak-box h3,.ak-faq h3{margin:0 0 10px}
+.ak-inc{list-style:none;margin:0;padding:0}
+.ak-inc li{position:relative;padding:7px 0 7px 24px;border-bottom:1px solid var(--line)}
+.ak-inc li:last-child{border-bottom:0}
+.ak-inc li::before{content:"✓";position:absolute;left:2px;top:7px;color:var(--gold);font-weight:700}
+.ak-how{margin:0;padding:0;list-style:none;counter-reset:ak}
+.ak-how li{counter-increment:ak;position:relative;padding:7px 0 7px 38px}
+.ak-how li::before{content:counter(ak);position:absolute;left:0;top:5px;width:26px;height:26px;border-radius:50%;background:var(--green,#2B3A30);color:#fff;display:grid;place-items:center;font:600 13px/1 var(--label,Arial)}
+.ak-faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.ak-faq summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.ak-faq details p{margin:8px 0 0}
+.ak-form-title{scroll-margin-top:90px;margin-top:8px}
+@media(min-width:900px){.ak-hero{grid-template-columns:1.05fr 1fr}.ak-hero-bd{padding:36px 38px;display:flex;flex-direction:column;justify-content:center}.ak-cols{grid-template-columns:1fr 1fr}}

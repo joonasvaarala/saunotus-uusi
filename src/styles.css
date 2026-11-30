@@ -668,3 +668,23 @@ img,video,iframe,embed,object,table{max-width:100%}
   .mvp-offer{padding:22px 20px}
   .mvp-price{font-size:36px}
 }
+
+/* MOCKUP vuosikortti (ÄLÄ MERGEÄ) */
+.ak-annual .tradition-photo{order:-1}
+.ak-annual-pts{list-style:none;padding:0;margin:0 0 18px;align-self:stretch}
+.ak-annual-pts li{position:relative;padding:6px 0 6px 26px;border-bottom:1px solid var(--line)}
+.ak-annual-pts li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.ak-annual-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0}
+.ak-annual-more{font:600 11px/1.4 var(--label);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.ak-row{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:0;margin-top:36px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(60,45,30,.08);scroll-margin-top:100px}
+.ak-row-im img{display:block;width:100%;height:100%;object-fit:cover}
+.ak-row-im picture{display:block;height:100%}
+.ak-row-bd{padding:30px 34px}
+.ak-row-bd h3{font:500 clamp(26px,2.6vw,32px)/1.15 var(--head);margin-bottom:.4em}
+.ak-row-facts{list-style:none;padding:0;margin:18px 0 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ak-row-facts li{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.ak-row-facts b{display:block;font:500 26px/1.1 var(--head);color:var(--gold)}
+.ak-row-facts span{font-size:14px;color:var(--muted)}
+.ak-row-note{font-size:14px;color:var(--muted)}
+.nav-desk a.nav-annual,.nav-mob a.nav-annual{color:var(--gold)}
+@media (max-width:900px){.ak-row{grid-template-columns:1fr}.ak-row-im{aspect-ratio:16/9}.ak-row-bd{padding:22px 20px}.ak-row-facts{grid-template-columns:1fr}.ak-annual .tradition-photo{min-height:220px}}
