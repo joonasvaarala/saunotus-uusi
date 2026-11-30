@@ -40,7 +40,7 @@ import { richHost } from './rich-view.js';
 import { softenSpaces } from './text-spaces.js';
 import { revealForm, revealIfHidden, bookingJump } from './gift-ui.js';
 import { itemsGiftCover, payableTotal, restrictionNote } from './gift-logic.js';
-import { normalizeCode, quoteSignature, isAnnualQuote, isCodeError, codeFailText } from './discount-code-logic.js';
+import { normalizeCode, quoteSignature, isAnnualQuote, isCodeError, codeFailText, codeGate, contactSignature } from './discount-code-logic.js';
 import { createQuietOfferCache, indexOffers, findOffer, dayMaxPercent, productMaxPercent, quietPrices, quietCheckout, quietBase, pctText, fillText, quietWindow, offerKey } from './quiet-offers-logic.js';
 import { normalizeOffer, ritualPrice, ritualMax, cardQty, reconcileCard, ritualAddonArg, ritualSig, splitItems, isRitualError } from './ritual-addon-logic.js';
 import { RITUAL_TEXTS, RITUAL_ERRORS } from './ritual-addon-texts.js';
@@ -973,8 +973,13 @@ async function viewCheckout(ruleId, ds, productId, via) {
   }
   // Alennus- / vuosikorttikoodi (booking_142): palvelin laskee hinnan (public_check_code); quote = viimeisin hyväksytty vastaus
   // ja sig = henkilömäärä + lisäpalvelut, joille se laskettiin. Vuosikortti lukitsee henkilömäärän ja poistaa lisäpalvelut.
-  const code = { value: '', quote: null, sig: '', timer: null };
-  const sig = () => `${quoteSignature(n, addons.map((a) => qty.get(a.id)))}|${ritualSig(ritOn() ? rit.sel : null)}`;
+  // rejected = viimeksi hylätty koodi, checking = tarkistus kesken. codeGate: kentässä oleva koodi estää jatkamisen, kunnes se on hyväksytty tai poistettu.
+  const code = { value: '', quote: null, sig: '', timer: null, rejected: '', checking: false };
+  // Yhteystiedot kuuluvat tunnisteeseen: sähköpostin tai puhelimen vaihto hyväksynnän jälkeen → koodi tarkistetaan uudelleen (vuosikortin omistaja, rajat).
+  const contactSig = () => { try { const v = (k) => cf.node.querySelector(`[name="${k}"]`)?.value; return contactSignature(v('email'), v('phone')); } catch { return ''; } };
+  const sig = () => `${quoteSignature(n, addons.map((a) => qty.get(a.id)))}|${ritualSig(ritOn() ? rit.sel : null)}|${contactSig()}`;
+  const typedCode = () => { try { return normalizeCode(codeInput.value); } catch { return ''; } };
+  const gate = () => codeGate({ typed: typedCode(), applied: code.value, rejected: code.rejected, checking: code.checking, fresh: code.sig === sig() });
   const chosenAddons = () => { const c = addons.filter((a) => qty.get(a.id) > 0).map((a) => ({ id: a.id, quantity: qty.get(a.id) })), ra = ritualAddonArg(ritOn() ? rit.sel : null); if (ra) c.push(ra); return c; };
   const annualOn = () => isAnnualQuote(code.quote);
   const locked = () => wlLock || annualOn();
@@ -987,7 +992,7 @@ async function viewCheckout(ruleId, ds, productId, via) {
     if (annualOn()) rit.sel = { key: null, qty: 0 };   // vuosikortti: ei lisäpalveluita (annual_card_no_addons)
     else if (rit.sel.qty > 0) { rit.sel.qty = cardQty(rit.sel.qty, rit.offer, rit.sel.key, n); if (!rit.sel.qty) rit.sel.key = null; }
     if (s.mode === 'shared' && rit.n !== n) { rit.n = n; clearTimeout(rit.timer); rit.timer = setTimeout(loadRitual, 350); }   // henkilömäärä muuttui → vapaat ajat uudelleen
-    if (code.quote && !annualOn() && code.sig !== sig()) recheckCode();
+    if (code.quote && code.sig !== sig() && !code.checking) recheckCode();   // myös vuosikortti: yhteystiedon vaihto → uusi omistajatarkistus
     const fresh = code.quote && code.sig === sig();
     const qv = quietCheckout({ quote: fresh ? code.quote : null, offer: annualOn() || (code.quote && !fresh) ? null : qOffer, sessionTotal: priceFor(s, n), discountBase: quietBase(s, n) });
     total.textContent = money((fresh ? +code.quote.total : priceFor(s, n) - (qv.source === 'quiet' ? qv.amount : 0) + addonsSum() + ritualSum()) + upsellUI.total());
@@ -998,12 +1003,15 @@ async function viewCheckout(ruleId, ds, productId, via) {
       ...(ritWant() ? [h('dt', { text: ritName() }), h('dd', { 'data-testid': 'checkout-ritual-sum', text: rit.sel.key ? `${rtx('ritualSummary', { time: rtm(rit.sel.key), n: rit.sel.qty })} · ${money(ritualSum())}` : `${rit.sel.qty} × ${money(rit.offer.unit_price ?? ritualPrice(rit.offer, 1))}` })] : []),
       ...(qv.source === 'quiet' ? [h('dt', { text: fillText(t.quietCheckout, { pct: pctText(qv.percent, S.lang) }) }), h('dd', { 'data-testid': 'checkout-quiet', text: `−${money(qv.amount)}` })] : []),
       ...(fresh && qv.source === 'code' && +code.quote.discount > 0 ? [h('dt', { text: annualOn() ? t.annualTitle : t.codeDiscountRow }), h('dd', { 'data-testid': 'checkout-discount', text: `${code.quote.code} · −${money(code.quote.discount)}` })] : []),
+      ...(['rejected', 'unapplied'].includes(gate()) ? [h('dt', { text: t.codeLabel }), h('dd', { 'data-testid': 'checkout-code-not-used', text: `${typedCode()} · ${t.codeNotUsed}` })] : []),
       ...(upsellUI.total() > 0 ? [h('dt', { text: upsellUI.text('checkout_title') }), h('dd', { 'data-testid': 'checkout-upsell', text: money(upsellUI.total()) })] : []));
     num.value = n; minus.disabled = wlLock || annualOn() || n <= s.min_persons; plus.disabled = wlLock || annualOn() || n >= max; num.readOnly = wlLock || annualOn();
     for (const r of addonRows) r.sync();
     rit.sync?.();
+    syncCodeUi();
     syncPay();
   };
+  let syncCodeUi = () => {};
   const num = h('input', { id: 'bk-n', type: 'number', min: s.min_persons, max, inputmode: 'numeric', 'aria-label': t.persons, onchange: () => { if (locked()) { upd(); return; } n = Math.min(Math.max(+num.value || s.min_persons, s.min_persons), max); upd(); } });
   const minus = h('button', { type: 'button', class: 'bk-step', 'aria-label': '−', onclick: () => { n--; upd(); } }, '−');
   const plus = h('button', { type: 'button', class: 'bk-step', 'aria-label': '+', onclick: () => { n++; upd(); } }, '+');
@@ -1043,22 +1051,31 @@ async function viewCheckout(ruleId, ds, productId, via) {
   const submitLabel = () => { if (!submit.disabled) submit.textContent = free() ? t.codeConfirm : paysOnline() && hmode.on ? ht(S.lang, 'checkout.button') : t.book; };
   const codeHint = h('p', { id: 'bk-code-hint', class: 'bk-hint bk-code-hint', 'data-testid': 'code-gift-hint', text: t.codeGiftHint });
   const codeInput = h('input', { id: 'bk-code', name: 'discount_code', maxlength: 40, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-describedby': 'bk-code-hint bk-code-status',
-    oninput: (e) => { const v = normalizeCode(e.target.value); if (v !== e.target.value) e.target.value = v; },
+    oninput: (e) => { const v = normalizeCode(e.target.value); if (v !== e.target.value) e.target.value = v; if (code.rejected && v !== code.rejected) code.rejected = ''; upd(); },
     onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!codeInput.readOnly) applyCode(normalizeCode(codeInput.value)); } } });
   const codeStatus = h('p', { id: 'bk-code-status', class: 'bk-code-status', role: 'status', 'aria-live': 'polite' });
   const codeApply = h('button', { type: 'button', class: 'btn sm', 'data-testid': 'code-apply', text: t.codeApply, onclick: () => applyCode(normalizeCode(codeInput.value)) });
   const codeRemove = h('button', { type: 'button', class: 'bk-code-remove', 'data-testid': 'code-remove', hidden: true, text: t.codeRemove, onclick: () => clearCode(true) });
+  // Hylätty tai käyttämätön koodi: selvä poisto, jonka jälkeen varaus tehdään normaalihinnalla (fokus lähetysnappiin).
+  const codeDrop = h('button', { type: 'button', class: 'btn sm bk-code-drop', 'data-testid': 'code-drop', hidden: true, text: t.codeDropContinue,
+    onclick: () => { clearCode(false); setStatus(t.codeDropped, true); errorsFor(form).clear(); submit.focus(); } });
   const codeBox = h('details', { class: 'bk-section bk-code', 'data-testid': 'checkout-code' }, h('summary', { text: t.codeToggle }),
-    h('div', { class: 'bk-code-body' }, h('label', { for: 'bk-code', text: t.codeLabel }), h('div', { class: 'bk-code-row' }, h('div', { class: 'bk-code-field' }, codeInput, codeHint), codeApply), codeStatus, codeRemove));
+    h('div', { class: 'bk-code-body' }, h('label', { for: 'bk-code', text: t.codeLabel }), h('div', { class: 'bk-code-row' }, h('div', { class: 'bk-code-field' }, codeInput, codeHint), codeApply), codeStatus, codeRemove, codeDrop));
   const setStatus = (text, ok) => { codeStatus.textContent = text || ''; codeStatus.classList.toggle('ok', !!ok); codeStatus.classList.toggle('err', !!text && !ok); };
+  syncCodeUi = () => {
+    const g = gate();
+    codeDrop.hidden = !['rejected', 'unapplied'].includes(g);
+    codeInput.setAttribute('aria-invalid', g === 'rejected' ? 'true' : 'false');
+  };
   function clearCode(focus) {
-    code.value = ''; code.quote = null; code.sig = ''; clearTimeout(code.timer);
+    code.value = ''; code.quote = null; code.sig = ''; code.rejected = ''; clearTimeout(code.timer);
+    codeInput.value = '';   // poisto tyhjentää myös kentän: muuten vanha teksti jäisi estämään jatkamisen
     codeInput.readOnly = false; codeApply.hidden = false; codeRemove.hidden = true; setStatus('');
     upd(); if (focus) codeInput.focus();
   }
   async function applyCode(v, quiet = false) {
     if (!v) { setStatus(t.codeEmpty, false); codeInput.focus(); return; }
-    codeApply.disabled = true; if (!quiet) setStatus(t.codeChecking, true);
+    codeApply.disabled = true; code.checking = true; if (!quiet) setStatus(t.codeChecking, true);
     const fd = new FormData(form);
     const chosen = chosenAddons();
     let r = null;
@@ -1066,9 +1083,11 @@ async function viewCheckout(ruleId, ds, productId, via) {
       r = await rpc('public_check_code', { p_code: v, p_rule_id: s.rule_id, p_date: ds, p_persons: n, p_addons: chosen.length ? chosen : null,
         p_email: String(fd.get('email') || '').trim() || null, p_phone: String(fd.get('phone') || '').trim() || null });
     } catch { r = { ok: false, code: 'generic' }; }
-    codeApply.disabled = false;
-    if (!r?.ok) { code.value = ''; code.quote = null; code.sig = ''; codeInput.readOnly = false; codeApply.hidden = false; codeRemove.hidden = true; setStatus(codeFailText(S.lang, r, v), false); upd(); return; }
-    code.value = v; code.quote = r;
+    codeApply.disabled = false; code.checking = false;
+    // Mikä tahansa hylkäys (myös uudelleentarkistus): hinta palaa normaaliksi ja jatkaminen estyy, kunnes koodi korjataan tai poistetaan (codeDrop).
+    if (!r?.ok) { code.value = ''; code.quote = null; code.sig = ''; code.rejected = v; codeInput.readOnly = false; codeApply.hidden = false; codeRemove.hidden = true; setStatus(`${codeFailText(S.lang, r, v)} ${t.codeBlocked}`, false); upd(); return; }
+    code.value = v; code.quote = r; code.rejected = '';
+    errorsFor(form).clear();   // vanha koodivirhe pois koosteesta; seuraava lähetys tarkistaa lomakkeen uudelleen
     if (isAnnualQuote(r)) { n = +r.persons || 1; for (const a of addons) qty.set(a.id, 0); rit.sel = { key: null, qty: 0 }; }
     code.sig = sig();
     codeInput.readOnly = true; codeApply.hidden = true; codeRemove.hidden = false;
@@ -1084,6 +1103,15 @@ async function viewCheckout(ruleId, ds, productId, via) {
   const form = h('form', { class: 'bk-form', novalidate: true, onsubmit: async (ev) => {
     ev.preventDefault(); msg.replaceChildren();
     const f = new FormData(form), extra = [];
+    // Hyväksyntä vanhentui (henkilöt, lisäpalvelut tai yhteystiedot muuttuivat) → tarkistetaan ennen lähetystä; hylkäys estää jatkamisen alla.
+    if (code.value && code.sig !== sig() && !code.checking) { clearTimeout(code.timer); await applyCode(code.value, true); }
+    const cg = gate();
+    if (cg) {
+      codeBox.open = true;
+      const gm = cg === 'rejected' ? t.codeBlocked : cg === 'unapplied' ? t.codeUnapplied : t.codeRecheck;
+      if (cg !== 'rejected') setStatus(gm, false);   // hylkäyksen syy + ohje näkyy jo kentän alla
+      extra.push({ el: codeInput, msg: gm, label: t.codeLabel, inline: true });
+    }
     if (ritWant() && !rit.sel.key && rit.ui) { ritErr(rtx('ritualTimeRequired')); extra.push({ el: rit.sel, msg: rtx('ritualTimeRequired'), inline: true }); }   // määrä ≥ 1 mutta aikaa ei valittu → kortin oma virhe + koontirivi
     if (!terms.checked) extra.push({ el: terms, msg: t.acceptTermsErr });
     const cust = cf.read(form, msg, extra); if (!cust) return;
@@ -1128,6 +1156,7 @@ async function viewCheckout(ruleId, ds, productId, via) {
     codeBox, legal.nodes,
     msg, payBar.node);
   form.addEventListener('input', () => msg.replaceChildren());   // vanha virheilmoitus pois kun käyttäjä korjaa tietoja
+  form.addEventListener('change', (e) => { if (code.value && ['email', 'phone'].includes(e.target?.name)) upd(); });   // yhteystieto vaihtui hyväksynnän jälkeen → uusi tarkistus
   // Lyhyt yhteenveto otsikon alla (tuote, päivä, kellonaika) + linkki takaisin valintaan (korvaa erillisen "Takaisin"-linkin):
   // päivänäkymästä tultaessa (?via=day) päivään ja avoimeen tuotteeseen, muuten tuotesivulle samalle päivälle. Tiedot samasta vuorodatasta kuin lomake.
   const tm = (iso) => fmt(iso, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).replace('.', ':');

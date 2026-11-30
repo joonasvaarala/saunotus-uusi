@@ -2,6 +2,7 @@
 // ui.shop.annual_* (text-registry); tuotannon tekstit tulevat site_textsistä (content/site-texts.pending-import-42.json).
 // Lahjakorttivihjeet: content/site-texts.pending-import-122.json (ui.shop.code_gift_hint / ui.shop.code_gift_is_card). Ei hintoja tekstissä:
 // vuosikortin hinta tulee palvelimelta (public_annual_card_offer → kb.products).
+// Hylätyn koodin esto kassalla: content/site-texts.pending-import-198.json (ui.shop.code_blocked, code_unapplied, code_drop_continue, code_not_used, code_dropped).
 export const DISCOUNT_TEXTS = {
   fi: {
     codeToggle: 'Onko sinulla alennus- tai vuosikorttikoodi?',
@@ -20,6 +21,11 @@ export const DISCOUNT_TEXTS = {
     codeRecheck: 'Varauksen tiedot muuttuivat. Koodi tarkistetaan uudelleen.',
     codeConfirm: 'Vahvista varaus',
     codeConfirming: 'Vahvistetaan…',
+    codeBlocked: 'Koodia ei voitu käyttää. Korjaa koodi tai poista se, niin varaus tehdään normaalihinnalla.',
+    codeUnapplied: 'Paina ”Käytä koodi” tai poista koodi ennen kuin jatkat.',
+    codeDropContinue: 'Poista koodi ja jatka normaalihinnalla',
+    codeNotUsed: 'ei käytössä – normaalihinta',
+    codeDropped: 'Koodi poistettu. Varaus tehdään normaalihinnalla.',
     codeErrors: {
       invalid_code: 'Koodia ei löytynyt. Tarkista kirjoitusasu.',
       code_inactive: 'Koodi ei ole käytössä.',
@@ -66,6 +72,11 @@ export const DISCOUNT_TEXTS = {
     codeRecheck: 'Your booking details changed. The code is checked again.',
     codeConfirm: 'Confirm booking',
     codeConfirming: 'Confirming…',
+    codeBlocked: 'The code could not be used. Fix the code or remove it to book at the regular price.',
+    codeUnapplied: 'Press “Apply code” or remove the code before you continue.',
+    codeDropContinue: 'Remove the code and continue at the regular price',
+    codeNotUsed: 'not applied – regular price',
+    codeDropped: 'Code removed. The booking is made at the regular price.',
     codeErrors: {
       invalid_code: 'Code not found. Please check the spelling.',
       code_inactive: 'This code is not active.',

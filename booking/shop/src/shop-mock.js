@@ -187,6 +187,16 @@ export function createShopMock({ storage = globalThis.sessionStorage, now = () =
       // vuosikortti (booking_142): ?mock=1&annual=1 näyttää myynnin (oletus pois kuten tuotannossa); osto ohjaa tilaussivun mockiin (scenario=annual)
       case 'public_annual_card_offer': return annualSale ? { available: true, product_id: 43, name: 'Vuosikortti', name_en: 'Annual card', price: 290, vat_rate: 25.5, valid_months: 12 } : { available: false };
       case 'public_buy_annual_card': return annualSale ? { ok: true, order_no: 9142, token: '00000000-0000-4000-8000-000000000142', status: 'pending', total: 290, payment_mode: 'pay_later' } : { ok: false, code: 'sale_disabled', message: 'Vuosikorttien verkkomyynti ei ole käytössä' };
+      // Kassan koodi (mock): OMA01 = vuosikortti, omistaja omistaja@test.fi (tyhjä yhteystieto ohittaa omistajatarkistuksen kuten palvelin);
+      // RAJA01 = annual_card_limit, TURVE01 = annual_card_product, muut = invalid_code. Ei tallenna mitään.
+      case 'public_check_code': {
+        const c = String(args.p_code || '').toUpperCase(), email = String(args.p_email || '').trim().toLowerCase();
+        if (c === 'RAJA01') return { ok: false, code: 'annual_card_limit' };
+        if (c === 'TURVE01') return { ok: false, code: 'annual_card_product' };
+        if (c !== 'OMA01') return { ok: false, code: 'invalid_code' };
+        if (email && email !== 'omistaja@test.fi') return { ok: false, code: 'annual_card_customer_mismatch' };
+        return { ok: true, type: 'annual_card', code: c, persons: 1, addons_allowed: false, subtotal: 29, discount: 29, total: 0, discount_source: 'code' };
+      }
       case 'public_catalog': return [...catalogEntries(), ...(eventsOn ? [EVENT_DEMO] : []), ...(privOn ? PRIV_DEMO : [])];
       case 'public_catalog_for': {
         const rows = [...pickCatalog(catalogEntries(), args.p_audience), ...(eventsOn ? [EVENT_DEMO] : []), ...(privOn ? PRIV_DEMO : [])];

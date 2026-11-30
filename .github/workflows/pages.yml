@@ -476,6 +476,8 @@ jobs:
       # booking_354: vuosikortin eläinkoodi (nisäkäs + 2 numeroa, pisin 19 merkkiä) ja verkko-osto Montoniolla (tilaussivun maksulinkki → montonio-start). Tekstit pending-import-197.
       # SQL: booking/supabase/tests/discounts/t354_annual_card_montonio.sql ajetaan paikallisessa PG17:ssä. Työnkulussa ei ole Postgresia.
       - run: node --test booking/tests/vuosikortti-elainkoodi-354.test.mjs
+      # Kassa: hylätty tai käyttämätön alennus-/vuosikorttikoodi estää jatkamisen (Poista koodi ja jatka normaalihinnalla), yhteystiedon vaihto → uusi tarkistus. Tekstit pending-import-198.
+      - run: node --test booking/tests/kassa-koodi-hylkays.test.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

@@ -646,6 +646,8 @@ a.bk-sd:hover{filter:brightness(.97)}
 .bk-code-status.err{color:var(--danger);font-weight:600}
 .bk-code-remove{margin-top:6px;min-height:44px;padding:0;border:0;background:none;font:600 15px var(--body);color:var(--gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .bk-code-remove:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bk-code-row input[aria-invalid=true]{border-color:var(--danger);border-width:2px}
+.bk-form .bk-code-drop{margin-top:10px;white-space:normal;text-align:center;line-height:1.3}
 .bk-addon input:disabled{background:var(--tint)}
 /* vuosikortin myynti tuotelistan alla (vain kun palvelin sanoo available) */
 .bk-annual{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin:26px 0 0;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:var(--r);padding:18px 20px}
