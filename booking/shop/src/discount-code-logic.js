@@ -89,3 +89,18 @@ export function codeFailText(lang, res, entered) {
   if (looksLikeGiftCard(entered) && code !== 'rate_limited' && (code === 'invalid_code' || code === 'generic' || !known)) return texts.codeGiftIsCard;
   return known || texts.codeErrors.generic;
 }
+
+// Kassan koodiportti (DEV-testi 30.11.2026: hylätyn vuosikorttikoodin jälkeen asiakas pääsi jatkamaan normaalihinnalla huomaamattaan).
+// Kentässä oleva koodi estää jatkamisen, kunnes se on hyväksytty tälle varaukselle tai poistettu selvällä toiminnolla.
+//   typed    = koodikentän sisältö, applied = hyväksytty koodi ('' jos ei), rejected = viimeksi hylätty koodi ('' jos ei),
+//   checking = tarkistus kesken, fresh = hyväksyntä laskettu nykyisille tiedoille (henkilöt, lisäpalvelut, yhteystiedot).
+// Palauttaa null (saa jatkaa) tai syyn: 'checking' | 'rejected' | 'unapplied' | 'stale'. Tyhjä kenttä ilman koodia → null (kuten ennen).
+export function codeGate({ typed = '', applied = '', rejected = '', checking = false, fresh = true } = {}) {
+  const t = normalizeCode(typed);
+  if (checking) return 'checking';
+  if (applied) return fresh && (!t || t === applied) ? null : 'stale';
+  if (!t) return null;
+  return rejected && t === normalizeCode(rejected) ? 'rejected' : 'unapplied';
+}
+// Yhteystieto osaksi hyväksynnän tunnistetta: vuosikortin omistaja ja asiakaskohtaiset rajat riippuvat sähköpostista ja puhelimesta.
+export const contactSignature = (email, phone) => `${String(email ?? '').trim().toLowerCase()}|${String(phone ?? '').replace(/\D/g, '')}`;
