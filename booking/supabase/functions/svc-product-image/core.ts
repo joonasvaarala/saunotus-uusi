@@ -103,6 +103,13 @@ export async function readBodyCapped(
   return { ok: true, raw: out };
 }
 
+/** Lukee ja hylkää rungon JSONia purkamatta, jotta Edge saa lähetettyä virhevastauksen. */
+export async function discardBody(req: Request, maxBytes = MAX_BODY_BYTES): Promise<void> {
+  try {
+    await readBodyCapped(req, maxBytes);
+  } catch { /* vastaus lähtee silti */ }
+}
+
 export function contentLengthOverLimit(req: Request, maxBytes = MAX_BODY_BYTES): boolean {
   const cl = req.headers.get("content-length");
   if (cl === null) return false;
@@ -435,15 +442,15 @@ export function createHandler(deps: ImageDeps) {
     const t = now();
     const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
     if (!limiter.hit(`ip:${ip}`, RATE_PER_MIN, t, 60_000)) {
-      abandonBody(req);
+      await discardBody(req);
       return fail("rate_limited");
     }
     if (!limiter.hit(`key:${keyHash}:m`, RATE_PER_MIN, t, 60_000)) {
-      abandonBody(req);
+      await discardBody(req);
       return fail("rate_limited", keyHash);
     }
     if (!limiter.hit(`key:${keyHash}:d`, RATE_PER_DAY, t, 86_400_000)) {
-      abandonBody(req);
+      await discardBody(req);
       return fail("rate_limited", keyHash);
     }
 
@@ -460,7 +467,8 @@ export function createHandler(deps: ImageDeps) {
       }
     }
     if (!allowed) {
-      abandonBody(req);
+      // Älä parsi JSONia; tyhjennä runko, muuten Edge roikkuu ~1 Mt+ pyynnöissä.
+      await discardBody(req);
       return fail("unauthorized", keyHash);
     }
 
