@@ -26,16 +26,16 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const rd = (p) => readFileSync(resolve(root, p), 'utf8');
 const md5 = (p) => createHash('md5').update(readFileSync(resolve(root, p))).digest('hex');
 const SHOP = rd('booking/shop/src/shop.js'), ORDER = rd('booking/shop/src/order.js');
-const M356 = 'booking/supabase/migrations/20261130135519_booking_356_annual_card_multi_seat.sql';
-const M357 = 'booking/supabase/migrations/20261130140345_booking_357_annual_card_holders_start.sql';
+const M356 = 'booking/supabase/migrations/20261130143947_booking_356_annual_card_multi_seat.sql';
+const M357 = 'booking/supabase/migrations/20261130143952_booking_357_annual_card_holders_start.sql';
 
 test('migraatiot 355–357 repossa tavu-identtisinä (md5), rollbackit olemassa, vain booking-skeemaa', () => {
   assert.equal(md5('booking/supabase/migrations/20261130131905_booking_355_annual_code_preview_contact.sql'), '4fc83cfa3218b5f41c2b74da8a094581');
   assert.equal(md5(M356), '99b3b41f461d221150c72dd77e2703cd');
   assert.equal(md5(M357), '2691f7e1870a7571f08420d9d4034f0c');
-  for (const f of ['20261130131905_booking_355', '20261130135519_booking_356', '20261130140345_booking_357']) assert.ok(existsSync(resolve(root, `booking/supabase/rollbacks/${f}_ROLLBACK.sql`)), f);
+  for (const f of ['20261130131905_booking_355', '20261130143947_booking_356', '20261130143952_booking_357']) assert.ok(existsSync(resolve(root, `booking/supabase/rollbacks/${f}_ROLLBACK.sql`)), f);
   for (const p of [M356, M357]) { const s = rd(p); assert.doesNotMatch(s, /\bpublic\.\w+\(/i); assert.doesNotMatch(s, /set\s+annual_card_sale_enabled|update booking\.settings/i); }
-  const rb = rd('booking/supabase/rollbacks/20261130140345_booking_357_ROLLBACK.sql');
+  const rb = rd('booking/supabase/rollbacks/20261130143952_booking_357_ROLLBACK.sql');
   assert.match(rb, /drop function if exists booking\.public_buy_annual_card\(text, text, text, boolean, text, jsonb, integer, text, jsonb, date\)/);
   assert.match(rb, /grant execute on function booking\.public_buy_annual_card\(text, text, text, boolean, text, jsonb, integer, text\) to anon, authenticated, service_role/);
 });
