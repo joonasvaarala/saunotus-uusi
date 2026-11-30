@@ -3,7 +3,7 @@
 // Salaisuudet vain Edge-ympäristössä. Avainta ei kirjoiteta lokeihin.
 // SVC_PRODUCT_IMAGE_DISABLED=1 → 503.
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { createHandler, fetchUrlSafe, type ImageDeps, type ProductInfo } from "./core.ts";
+import { createHandler, fetchUrlSafe, resolveProductLookup, type ImageDeps, type ProductInfo, type ProductLookupResult } from "./core.ts";
 
 const url = Deno.env.get("SUPABASE_URL");
 const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -21,23 +21,61 @@ function envHash(): string | null {
   return /^[0-9a-f]{64}$/.test(v) ? v : null;
 }
 
-async function lookupProduct(id: number): Promise<ProductInfo | null> {
-  if (!supa) return null;
+async function lookupProduct(id: number): Promise<ProductLookupResult> {
+  if (!supa) return { ok: false, error: "internal_error" };
+
+  // 1) kb.products, jos skeema on PostgRESTissä. Palauttaa myös ei-event-tuotteet.
+  let kb: ProductInfo | null | "unavailable" = "unavailable";
   try {
-    const kb = await supa.schema("kb").from("products").select("id,name,category").eq("id", id).maybeSingle();
-    if (!kb.error && kb.data) {
-      return { id: Number(kb.data.id), name: String(kb.data.name ?? ""), category: String(kb.data.category ?? "") };
+    const row = await supa.schema("kb").from("products").select("id,name,category").eq("id", id).maybeSingle();
+    if (!row.error) {
+      kb = row.data
+        ? { id: Number(row.data.id), name: String(row.data.name ?? ""), category: String(row.data.category ?? "") }
+        : null;
     }
-  } catch { /* skeemaa ei ehkä ole API:ssa */ }
-  const { data, error } = await supa.schema("booking").rpc("svc_list_event_products", {
-    p_product_id: id,
-    p_include_past: true,
-    p_include_inactive: true,
-  });
-  if (error || data == null) return null;
-  const row = Array.isArray(data) ? data[0] : null;
-  if (!row) return null;
-  return { id: Number(row.product_id ?? id), name: String(row.name ?? ""), category: "event" };
+  } catch { /* kb ei ehkä ole näkyvä skeema */ }
+  if (kb !== "unavailable") return resolveProductLookup(id, kb, "unavailable");
+
+  // 2) booking._svc_event_product erottaa not_event ja not_found (service_role).
+  try {
+    const { data, error } = await supa.schema("booking").rpc("_svc_event_product", {
+      p_product_id: id,
+      p_lock: false,
+    });
+    if (!error && data) {
+      const row = (Array.isArray(data) ? data[0] : data) as { id?: number; name?: string; category?: string } | null;
+      if (row) {
+        return resolveProductLookup(id, "unavailable", {
+          product: {
+            id: Number(row.id ?? id),
+            name: String(row.name ?? ""),
+            category: String(row.category ?? "event"),
+          },
+        });
+      }
+    }
+    if (error) {
+      const classified = resolveProductLookup(id, "unavailable", {
+        error: { code: error.code, message: error.message, details: (error as { details?: string }).details },
+      });
+      if (!classified.ok) return classified;
+    }
+  } catch { /* apu ei käytettävissä; kokeile listausta */ }
+
+  // 3) Vain tapahtumat — ei peitä not_eventiä, koska tähän tullaan vain jos (2) ei luokitellut.
+  try {
+    const { data, error } = await supa.schema("booking").rpc("svc_list_event_products", {
+      p_product_id: id,
+      p_include_past: true,
+      p_include_inactive: true,
+    });
+    if (error || data == null) return { ok: false, error: "not_found" };
+    const row = Array.isArray(data) ? data[0] : null;
+    if (!row) return { ok: false, error: "not_found" };
+    return { ok: true, product: { id: Number(row.product_id ?? id), name: String(row.name ?? ""), category: "event" } };
+  } catch {
+    return { ok: false, error: "internal_error" };
+  }
 }
 
 async function lookupBotClient(keyHash: string) {

@@ -1,11 +1,15 @@
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
+  MAX_BODY_BYTES,
+  bookingErrCode,
+  contentLengthOverLimit,
   createHandler,
   decodeBase64,
   detectImage,
   fetchUrlSafe,
   isBlockedUrl,
   parseBody,
+  resolveProductLookup,
   sha256Hex,
   timingSafeEqualHex,
   type ImageDeps,
@@ -48,7 +52,11 @@ function makeDeps(over: Partial<ImageDeps> & { product?: ProductInfo | null } = 
   const deps: ImageDeps = {
     disabled: over.disabled ?? (() => false),
     envHash: over.envHash ?? (() => KEY_HASH),
-    lookupProduct: over.lookupProduct ?? (async (id) => (product && product.id === id ? product : (product && id === product.id ? product : product))),
+    lookupProduct: over.lookupProduct ?? (async (id) => {
+      if (!product || product.id !== id) return { ok: false, error: "not_found" };
+      if (product.category !== "event") return { ok: false, error: "not_event" };
+      return { ok: true, product };
+    }),
     lookupBotClient: over.lookupBotClient ?? (async () => null),
     fetchUrl: over.fetchUrl ?? (async () => ({ ok: false, error: "invalid_url" })),
     upload: over.upload ?? (async (path) => {
@@ -277,4 +285,105 @@ Deno.test("botgw-scope catalog.images hyväksyy ilman ympäristötiivistettä", 
   const r = await post(h, { product_id: 123, image_base64: toB64(jpeg(400, 250)), note: "testi" });
   assertEquals(r.status, 200);
   assertEquals(r.json.ok, true);
+});
+
+Deno.test("puuttuva tuote → 404 not_found", async () => {
+  const { deps } = makeDeps({ product: { id: 123, name: "Naisten pimeän kuun saunailta", category: "event" } });
+  const h = createHandler(deps);
+  const r = await post(h, { product_id: 999999, image_base64: toB64(jpeg(400, 250)), note: "testi" });
+  assertEquals(r.status, 404);
+  assertEquals(r.json.error, "not_found");
+});
+
+Deno.test("resolveProductLookup erottaa not_event ja not_found", () => {
+  const ev = { id: 123, name: "Tapahtuma", category: "event" };
+  const hoit = { id: 10, name: "Saunahoito", category: "treatment" };
+  const a = resolveProductLookup(10, hoit, "unavailable");
+  assertEquals(a.ok, false);
+  if (!a.ok) assertEquals(a.error, "not_event");
+  const b = resolveProductLookup(10, null, "unavailable");
+  assertEquals(b.ok, false);
+  if (!b.ok) assertEquals(b.error, "not_found");
+  const c = resolveProductLookup(10, "unavailable", { error: { details: "not_event", message: "Tuote ei ole tapahtuma" } });
+  assertEquals(c.ok, false);
+  if (!c.ok) assertEquals(c.error, "not_event");
+  const d = resolveProductLookup(999, "unavailable", { error: { details: "not_found", message: "Tuotetta ei löydy" } });
+  assertEquals(d.ok, false);
+  if (!d.ok) assertEquals(d.error, "not_found");
+  const e = resolveProductLookup(123, "unavailable", { product: ev });
+  assertEquals(e.ok, true);
+  // apu ei luokitellut (ei saatavilla): listaus voi palauttaa tapahtuman, ei peitä not_eventiä
+  const f = resolveProductLookup(10, "unavailable", { error: { details: "not_event" } }, ev);
+  assertEquals(f.ok, false);
+  if (!f.ok) assertEquals(f.error, "not_event");
+});
+
+Deno.test("bookingErrCode lukee detail-kentän", () => {
+  assertEquals(bookingErrCode({ details: "not_event", message: "Tuote ei ole tapahtuma" }), "not_event");
+  assertEquals(bookingErrCode({ details: "not_found" }), "not_found");
+  assertEquals(bookingErrCode(null), null);
+});
+
+function hangingBodyRequest(headers: Record<string, string>): Request {
+  const stream = new ReadableStream({
+    pull() {
+      // ei koskaan evätä dataa — testi kaatuu aikakatkoon, jos handler lukee rungon
+    },
+  });
+  return new Request("https://example.test/functions/v1/svc-product-image", {
+    method: "POST",
+    headers: new Headers({ "content-type": "application/json", ...headers }),
+    body: stream,
+  });
+}
+
+async function withTimeout(p: Promise<Response>, ms: number): Promise<Response> {
+  let to: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, rej) => {
+    to = setTimeout(() => rej(new Error(`handler roikkui yli ${ms} ms`)), ms);
+  });
+  try {
+    return await Promise.race([p, timeout]);
+  } finally {
+    if (to !== undefined) clearTimeout(to);
+  }
+}
+
+Deno.test("väärä avain + lukematon iso runko → nopea 401", async () => {
+  const { deps } = makeDeps();
+  const h = createHandler(deps);
+  const req = hangingBodyRequest({
+    "x-bot-key": "wrong-key-also-16ch",
+    "content-length": String(6 * 1024 * 1024),
+  });
+  const started = Date.now();
+  const res = await withTimeout(h(req), 1000);
+  const ms = Date.now() - started;
+  assertEquals(res.status, 401);
+  assertEquals((await res.json() as { error: string }).error, "unauthorized");
+  assert(ms < 1000, `kesti ${ms} ms`);
+});
+
+Deno.test("Content-Length yli rajan → nopea 413 ilman rungon lukua", async () => {
+  const { deps } = makeDeps();
+  const h = createHandler(deps);
+  const req = hangingBodyRequest({
+    "x-bot-key": KEY,
+    "content-length": String(MAX_BODY_BYTES + 1),
+  });
+  const res = await withTimeout(h(req), 1000);
+  assertEquals(res.status, 413);
+  assertEquals((await res.json() as { error: string }).error, "payload_too_large");
+  const fake = new Request("https://example.test/", {
+    method: "POST",
+    headers: { "content-length": String(MAX_BODY_BYTES + 1) },
+    body: "x",
+  });
+  assertEquals(contentLengthOverLimit(fake), true);
+  const ok = new Request("https://example.test/", {
+    method: "POST",
+    headers: { "content-length": "100" },
+    body: "x",
+  });
+  assertEquals(contentLengthOverLimit(ok), false);
 });

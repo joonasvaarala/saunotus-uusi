@@ -24,6 +24,92 @@ export interface ProductInfo {
   category: string;
 }
 
+export type ProductLookupResult =
+  | { ok: true; product: ProductInfo }
+  | { ok: false; error: "not_found" | "not_event" | "internal_error" };
+
+/** booking._err laittaa koodin Postgres-virheen detail-kenttään (PostgREST: details). */
+export function bookingErrCode(error: RpcError | null | undefined): string | null {
+  if (!error) return null;
+  const detail = (error.details ?? "").trim();
+  if (detail) return detail;
+  const msg = (error.message ?? "").trim();
+  return msg || null;
+}
+
+/**
+ * Erota olemassa oleva ei-event-tuote puuttuvasta.
+ * 1) kb.products (jos skeema on tarjolla),
+ * 2) booking._svc_event_product (not_event / not_found),
+ * 3) svc_list_event_products vain kun apu ei antanut koodia (ei peitä not_eventiä).
+ */
+export function resolveProductLookup(
+  id: number,
+  kb: ProductInfo | null | "unavailable",
+  helper: { product?: ProductInfo; error?: RpcError | string } | "unavailable",
+  eventList: ProductInfo | null | "unavailable" = "unavailable",
+): ProductLookupResult {
+  if (kb && kb !== "unavailable") {
+    if (kb.category !== "event") return { ok: false, error: "not_event" };
+    return { ok: true, product: kb };
+  }
+  if (helper !== "unavailable") {
+    if (helper.product) {
+      const p = helper.product;
+      if (p.category && p.category !== "event") return { ok: false, error: "not_event" };
+      return { ok: true, product: { ...p, category: p.category || "event" } };
+    }
+    const code = typeof helper.error === "string" ? helper.error : bookingErrCode(helper.error);
+    if (code === "not_event") return { ok: false, error: "not_event" };
+    if (code === "not_found") return { ok: false, error: "not_found" };
+  }
+  if (eventList && eventList !== "unavailable") {
+    return { ok: true, product: { ...eventList, category: eventList.category || "event" } };
+  }
+  return { ok: false, error: "not_found" };
+}
+
+export function abandonBody(req: Request): void {
+  try {
+    const b = req.body;
+    if (b && !b.locked) void b.cancel();
+    else if (b) void b.cancel().catch(() => {});
+  } catch { /* vastaus lähtee silti */ }
+}
+
+export async function readBodyCapped(
+  req: Request,
+  maxBytes = MAX_BODY_BYTES,
+): Promise<{ ok: true; raw: Uint8Array } | { ok: false; error: "payload_too_large" }> {
+  const reader = req.body?.getReader();
+  if (!reader) return { ok: true, raw: new Uint8Array() };
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      try { await reader.cancel(); } catch { /* ignore */ }
+      return { ok: false, error: "payload_too_large" };
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let o = 0;
+  for (const c of chunks) {
+    out.set(c, o);
+    o += c.byteLength;
+  }
+  return { ok: true, raw: out };
+}
+
+export function contentLengthOverLimit(req: Request, maxBytes = MAX_BODY_BYTES): boolean {
+  const cl = req.headers.get("content-length");
+  if (cl === null) return false;
+  return !/^\d+$/.test(cl) || Number(cl) > maxBytes;
+}
+
 export interface UploadedObject {
   path: string;
 }
@@ -39,7 +125,7 @@ export interface ImageDeps {
   envHash: () => string | null; // SVC_PRODUCT_IMAGE_KEY_SHA256, trimmed lowercase hex
   now?: () => number;
   limiter?: RateLimiter;
-  lookupProduct: (id: number) => Promise<ProductInfo | null>;
+  lookupProduct: (id: number) => Promise<ProductLookupResult>;
   lookupBotClient: (keyHash: string) => Promise<{ name: string; scopes: string[]; active: boolean } | null>;
   fetchUrl: (url: string) => Promise<{ ok: true; bytes: Uint8Array } | { ok: false; error: string }>;
   upload: (path: string, bytes: Uint8Array, contentType: string) => Promise<{ ok: true } | { ok: false; error: string }>;
@@ -324,23 +410,43 @@ export function createHandler(deps: ImageDeps) {
       return json(statusFor(error), { ok: false, error, message }, headers);
     };
 
-    if (deps.disabled()) return fail("disabled");
-    if (req.method !== "POST") return fail("method_not_allowed", null, { allow: "POST" });
+    if (deps.disabled()) {
+      abandonBody(req);
+      return fail("disabled");
+    }
+    if (req.method !== "POST") {
+      abandonBody(req);
+      return fail("method_not_allowed", null, { allow: "POST" });
+    }
 
-    const t = now();
-    const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
-    if (!limiter.hit(`ip:${ip}`, RATE_PER_MIN, t, 60_000)) return fail("rate_limited");
-
-    const cl = req.headers.get("content-length");
-    if (cl !== null && (!/^\d+$/.test(cl) || Number(cl) > MAX_BODY_BYTES)) return fail("payload_too_large");
+    // Content-Length ja x-bot-key ENNEN rungon lukemista, jotta väärä avain
+    // + iso runko ei roiku odottamassa koko JSON/base64-purkua.
+    if (contentLengthOverLimit(req)) {
+      abandonBody(req);
+      return fail("payload_too_large");
+    }
 
     const key = req.headers.get("x-bot-key");
     if (!key || key.length < MIN_KEY_CHARS || key.length > MAX_KEY_CHARS || !/^[\x21-\x7e]+$/.test(key)) {
+      abandonBody(req);
       return fail("unauthorized");
     }
     const keyHash = await sha256Hex(key);
-    if (!limiter.hit(`key:${keyHash}:m`, RATE_PER_MIN, t, 60_000)) return fail("rate_limited", keyHash);
-    if (!limiter.hit(`key:${keyHash}:d`, RATE_PER_DAY, t, 86_400_000)) return fail("rate_limited", keyHash);
+
+    const t = now();
+    const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+    if (!limiter.hit(`ip:${ip}`, RATE_PER_MIN, t, 60_000)) {
+      abandonBody(req);
+      return fail("rate_limited");
+    }
+    if (!limiter.hit(`key:${keyHash}:m`, RATE_PER_MIN, t, 60_000)) {
+      abandonBody(req);
+      return fail("rate_limited", keyHash);
+    }
+    if (!limiter.hit(`key:${keyHash}:d`, RATE_PER_DAY, t, 86_400_000)) {
+      abandonBody(req);
+      return fail("rate_limited", keyHash);
+    }
 
     const envHash = deps.envHash();
     let allowed = !!(envHash && timingSafeEqualHex(keyHash, envHash));
@@ -354,16 +460,14 @@ export function createHandler(deps: ImageDeps) {
         // ei paljasteta, yritetään vain ympäristötiivistettä
       }
     }
-    if (!allowed) return fail("unauthorized", keyHash);
-
-    let raw: Uint8Array;
-    try {
-      const buf = new Uint8Array(await req.arrayBuffer());
-      if (buf.length > MAX_BODY_BYTES) return fail("payload_too_large", keyHash);
-      raw = buf;
-    } catch {
-      return fail("payload_too_large", keyHash);
+    if (!allowed) {
+      abandonBody(req);
+      return fail("unauthorized", keyHash);
     }
+
+    const bodyRead = await readBodyCapped(req);
+    if (!bodyRead.ok) return fail(bodyRead.error, keyHash);
+    const raw = bodyRead.raw;
     let body: unknown;
     try {
       body = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(raw));
@@ -374,13 +478,14 @@ export function createHandler(deps: ImageDeps) {
     if (!parsed.ok) return fail(parsed.error, keyHash);
 
     const p = parsed.value;
-    let product: ProductInfo | null;
+    let looked: ProductLookupResult;
     try {
-      product = await deps.lookupProduct(p.product_id);
+      looked = await deps.lookupProduct(p.product_id);
     } catch {
       return fail("internal_error", keyHash);
     }
-    if (!product) return fail("not_found", keyHash);
+    if (!looked.ok) return fail(looked.error, keyHash);
+    const product = looked.product;
     if (product.category !== "event") return fail("not_event", keyHash);
 
     let bytes: Uint8Array;
