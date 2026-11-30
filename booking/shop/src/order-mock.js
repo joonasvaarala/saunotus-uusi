@@ -139,7 +139,7 @@ export function createOrderMock({ delay = 0, scenario = '', mpResult = '', giftS
     start: { function: 'montonio-start', method: 'POST', body: { order_token: token } } });
   const handlers = {
     public_annual_card_purchase_code: () => !annualSc ? { ok: true, has_card: false, code: null }
-      : annualSc === 'annual' ? { ok: true, has_card: true, code: 'KUUSI482', valid_from: day(-1), valid_to: day(363), active: true } : { ok: true, has_card: true, code: null },
+      : annualSc === 'annual' ? { ok: true, has_card: true, code: 'HARMAAKUVEMYYRA42', valid_from: day(-1), valid_to: day(363), active: true } : { ok: true, has_card: true, code: null },
     public_get_order: ({ p_token }) => {
       if (mp.returning && mpResult === 'netfail') throw new TypeError('Failed to fetch');
       if (mp.returning && !mp.settled && ['paid', 'review'].includes(mpResult || 'paid') && ++mp.polls >= 3) mpMarkPaid();

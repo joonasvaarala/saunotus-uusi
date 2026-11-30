@@ -327,7 +327,7 @@ jobs:
       # Paketti 10 / booking_142: alennus- ja vuosikorttikoodit kassalla, vuosikortin verkko-osto (oletuksena pois), hallinnan Alennuskoodit-näkymä.
       # t142 (booking/supabase/tests/discounts/t142_annual_cards_discount_codes.sql) ajetaan paikallisessa PG17:ssä t140:n tapaan (työnkulussa ei ole Postgresia).
       - run: node --test booking/tests/vuosikortit-alennuskoodit.test.mjs
-      # Paketti 10 jatko / booking_143: 10 merkin satunnainen vuosikorttikoodi, rate limit ilman IP:tä, vuosikorttivarauksen alennus, peruutus palauttaa koodin käytön.
+      # Paketti 10 jatko / booking_143: 10 merkin satunnainen vuosikorttikoodi (booking_354: nyt nisäkäs + 2 numeroa), rate limit ilman IP:tä, vuosikorttivarauksen alennus, peruutus palauttaa koodin käytön.
       # t143 (booking/supabase/tests/discounts/t143_annual_code_hardening.sql) ajetaan paikallisessa PG17:ssä t142:n tapaan (työnkulussa ei ole Postgresia).
       - run: node --test booking/tests/vuosikortti-koodi-kovennus.test.mjs
       # Lahjakorttilista (booking_145): haku myös tuotteella, aakkosjärjestys, 20 kerrallaan, Johku-kortit samassa listassa. SQL-testi t145 ajetaan paikallisessa PG17:ssä.
@@ -473,6 +473,9 @@ jobs:
       # booking_289: saatavuushaun nopeutus (laiska koulutuspaikkalaskenta, kauppa yhdistää ja jakaa kuukausihaut).
       # SQL: booking/supabase/tests/t289_availability_equivalence.sql ajetaan paikallisessa PG17:ssä. Työnkulussa ei ole Postgresia.
       - run: node --test booking/tests/saatavuus-nopeutus-289.test.mjs booking/tests/paiva-ja-saatavuus-nopeutus.test.mjs
+      # booking_354: vuosikortin eläinkoodi (nisäkäs + 2 numeroa, pisin 19 merkkiä) ja verkko-osto Montoniolla (tilaussivun maksulinkki → montonio-start). Tekstit pending-import-197.
+      # SQL: booking/supabase/tests/discounts/t354_annual_card_montonio.sql ajetaan paikallisessa PG17:ssä. Työnkulussa ei ole Postgresia.
+      - run: node --test booking/tests/vuosikortti-elainkoodi-354.test.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

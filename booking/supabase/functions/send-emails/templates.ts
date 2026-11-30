@@ -48,6 +48,13 @@ function customerHtml(raw: string, templateRich?: unknown): { text: string; html
 }
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 /** Tarjouspyynnön ilmoituksessa reply-to on asiakkaan osoite, jotta siihen voi vastata suoraan. Muissa lajeissa käytetään Resendin yhteistä reply_to-asetusta. */
+/** booking_354: vuosikorttikoodi = nisäkkään nimi + 2 numeroa, 5–19 merkkiä (esim. ILVES07, HARMAAKUVEMYYRA42). Pitkä koodi pienemmällä fontilla,
+ *  jotta se mahtuu kapealle puhelimen näytölle yhdelle riville (19 merkkiä × ~14 px ≈ 270 px). Lyhyet (≤ 12) kuten ennen: 28 px, väli .08em. */
+export function annualCodeSize(code: string): string {
+  const n = String(code ?? "").length;
+  return n <= 12 ? "font-size:28px;letter-spacing:.08em" : n <= 15 ? "font-size:24px;letter-spacing:.05em" : "font-size:21px;letter-spacing:.03em";
+}
+
 /** Vuosikortin koodiviestiä ei lähetetä, jos korttia ei löydy, se on peruttu tai pois käytöstä tai koodi puuttuu (booking_146). null = saa renderöidä. */
 export function annualCardBlock(row: { kind?: string; annual_card?: { code?: unknown; active?: unknown; revoked?: unknown } | null } | null | undefined): string | null {
   if (row?.kind !== "annual_card_code") return null;
@@ -579,7 +586,7 @@ export function render(kind: Kind, d: any, locale?: string, t: TFn = DEFAULT_T):
       const cardTail = `${p(esc(contact), `color:${MUTED};font-size:13px`)}${p(esc(cardSign).replace(/\n/g, "<br>"))}`;
       const text = textBlock(hello, intro, `${codeLabel}: ${code}`, valid, `${howTitle}:\n${how.map((x, i) => `${i + 1}. ${x}`).join("\n")}`, book && `${bookLabel}:\n${book}`, keep, contact, cardSign) + "\n";
       const html = mk(title, intro, h1(title) + helloRow + p(esc(intro))
-        + box(`<span style="font-family:${SANS};font-size:12px;color:${MUTED};text-transform:uppercase;letter-spacing:.04em">${esc(codeLabel)}</span><br><span style="font-family:Consolas,Menlo,monospace;font-size:28px;line-height:1.3;letter-spacing:.08em;color:${GREEN};font-weight:bold">${esc(code)}</span><br><span style="font-family:${SANS};font-size:14px;color:${INK}">${esc(valid)}</span>`)
+        + box(`<span style="font-family:${SANS};font-size:12px;color:${MUTED};text-transform:uppercase;letter-spacing:.04em">${esc(codeLabel)}</span><br><span style="font-family:Consolas,Menlo,monospace;${annualCodeSize(code)};line-height:1.3;color:${GREEN};font-weight:bold;word-break:break-all">${esc(code)}</span><br><span style="font-family:${SANS};font-size:14px;color:${INK}">${esc(valid)}</span>`)
         + p(`<strong>${esc(howTitle)}</strong>`, "padding-bottom:6px") + p(how.map((x, i) => `${i + 1}. ${esc(x)}`).join("<br>"))
         + (book ? button(book, bookLabel) : "") + p(esc(keep), `color:${MUTED};font-size:13px`) + cardTail);
       return { subject, text, html };

@@ -5,26 +5,40 @@
 import { DISCOUNT_TEXTS } from './discount-texts.js';
 
 export const DISCOUNT_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-// vuosikortin koodi (booking_143, sama kuin booking._generate_annual_card_code): 10 satunnaismerkkiä ilman 0/O, 1/I/L
-export const ANNUAL_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-export const ANNUAL_CODE_LENGTH = 10;
+// Vuosikortin koodi (booking_354, Joonas 30.11.2026): Suomessa tavatun nisäkkään nimi isoin kirjaimin (ä/ö/å → a/o/a) + kaksi numeroa 00–99,
+// esim. ILVES07, HARMAAKUVEMYYRA42. Sanasto = booking.annual_card_code_words (sama järjestys kuin migraatiossa 354; testi vertaa).
+// Palvelin arpoo koodin (booking._generate_annual_card_code) ja tarkistaa törmäykset; tämä lista on vain hallinnan Arvo koodi -napille ja mockille.
+// Vanhat 10 merkin satunnaiskoodit (esim. TS5DSYAH2X) pysyvät voimassa, joten kentät hyväksyvät edelleen kaikki koodit muodossa CODE_RE.
+export const ANNUAL_CODE_WORDS = Object.freeze([
+  'SIILI', 'MAAMYYRA', 'METSAPAASTAINEN', 'IDANPAASTAINEN', 'KORPIPAASTAINEN', 'VAIVAISPAASTAINEN', 'KAAPIOPAASTAINEN', 'VESIPAASTAINEN',
+  'TUNDRAPAASTAINEN', 'POHJANLEPAKKO', 'VIIKSISIIPPA', 'ISOVIIKSISIIPPA', 'VESISIIPPA', 'RIPSISIIPPA', 'LAMPISIIPPA', 'KORVAYOKKO', 'KIMOLEPAKKO',
+  'PIKKULEPAKKO', 'KAAPIOLEPAKKO', 'VAIVAISLEPAKKO', 'ISOLEPAKKO', 'ETELANLEPAKKO', 'METSAJANIS', 'RUSAKKO', 'KANIINI', 'ORAVA', 'LIITOORAVA',
+  'SIPERIANMAAORAVA', 'MAJAVA', 'KANADANMAJAVA', 'PIISAMI', 'KOIVUHIIRI', 'METSAHIIRI', 'KELTAKAULAHIIRI', 'JUOVAHIIRI', 'VAIVAISHIIRI', 'KOTIHIIRI',
+  'ROTTA', 'MUSTAROTTA', 'METSAMYYRA', 'PUNAMYYRA', 'HARMAAKUVEMYYRA', 'VESIMYYRA', 'PELTOMYYRA', 'LAPINMYYRA', 'KENTTAMYYRA', 'METSASOPULI',
+  'TUNTURISOPULI', 'SUSI', 'KETTU', 'NAALI', 'SUPIKOIRA', 'KULTASAKAALI', 'KARHU', 'PESUKARHU', 'ILVES', 'AHMA', 'SAUKKO', 'MAYRA', 'KARPPA',
+  'LUMIKKO', 'HILLERI', 'MINKKI', 'VESIKKO', 'NAATA', 'NORPPA', 'SAIMAANNORPPA', 'HARMAAHYLJE', 'KIRJOHYLJE', 'PARTAHYLJE', 'GRONLANNINHYLJE',
+  'PYORIAINEN', 'HIRVI', 'PORO', 'METSAPEURA', 'VALKOHANTAPEURA', 'METSAKAURIS', 'KUUSIPEURA', 'SAKSANHIRVI', 'VILLISIKA',
+]);
+export const ANNUAL_CODE_RE = /^[A-Z]{3,30}[0-9]{2}$/;
+export const ANNUAL_CODE_MAX_LENGTH = Math.max(...ANNUAL_CODE_WORDS.map((w) => w.length)) + 2;   // 19 (VAIVAISPAASTAINEN + 2 numeroa)
+export const CODE_MAX_LENGTH = 40;   // koodikenttien maxlength = palvelimen raja (_norm_code + ^[A-Z0-9-]{3,40}$)
 export const CODE_RE = /^[A-Z0-9-]{3,40}$/;
-// sama kuin booking._norm_code: välilyönnit pois, isot kirjaimet
-export const normalizeCode = (code) => String(code ?? '').replace(/\s/g, '').toUpperCase();
+// sama kuin booking._norm_code (välilyönnit pois, isot kirjaimet) + ääkköset ilman pisteitä (ä/ö/å → A/O/A): asiakas voi kirjoittaa "Mäyrä 12" → MAYRA12.
+// Yhdessäkään koodissa ei ole ääkkösiä (rajoite ^[A-Z0-9-]), joten muunnos ei muuta mitään olemassa olevaa koodia.
+export const normalizeCode = (code) => String(code ?? '').replace(/\s/g, '').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export const validCodeFormat = (code) => CODE_RE.test(normalizeCode(code));
+export const isAnimalAnnualCode = (code) => { const n = normalizeCode(code); return ANNUAL_CODE_RE.test(n) && ANNUAL_CODE_WORDS.includes(n.slice(0, -2)); };
 export function generatedDiscountCode(random = Math.random) {
   return Array.from({ length: 6 }, () => DISCOUNT_ALPHABET[Math.floor(random() * DISCOUNT_ALPHABET.length)]).join('');
 }
+// Arvo koodi: sana + kaksi numeroa. random() → [0,1) testejä varten; muuten kryptografinen satunnaisuus (hylkäysotanta → tasajakauma).
+function cryptoInt(n) {
+  const lim = Math.floor(0x100000000 / n) * n, buf = new Uint32Array(1);
+  for (;;) { globalThis.crypto.getRandomValues(buf); if (buf[0] < lim) return buf[0] % n; }
+}
 export function generatedAnnualCardCode(random) {
-  const n = ANNUAL_ALPHABET.length;
-  if (random) return Array.from({ length: ANNUAL_CODE_LENGTH }, () => ANNUAL_ALPHABET[Math.floor(random() * n)]).join('');
-  let out = '';
-  while (out.length < ANNUAL_CODE_LENGTH) {   // kryptografinen satunnaisuus, hylkäysotanta (248 = 8 × 31) → tasajakauma
-    for (const v of globalThis.crypto.getRandomValues(new Uint8Array(16))) {
-      if (v < 248 && out.length < ANNUAL_CODE_LENGTH) out += ANNUAL_ALPHABET[v % n];
-    }
-  }
-  return out;
+  const pick = random ? (n) => Math.min(n - 1, Math.floor(random() * n)) : cryptoInt;
+  return ANNUAL_CODE_WORDS[pick(ANNUAL_CODE_WORDS.length)] + String(pick(100)).padStart(2, '0');
 }
 const r2 = (n) => Math.round(Number(n) * 100) / 100;
 // lines: [{ key, product_id, kind: 'reservation'|'addon'|'product', gross }]
@@ -61,6 +75,7 @@ const OFFERILLA_RE = /^OK[0-9]{5}[A-Z]{3}$/;
 export const giftCodeNorm = (code) => String(code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 export function looksLikeGiftCard(code) {
   const n = giftCodeNorm(code);
+  if (isAnimalAnnualCode(n)) return false;   // booking_354: esim. PARTAHYLJE37 osuu lahjakortin merkistöön, mutta on vuosikorttikoodi
   if (OWN_GIFT_RE.test(n)) return true;
   if (n.length < 6 || n.length > 24) return false;
   return /^KK/.test(n) || OFFERILLA_RE.test(n);
