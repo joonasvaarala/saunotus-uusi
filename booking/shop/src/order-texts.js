@@ -43,6 +43,8 @@ export const OT = {
     closedNewBooking: 'Tee uusi varaus',
     annualCodeTitle: 'Vuosikorttisi koodi', annualCodeLead: 'Varaa yleisiä saunavuoroja varauskalenterissa: kirjoita koodi kassalla kohtaan Alennus- tai vuosikorttikoodi ja käytä samaa sähköpostia tai puhelinnumeroa kuin tässä tilauksessa.',
     annualCodeValid: 'Voimassa', annualCodePending: 'Vuosikortin henkilökohtainen koodi näkyy tässä, kun tilaus on maksettu.', annualCodeBook: 'Avaa varauskalenteri',
+    annualCodesTitle: 'Vuosikorttiesi koodit', annualCodeSeats: 'Koodilla voi varata enintään {n} henkilöä.', annualCodesPending: 'Vuosikorttien henkilökohtaiset koodit näkyvät tässä, kun tilaus on maksettu.',
+    annualCodeHolder: 'Kortinhaltija: {name}', annualCodeHolderYou: 'Kortinhaltija: {name} (sinä)', annualCodeStartsLater: 'Koodilla voi varata vuoroja {date} alkaen.', annualCodeStartChosen: 'Valittu alkupäivä: {date}. Jos kortinhaltijalla on jo voimassa oleva vuosikortti, uusi alkaa sen päättymisen jälkeen.',
   },
   en: {
     title: 'Your order', lead: 'Here you can see your order, payment status and receipts. You can add extras or request a cancellation.',
@@ -85,6 +87,8 @@ export const OT = {
     closedNewBooking: 'Make a new booking',
     annualCodeTitle: 'Your annual card code', annualCodeLead: 'Book public sauna sessions in the booking calendar: enter the code at checkout under Discount or annual card code and use the same email address or phone number as in this order.',
     annualCodeValid: 'Valid', annualCodePending: 'Your personal annual card code is shown here once the order is paid.', annualCodeBook: 'Open the booking calendar',
+    annualCodesTitle: 'Your annual card codes', annualCodeSeats: 'This code can be used to book up to {n} people.', annualCodesPending: 'Your personal annual card codes are shown here once the order is paid.',
+    annualCodeHolder: 'Cardholder: {name}', annualCodeHolderYou: 'Cardholder: {name} (you)', annualCodeStartsLater: 'The code can be used to book sessions from {date}.', annualCodeStartChosen: 'Chosen start date: {date}. If the cardholder already has a valid annual card, the new one starts when it ends.',
   },
 };
 // Yksikkömuodot (plural.js oneKey): käytetään kun lukumäärä on 1; puuttuu → monikkoavain (julkaistu teksti ennallaan). Tuonti: content/site-texts.pending-import-64.json.

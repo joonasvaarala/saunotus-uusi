@@ -656,6 +656,12 @@ a.bk-sd:hover{filter:brightness(.97)}
 .bk-annual p{margin:0 0 4px}
 .ord-annual{border-left:5px solid var(--gold)}
 .ord-annual-code{font:700 clamp(19px,6vw,26px)/1.2 var(--body);letter-spacing:.05em;color:var(--ink);margin:4px 0 6px;word-break:break-all;user-select:all}
+.ord-annual-codes{list-style:none;padding:0;margin:0}
+.ord-annual-codes li+li{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.ord-annual-seats{font-weight:600;margin:0 0 4px}
+.bk-ac-holder{border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin:0 0 12px;min-width:0}
+.bk-ac-holder legend{font-weight:700;padding:0 4px}
+.ord-annual-holder{font-weight:600;margin:0}
 /* booking_162: hiljaisten aikojen ale. Paletti #2B3A30 / #F4EFE7 / #7A5530 (kontrasti: merkki 10,5:1; yliviivattu hinta valkoisella 6,6:1, vihreällä 5,8:1). */
 .bk-quiet-badge{display:inline-block;font:700 12px/1 var(--label);letter-spacing:.02em;color:#F4EFE7;background:#2B3A30;border-radius:999px;padding:4px 8px;white-space:nowrap;vertical-align:middle}
 .bk-price.bk-quiet del{color:#7A5530;text-decoration-thickness:1px}

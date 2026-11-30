@@ -26,7 +26,9 @@ const words = () => [...SQL.matchAll(/^\s+\('([A-Z]+)', '([^']+)', '([^']+)'\)/g
 test('migraatio 354 repossa PROD-versiolla, tavu-identtinen ajetun kanssa (md5), vain booking-skeemaa, ei hintoja eikä lippuja', () => {
   assert.equal(createHash('md5').update(readFileSync(resolve(root, MIG))).digest('hex'), 'f07050231fddf9104f566d07ff7b3e1d');
   const files = readdirSync(resolve(root, 'booking/supabase/migrations')).filter((f) => /_booking_35\d_/.test(f)).sort();
-  assert.equal(files.at(-1), MIG.split('/').at(-1), '354 on uusin, ei 355:tä tässä PR:ssä');
+  assert.ok(files.includes(MIG.split('/').at(-1)), '354 repossa');
+  // 354:n jälkeen vain tunnetut vuosikorttimigraatiot (355 kontaktitarkistus, 356 usea kortti, 357 haltijat ja alkupäivä)
+  assert.deepEqual(files.slice(files.indexOf(MIG.split('/').at(-1)) + 1).map((f) => f.match(/_booking_(35\d)_/)[1]), ['355', '356', '357']);
   assert.doesNotMatch(SQL, /\bpublic\.\w+/i);
   assert.doesNotMatch(SQL, /kb\.products|price|vat_rate|booking\.settings|annual_card_sale_enabled|integration_config/i);
   assert.match(SQL, /revoke all on table booking\.annual_card_code_words from public, anon, authenticated/);

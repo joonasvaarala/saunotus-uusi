@@ -371,6 +371,70 @@ test('annual_card_code: eläinkoodi (booking_354) – lyhyt 28 px, pisin 19 merk
   assert.equal(T.annualCodeSize('SAUKKO42'), 'font-size:28px;letter-spacing:.08em');
   assert.equal(T.annualCodeSize('KANADANMAJAVA1'), 'font-size:24px;letter-spacing:.05em');
 });
+test('annual_card_code (booking_356): yhteinen koodi 3 hengelle → henkilöraja johdannossa, koodilaatikossa ja ohjeessa (FI+EN)', { skip }, () => {
+  const shared = { seats: 3, max_persons: 3, code_mode: 'shared', card_count: 1, codes: [{ card_id: 9, code: 'VK7QK9TXM3', valid_from: '2026-10-24', valid_to: '2027-10-23', seats: 3, max_persons: 3, active: true }] };
+  const m = R('annual_card_code', CARD('fi', shared), 'fi');
+  assert.equal(m.subject, 'Vuosikorttisi koodi – Sipoonjoen Perinnesauna');
+  assert.match(m.text, /yhteisellä koodilla varaat saunavuoroja verkossa enintään 3 hengelle kerrallaan/);
+  assert.match(m.text, /Vuosikorttikoodi: VK7QK9TXM3\nVoimassa 24\.10\.2026–23\.10\.2027\nKoodilla voi varata enintään 3 henkilöä samaan saunavuoroon\./);
+  assert.match(m.text, /2\. Varaa koodilla 1–3 henkilöä samaan saunavuoroon\./);
+  assert.doesNotMatch(m.text, /yhdelle hengelle/);
+  assert.match(m.html, />Koodilla voi varata enintään 3 henkilöä samaan saunavuoroon\.</);
+  const e = R('annual_card_code', CARD('en', shared), 'en');
+  assert.match(e.text, /up to 3 people/); assert.match(e.text, /Book 1–3 people/);
+  // yksi kortti (seats 1) näyttää samalta kuin ennen
+  const one = R('annual_card_code', CARD('fi', { seats: 1, max_persons: 1, card_count: 1, codes: [{ code: 'VK7QK9TXM3', valid_from: '2026-10-24', valid_to: '2027-10-23', seats: 1, max_persons: 1 }] }), 'fi');
+  assert.deepEqual(one, R('annual_card_code', CARD('fi'), 'fi'));
+});
+test('annual_card_code (booking_356): erilliset koodit samassa viestissä, monikko, numeroidut koodit (FI+EN)', { skip }, () => {
+  const sep = { code: 'ILVES07, SAUKKO42', seats: 1, max_persons: 1, code_mode: 'separate', card_count: 2, codes: [
+    { card_id: 9, code: 'ILVES07', valid_from: '2026-10-24', valid_to: '2027-10-23', seats: 1, max_persons: 1, active: true },
+    { card_id: 10, code: 'SAUKKO42', valid_from: '2026-10-24', valid_to: '2027-10-23', seats: 1, max_persons: 1, active: true }] };
+  const m = R('annual_card_code', CARD('fi', sep), 'fi');
+  assert.equal(m.subject, 'Vuosikorttiesi koodit – Sipoonjoen Perinnesauna');
+  assert.match(m.text, /Vuosikorttikoodi 1: ILVES07\nVoimassa[^\n]*\n\nVuosikorttikoodi 2: SAUKKO42/);
+  assert.match(m.text, /Jokaisella koodilla voi olla yksi tuleva varaus kerrallaan/);
+  assert.match(m.text, /Anna kukin koodi vain sille, joka käyttää korttia/);
+  assert.match(m.html, />ILVES07</); assert.match(m.html, />SAUKKO42</);
+  assert.doesNotMatch(m.html, /ILVES07, SAUKKO42/);
+  const e = R('annual_card_code', CARD('en', sep), 'en');
+  assert.equal(e.subject, 'Your annual card codes – Sipoonjoen Perinnesauna');
+  assert.match(e.text, /Annual card code 2: SAUKKO42/);
+});
+test('annual_card_code (booking_357): ostajan viesti – haltijat koodeittain, haltijan yhteystieto-ohje, myöhempi alku, muut haltijat saavat oman viestin (FI+EN)', { skip }, () => {
+  const sep = { code: 'ILVES07, SAUKKO42', seats: 1, max_persons: 1, code_mode: 'separate', card_count: 2, starts_later: true, recipient_role: 'buyer', valid_from: '2027-01-15', valid_to: '2028-01-14', codes: [
+    { card_id: 9, code: 'ILVES07', valid_from: '2027-01-15', valid_to: '2028-01-14', seats: 1, max_persons: 1, active: true, holder_name: 'Aada Testi', holder_is_buyer: true },
+    { card_id: 10, code: 'SAUKKO42', valid_from: '2027-01-15', valid_to: '2028-01-14', seats: 1, max_persons: 1, active: true, holder_name: 'Kalle <b>Haltija</b>', holder_is_buyer: false }] };
+  const m = R('annual_card_code', CARD('fi', sep), 'fi');
+  assert.match(m.text, /Kortinhaltija: Aada Testi\nVuosikorttikoodi 1: ILVES07/);
+  assert.match(m.text, /Kortinhaltija: Kalle <b>Haltija<\/b>\nVuosikorttikoodi 2: SAUKKO42/);
+  assert.match(m.text, /Käytä kortinhaltijan sähköpostiosoitetta tai puhelinnumeroa/);
+  assert.match(m.text, /Koodeilla voi varata vuoroja vasta kortin voimassaolon alusta/);
+  assert.match(m.text, /Muut kortinhaltijat saavat koodinsa myös omaan sähköpostiinsa/);
+  assert.match(m.html, /Kortinhaltija: Kalle &lt;b&gt;Haltija&lt;\/b&gt;/);
+  assert.doesNotMatch(m.html, /<b>Haltija/);
+  const e = R('annual_card_code', CARD('en', sep), 'en');
+  assert.match(e.text, /Cardholder: Aada Testi/); assert.match(e.text, /cardholder’s email address or phone number/);
+  // yksi kortti, alkaa myöhemmin → voimassa alkaen -rivi
+  const one = R('annual_card_code', CARD('fi', { starts_later: true, valid_from: '2027-01-15', valid_to: '2028-01-14' }), 'fi');
+  assert.match(one.text, /Kortti on voimassa 15\.1\.2027 alkaen\./);
+  assert.doesNotMatch(R('annual_card_code', CARD('fi', { starts_later: false }), 'fi').text, /alkaen\. Sitä aiemmille/);
+});
+test('annual_card_code (booking_357): haltijan oma viesti (recipient_role holder, source admin) – oma johdanto, ohje omasta sähköpostista, ei haltijalistaa', { skip }, () => {
+  const hold = { source: 'admin', recipient_role: 'holder', holder_name: 'Kalle Haltija', code: 'SAUKKO42', card_count: 1, starts_later: true, valid_from: '2027-01-15', valid_to: '2028-01-14',
+    codes: [{ code: 'SAUKKO42', valid_from: '2027-01-15', valid_to: '2028-01-14', seats: 1, max_persons: 1, holder_name: 'Kalle Haltija', holder_is_buyer: false }] };
+  const m = R('annual_card_code', CARD('fi', hold), 'fi');
+  assert.equal(m.subject, 'Vuosikorttisi koodi – Sipoonjoen Perinnesauna');
+  assert.match(m.text, /Sinulle on hankittu vuosikortti, ja olet sen haltija/);
+  assert.doesNotMatch(m.text, /myönnetty/);
+  assert.match(m.text, /Vuosikorttikoodi: SAUKKO42/);
+  assert.match(m.text, /johon tämä viesti lähetettiin/);
+  assert.match(m.text, /Kortti on voimassa 15\.1\.2027 alkaen/);
+  assert.doesNotMatch(m.text, /Kortinhaltija:|Muut kortinhaltijat/);
+  assert.match(R('annual_card_code', CARD('en', hold), 'en').text, /An annual card has been bought for you/);
+  // hallinnan myöntämä kortti ennallaan
+  assert.match(R('annual_card_code', CARD('fi', { source: 'admin', recipient_role: 'admin' }), 'fi').text, /Sinulle on myönnetty vuosikortti/);
+});
 test('annualCardBlock: puuttuva, peruttu, pois käytöstä tai tyhjä koodi → ei lähetetä; muut lajit null', { skip }, () => {
   assert.equal(T.annualCardBlock(CARD('fi')), null);
   assert.equal(T.annualCardBlock({ kind: 'annual_card_code', annual_card: null }), 'vuosikorttia ei löydy');

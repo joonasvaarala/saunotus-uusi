@@ -478,6 +478,7 @@ jobs:
       - run: node --test booking/tests/vuosikortti-elainkoodi-354.test.mjs
       # Kassa: hylätty tai käyttämätön alennus-/vuosikorttikoodi estää jatkamisen (Poista koodi ja jatka normaalihinnalla), yhteystiedon vaihto → uusi tarkistus. Tekstit pending-import-198.
       - run: node --test booking/tests/kassa-koodi-hylkays.test.mjs
+      - run: node --test booking/tests/vuosikortti-monta-356-357.test.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:
