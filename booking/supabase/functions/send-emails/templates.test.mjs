@@ -360,6 +360,17 @@ test('annual_card_code: EN-versio ja /en/book/-linkki; koodi ja linkki escapoida
   assert.doesNotMatch(x.html, /A<b>/); assert.match(x.html, /A&lt;b&gt;&quot;/);
   assert.doesNotMatch(x.html, /javascript:/); assert.doesNotMatch(x.text, /javascript:/);
 });
+test('annual_card_code: eläinkoodi (booking_354) – lyhyt 28 px, pisin 19 merkkiä pienemmällä fontilla eikä katkea tekstiversiossa', { skip }, () => {
+  const s = R('annual_card_code', CARD('fi', { code: 'ILVES07' }), 'fi');
+  assert.match(s.text, /Vuosikorttikoodi: ILVES07\n/);
+  assert.match(s.html, /font-size:28px;letter-spacing:\.08em[^>]*>ILVES07</);
+  const l = R('annual_card_code', CARD('en', { code: 'VAIVAISPAASTAINEN99' }), 'en');
+  assert.match(l.text, /Annual card code: VAIVAISPAASTAINEN99\n/);
+  assert.match(l.html, /font-size:21px;letter-spacing:\.03em[^>]*word-break:break-all[^>]*>VAIVAISPAASTAINEN99</);
+  assert.equal(T.annualCodeSize('HARMAAKUVEMYYRA42'), 'font-size:21px;letter-spacing:.03em');
+  assert.equal(T.annualCodeSize('SAUKKO42'), 'font-size:28px;letter-spacing:.08em');
+  assert.equal(T.annualCodeSize('KANADANMAJAVA1'), 'font-size:24px;letter-spacing:.05em');
+});
 test('annualCardBlock: puuttuva, peruttu, pois käytöstä tai tyhjä koodi → ei lähetetä; muut lajit null', { skip }, () => {
   assert.equal(T.annualCardBlock(CARD('fi')), null);
   assert.equal(T.annualCardBlock({ kind: 'annual_card_code', annual_card: null }), 'vuosikorttia ei löydy');

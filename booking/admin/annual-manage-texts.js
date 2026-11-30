@@ -1,6 +1,6 @@
 // Hallinnan vuosikorttien hallinnan tekstit (FI + EN): koodin arvonta, Peru- ja Poista-napit (booking_152). Avaimet: ui.admin.annual_manage.*.
 // Sama mekanismi kuin annual-card-texts.js: public_get_site_texts (rpc), kieli talous-i18n (?lang= / localStorage booking.admin.lang).
-// Sanakirja ANNUAL_MANAGE_TEXTS on vain varalla: rivi puuttuu, haku epäonnistuu tai paikkamerkki ei täyty. Tuonti: content/site-texts.pending-import-52.json (booking_152) ja pending-import-54.json (booking_154).
+// Sanakirja ANNUAL_MANAGE_TEXTS on vain varalla: rivi puuttuu, haku epäonnistuu tai paikkamerkki ei täyty. Tuonti: content/site-texts.pending-import-52.json (booking_152), pending-import-54.json (booking_154) ja pending-import-197.json (booking_354).
 import { getLang } from './talous-i18n.js';
 import { getSiteTexts, clearSiteTextsCache } from './site-texts-cache.js';
 
@@ -8,7 +8,8 @@ export const ANNUAL_MANAGE_TEXTS = {
   fi: {
     'ui.admin.annual_manage.code_label': 'Oma koodi',
     'ui.admin.annual_manage.code_label_optional': 'Oma koodi (valinnainen)',
-    'ui.admin.annual_manage.code_hint': 'Tyhjä = palvelin arpoo 10 merkin satunnaiskoodin (esim. TS5DSYAH2X). Sallitut merkit A–Z, 0–9 ja väliviiva.',
+    // booking_354: koodi = nisäkkään nimi + 2 numeroa. Uusi avain (vanha code_hint kertoi 10 merkin koodista); tuonti content/site-texts.pending-import-197.json
+    'ui.admin.annual_manage.code_hint_animal': 'Tyhjä = palvelin arpoo koodin: nisäkkään nimi ja kaksi numeroa (esim. ILVES07). Sallitut merkit A–Z, 0–9 ja väliviiva.',
     'ui.admin.annual_manage.generate': 'Arvo koodi',
     'ui.admin.annual_manage.section_note': 'Vuosikortilla saa yhden maksuttoman yleisen saunavuoron kerrallaan yhdelle hengelle ilman lisäpalveluita. Peru-nappi poistaa kortin käytöstä. Poista-nappi näkyy vain käyttämättömällä hallinnasta myönnetyllä kortilla.',
     'ui.admin.annual_manage.revoke': 'Peru',
@@ -32,7 +33,7 @@ export const ANNUAL_MANAGE_TEXTS = {
   en: {
     'ui.admin.annual_manage.code_label': 'Own code',
     'ui.admin.annual_manage.code_label_optional': 'Own code (optional)',
-    'ui.admin.annual_manage.code_hint': 'Empty = the server generates a random 10-character code (e.g. TS5DSYAH2X). Allowed characters A–Z, 0–9 and hyphen.',
+    'ui.admin.annual_manage.code_hint_animal': 'Empty = the server generates a code: a mammal name and two digits (e.g. ILVES07). Allowed characters A–Z, 0–9 and hyphen.',
     'ui.admin.annual_manage.generate': 'Generate code',
     'ui.admin.annual_manage.section_note': 'An annual card gives one free public sauna session at a time for one person without extras. The Revoke button takes the card out of use. The Delete button is shown only for an unused card granted in admin.',
     'ui.admin.annual_manage.revoke': 'Revoke',

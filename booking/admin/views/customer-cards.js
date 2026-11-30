@@ -153,7 +153,7 @@ export function annualCard({ rpc, m, canManage, onSaved }) {
   } },
     field(c('annual_from'), h('input', { type: 'date', name: 'vf', value: todayHel(), required: true })), field(c('annual_to'), h('input', { type: 'date', name: 'vt', value: addDays(todayHel(), 365), required: true })),
     field(c('annual_note'), h('input', { name: 'vn' })),
-    field(amText('ui.admin.annual_manage.code_label_optional'), h('input', { name: 'vcode', maxlength: 40, autocomplete: 'off', oninput: (e) => { e.target.value = normalizeCode(e.target.value); } }), amText('ui.admin.annual_manage.code_hint')),
+    field(amText('ui.admin.annual_manage.code_label_optional'), h('input', { name: 'vcode', maxlength: 40, autocomplete: 'off', oninput: (e) => { e.target.value = normalizeCode(e.target.value); } }), amText('ui.admin.annual_manage.code_hint_animal')),
     h('label', { class: 'check', title: amText('ui.admin.annual_manage.send_email_hint') }, h('input', { type: 'checkbox', name: 'vsend', checked: true }), ' ', amText('ui.admin.annual_manage.send_email')),
     h('button', { class: 'btn', type: 'submit', text: c('annual_grant') })) : null;
   root.append(head(c('annual')),

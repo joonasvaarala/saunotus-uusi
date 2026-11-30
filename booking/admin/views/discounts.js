@@ -137,7 +137,7 @@ export async function render({ ctx, refs, reload }) {
     const send = h('input', { type: 'checkbox', name: 'send_email', checked: true, 'data-testid': 'annual-send-email' });
     const form = h('form', { class: 'stack', novalidate: true }, field('Asiakas', h('div', { class: 'stack' }, q, sel)),
       h('div', { class: 'row wrap' }, field('Alkaa', from), field('Päättyy', to, 'Tyhjä = vuoden päästä')),
-      field(amText('ui.admin.annual_manage.code_label'), h('div', { class: 'row wrap' }, code, gen), amText('ui.admin.annual_manage.code_hint')), field('Muistiinpano', notes),
+      field(amText('ui.admin.annual_manage.code_label'), h('div', { class: 'row wrap' }, code, gen), amText('ui.admin.annual_manage.code_hint_animal')), field('Muistiinpano', notes),
       h('label', { class: 'check' }, send, ' ', amText('ui.admin.annual_manage.send_email')),
       h('p', { class: 'muted', text: amText('ui.admin.annual_manage.send_email_hint') }),
       h('button', { type: 'submit', class: 'btn primary' }, 'Myönnä vuosikortti'));

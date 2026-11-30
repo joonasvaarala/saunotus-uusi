@@ -177,7 +177,7 @@ test('käyttöliittymä: tilauksen tiedot + maksun kirjauksen jälkeinen dialogi
   assert.match(rd('booking/admin/views/talous.js'), /loadAcTexts\(rpc\)/);
   const css = rd('booking/admin/admin.css'); const block = css.slice(css.indexOf('/* vuosikorttikoodi kassalla (booking_146)')).replace(/\/\*[\s\S]*?\*\//g, '');
   assert.ok(block.length > 300); assert.doesNotMatch(block, /#[0-9a-f]{3,8}\b|rgb\(|hsl\(|blue/i);
-  assert.match(block, /\.ac-code\{[^}]*font:700 30px/);
+  assert.match(block, /\.ac-code\{[^}]*font:700 clamp\(18px,5vw,30px\)/);   // booking_354: 19 merkin eläinkoodi mahtuu kapeaan näkymään
   assert.match(rd('scripts/build-pages.mjs'), /'annual-card-texts\.js', 'annual-card-logic\.js', 'views\/annual-card-panel\.js'/);
   assert.match(rd('.github/workflows/pages.yml'), /node --test booking\/tests\/vuosikortti-sahkoposti\.test\.mjs/);
   assert.match(rd('booking/tests/sivutekstit-funktiot.test.mjs'), /pending-import-46\.json/);
