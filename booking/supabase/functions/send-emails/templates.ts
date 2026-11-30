@@ -568,25 +568,42 @@ export function render(kind: Kind, d: any, locale?: string, t: TFn = DEFAULT_T):
     }
     case "annual_card_code": {
       // booking_146: vuosikortin koodi ostajalle (verkko tai kassa). Payload tulee claimin 'annual_card'-kentästä; tilaus antaa vain tervehdyksen nimen.
+      // booking_356: codes[] + card_count (erilliset koodit samassa viestissä, monikko), max_persons > 1 = yhteinen koodi useammalle hengelle.
       const c = d?.annual_card || {};
-      const code = String(c.code ?? "").trim();
+      type AnnualCode = { code: string; from: unknown; to: unknown; max: number; holder: string };
+      const list: AnnualCode[] = (Array.isArray(c.codes) && c.codes.length ? c.codes : [c])
+        .map((x: any) => ({ code: String(x?.code ?? "").trim(), from: x?.valid_from, to: x?.valid_to, max: Math.max(1, Number(x?.max_persons) || 1), holder: String(x?.holder_name ?? "").trim() }))
+        .filter((x: AnnualCode) => x.code);
+      const codes: AnnualCode[] = list.length ? list : [{ code: String(c.code ?? "").trim(), from: c.valid_from, to: c.valid_to, max: 1, holder: "" }];
+      const many = codes.length > 1;
+      const seats = many ? 1 : codes[0].max;   // yhteisen koodin henkilöraja
       const book = safeUrl(c.booking_url);
-      const subject = X("email.annual_card.subject");
-      const title = X("email.annual_card.title");
+      const subject = X(many ? "email.annual_card.subject_many" : "email.annual_card.subject");
+      const title = X(many ? "email.annual_card.title_many" : "email.annual_card.title");
       // booking_154: hallinnasta myönnetty kortti (source 'admin', ei tilausta) → johdanto ilman ostoa
       const granted = c.source === "admin";
-      const intro = X(granted ? "email.annual_card_granted.intro" : "email.annual_card.intro");
-      const codeLabel = X("email.annual_card.code_label");
-      const valid = X("email.annual_card.valid", { from: day(c.valid_from, en), to: day(c.valid_to, en) });
+      // booking_357: haltijan oma viesti (recipient_role 'holder', source 'admin'); ostajan viestissä erillisten koodien haltijat
+      const holderMail = c.recipient_role === "holder";
+      const intro = holderMail ? X("email.annual_card_holder.intro") : granted ? X("email.annual_card_granted.intro") : many ? X("email.annual_card.intro_many") : seats > 1 ? X("email.annual_card.intro_seats", { n: String(seats) }) : X("email.annual_card.intro");
+      const labelOf = (i: number) => many ? X("email.annual_card.code_label_n", { n: String(i + 1) }) : X("email.annual_card.code_label");
+      const validOf = (x: { from: unknown; to: unknown }) => X("email.annual_card.valid", { from: day(x.from, en), to: day(x.to, en) });
+      const seatsOf = (x: { max: number }) => x.max > 1 ? X("email.annual_card.seats", { n: String(x.max) }) : "";
+      const holderOf = (x: { holder: string }) => many && x.holder ? X("email.annual_card.holder", { name: x.holder }) : "";
+      const startsLater = c.starts_later === true ? (many ? X("email.annual_card.starts_later_many") : X("email.annual_card.starts_later", { from: day(codes[0].from, en) })) : "";
+      const holdersNotice = many && !granted && codes.some((x) => x.holder) ? X("email.annual_card.holders_notice") : "";
       const howTitle = X("email.annual_card.how_title");
-      const how = [X("email.annual_card.how_1"), X("email.annual_card.how_2"), X(granted ? "email.annual_card_granted.how_3" : "email.annual_card.how_3"), X("email.annual_card.how_4")];
+      const how = [X("email.annual_card.how_1"), seats > 1 ? X("email.annual_card.how_2_seats", { n: String(seats) }) : X("email.annual_card.how_2"),
+        X(granted ? "email.annual_card_granted.how_3" : many ? "email.annual_card.how_3_holder" : "email.annual_card.how_3"), X(many ? "email.annual_card.how_4_many" : "email.annual_card.how_4")];
       const bookLabel = X("email.annual_card.book_button");
-      const keep = X("email.annual_card.keep");
+      const keep = X(many ? "email.annual_card.keep_many" : "email.annual_card.keep");
       const cardSign = `${X("email.common.closing")}\n${X("email.annual_card.sign_name")}\n${SELLER}`;
       const cardTail = `${p(esc(contact), `color:${MUTED};font-size:13px`)}${p(esc(cardSign).replace(/\n/g, "<br>"))}`;
-      const text = textBlock(hello, intro, `${codeLabel}: ${code}`, valid, `${howTitle}:\n${how.map((x, i) => `${i + 1}. ${x}`).join("\n")}`, book && `${bookLabel}:\n${book}`, keep, contact, cardSign) + "\n";
+      const codeText = codes.map((x, i) => [holderOf(x), `${labelOf(i)}: ${x.code}`, validOf(x), seatsOf(x)].filter(Boolean).join("\n")).join("\n\n");
+      const text = textBlock(hello, intro, codeText, startsLater, holdersNotice, `${howTitle}:\n${how.map((x, i) => `${i + 1}. ${x}`).join("\n")}`, book && `${bookLabel}:\n${book}`, keep, contact, cardSign) + "\n";
+      const codeBox = (x: { code: string; from: unknown; to: unknown; max: number; holder: string }, i: number) => box(`${holderOf(x) ? `<span style="font-family:${SANS};font-size:15px;color:${INK};font-weight:bold">${esc(holderOf(x))}</span><br>` : ""}<span style="font-family:${SANS};font-size:12px;color:${MUTED};text-transform:uppercase;letter-spacing:.04em">${esc(labelOf(i))}</span><br><span style="font-family:Consolas,Menlo,monospace;${annualCodeSize(x.code)};line-height:1.3;color:${GREEN};font-weight:bold;word-break:break-all">${esc(x.code)}</span><br><span style="font-family:${SANS};font-size:14px;color:${INK}">${esc(validOf(x))}</span>${x.max > 1 ? `<br><span style="font-family:${SANS};font-size:14px;color:${INK};font-weight:bold">${esc(seatsOf(x))}</span>` : ""}`);
       const html = mk(title, intro, h1(title) + helloRow + p(esc(intro))
-        + box(`<span style="font-family:${SANS};font-size:12px;color:${MUTED};text-transform:uppercase;letter-spacing:.04em">${esc(codeLabel)}</span><br><span style="font-family:Consolas,Menlo,monospace;${annualCodeSize(code)};line-height:1.3;color:${GREEN};font-weight:bold;word-break:break-all">${esc(code)}</span><br><span style="font-family:${SANS};font-size:14px;color:${INK}">${esc(valid)}</span>`)
+        + codes.map(codeBox).join("")
+        + (startsLater ? p(`<strong>${esc(startsLater)}</strong>`) : "") + (holdersNotice ? p(esc(holdersNotice)) : "")
         + p(`<strong>${esc(howTitle)}</strong>`, "padding-bottom:6px") + p(how.map((x, i) => `${i + 1}. ${esc(x)}`).join("<br>"))
         + (book ? button(book, bookLabel) : "") + p(esc(keep), `color:${MUTED};font-size:13px`) + cardTail);
       return { subject, text, html };

@@ -82,7 +82,11 @@ test('kassan tila: allekirjoitus sitoo koodin henkilömäärään ja lisäpalvel
 });
 
 test('virhekoodit: jokaisella palvelimen _code_msg-koodilla on FI- ja EN-teksti; tuntematon → yleinen', () => {
-  const server = [...SQL.matchAll(/when '([a-z_]+)' then '/g)].map((m) => m[1]);
+  // booking_357 korvaa _code_msg:n (lisää annual_card_not_started): uusin määrittely ratkaisee
+  const SQL357 = rd('booking/supabase/migrations/20261130140345_booking_357_annual_card_holders_start.sql');
+  const msg357 = SQL357.slice(SQL357.indexOf('create or replace function booking._code_msg'), SQL357.indexOf('create or replace function booking._annual_rule_check'));
+  assert.ok(msg357.includes("when 'annual_card_not_started' then"), '357: _code_msg');
+  const server = [...new Set([...SQL.matchAll(/when '([a-z_]+)' then '/g), ...msg357.matchAll(/when '([a-z_]+)' then '/g)].map((m) => m[1]))];
   assert.ok(server.length >= 10, 'palvelimen koodit');
   for (const c of server) { assert.ok(isCodeError(c), `${c} puuttuu kaupasta`); assert.ok(DISCOUNT_TEXTS.fi.codeErrors[c] && DISCOUNT_TEXTS.en.codeErrors[c], c); }
   for (const c of CODE_ERROR_CODES) assert.ok(server.includes(c), `${c}: kaupassa mutta ei palvelimella`);

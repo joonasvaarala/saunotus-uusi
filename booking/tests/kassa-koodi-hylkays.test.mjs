@@ -46,7 +46,7 @@ test('kassa: hylkäys estää lähetyksen, selvä poisto, normaalihinta näkyy, 
   assert.match(SHOP, /if \(code\.quote && code\.sig !== sig\(\) && !code\.checking\) recheckCode\(\);/, 'myös vuosikortti tarkistetaan uudelleen');
   assert.doesNotMatch(SHOP, /code\.quote && !annualOn\(\) && code\.sig !== sig\(\)/);
   assert.match(SHOP, /code\.rejected = v; codeInput\.readOnly = false;/, 'mikä tahansa hylkäys merkitään');
-  assert.match(SHOP, /setStatus\(`\$\{codeFailText\(S\.lang, r, v\)\} \$\{t\.codeBlocked\}`, false\)/);
+  assert.match(SHOP, /setStatus\(`\$\{notStartedText\(r\) \|\| codeFailText\(S\.lang, r, v\)\}[^`]*\$\{t\.codeBlocked\}`, false\)/);   // booking_357: alkamaton vuosikortti → päivä
   assert.match(SHOP, /'data-testid': 'code-drop', hidden: true, text: t\.codeDropContinue/);
   assert.match(SHOP, /onclick: \(\) => \{ clearCode\(false\); setStatus\(t\.codeDropped, true\); errorsFor\(form\)\.clear\(\); submit\.focus\(\); \}/);
   assert.match(SHOP, /codeInput\.value = '';   \/\/ poisto tyhjentää myös kentän/);

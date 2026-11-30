@@ -121,13 +121,18 @@ export function createOrderMock({ delay = 0, scenario = '', mpResult = '', giftS
     return { ...hold.json(), ok: true, pay_later: true, idempotent: false, order_id: 15321, order_no: o.order_no, status: o.status, payment_status: o.payment_status };
   }
   // Vuosikortti (booking_142), skenaariot ?mock=1&scenario=annual | annualpending: vuosikortin ostotilaus; annual = maksettu ja koodi myönnetty, annualpending = maksamatta (koodi näkyy maksun jälkeen)
-  const annualSc = /^annual(pending)?$/.test(scenario) ? scenario : '';
+  // booking_356: &qty=N (2..10) = N vuosikortin osto yhteisellä koodilla (seats N); annualsep = kaksi erillistä koodia (DEVissä suoralla RPC:llä mahdollinen, kassa ei vielä tarjoa).
+  const annualSc = /^annual(pending|sep)?$/.test(scenario) ? scenario : '';
+  // &start=YYYY-MM-DD (booking_357): myöhemmin alkava kortti (voimassa vuoden alkupäivästä)
+  const acStart = /^\d{4}-\d{2}-\d{2}$/.test(new URLSearchParams(globalThis.location?.search || '').get('start') || '') ? new URLSearchParams(globalThis.location.search).get('start') : null;
+  const acFrom = acStart || day(-1), acTo = (() => { const d = new Date(`${acFrom}T12:00:00Z`); d.setUTCFullYear(d.getUTCFullYear() + 1); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); })();
+  const acQty = annualSc === 'annualsep' ? 2 : Math.min(Math.max(Number(new URLSearchParams(globalThis.location?.search || '').get('qty')) || 1, 1), 10);
   if (annualSc) {
-    const paid = annualSc === 'annual';
-    o.items = [{ id: 1, name: 'Vuosikortti', name_en: 'Annual card', quantity: 1, line_total: 290, vat_rate: 25.5 }];
+    const paid = annualSc !== 'annualpending';
+    o.items = [{ id: 1, name: 'Vuosikortti', name_en: 'Annual card', quantity: acQty, line_total: 290 * acQty, vat_rate: 25.5 }];
     o.reservations = []; o.can_add = false; o.can_change = false; o.change_deadline = null; o.add_until = null; o.upsell = { addons: [], treatments: [] };
-    o.paid = paid ? 290 : 0; o.payments = paid ? [{ status: 'paid', amount: 290, paid_at: `${day(-1)}T10:00:00Z`, method_label: 'Korttimaksu', link_token: null, link_path: null }] : [];
-    o.receipts = paid ? [{ receipt_no: 'K-2026-000142', kind: 'receipt', issued_at: `${day(-1)}T10:00:00Z`, token: '9a8b7c6d-1111-4222-8333-444455550142', total: 290 }] : [];
+    o.paid = paid ? 290 * acQty : 0; o.payments = paid ? [{ status: 'paid', amount: 290 * acQty, paid_at: `${day(-1)}T10:00:00Z`, method_label: 'Korttimaksu', link_token: null, link_path: null }] : [];
+    o.receipts = paid ? [{ receipt_no: 'K-2026-000142', kind: 'receipt', issued_at: `${day(-1)}T10:00:00Z`, token: '9a8b7c6d-1111-4222-8333-444455550142', total: 290 * acQty }] : [];
   }
   const onlinePayMethod = (token, test) => ({ code: 'online', kind: 'online', provider: 'montonio', label: 'Maksa verkossa', label_en: 'Pay online', test,
     choices: [
@@ -139,7 +144,12 @@ export function createOrderMock({ delay = 0, scenario = '', mpResult = '', giftS
     start: { function: 'montonio-start', method: 'POST', body: { order_token: token } } });
   const handlers = {
     public_annual_card_purchase_code: () => !annualSc ? { ok: true, has_card: false, code: null }
-      : annualSc === 'annual' ? { ok: true, has_card: true, code: 'HARMAAKUVEMYYRA42', valid_from: day(-1), valid_to: day(363), active: true } : { ok: true, has_card: true, code: null },
+      : annualSc === 'annualpending' ? { ok: true, has_card: true, code: null, codes: [], quantity: acQty, code_mode: 'shared', start_date: acStart }
+      : annualSc === 'annualsep' ? { ok: true, has_card: true, code: 'HARMAAKUVEMYYRA42, KETTU17', card_count: 2, code_mode: 'separate', seats: 1, max_persons: 1, valid_from: acFrom, valid_to: acTo, active: true,
+          codes: [{ code: 'HARMAAKUVEMYYRA42', seats: 1, max_persons: 1, valid_from: acFrom, valid_to: acTo, active: true, holder_name: 'Aada Testi', holder_is_buyer: true },
+            { code: 'KETTU17', seats: 1, max_persons: 1, valid_from: acFrom, valid_to: acTo, active: true, holder_name: 'Kalle Kortinhaltija', holder_is_buyer: false }] }
+      : { ok: true, has_card: true, code: 'HARMAAKUVEMYYRA42', card_count: 1, code_mode: 'shared', seats: acQty, max_persons: acQty, valid_from: acFrom, valid_to: acTo, active: true,
+          codes: [{ code: 'HARMAAKUVEMYYRA42', seats: acQty, max_persons: acQty, valid_from: acFrom, valid_to: acTo, active: true, holder_name: 'Aada Testi', holder_is_buyer: true }] },
     public_get_order: ({ p_token }) => {
       if (mp.returning && mpResult === 'netfail') throw new TypeError('Failed to fetch');
       if (mp.returning && !mp.settled && ['paid', 'review'].includes(mpResult || 'paid') && ++mp.polls >= 3) mpMarkPaid();

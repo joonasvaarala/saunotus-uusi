@@ -1,5 +1,6 @@
 // Asiakkaan tilaussivu: /tilaus/?t=<token> (sopimus: settings.order_page_path; EN-sivu /en/order/?t=<token>, tilauksen locale ohjaa oikeaan kieleen). Token on vain URL-parametrina (ei hashissa/polussa → ei Referer-vuotoa; sivulla meta referrer=no-referrer).
 // Näyttää tilauksen rivit, maksutilan, kuitit sekä ohjauksen lisäykseen ja peruutuspyyntöön. Data: order-api.js (mock kun ?mock=1; puuttuva RPC → "ei vielä käytössä").
+import { annualCodesOf } from './annual-multi-logic.js';
 import { rpc, functionUrl } from './sb.js';
 import { richHost } from './rich-view.js';
 import { orderUpsellSection } from './upsell-ui.js';
@@ -211,11 +212,20 @@ async function main() {
       h('div', { class: 'ord-badges' }, badge(`st-${stKey}`, holdV ? ht(L, { awaiting_payment: 'status.awaiting', processing_payment: 'status.processing', preliminary: 'status.preliminary', expired: 'status.expired' }[co.state]) : t[`st.${stKey}`] || stKey), badge(`pay-${o.payment_status}`, t[`pay.${o.payment_status}`] || o.payment_status)),
       o.created_at ? h('p', { class: 'bk-meta', text: `${t.created}: ${dt(o.created_at)}` }) : null);
     const dOnly = (ds) => df({ day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(`${ds}T12:00:00Z`));
-    const annualEl = annual ? h('section', { class: 'ord-card ord-annual', 'aria-labelledby': 'ord-ac', 'data-testid': 'annual-card-code' }, h('h3', { id: 'ord-ac', text: t.annualCodeTitle }),
-      annual.code ? [h('p', { class: 'ord-annual-code', text: annual.code }),
-        annual.valid_from && annual.valid_to ? h('p', { class: 'bk-meta', text: `${t.annualCodeValid}: ${dOnly(annual.valid_from)} – ${dOnly(annual.valid_to)}` }) : null,
+    const todayHel = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' });
+    // booking_356: codes[] (yhteinen koodi: seats/max_persons; erilliset koodit: card_count > 1). Vanha vastaus: code.
+    const acCodes = annual ? annualCodesOf(annual) : [], acMany = acCodes.length > 1 || (+annual?.card_count || +annual?.quantity || 1) > 1 && annual?.code_mode === 'separate';
+    const annualEl = annual ? h('section', { class: 'ord-card ord-annual', 'aria-labelledby': 'ord-ac', 'data-testid': 'annual-card-code' }, h('h3', { id: 'ord-ac', text: acMany ? t.annualCodesTitle : t.annualCodeTitle }),
+      acCodes.length ? [h('ul', { class: 'ord-annual-codes', 'data-testid': 'annual-codes' }, acCodes.map((c) => h('li', { 'data-testid': 'annual-code-item' },
+          // booking_357: erilliset koodit → haltijan nimi (ostaja = sinä)
+          c.holder_name && (acMany || !c.holder_is_buyer) ? h('p', { class: 'ord-annual-holder', 'data-testid': 'annual-code-holder', text: (c.holder_is_buyer ? t.annualCodeHolderYou : t.annualCodeHolder).replace('{name}', c.holder_name) }) : null,
+          h('p', { class: 'ord-annual-code', text: c.code }),
+          c.max_persons > 1 ? h('p', { class: 'ord-annual-seats', 'data-testid': 'annual-code-seats', text: t.annualCodeSeats.replace('{n}', c.max_persons) }) : null,
+          c.valid_from && c.valid_to ? h('p', { class: 'bk-meta', text: `${t.annualCodeValid}: ${dOnly(c.valid_from)} – ${dOnly(c.valid_to)}` }) : null,
+          c.valid_from && c.valid_from > todayHel ? h('p', { class: 'ord-annual-seats', 'data-testid': 'annual-code-starts', text: t.annualCodeStartsLater.replace('{date}', dOnly(c.valid_from)) }) : null))),
         h('p', { text: t.annualCodeLead }), S.shopHref ? h('p', {}, h('a', { href: S.shopHref, text: t.annualCodeBook })) : null]
-        : h('p', { class: 'bk-note', text: t.annualCodePending })) : null;
+        : [h('p', { class: 'bk-note', text: acMany ? t.annualCodesPending : t.annualCodePending }),
+          annual.start_date ? h('p', { class: 'bk-meta', 'data-testid': 'annual-start-pending', text: t.annualCodeStartChosen.replace('{date}', dOnly(annual.start_date)) }) : null]) : null;
     const additions = additionHoldSection({
       L, items: o.pending_additions || [], minutes: holdX.minutes,
       text: { title: t.additionTitle, hold: t[oneKey('additionHold', L, { minutes: holdX.minutes }, t)], expired: t.additionExpired, cancel: t.cancelAddition },

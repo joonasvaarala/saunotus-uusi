@@ -96,9 +96,12 @@ test('tekstit: email.annual_card.* ja ui.admin.annual_card.* FI+EN, pending-impo
   const rows = JSON.parse(rd(P46));
   const keys = new Set(rows.map((r) => r.key));
   assert.equal(rows.length, keys.size * 2, 'jokaisella avaimella FI + EN');
-  const emailKeys = Object.keys(ET).filter((k) => k.startsWith('email.annual_card.'));
+  // booking_356/357: uudet avaimet tulevat tuonnissa 199 (usea kortti, haltijat, alkupäivä); 46 + 199 = kaikki
+  const k199 = new Set(JSON.parse(rd('content/site-texts.pending-import-199.json')).map((r) => r.key));
+  const emailKeys = Object.keys(ET).filter((k) => k.startsWith('email.annual_card.') && !k199.has(k));
   assert.deepEqual([...keys].filter((k) => k.startsWith('email.')).sort(), emailKeys.sort());
-  assert.deepEqual([...keys].filter((k) => k.startsWith('ui.')).sort(), Object.keys(ANNUAL_CARD_TEXTS.fi).sort());
+  assert.deepEqual([...keys].filter((k) => k.startsWith('ui.')).sort(), Object.keys(ANNUAL_CARD_TEXTS.fi).filter((k) => !k199.has(k)).sort());
+  for (const k of [...Object.keys(ET).filter((x) => x.startsWith('email.annual_card.')), ...Object.keys(ANNUAL_CARD_TEXTS.fi)]) assert.ok(keys.has(k) !== k199.has(k), `${k}: joko 46 tai 199`);
   assert.ok([...keys].every((k) => /^(email\.annual_card|ui\.admin\.annual_card)\.[a-z0-9_]+$/.test(k)));
   for (const r of rows) {
     const want = r.key.startsWith('email.') ? ET[r.key][r.lang] : ANNUAL_CARD_TEXTS[r.lang][r.key];
