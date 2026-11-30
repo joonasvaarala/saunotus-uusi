@@ -96,3 +96,6 @@ verify_jwt = false
 verify_jwt = false
 [functions.call-button-hangup]
 verify_jwt = false
+
+[functions.svc-product-image]
+verify_jwt = false   # tunnistus x-bot-key (sha256 vs Edge-salaisuus tai botgw catalog.images); ei JWT:tä.
