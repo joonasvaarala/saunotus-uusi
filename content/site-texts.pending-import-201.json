@@ -1,0 +1,380 @@
+[
+ {
+  "key": "ui.site.annual_kicker",
+  "lang": "fi",
+  "text": "Säännölliselle saunojalle",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_title",
+  "lang": "fi",
+  "text": "Vuosikortti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_lead",
+  "lang": "fi",
+  "text": "Rajattomasti yleisiä saunavuoroja vuoden ajan. Varaat vuoron etukäteen verkossa aina, kun mieli tekee, ja kortti on maksanut itsensä takaisin {{var:n}}. käynnillä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 280,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_point_1",
+  "lang": "fi",
+  "text": "Rajattomasti yleisiä saunavuoroja vuoden ajan",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_point_2",
+  "lang": "fi",
+  "text": "Käy myös naisten, miesten ja hiljaisille vuoroille",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_point_3",
+  "lang": "fi",
+  "text": "Alkupäivän voi valita – sopii myös lahjaksi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_per",
+  "lang": "fi",
+  "text": "/ vuosi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_buy",
+  "lang": "fi",
+  "text": "Osta vuosikortti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_more",
+  "lang": "fi",
+  "text": "Lue lisää vuosikortista",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_row_title",
+  "lang": "fi",
+  "text": "Saunot usein? Vuosikortti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_row_lead",
+  "lang": "fi",
+  "text": "Yleinen vuoro maksaa {{price:1}}. Vuosikortilla ({{price:43}}) saunot yleisillä vuoroilla koko vuoden, ja kortti on maksanut itsensä takaisin {{var:n}}. käynnillä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 280,
+  "placeholders": [
+   "{{price:1}}",
+   "{{price:43}}",
+   "{{var:n}}"
+  ],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_row_note",
+  "lang": "fi",
+  "text": "Henkilökohtainen kortti. Ei käy turvetorstaihin eikä muihin seremonioihin. Vuoro varataan etukäteen verkossa, ja voimassa voi olla yksi varaus kerrallaan.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 260,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_gift_kicker",
+  "lang": "fi",
+  "text": "Lahja koko vuodeksi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_gift_title",
+  "lang": "fi",
+  "text": "Vuosikortti lahjaksi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_gift_lead",
+  "lang": "fi",
+  "text": "Anna lahjaksi vuoden verran löylyjä. Voit valita kortin alkupäivän, esimerkiksi lahjan antopäivän. Kun ostat useamman kortin, jokainen kortinhaltija voi saada oman koodin omaan sähköpostiinsa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 320,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_page_meta_title",
+  "lang": "fi",
+  "text": "Vuosikortti – yleiset saunavuorot koko vuodeksi | Sipoonjoen Perinnesauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_page_meta_desc",
+  "lang": "fi",
+  "text": "Sipoonjoen Perinnesaunan vuosikortti {{price:43}}: rajattomasti yleisiä savusaunavuoroja vuoden ajan. Henkilökohtainen kortti, alkupäivän voi valita. Sopii myös lahjaksi.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 280,
+  "placeholders": [
+   "{{price:43}}"
+  ],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_page_lead",
+  "lang": "fi",
+  "text": "Koko vuosi savusaunaa: rajattomasti yleisiä saunavuoroja vuoden ajan.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_inc_title",
+  "lang": "fi",
+  "text": "Mitä vuosikortti sisältää",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_inc_1",
+  "lang": "fi",
+  "text": "Rajattomasti yleisiä saunavuoroja vuoden ajan",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_inc_2",
+  "lang": "fi",
+  "text": "Käy kaikille yleisille vuoroille, myös naisten, miesten ja hiljaisille vuoroille",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 140,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_inc_3",
+  "lang": "fi",
+  "text": "Voimassa vuoden maksupäivästä tai valitsemastasi alkupäivästä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 100,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_inc_4",
+  "lang": "fi",
+  "text": "Henkilökohtainen kortti ja oma koodi, jolla varaat vuorot verkossa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_how_title",
+  "lang": "fi",
+  "text": "Näin vuosikortti toimii",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_how_1",
+  "lang": "fi",
+  "text": "Osta kortti verkossa ja valitse, alkaako se heti vai myöhemmin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_how_2",
+  "lang": "fi",
+  "text": "Saat koodin tilaussivulle ja sähköpostiisi.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_how_3",
+  "lang": "fi",
+  "text": "Varaa yleinen vuoro varauskalenterissa ja kirjoita koodi kassalla. Käytä samaa sähköpostia tai puhelinnumeroa kuin kortin ostossa, niin varaus on maksuton.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 260,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_how_4",
+  "lang": "fi",
+  "text": "Kun vuoro on käytetty, varaa seuraava. Voimassa voi olla yksi varaus kerrallaan.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 140,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_faq_title",
+  "lang": "fi",
+  "text": "Usein kysyttyä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_faq_q1",
+  "lang": "fi",
+  "text": "Voiko vuosikortin antaa lahjaksi?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_faq_a1",
+  "lang": "fi",
+  "text": "Voi. Kortti on henkilökohtainen, ja vuorot varataan kortinhaltijan sähköpostilla tai puhelinnumerolla. Kun ostat yhden kortin, kortinhaltija on ostolomakkeelle annettu henkilö. Kun ostat useamman kortin, voit valita oman koodin jokaiselle ja antaa jokaisen kortinhaltijan tiedot erikseen. Alkupäiväksi voit valita esimerkiksi lahjan antopäivän.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 560,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_faq_q2",
+  "lang": "fi",
+  "text": "Mihin vuoroihin kortti ei käy?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_faq_a2",
+  "lang": "fi",
+  "text": "Kortti ei käy turvetorstaihin eikä muihin seremonioihin, tapahtumiin tai yksityisvuoroihin. Vuosikorttivaraukseen ei voi lisätä lisäpalveluita.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 240,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_faq_q3",
+  "lang": "fi",
+  "text": "Voinko ostaa kortin useammalle?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_faq_a3",
+  "lang": "fi",
+  "text": "Voit ostaa kerralla useamman vuosikortin. Valitse yksi yhteinen koodi tai oma koodi jokaiselle kortinhaltijalle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 180,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_faq_q4",
+  "lang": "fi",
+  "text": "Voiko kortin siirtää toiselle?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ },
+ {
+  "key": "ui.site.annual_faq_a4",
+  "lang": "fi",
+  "text": "Ei. Vuosikortti on henkilökohtainen, eikä sitä voi siirtää toiselle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Joonas t619u 1.12.2026: vuosikortin näkyvyys – etusivun nosto (A), Saunavuorot-sivun rivi (C), lahjakorttisivun lohko ja alatunnisteen linkki (D), esittelysivu /vuosikortti/ (E). Ei omaa päävalikkokohtaa (Lahjakortit-osion alla). Väitteet: kb.products 43 ja booking._annual_product_ids(); hinnat katalogista. Uusi avain, vain FI (EN: Kääntäjä; en-sivu käyttää koodin varatekstiä src/annual-promo.mjs)."
+ }
+]

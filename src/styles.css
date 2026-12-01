@@ -593,3 +593,24 @@ html,body{max-width:100%;overflow-x:hidden}
 @supports (overflow-x:clip){html,body{overflow-x:clip}}
 img,video,iframe,embed,object,table{max-width:100%}
 
+
+/* Vuosikortti: etusivun nosto (A), Saunavuorot-rivi (C), lahjakorttilohko (D), esittelysivu /vuosikortti/ (E) – src/annual-promo.mjs */
+.ak-annual .tradition-photo{order:-1}
+.ak-pts{list-style:none;padding:0;margin:0 0 18px;align-self:stretch}
+.ak-pts li{position:relative;padding:7px 0 7px 26px;border-bottom:1px solid var(--line)}
+.ak-pts li:last-child{border-bottom:0}
+.ak-pts li::before{content:"";position:absolute;left:4px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.ak-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0}
+.ak-more{font:600 11px/1.4 var(--label);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.ak-price small{display:block;margin-top:6px;font:500 11px/1.3 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ak-note{font-size:14px;color:var(--muted)}
+.ak-row{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);margin-top:36px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(60,45,30,.08);scroll-margin-top:100px}
+.ak-row-im picture{display:block;height:100%}
+.ak-row-im img{display:block;width:100%;height:100%;object-fit:cover}
+.ak-row-bd{padding:30px 34px}
+.ak-row-bd h3{font:500 clamp(26px,2.6vw,32px)/1.15 var(--head);margin-bottom:.4em}
+.ak-how{list-style:none;counter-reset:ak;padding:0;margin:0 auto}
+.ak-how li{counter-increment:ak;position:relative;padding:10px 0 10px 46px}
+.ak-how li::before{content:counter(ak);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:600 14px/1 var(--label)}
+@media (max-width:900px){.ak-row{grid-template-columns:1fr}.ak-row-im{aspect-ratio:16/9}.ak-row-bd{padding:22px 20px}.ak-annual .tradition-photo{min-height:220px}}
+.ak-price{color:var(--gold)}
