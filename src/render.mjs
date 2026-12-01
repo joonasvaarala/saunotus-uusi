@@ -6,7 +6,6 @@ import { articlesNav, publishedArticleCount, homeSection } from './articles/runt
 import { openingSummary } from './opening.mjs';
 import { tx } from './site-texts.mjs';
 import { seoSchemaForPage, jsonLdScript } from './seo-enhance.mjs';
-import { mustaViikkoBody, mustaViikkoMeta } from './musta-viikko-sivu.mjs';
 import { PUBLISHED_GIFT_PACKAGES, GIFT_PACKAGE_IMAGE, giftMetaDescription } from '../booking/shop/src/gift-offers.js';
 import { itemLines } from '../booking/shop/src/gift-logic.js';
 import { gtText } from '../booking/shop/src/gift-texts.js';
@@ -14,7 +13,6 @@ import { privacyAnalyticsHtml, policyHasAnalyticsSection } from './privacy-analy
 import { policyText, privacyDocFor, linkContacts } from './policy-lang.mjs';
 import { weekGrid, trainingUrl } from './week-grid.mjs';
 import { experienceHtml, traditionHtml, infoStrip, companyStrip, homeText, homeBookCta } from './home-front.mjs';
-import { mustaViikkoActive, mustaViikkoBannerHtml, mustaViikkoCardHtml, mustaViikkoBootScript } from './musta-viikko.mjs';
 import { treatmentsBody } from './treatments-page.mjs';
 import { faqFor, policyFor, eventTimeFor } from './kb-en.mjs';
 import { selectHomeEvents, shopEventsHtml, shopHash, eventWaitlistPath } from './event-cards.mjs';
@@ -312,7 +310,7 @@ ${alt_[o] && !seo ? `<meta property="og:locale:alternate" content="${ui(o).local
 ${seo?.skipJsonLd ? '' : `<script type="application/ld+json">${jsonLd(lang)}</script>`}${seo?.skipJsonLd ? '' : (seo?.jsonLd || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('')}${seo ? '' : seoSchemaForPage({ lang, key, url, body }).map(jsonLdScript).join('')}
 </head><body>
 <a class="skip" href="#main">${e(u.skip)}</a>
-${bannerOpen}${mustaViikkoBannerHtml(lang, now)}<header class="site-header"><div class="wrap hdr">
+${bannerOpen}<header class="site-header"><div class="wrap hdr">
 <a class="brand" href="${pageHref('home', lang)}"><img src="${href('/img/favicon.svg')}" width="27" height="37" alt=""><span class="brand-txt"><b>SAUNOTUS</b> <small>${e(headerTagline(lang, u))}</small></span></a>
 <nav class="nav-desk" aria-label="${e(u.menuLabel)}">${nav}</nav>
 ${langSw}
@@ -332,7 +330,6 @@ ${body}
 <div class="fbottom"><p class="fpay"><span>${e(u.footerPayOnline)}</span><span class="fpay-marks">${['bank', 'card', 'apple-pay', 'google-pay', 'mobilepay'].map((id) => `<img src="${href(`/img/pay/${id}.svg`)}" alt="" height="18" width="${id === 'bank' || id === 'card' ? 18 : 48}" loading="lazy" decoding="async">`).join('')}</span></p><span>© ${new Date().getFullYear()} ${e(kb.business.legal_name)} · ${e(ui(lang).businessId)} ${e(kb.business.business_id)}</span><ul><li><a href="${fl('terms', lang)}">${e(u.legal)}</a></li><li>${pagePath('privacy', lang) ? `<a href="${fl('privacy', lang)}">${e(lang === 'en' ? privacyDocFor(P('privacy').fi, kb.policies, 'en')?.hero.title || u.privacy : u.privacy)}` : `<a href="${pageHref('privacy', 'fi')}"${lang === 'en' ? ' hreflang="fi" lang="fi"' : ''}>${e(u.privacy)}`}</a></li></ul></div>
 </div></footer>
 ${chat}
-${mustaViikkoActive(now) ? mustaViikkoBootScript() : ""}
 </body></html>`;
 }
 
@@ -358,7 +355,7 @@ export function home(lang, opt = {}) {
   const faq = sec('faq home-tight', `<header class="center"><h2 class="sec-title">${e(u.faqKicker)}</h2></header><div class="narrow faq">${faqs}</div>`);
   const pre = heroPreload();
   const now = opt.now ?? Date.now();
-  const body = (opt.previewNote ? `<p class="prev-note" role="note">${e(opt.previewNote)}</p>` : '') + hero + choose + wk + mustaViikkoCardHtml(lang, now) + tradition + reviewsSection(lang) + homeBookCta(lang) + ev + infoStripSec + comp + faq;
+  const body = (opt.previewNote ? `<p class="prev-note" role="note">${e(opt.previewNote)}</p>` : '') + hero + choose + wk + tradition + reviewsSection(lang) + homeBookCta(lang) + ev + infoStripSec + comp + faq;
   return layout({ lang, key: 'home', meta: opt.meta || d.meta, preload: pre, body, seo: opt.seo || null, extraCss: art && String(art).includes('home-art') ? homeArticlesCss : '', now });
 }
 
@@ -400,27 +397,6 @@ function giftOfferCard(p, lang) {
 <p>${e(text)}</p>${list}
 <ul class="meta"><li class="pr">${e(price)}</li>${unit}<li>${e(gtText(lang, 'valid', { months: p.valid_months }))}</li></ul></div></li>`;
 }
-export function mustaViikko(lang, opt = {}) {
-  const now = opt.now ?? Date.now();
-  const fi = abs(pagePath('mustaViikko', 'fi'));
-  const en = abs(pagePath('mustaViikko', 'en'));
-  return layout({
-    lang,
-    key: 'mustaViikko',
-    meta: mustaViikkoMeta(lang),
-    body: mustaViikkoBody(lang, now),
-    seo: {
-      robots: 'noindex,nofollow',
-      skipJsonLd: true,
-      hreflangs: [
-        { hreflang: 'fi', href: fi },
-        { hreflang: 'en', href: en },
-        { hreflang: 'x-default', href: fi },
-      ],
-    },
-  });
-}
-
 export function gift(lang) {
   const d = P('gift')[lang], u = ui(lang);
   const openPkg = PUBLISHED_GIFT_PACKAGES.find((p) => p.is_open);
