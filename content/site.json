@@ -61,6 +61,10 @@
    "fi": "/lahjakortti/",
    "en": "/en/gift-card/"
   },
+  "annual": {
+   "fi": "/vuosikortti/",
+   "en": "/en/annual-pass/"
+  },
   "book": {
    "fi": "/varaa/",
    "en": "/en/book/"
