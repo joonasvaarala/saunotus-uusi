@@ -118,6 +118,7 @@ export function createReportsTab({ api, canFull = true, ctx = null }) {
     const rec = r.reconciliation || {};
     const gcRed = rec.gift_card_redemptions ?? methods.filter((m) => m.method === 'gift_card').reduce((s, m) => s + m.gross + m.refunds, 0);
     const gcSales = rec.gift_card_sales || 0;
+    const johkuRed = r.statistics?.gift_cards?.redeemed_johku || null;   // booking_347 (K7): näkyvä Johku-korttien lunastukset -rivi
     const invoiced = rec.invoiced || 0;
     const money = rec.money_received ?? (sum(methods, 'gross') + sum(methods, 'refunds') - gcRed);
     const expected = rec.expected ?? ((T.gross_after_refunds || 0) - gcRed + gcSales);
@@ -127,6 +128,7 @@ export function createReportsTab({ api, canFull = true, ctx = null }) {
       [rt('ui.admin.reports.money_received'), M(money)],
       [rt('ui.admin.reports.pdf_after'), M(T.gross_after_refunds)],
       [rt('ui.admin.reports.gc_redemptions_row'), M(gcRed)],
+      ...(johkuRed ? [[rt('ui.admin.reports.gc_johku_redemptions_row'), M(johkuRed.net)]] : []),
       [rt('ui.admin.reports.gc_sales_row'), M(gcSales)],
       [rt('ui.admin.reports.invoiced_line'), M(invoiced)],
       [rt('ui.admin.reports.reconcile_diff'), ok ? `${M(diff)} · ${rt('ui.admin.reports.reconcile_ok')}` : M(diff)],
@@ -233,11 +235,11 @@ export function createReportsTab({ api, canFull = true, ctx = null }) {
     const M = fmt.money;
     const rows = r.rows || [];
     const cols = [rt('ui.admin.reports.col_voucher'), rt('ui.admin.reports.col_date'), rt('ui.admin.reports.col_customer'), rt('ui.admin.reports.col_product'), rt('ui.admin.reports.col_qty'), rt('ui.admin.reports.col_net'), rt('ui.admin.reports.col_vat_pct'), rt('ui.admin.reports.col_vat_eur'), rt('ui.admin.reports.col_gross'), rt('ui.admin.reports.col_method'), rt('ui.admin.reports.col_status'), rt('ui.admin.reports.col_kind')];
-    const kindLabel = (k) => k === 'refund' ? rt('ui.admin.reports.kind_refund') : k === 'redemption' ? rt('ui.admin.reports.kind_redemption') : rt('ui.admin.reports.kind_sale');
+    const kindLabel = (k, x) => x?.doc_kind === 'correction' ? rt('ui.admin.reports.kind_correction') : k === 'refund' ? rt('ui.admin.reports.kind_refund') : k === 'redemption' ? rt('ui.admin.reports.kind_redemption') : rt('ui.admin.reports.kind_sale');   // booking_348
     const counted = rows.filter((x) => x.status !== 'open' && x.kind !== 'redemption');
     const sales = sum(counted.filter((x) => x.kind === 'sale'), 'gross');
     const refunds = sum(counted.filter((x) => x.kind === 'refund'), 'gross');
-    const body = rows.map((x) => h('tr', { 'data-excluded': x.status === 'open' || x.kind === 'redemption' ? 'true' : null }, [x.voucher, x.date ? fmt.date(x.date) : '', x.customer, x.product, qtyTxt(x.quantity), M(x.net), fmt.pct(x.vat_rate), M(x.vat), M(x.gross), x.method_label || x.method, x.status === 'open' ? rt('ui.admin.reports.status_open') : rt('ui.admin.reports.status_paid'), kindLabel(x.kind)].map((c, i) => h(i ? 'td' : 'th', i ? { class: 'r', text: c } : { scope: 'row', text: c }))));
+    const body = rows.map((x) => h('tr', { 'data-excluded': x.status === 'open' || x.kind === 'redemption' ? 'true' : null }, [x.voucher, x.date ? fmt.date(x.date) : '', x.customer, x.product, qtyTxt(x.quantity), M(x.net), fmt.pct(x.vat_rate), M(x.vat), M(x.gross), x.method_label || x.method, x.status === 'open' ? rt('ui.admin.reports.status_open') : rt('ui.admin.reports.status_paid'), kindLabel(x.kind, x)].map((c, i) => h(i ? 'td' : 'th', i ? { class: 'r', text: c } : { scope: 'row', text: c }))));
     return frame(h('div', {}, h('table', { class: 'tl-table', 'data-testid': 'r-tx-table' }, h('thead', {}, h('tr', {}, cols.map((c) => h('th', { scope: 'col', text: c })))), h('tbody', {}, body), h('tfoot', {}, h('tr', {}, h('th', { text: rt('ui.admin.reports.tx_sum_sales') }), h('td', { class: 'r', text: M(sales) })), h('tr', {}, h('th', { text: rt('ui.admin.reports.tx_sum_refunds') }), h('td', { class: 'r', text: M(refunds) })), h('tr', {}, h('th', { text: rt('ui.admin.reports.tx_sum_net') }), h('td', { class: 'r', 'data-testid': 'r-tx-net', text: M(sales + refunds) })))), h('p', { class: 'muted', text: rt('ui.admin.reports.tx_excluded_note') })));
   }
   function statsView(r) {

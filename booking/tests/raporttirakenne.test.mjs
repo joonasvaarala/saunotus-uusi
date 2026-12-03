@@ -60,6 +60,31 @@ test('pending-import-108 vastaa sanakirjaa, FI+EN, ei päällekkäin', () => {
   for (const r of rows) assert.match(pdf, new RegExp(r.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 });
 
+test('booking_348 (K1): oikaisukuitti – migraatio, raporttien etumerkki ja näkymät', () => {
+  const m = src('supabase/migrations/20261203103448_booking_348_correction_receipt.sql');
+  assert.match(m, /'receipt'::text, 'refund_receipt'::text, 'correction'::text/);
+  assert.match(m, /kind = 'correction'::text\) and \(refund_id is null\) and \(original_receipt_id is not null\)/);
+  assert.match(m, /create trigger receipts_refund_cap before insert on booking\.receipts/);
+  assert.match(m, /refund_receipts_exceed_refunded/);
+  assert.match(m, /FUNCTION booking\.svc_issue_correction_receipt/);
+  assert.match(m, /_require_permission\('payments\.refund'\)/);
+  assert.match(m, /-sum\(net\) n, -sum\(vat\) v, -sum\(gross\) g from vat_rows where kind = 'refund_receipt'/);
+  assert.doesNotMatch(m, /sum\(abs\(net\)\)|-abs\(\(e ->> 'net'\)/);
+  assert.doesNotMatch(m, /email_outbox|accounting_outbox\(kind, order_id, payment_id, receipt_id, dedupe_key, payload, environment\)\s*values \('correction'/);
+  const rb = src('supabase/rollbacks/20261203103448_booking_348_ROLLBACK.sql');
+  assert.match(rb, /drop trigger if exists receipts_refund_cap/);
+  assert.match(rb, /sum\(abs\(net\)\) n/);
+  const tx = src('admin/views/talous-reports.js');
+  assert.match(tx, /x\?\.doc_kind === 'correction' \? rt\('ui\.admin\.reports\.kind_correction'\)/);
+  assert.equal(REPORT_TEXTS.fi['ui.admin.reports.kind_correction'], 'Oikaisu');
+  const pdf = src('supabase/functions/receipt-pdf/render.ts');
+  assert.match(pdf, /s\.document === "correction_receipt" \? TX\("email\.receipt_pdf\.title_correction"\)/);
+  assert.match(pdf, /TX\("email\.receipt_pdf\.correction_change"\)/);
+  const rows = JSON.parse(readFileSync(join(repo, 'content/site-texts.pending-import-194.json'), 'utf8'));
+  assert.equal(rows.length, 8);
+  for (const r of rows) assert.equal(r.class, r.key.startsWith('email.receipt_pdf.') ? 'protected' : 'normal', r.key);
+});
+
 test('myynti-CSV ja laskuraportti mockissa, PDF-lajit', async () => {
   const api = createTalousApi({ mock: true });
   const csv = await api.reportCsv({ period: { from: '2026-10-01', to: '2026-10-31' } }, 'summary');
@@ -514,4 +539,31 @@ test('lahjakortti-PDF näyttää Johku-osion, myynti-PDF ei', () => {
   assert.match(act, /Arvolahjakortti/);
   assert.match(act, /Vain tiedoksi/);
   assert.match(act, /15020/);
+});
+
+test('booking_347 (K7, K10): Johku-korttien lunastukset näkyvät täsmäytyksessä, korttien ALV omasta kannasta', async () => {
+  const { normReport } = await import(pathToFileURL(join(root, 'admin/talous-api.js')));
+  const n = normReport({ totals: {}, statistics: { gift_cards: { redeemed_johku: { payments: 3, gross: '120.00', refunded: '20.00' } } } });
+  assert.deepEqual(n.statistics.gift_cards.redeemed_johku, { payments: 3, gross: 120, refunded: 20, net: 100 });
+  assert.equal(normReport({ totals: {} }).statistics.gift_cards, null);
+  const ui = src('admin/views/talous-reports.js');
+  assert.match(ui, /r\.statistics\?\.gift_cards\?\.redeemed_johku/);
+  assert.match(ui, /ui\.admin\.reports\.gc_johku_redemptions_row'\), M\(johkuRed\.net\)/);
+  assert.equal(REPORT_TEXTS.fi['ui.admin.reports.gc_johku_redemptions_row'], 'josta Johku-korttien lunastukset');
+  assert.equal(REPORT_TEXTS.en['ui.admin.reports.gc_johku_redemptions_row'], 'of which Johku card redemptions');
+  const rows = JSON.parse(readFileSync(join(repo, 'content/site-texts.pending-import-193.json'), 'utf8'));
+  for (const lang of ['fi', 'en']) {
+    const r = rows.find((x) => x.key === 'ui.admin.reports.gc_johku_redemptions_row' && x.lang === lang);
+    assert.equal(r.text, REPORT_TEXTS[lang]['ui.admin.reports.gc_johku_redemptions_row']);
+    assert.equal(r.class, 'normal');
+  }
+  for (const f of readdirSync(join(repo, 'content'))) {
+    if (f === 'site-texts.pending-import-193.json' || !/^site-texts\.(pending-import-|imported)/.test(f) || !f.endsWith('.json')) continue;
+    const other = JSON.parse(readFileSync(join(repo, 'content', f), 'utf8'));
+    if (Array.isArray(other)) assert.equal(other.some((x) => rows.some((y) => y.key === x.key)), false, f);
+  }
+  const m = src('supabase/migrations/20261203103441_booking_347_report_procountor_k5_k10.sql');
+  assert.match(m, /sum\(round\(bal \* rate \/ \(100 \+ rate\), 2\)\)/);
+  assert.match(m, /'by_rate'/);
+  assert.match(m, /'cards_without_rate'/);
 });
