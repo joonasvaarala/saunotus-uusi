@@ -4,7 +4,7 @@
 .art-band .kicker{color:var(--accent);margin:0 0 12px}
 .art-band .kicker a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .art-band .kicker a:hover{text-decoration:underline}
-.art-band h1{font:400 clamp(34px,5.2vw,56px)/1.1 var(--disp);color:#fff;margin:0 0 .45em;max-width:20ch;text-wrap:balance;overflow-wrap:break-word}
+.art-band h1{font:500 clamp(38px,5.8vw,62px)/1.08 var(--head);color:#fff;margin:0 0 .45em;max-width:20ch;text-wrap:balance;overflow-wrap:break-word}
 .art-band .lead{color:#ece4d6;font-size:19px;max-width:40em;margin:0 0 1em}
 .crumbs ol{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;font:600 12px/1.4 var(--label);letter-spacing:.04em;color:#d9d0c0}
 .crumbs li{display:inline-flex;align-items:center;min-height:44px;min-width:0;overflow-wrap:anywhere}
