@@ -62,6 +62,13 @@ export function createEventsMock({ today, resources = EVENT_MOCK_RESOURCES, prod
     { reservation_id: 9103, rule_id: full.id, order_id: 8103, order_no: 88030, name: 'Aino Asiakas', email: 'aino.asiakas@example.com', phone: '0451112233', persons: 4, order_status: 'confirmed', payment_status: 'paid', booked_at: bookedAt, customer_note: null, option_label: null, option_label_en: null, adults: 4, children: null, staff_note: '' },
   ];
   evening.reservation_count = 2;
+  // Osa 10: koulutusjaksolle esimerkkiosallistujat (kauppa maksettu, kauppa maksamatta, Johku-tuotu), jotta yhteenveto näkyy mock-tilassa.
+  const trainRule = st.events.find((p) => p.product_id === 33).rules[0];
+  st.participants.push(
+    { reservation_id: 9201, rule_id: trainRule.id, order_id: 8201, order_no: 88101, name: 'Pekka Paikalla', email: 'pekka.paikalla@example.com', phone: '0401110001', persons: 1, order_status: 'confirmed', payment_status: 'paid', booked_at: bookedAt, course_total: 1950, deposit_due: 570 },
+    { reservation_id: 9202, rule_id: trainRule.id, order_id: 8202, order_no: 88102, name: 'Liisa Laskulla', email: 'liisa.laskulla@example.com', phone: '0401110002', persons: 1, order_status: 'confirmed', payment_status: 'unpaid', booked_at: bookedAt, course_total: 1950, deposit_due: 570 },
+    { reservation_id: 9203, rule_id: trainRule.id, order_id: 8203, order_no: 88103, name: 'Jussi Johkusta', email: 'jussi.johku@example.com', phone: '0401110003', persons: 1, order_status: 'confirmed', payment_status: 'unpaid', source: 'johku', external: true, booked_at: bookedAt, course_total: 1950, deposit_due: 200 });
+  trainRule.sold_persons = 3;
   st.messages = [{ id: 1, product_id: 31, rule_id: evening.id, subject: 'Muistutus illasta', body: 'Otathan pyyhkeen mukaan.', recipient_count: 2, queued_count: 2, skipped_count: 0, created_at: bookedAt }];
   const find = (id) => { const p = st.events.find((x) => x.product_id === +id); if (!p) throw err('not_found', 'Tapahtumaa ei löydy'); return p; };
   const locate = (id) => { for (const p of st.events) { const r = p.rules.find((x) => x.id === +id); if (r) return { p, r }; } throw err('not_found', 'Tapahtumakertaa ei löydy'); };
