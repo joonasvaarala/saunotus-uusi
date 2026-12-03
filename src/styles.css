@@ -395,17 +395,18 @@ address{font-style:normal;background:var(--card);border:1px solid var(--line);bo
 .fbottom ul{display:flex;gap:18px}
 @media (max-width:1100px){.cards.five{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr 1fr}.cards.three{grid-template-columns:repeat(2,1fr)}}
 /* Kun yhdellä rivillä ei ole tilaa: jokainen monisanainen kohta katkeaa kahdeksi tasapainoiseksi riviksi (max-width ≈ pidempi rivi). Yksisanaiset jäävät yhdelle. Alle tämän desktop-valikko ei enää mahdu → mobiilivalikko. */
-@container sitehdr (max-width:1220px){
+@container sitehdr (max-width:1500px){
   .hdr{gap:clamp(8px,1vw,14px)}
-  .nav-desk{gap:clamp(10px,1.1vw,16px)}
+  .nav-desk{gap:clamp(8px,1vw,16px)}
   .nav-desk a[href*="hoidot-rituaalit"]{max-width:7.1em}
   .nav-desk a[href*="treatments-rituals"]{max-width:8.3em}
   .nav-desk a[href*="/sauna/"]{max-width:6.4em}
   .nav-desk a[href*="companies"]{max-width:7.7em}
   .nav-desk a[href*="knowledge"]{max-width:8.3em}
   .nav-desk a[href*="gift-card"]{max-width:4.6em}
+  .nav-desk a[href*="/info/"]{max-width:7.8em}
 }
-@media (max-width:1099px){.nav-desk{display:none}.nav-mob{display:block}.brand{flex-shrink:1}.hdr>.btn.sm{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;white-space:nowrap}}
+@media (max-width:1199px){.nav-desk{display:none}.nav-mob{display:block}.brand{flex-shrink:1}.hdr>.btn.sm{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;white-space:nowrap}}
 @media (max-width:900px){.about,.company{grid-template-columns:1fr}.info-sec{grid-template-columns:1fr;gap:12px}.quick{grid-template-columns:1fr;margin-top:-20px}.facts{grid-template-columns:repeat(2,1fr)}.ritual .in{padding:44px 26px}.ritual::after{background:rgba(8,6,4,.78)}.elements{grid-template-columns:repeat(2,1fr)}.elements li:nth-child(2){border-right:0}.elements li:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media (max-width:640px){body{font-size:16px}.site-header .wrap{width:min(100% - 16px,1360px)}.hdr>.btn.sm{padding:0 11px;font-size:11px;letter-spacing:.06em}.hdr>.lang a,.hdr>.lang span{min-width:36px;padding:0 6px}.nav-mob summary{letter-spacing:.06em}.brand b{font-size:clamp(15px,4.5vw,19px);letter-spacing:.14em}.brand small{font-size:8px;letter-spacing:.1em;margin-top:4px;line-height:1.3;white-space:normal;width:0;min-width:100%}.brand{gap:8px}.lang a,.lang span{padding:10px}.nav-mob summary{padding:11px 9px}.tiles{grid-template-columns:1fr;margin-top:-60px}.cards.five,.cards.two,.cards.three{grid-template-columns:1fr}.hero .in{min-height:440px;padding:60px 0 110px}.section{padding:52px 0}.fgrid{grid-template-columns:1fr}.hdr{gap:6px}}
 @media (max-width:420px){.brand img{width:24px}.brand{gap:6px}.brand b{font-size:16px;letter-spacing:.12em}}
@@ -420,8 +421,8 @@ address{font-style:normal;background:var(--card);border:1px solid var(--line);bo
 /* etusivun hero (kuvat: leveä desktop ≥720 px, 4:5 mobiili ≤719 px; breakpoint = HERO.bp src/lib.mjs). Tummennus kulkee tekstin (--tx = tekstin vasen reuna) mukana */
 .hero.home{--tx:max(20px,calc((100vw - var(--w))/2))}
 .hero.home::after{background:linear-gradient(90deg,rgba(8,6,4,.82) 0,rgba(8,6,4,.78) calc(var(--tx) + 300px),rgba(8,6,4,.56) calc(var(--tx) + 560px),rgba(8,6,4,.16) calc(var(--tx) + 880px),rgba(8,6,4,0) calc(var(--tx) + 1100px))}
-@media (min-width:1100px){.hero.home picture img{object-position:50% 40%}}
-@media (min-width:720px) and (max-width:1099px){.hero.home picture img{object-position:20% 40%}.hero.home p{max-width:24em}.hero.home::after{background:linear-gradient(90deg,rgba(8,6,4,.82) 0,rgba(8,6,4,.76) calc(var(--tx) + 260px),rgba(8,6,4,.5) calc(var(--tx) + 480px),rgba(8,6,4,.14) calc(var(--tx) + 700px),rgba(8,6,4,0) calc(var(--tx) + 880px))}}
+@media (min-width:1200px){.hero.home picture img{object-position:50% 40%}}
+@media (min-width:720px) and (max-width:1199px){.hero.home picture img{object-position:20% 40%}.hero.home p{max-width:24em}.hero.home::after{background:linear-gradient(90deg,rgba(8,6,4,.82) 0,rgba(8,6,4,.76) calc(var(--tx) + 260px),rgba(8,6,4,.5) calc(var(--tx) + 480px),rgba(8,6,4,.14) calc(var(--tx) + 700px),rgba(8,6,4,0) calc(var(--tx) + 880px))}}
 /* mobiili: kuva 4:5 koko leveydeltä ylhäällä (ovi ja veistos näkyvät), teksti kuvan alaosan päällä ja alla tummenevalla pohjalla */
 @media (max-width:719px){
   .hero.home{--ih:min(125vw,640px)}
@@ -593,78 +594,24 @@ html,body{max-width:100%;overflow-x:hidden}
 @supports (overflow-x:clip){html,body{overflow-x:clip}}
 img,video,iframe,embed,object,table{max-width:100%}
 
-/* Savusaunan musta viikko: yläbanneri ja etusivun mainoskortti. Näkyvät vasta luokalla html.mv-on (lippu tai ?preview=musta-viikko).
-   Mustat pinnat (ei tummanvihreää); vaalea teksti, kulta-aksentti. Mainoskuva v4-extra (koko savusaunahuone, tummempi). Otsikko, hinnat ja nappi kuvan alla tummalla paneelilla (#120D0A, sopii kuvan reunan nokeen). */
-.mv-banner{background:#161311;color:var(--bg)}
-.mv-banner-in{display:flex;align-items:center;gap:8px;padding:6px 0}
-.mv-banner-link{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;color:inherit;text-decoration:none}
-.mv-banner-link:hover{color:var(--accent)}
-.mv-banner-link strong{font:500 18px/1.25 var(--head);color:inherit}
-.mv-banner-link span{font:500 14px/1.4 var(--body)}
-.mv-banner-cta{color:var(--accent);white-space:nowrap}
-.mv-banner-link:hover .mv-banner-cta{color:var(--bg)}
-.mv-banner-close{flex:none;width:44px;height:44px;margin-right:-8px;border:0;border-radius:8px;background:transparent;color:inherit;font:400 26px/1 var(--body);cursor:pointer}
-.mv-banner-close:hover{color:var(--accent)}
-.mv-sec{padding:28px 0}
-.mv-ad{position:relative;overflow:hidden;color:#F5F3EF;background:#120D0A;border:1px solid rgba(196,154,108,.4)}
-.mv-ad-visual{position:relative;aspect-ratio:1600/700;background:#120D0A}
-.mv-ad-media,.mv-ad-media picture,.mv-ad-media img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mv-ad-media img{object-fit:cover;object-position:center}
-.mv-ad-title{margin:0 0 20px;font:500 clamp(32px,4.2vw,52px)/1.08 var(--head);color:#F5F3EF}
-.mv-ad-title a{color:inherit;text-decoration:none}
-.mv-ad-title a:hover{color:#D2B478}
-.mv-ad-body{padding:28px 32px 32px}
-.mv-ad-offers{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
-.mv-ad-offer{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px;background:rgba(27,21,17,.4);border:1px solid rgba(210,180,120,.4)}
-.mv-ad-offer h3{margin:0;font:500 clamp(18px,2.1vw,24px)/1.2 var(--head);color:#F5F3EF}
-.mv-note{margin:0;color:#F5F3EF}
-.mv-price{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font:500 28px/1 var(--head);color:#D2B478;font-variant-numeric:tabular-nums}.mv-price-was{font:500 20px/1 var(--head);opacity:.72;text-decoration:line-through}
-.mv-ad-cta{margin:28px 0 0}
-.mv-ad-cta .btn{display:inline-flex;align-items:center;justify-content:center;margin:0;text-decoration:none;font:600 18px/1.2 var(--label);padding:14px 28px}
-@media (max-width:700px){
-  .mv-ad-visual{aspect-ratio:900/1100}
-  .mv-ad-title{font-size:clamp(28px,8vw,40px)}
-  .mv-ad-body{padding:24px 18px 22px}
-  .mv-ad-offers{grid-template-columns:1fr}
-  .mv-price{font-size:26px}
-  .mv-ad-cta .btn{width:100%}
-}
-@media (max-width:640px){
-  .mv-banner-in{width:min(100% - 16px,var(--w))}
-  .mv-banner-link{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:1px 0}
-  .mv-banner-sep{display:none}
-  .mv-banner-link strong{font-size:17px}
-  .mv-banner-cta{margin-top:4px}
-}
-/* Savusaunan musta viikko – kampanjasivu. Musta pinta, vaalea teksti, kulta-aksentti. Ei tummanvihreää. */
-.mvp{background:#1B1511;color:#F5F3EF;padding:0 0 80px}
-.mvp .kicker{margin:0 0 10px;color:#D2B478;letter-spacing:.2em;text-transform:uppercase;font:500 13px/1.3 var(--label)}
-.mvp h1,.mvp h2{color:#F5F3EF}
-.mvp-hero{position:relative;overflow:hidden;background:#120D0A;aspect-ratio:1600/700;margin:0 0 48px;text-align:left}
-.mvp-hero-media,.mvp-hero-media picture,.mvp-hero-media img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mvp-hero-media img{object-fit:cover;object-position:center}
-.mvp-hero-in{position:absolute;z-index:1;left:4%;top:8%;width:40%;max-width:32rem}
-.mvp-hero h1{font:400 clamp(36px,5vw,64px)/1.08 var(--head);margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid rgba(210,180,120,.7);display:inline-block}
-.mvp-lead{margin:0;max-width:32rem;font:400 18px/1.55 var(--body);color:#F5F3EF}
-.mvp-offers{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
-.mvp-offer{display:flex;flex-direction:column;gap:12px;margin:0;padding:28px 28px 24px;border:1px solid rgba(196,154,108,.4);border-radius:14px;background:transparent;color:#F5F3EF}
-.mvp-offer h2{margin:0;font:500 clamp(26px,3vw,34px)/1.15 var(--head)}
-.mvp-terms{margin:0;flex:1;font:400 15px/1.55 var(--body);color:#F5F3EF}
-.mvp-price{margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font:400 42px/1 var(--head);color:#D2B478;font-variant-numeric:tabular-nums}.mvp-price .mv-price-was{font:400 26px/1 var(--head);opacity:.72;text-decoration:line-through}
-.mvp-cta{margin:12px 0 0}
-.mvp-cta .btn{margin:0}
-.mvp-ended{text-align:center;max-width:34rem;margin:0 auto;padding:8px 0 12px}
-.mvp-ended h2{font:400 clamp(32px,5vw,52px)/1.12 var(--head);margin:0 0 16px}
-.mvp-ended-lead{margin:0 0 28px;font:400 18px/1.55 var(--body);color:#F5F3EF}
-.mvp-ended-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;margin:0}
-.mvp-ended-actions .btn{margin:0}
-.mvp .btn.ghost{color:#F5F3EF;border-color:rgba(196,154,108,.55)}
-.mvp .btn.ghost:hover{background:rgba(196,154,108,.14);color:#F5F3EF}
-@media (max-width:700px){
-  .mvp{padding:0 0 56px}
-  .mvp-hero{aspect-ratio:900/1100;margin:0 0 32px}
-  .mvp-hero-in{left:6%;top:6%;width:88%;max-width:none}
-  .mvp-offers{grid-template-columns:1fr}
-  .mvp-offer{padding:22px 20px}
-  .mvp-price{font-size:36px}
-}
+
+/* Vuosikortti: etusivun nosto (A), Saunavuorot-rivi (C), lahjakorttilohko (D), esittelysivu /vuosikortti/ (E) – src/annual-promo.mjs */
+.ak-annual .tradition-photo{order:-1}
+.ak-pts{list-style:none;padding:0;margin:0 0 18px;align-self:stretch}
+.ak-pts li{position:relative;padding:7px 0 7px 26px;border-bottom:1px solid var(--line)}
+.ak-pts li:last-child{border-bottom:0}
+.ak-pts li::before{content:"";position:absolute;left:4px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.ak-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:0}
+.ak-more{font:600 11px/1.4 var(--label);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.ak-price small{display:block;margin-top:6px;font:500 11px/1.3 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ak-note{font-size:14px;color:var(--muted)}
+.ak-row{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);margin-top:36px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(60,45,30,.08);scroll-margin-top:100px}
+.ak-row-im picture{display:block;height:100%}
+.ak-row-im img{display:block;width:100%;height:100%;object-fit:cover}
+.ak-row-bd{padding:30px 34px}
+.ak-row-bd h3{font:500 clamp(26px,2.6vw,32px)/1.15 var(--head);margin-bottom:.4em}
+.ak-how{list-style:none;counter-reset:ak;padding:0;margin:0 auto}
+.ak-how li{counter-increment:ak;position:relative;padding:10px 0 10px 46px}
+.ak-how li::before{content:counter(ak);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:600 14px/1 var(--label)}
+@media (max-width:900px){.ak-row{grid-template-columns:1fr}.ak-row-im{aspect-ratio:16/9}.ak-row-bd{padding:22px 20px}.ak-annual .tradition-photo{min-height:220px}}
+.ak-price{color:var(--gold)}

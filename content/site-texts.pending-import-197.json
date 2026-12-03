@@ -1,0 +1,22 @@
+[
+ {
+  "key": "ui.admin.annual_manage.code_hint_animal",
+  "lang": "fi",
+  "text": "Tyhjä = palvelin arpoo koodin: nisäkkään nimi ja kaksi numeroa (esim. ILVES07). Sallitut merkit A–Z, 0–9 ja väliviiva.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 170,
+  "placeholders": [],
+  "reason": "Hallinta › Alennuskoodit › Vuosikortit › Myönnä vuosikortti ja Asiakas › Vuosikortit: koodikentän vihje uudelle koodimuodolle (nisäkkään nimi + 2 numeroa, booking_354). Korvaa vanhan avaimen ui.admin.annual_manage.code_hint (10 merkin koodi), jota koodi ei enää käytä. FI+EN, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.admin.annual_manage.code_hint_animal",
+  "lang": "en",
+  "text": "Empty = the server generates a code: a mammal name and two digits (e.g. ILVES07). Allowed characters A–Z, 0–9 and hyphen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 180,
+  "placeholders": [],
+  "reason": "Hallinta › Alennuskoodit › Vuosikortit › Myönnä vuosikortti ja Asiakas › Vuosikortit: koodikentän vihje uudelle koodimuodolle (nisäkkään nimi + 2 numeroa, booking_354). Korvaa vanhan avaimen ui.admin.annual_manage.code_hint (10 merkin koodi), jota koodi ei enää käytä. FI+EN, luokka normal. Tuo admin_texts_importilla."
+ }
+]

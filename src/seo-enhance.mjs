@@ -91,6 +91,9 @@ export const legacyRedirects = Object.freeze({
   '/saunahoidot/': '/hoidot-rituaalit/',
   '/yrityksille/': '/yritykset/',
   '/savusauna/': '/saunavuorot/',
+  // Savusaunan musta viikko päättyi 30.11.2026; kampanjasivut ohjaavat lahjakortteihin (Joonas 1.12.2026).
+  '/musta-viikko/': '/lahjakortti/',
+  '/en/black-week/': '/en/gift-card/',
 });
 /** Tarkistaa, ettei vanha polku ole nykyinen sivu ja että kohde on nykyinen sivu. Palauttaa [vanha, kohde]-parit. */
 export function validLegacyRedirects(pages = site.pages) {

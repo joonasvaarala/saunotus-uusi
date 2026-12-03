@@ -40,7 +40,7 @@ import { richHost } from './rich-view.js';
 import { softenSpaces } from './text-spaces.js';
 import { revealForm, revealIfHidden, bookingJump } from './gift-ui.js';
 import { itemsGiftCover, payableTotal, restrictionNote } from './gift-logic.js';
-import { normalizeCode, quoteSignature, isAnnualQuote, isCodeError, codeFailText } from './discount-code-logic.js';
+import { normalizeCode, quoteSignature, isAnnualQuote, isCodeError, codeFailText, codeGate, contactSignature } from './discount-code-logic.js';
 import { createQuietOfferCache, indexOffers, findOffer, dayMaxPercent, productMaxPercent, quietPrices, quietCheckout, quietBase, pctText, fillText, quietWindow, offerKey } from './quiet-offers-logic.js';
 import { normalizeOffer, ritualPrice, ritualMax, cardQty, reconcileCard, ritualAddonArg, ritualSig, splitItems, isRitualError } from './ritual-addon-logic.js';
 import { RITUAL_TEXTS, RITUAL_ERRORS } from './ritual-addon-texts.js';
@@ -58,6 +58,8 @@ import { bindLangLinks, restoreDraft } from './lang-switch.js';
 import { confirmPageKind, showsThanksHeading, primaryAction, orderPageHref } from './confirm-heading.js';
 import { swimwearKey } from './product-layout.js';
 import { createPayBar } from './pay-bar.js';
+import { annualQtyMax, clampQty, annualCodeModes, defaultCodeMode, annualTotal, sharedMaxPersons, annualBuyArgs, annualPersonsRange, clampAnnualPersons, holderSlots, annualStartRange, annualStartDate,
+  annualHolderErrors, holderErrorTarget, HOLDER_ERROR_FIELD, ANNUAL_HOLDER_FIELDS } from './annual-multi-logic.js';
 
 const S = window.BOOKING_SHOP;                   // build-aikainen konfiguraatio (kieli, polut, ei-verkossa-varattavat tuotteet)
 const t = T[S.lang] || T.fi;
@@ -184,6 +186,8 @@ const errorBox = (msg) => h('p', { class: 'bk-error', role: 'alert', text: msg }
 // KAUPPA-KASSA-02: lomakekohtainen virhekoonti + kenttävirheet (form-errors.js); yksi esiintymä / lomake
 const formErrs = new WeakMap();
 const errorsFor = (form) => { if (!formErrs.has(form)) formErrs.set(form, createFormErrors(form, { h, title: t.errSummaryTitle })); return formErrs.get(form); };
+// booking_357: vuosikortti alkaa myöhemmin → päivä viestiin
+const notStartedText = (r) => (r?.code === 'annual_card_not_started' && /^\d{4}-\d{2}-\d{2}/.test(String(r.valid_from || '')) ? fillText(t.codeAnnualNotStarted, { date: fmt(`${String(r.valid_from).slice(0, 10)}T12:00:00Z`, { day: 'numeric', month: 'numeric', year: 'numeric' }) }) : '');
 const labelOf = (el) => (el?.id ? (document.querySelector(`label[for="${el.id}"]`)?.textContent || '').replace(/\s*\*\s*$/, '').trim() : '');
 const reqMark = () => h('span', { class: 'bk-req', 'aria-hidden': 'true', text: ' *' });
 const phoneBox = () => h('p', { class: 'bk-contact' }, h('a', { href: `tel:${S.phoneTel}`, text: S.phone }), ' · ', h('a', { href: `mailto:${S.email}`, text: S.email }));
@@ -345,34 +349,126 @@ async function viewAnnualPurchase() {
   const back = h('p', {}, h('a', { href: bk('/'), text: t.annualBack }));
   if (!o?.available) { mount(back, h('h2', { text: t.annualBuyTitle }), h('div', { class: 'bk-notice' }, h('p', { text: t.annualUnavailable }), phoneBox())); focusTop(); return; }
   const msg = h('div', { id: 'bk-msg' });
-  const fld = (name, label, type, auto) => h('div', { class: 'bk-field' }, h('label', { for: `bk-ac-${name}` }, label, reqMark()), h('input', { id: `bk-ac-${name}`, name, type, autocomplete: auto, required: true, maxlength: name === 'name' ? 120 : 160 }));
+  const fld = (name, label, type, auto, id = `bk-ac-${name}`, onInput = null) => h('div', { class: 'bk-field' }, h('label', { for: id }, label, reqMark()),
+    h('input', { id, name, type, autocomplete: auto, required: true, maxlength: /name$/.test(name) ? 120 : 160, oninput: onInput }));
   const legal = legalFields();
   const submit = h('button', { type: 'submit', class: 'btn gold', 'data-testid': 'annual-submit', text: t.annualBuySubmit });
+  const dfmt = (d) => fmt(`${d}T12:00:00Z`, { day: 'numeric', month: 'numeric', year: 'numeric' });
+  // booking_356/357: määrä 1..max_quantity (vanha palvelin ilman max_quantity → ei valintaa), koodimuoto (määrä ≥ 2),
+  // erillisillä koodeilla haltijalomakkeet (annual-multi-logic.js: holderSlots) ja alkupäivä (min_start_date..max_start_date).
+  const qmax = annualQtyMax(o), modes = annualCodeModes(o), srange = annualStartRange(o);
+  const st = { qty: 1, mode: defaultCodeMode(o, modes), buyerIsHolder: true, start: 'now', holders: new Map() };
+  const qIn = h('input', { id: 'bk-ac-qty', name: 'quantity', type: 'number', min: 1, max: qmax, inputmode: 'numeric', 'data-testid': 'annual-qty', 'aria-describedby': 'bk-ac-qty-hint',
+    onchange: () => setQty(qIn.value) });
+  const qDec = h('button', { type: 'button', class: 'bk-step', 'aria-label': t.annualQtyDec, 'data-testid': 'annual-qty-dec', onclick: () => setQty(st.qty - 1) }, '−');
+  const qInc = h('button', { type: 'button', class: 'bk-step', 'aria-label': t.annualQtyInc, 'data-testid': 'annual-qty-inc', onclick: () => setQty(st.qty + 1) }, '+');
+  const qtyBox = qmax > 1 ? h('fieldset', { class: 'bk-section bk-ac-qty', 'data-testid': 'annual-qty-box' }, h('legend', {}, h('label', { for: 'bk-ac-qty', text: t.annualQty })),
+    h('div', { class: 'bk-stepper' }, qDec, qIn, qInc), h('p', { id: 'bk-ac-qty-hint', class: 'bk-hint', text: fillText(t.annualQtyHint, { n: qmax }) })) : null;
+  const modeHint = h('p', { class: 'bk-hint', id: 'bk-ac-mode-hint', 'data-testid': 'annual-mode-hint' });
+  const modeLabel = (m) => (m === 'separate' ? t.annualCodeSeparate : t.annualCodeShared);
+  const modeBox = h('fieldset', { class: 'bk-section bk-kinds bk-ac-mode', 'data-testid': 'annual-mode-box', hidden: true }, h('legend', { text: t.annualCodeModeTitle }),
+    h('div', { class: 'bk-kindrow' }, modes.map((m) => h('label', { class: 'bk-kind' }, h('input', { type: 'radio', name: 'code_mode', value: m, checked: m === st.mode || null, 'data-testid': `annual-mode-${m}`,
+      'aria-describedby': 'bk-ac-mode-hint', onchange: () => { st.mode = m; sync(); } }), ' ', modeLabel(m)))), modeHint);
+  // Alkupäivä: Voimassa heti / myöhemmin (päivä väliltä min_start_date–max_start_date)
+  const startIn = h('input', { id: 'bk-ac-start', name: 'start_date', type: 'date', min: srange?.min, max: srange?.max, 'data-testid': 'annual-start-date', 'aria-describedby': 'bk-ac-start-hint', onchange: () => sync() });
+  const startHint = h('p', { class: 'bk-hint', id: 'bk-ac-start-hint', 'data-testid': 'annual-start-hint' });
+  const startDateBox = h('div', { class: 'bk-field', hidden: true, 'data-testid': 'annual-start-date-box' }, h('label', { for: 'bk-ac-start' }, t.annualStartDate, reqMark()), startIn);
+  const startBox = srange ? h('fieldset', { class: 'bk-section bk-kinds bk-ac-start', 'data-testid': 'annual-start-box' }, h('legend', { text: t.annualStartTitle }),
+    h('div', { class: 'bk-kindrow' }, ['now', 'later'].map((k) => h('label', { class: 'bk-kind' }, h('input', { type: 'radio', name: 'start_choice', value: k, checked: k === st.start || null, 'data-testid': `annual-start-${k}`,
+      'aria-describedby': 'bk-ac-start-hint', onchange: () => { st.start = k; sync(); if (k === 'later') startIn.focus(); } }), ' ', k === 'later' ? t.annualStartLater : t.annualStartNow))),
+    startDateBox, startHint) : null;
+  // Kortinhaltijat (Oma koodi jokaiselle): ostaja = haltija 1 (oletus) → lomakkeet 2..N; muuten 1..N. Kirjoitetut tiedot säilyvät määrän muuttuessa.
+  const buyerHolder = h('input', { type: 'checkbox', id: 'bk-ac-buyer-holder', checked: true, 'data-testid': 'annual-buyer-holder', 'aria-describedby': 'bk-ac-buyer-holder-hint',
+    onchange: () => { st.buyerIsHolder = buyerHolder.checked; sync(); } });
+  const holderList = h('div', { class: 'bk-ac-holder-list' });
+  const holdersBox = h('fieldset', { class: 'bk-section bk-ac-holders', 'data-testid': 'annual-holders', hidden: true }, h('legend', { text: t.annualHoldersTitle }),
+    h('p', { class: 'bk-hint', text: t.annualHoldersLead }),
+    h('label', { class: 'bk-check', for: 'bk-ac-buyer-holder' }, buyerHolder, ' ', t.annualBuyerIsHolder),
+    h('p', { class: 'bk-hint', id: 'bk-ac-buyer-holder-hint', text: t.annualBuyerIsHolderHint }), holderList);
+  const holderVal = (slot) => { if (!st.holders.has(slot)) st.holders.set(slot, { name: '', email: '', phone: '' }); return st.holders.get(slot); };
+  let shownSlots = '';
+  function renderHolders() {
+    const slots = holderSlots(st.qty, st.mode, st.buyerIsHolder);
+    if (slots.join(',') === shownSlots) return;
+    shownSlots = slots.join(',');
+    holderList.replaceChildren(...slots.map((slot) => {
+      const v = holderVal(slot);
+      const box = h('fieldset', { class: 'bk-ac-holder', 'data-testid': `annual-holder-${slot}` }, h('legend', { text: fillText(t.annualHolderN, { n: slot }) }),
+        ...ANNUAL_HOLDER_FIELDS.map((f) => fld(`holder_${slot}_${f}`, f === 'name' ? t.name : f === 'email' ? t.email : t.phone, f === 'name' ? 'text' : f === 'email' ? 'email' : 'tel', 'off',
+          `bk-ac-h${slot}-${f}`, (e) => { v[f] = e.target.value; })));
+      for (const f of ANNUAL_HOLDER_FIELDS) box.querySelector(`#bk-ac-h${slot}-${f}`).value = v[f];
+      return box;
+    }));
+  }
+  const qtyRow = h('dd', { 'data-testid': 'annual-sum-qty' }), qtyDt = h('dt', { text: t.annualQty });
+  const modeRow = h('dd', { 'data-testid': 'annual-sum-mode' }), modeDt = h('dt', { text: t.annualCodeModeTitle });
+  const startRow = h('dd', { 'data-testid': 'annual-sum-start' }), startDt = h('dt', { text: t.annualSumStart });
+  const total = h('strong', { class: 'bk-total', 'data-testid': 'annual-total' });
+  function setQty(v) { st.qty = clampQty(v, qmax); sync(); }
+  function sync() {
+    qIn.value = st.qty; qDec.disabled = st.qty <= 1; qInc.disabled = st.qty >= qmax;
+    modeBox.hidden = st.qty < 2;
+    modeHint.textContent = st.mode === 'separate' ? t.annualCodeSeparateHint : fillText(t.annualCodeSharedHint, { n: sharedMaxPersons(o, st.qty) });
+    holdersBox.hidden = !(st.qty >= 2 && st.mode === 'separate');
+    renderHolders();
+    if (srange) {
+      startDateBox.hidden = st.start !== 'later';
+      startHint.textContent = st.start === 'later' ? fillText(t.annualStartLaterHint, { from: dfmt(srange.min), to: dfmt(srange.max) }) : t.annualStartNowHint;
+    }
+    const sd = srange && st.start === 'later' ? annualStartDate('later', startIn.value, srange).date : null;
+    startDt.hidden = startRow.hidden = !sd; startRow.textContent = sd ? dfmt(sd) : '';
+    qtyDt.hidden = qtyRow.hidden = st.qty < 2;
+    qtyRow.textContent = `${st.qty} × ${money(o.price)}`;
+    modeDt.hidden = modeRow.hidden = st.qty < 2; modeRow.textContent = modeLabel(st.mode);
+    total.textContent = money(annualTotal(o.price, st.qty));
+  }
+  const fieldEl = (slot, field) => (slot === 1 && st.buyerIsHolder ? form.elements[field] : form.elements[`holder_${slot}_${field}`]);
+  const holderLabel = (slot, el) => `${fillText(t.annualHolderN, { n: slot })}: ${labelOf(el)}`;
+  const SERVER_HOLDER_MSG = { holder_invalid_name: 'reqName', holder_invalid_email: 'invalidEmail', holder_invalid_phone: 'invalidPhone', holder_duplicate: 'holderDuplicate' };
+  const buyError = (r) => r?.code === 'sale_disabled' ? t.annualUnavailable
+    : r?.code === 'invalid_quantity' ? fillText(t.annualErrQuantity, { n: r.max_quantity || qmax })
+    : r?.code === 'invalid_code_mode' ? t.annualErrCodeMode
+    : r?.code === 'invalid_holders' || HOLDER_ERROR_FIELD[r?.code] ? t.annualErrHolders
+    : r?.code === 'invalid_start_date' ? fillText(t.annualErrStartDate, { from: dfmt(r.min_start_date || srange?.min), to: dfmt(r.max_start_date || srange?.max) })
+    : t.codeErrors[r?.code] || t.errors[r?.code];
   const form = h('form', { class: 'bk-form', novalidate: true, onsubmit: async (ev) => {
     ev.preventDefault(); msg.replaceChildren();
     const f = new FormData(form), val = (k) => String(f.get(k) || '').trim();
     const items = validateCustomer({ name: val('name'), email: val('email'), phone: val('phone') }).map(({ field: id, key }) => ({ el: form.elements[id], msg: t[key], label: labelOf(form.elements[id]) }));
+    const slots = holderSlots(st.qty, st.mode, st.buyerIsHolder);
+    const holders = slots.map((slot) => ({ slot, name: val(`holder_${slot}_name`), email: val(`holder_${slot}_email`), phone: val(`holder_${slot}_phone`) }));
+    for (const e of annualHolderErrors(holders, validateCustomer, st.buyerIsHolder ? { email: val('email') } : null)) {
+      const el = fieldEl(e.slot, e.field); items.push({ el, msg: t[e.key], label: holderLabel(e.slot, el) });
+    }
+    const sd = srange ? annualStartDate(st.start, startIn.value, srange) : { date: null };
+    if (sd.error) items.push({ el: startIn, msg: sd.error === 'required' ? t.annualErrStartRequired : fillText(t.annualErrStartDate, { from: dfmt(srange.min), to: dfmt(srange.max) }), label: t.annualStartDate });
     if (!legal.terms.checked) items.push({ el: legal.terms, msg: t.acceptTermsErr });
     if (items.length) { errorsFor(form).show(items); return; }
     errorsFor(form).clear();
     submit.disabled = true; submit.textContent = t.annualBuying;
     try {
-      const r = await rpc('public_buy_annual_card', withAttribution('public_buy_annual_card', { p_name: val('name'), p_email: val('email'), p_phone: val('phone'), p_marketing_consent: legal.consent.checked, p_locale: S.lang }));
-      if (!r?.ok) throw Object.assign(new Error((r?.code === 'sale_disabled' ? t.annualUnavailable : t.codeErrors[r?.code] || t.errors[r?.code]) || t.errorGeneric), { mapped: true });
+      const r = await rpc('public_buy_annual_card', withAttribution('public_buy_annual_card', { p_name: val('name'), p_email: val('email'), p_phone: val('phone'), p_marketing_consent: legal.consent.checked, p_locale: S.lang,
+        ...annualBuyArgs({ qty: st.qty, mode: st.mode, holders, startDate: sd.date }) }));
+      if (!r?.ok) {
+        const tg = holderErrorTarget(r), el = tg ? fieldEl(tg.slot, tg.field) : r?.code === 'invalid_start_date' ? startIn : null;
+        if (el) { submit.disabled = false; submit.textContent = t.annualBuySubmit; errorsFor(form).show([{ el, msg: tg ? t[SERVER_HOLDER_MSG[r.code]] : buyError(r), label: tg ? holderLabel(tg.slot, el) : t.annualStartDate }]); return; }
+        throw Object.assign(new Error(buyError(r) || t.errorGeneric), { mapped: true });
+      }
       const orderHref = S.orderHref?.[S.lang] || (S.lang === 'en' ? '/en/order/' : '/tilaus/');
-      location.assign(`${orderHref}?t=${encodeURIComponent(r.token)}${MOCK ? '&mock=1&scenario=annual' : ''}`);
+      location.assign(`${orderHref}?t=${encodeURIComponent(r.token)}${MOCK ? `&mock=1&scenario=${st.qty > 1 && st.mode === 'separate' ? 'annualsep' : 'annual'}${st.qty > 1 ? `&qty=${st.qty}` : ''}${sd.date ? `&start=${sd.date}` : ''}` : ''}`);
     } catch (e) {
       submit.disabled = false; submit.textContent = t.annualBuySubmit;
       msg.replaceChildren(errorBox(e.mapped ? e.message : t.errorGeneric)); revealIfHidden(msg);
     }
   } },
-    h('p', { class: 'bk-note bk-reqnote', text: t.requiredNote }), fld('name', t.name, 'text', 'name'), fld('email', t.email, 'email', 'email'), fld('phone', t.phone, 'tel', 'tel'),
-    legal.nodes.slice(1), msg, submit);
+    h('p', { class: 'bk-note bk-reqnote', text: t.requiredNote }), qtyBox, modeBox, startBox, fld('name', t.name, 'text', 'name'), fld('email', t.email, 'email', 'email'), fld('phone', t.phone, 'tel', 'tel'),
+    holdersBox, legal.nodes.slice(1), msg, submit);
+  sync();
   mount(back, h('h2', { text: t.annualBuyTitle }), h('p', { class: 'lead', text: t.annualBuyLead }),
     h('div', { class: 'bk-checkout' }, form,
       h('aside', { class: 'bk-aside', 'aria-label': t.summary }, h('h3', { text: t.summary }),
-        h('dl', { class: 'bk-sum' }, h('dt', { text: t.what }), h('dd', { text: S.lang === 'en' && o.name_en ? o.name_en : o.name })),
-        h('p', { class: 'bk-totalrow' }, t.total + ': ', h('strong', { class: 'bk-total', text: money(o.price) }), ' ', h('small', { text: t.vatIncl })))));
+        h('dl', { class: 'bk-sum' }, h('dt', { text: t.what }), h('dd', { text: S.lang === 'en' && o.name_en ? o.name_en : o.name }), qtyDt, qtyRow, modeDt, modeRow, startDt, startRow),
+        h('p', { class: 'bk-totalrow' }, t.total + ': ', total, ' ', h('small', { text: t.vatIncl })))));
   focusTop();
 }
 
@@ -973,21 +1069,28 @@ async function viewCheckout(ruleId, ds, productId, via) {
   }
   // Alennus- / vuosikorttikoodi (booking_142): palvelin laskee hinnan (public_check_code); quote = viimeisin hyväksytty vastaus
   // ja sig = henkilömäärä + lisäpalvelut, joille se laskettiin. Vuosikortti lukitsee henkilömäärän ja poistaa lisäpalvelut.
-  const code = { value: '', quote: null, sig: '', timer: null };
-  const sig = () => `${quoteSignature(n, addons.map((a) => qty.get(a.id)))}|${ritualSig(ritOn() ? rit.sel : null)}`;
+  // rejected = viimeksi hylätty koodi, checking = tarkistus kesken. codeGate: kentässä oleva koodi estää jatkamisen, kunnes se on hyväksytty tai poistettu.
+  const code = { value: '', quote: null, sig: '', timer: null, rejected: '', checking: false };
+  // Yhteystiedot kuuluvat tunnisteeseen: sähköpostin tai puhelimen vaihto hyväksynnän jälkeen → koodi tarkistetaan uudelleen (vuosikortin omistaja, rajat).
+  const contactSig = () => { try { const v = (k) => cf.node.querySelector(`[name="${k}"]`)?.value; return contactSignature(v('email'), v('phone')); } catch { return ''; } };
+  const sig = () => `${quoteSignature(n, addons.map((a) => qty.get(a.id)))}|${ritualSig(ritOn() ? rit.sel : null)}|${contactSig()}`;
+  const typedCode = () => { try { return normalizeCode(codeInput.value); } catch { return ''; } };
+  const gate = () => codeGate({ typed: typedCode(), applied: code.value, rejected: code.rejected, checking: code.checking, fresh: code.sig === sig() });
   const chosenAddons = () => { const c = addons.filter((a) => qty.get(a.id) > 0).map((a) => ({ id: a.id, quantity: qty.get(a.id) })), ra = ritualAddonArg(ritOn() ? rit.sel : null); if (ra) c.push(ra); return c; };
   const annualOn = () => isAnnualQuote(code.quote);
-  const locked = () => wlLock || annualOn();
+  // booking_356: vuosikorttikoodilla henkilömäärä min_persons..max_persons (yhteinen koodi: määrä × henkilöä/kortti); vanha vastaus → kiinteä persons.
+  const annualRange = () => annualPersonsRange(code.quote);
+  const locked = () => wlLock || (annualOn() && annualRange().fixed);
   // booking_179: lisähoidon hinta tulee vasta valinnan jälkeen (ei esivalintaa). Paikkamerkki, kunnes osio on luotu.
   let payBar = null;   // KAUPPA-KASSA-01: alapalkki (summa + maksuohje lähetysnapin vieressä), luodaan submitin jälkeen
   let upsellUI = { total: () => 0, items: () => [], hasSuggestedAddon: () => false, session: '', text: () => '', node: null, reset() {} };
   const upd = () => {
-    if (annualOn()) { n = +code.quote.persons || 1; for (const a of addons) qty.set(a.id, 0); }
+    if (annualOn()) { n = clampAnnualPersons(n, annualRange(), max); for (const a of addons) qty.set(a.id, 0); }
     for (const a of addons) qty.set(a.id, Math.min(qty.get(a.id), addonLimit(a, n)));
     if (annualOn()) rit.sel = { key: null, qty: 0 };   // vuosikortti: ei lisäpalveluita (annual_card_no_addons)
     else if (rit.sel.qty > 0) { rit.sel.qty = cardQty(rit.sel.qty, rit.offer, rit.sel.key, n); if (!rit.sel.qty) rit.sel.key = null; }
     if (s.mode === 'shared' && rit.n !== n) { rit.n = n; clearTimeout(rit.timer); rit.timer = setTimeout(loadRitual, 350); }   // henkilömäärä muuttui → vapaat ajat uudelleen
-    if (code.quote && !annualOn() && code.sig !== sig()) recheckCode();
+    if (code.quote && code.sig !== sig() && !code.checking) recheckCode();   // myös vuosikortti: yhteystiedon vaihto → uusi omistajatarkistus
     const fresh = code.quote && code.sig === sig();
     const qv = quietCheckout({ quote: fresh ? code.quote : null, offer: annualOn() || (code.quote && !fresh) ? null : qOffer, sessionTotal: priceFor(s, n), discountBase: quietBase(s, n) });
     total.textContent = money((fresh ? +code.quote.total : priceFor(s, n) - (qv.source === 'quiet' ? qv.amount : 0) + addonsSum() + ritualSum()) + upsellUI.total());
@@ -998,13 +1101,17 @@ async function viewCheckout(ruleId, ds, productId, via) {
       ...(ritWant() ? [h('dt', { text: ritName() }), h('dd', { 'data-testid': 'checkout-ritual-sum', text: rit.sel.key ? `${rtx('ritualSummary', { time: rtm(rit.sel.key), n: rit.sel.qty })} · ${money(ritualSum())}` : `${rit.sel.qty} × ${money(rit.offer.unit_price ?? ritualPrice(rit.offer, 1))}` })] : []),
       ...(qv.source === 'quiet' ? [h('dt', { text: fillText(t.quietCheckout, { pct: pctText(qv.percent, S.lang) }) }), h('dd', { 'data-testid': 'checkout-quiet', text: `−${money(qv.amount)}` })] : []),
       ...(fresh && qv.source === 'code' && +code.quote.discount > 0 ? [h('dt', { text: annualOn() ? t.annualTitle : t.codeDiscountRow }), h('dd', { 'data-testid': 'checkout-discount', text: `${code.quote.code} · −${money(code.quote.discount)}` })] : []),
+      ...(['rejected', 'unapplied'].includes(gate()) ? [h('dt', { text: t.codeLabel }), h('dd', { 'data-testid': 'checkout-code-not-used', text: `${typedCode()} · ${t.codeNotUsed}` })] : []),
       ...(upsellUI.total() > 0 ? [h('dt', { text: upsellUI.text('checkout_title') }), h('dd', { 'data-testid': 'checkout-upsell', text: money(upsellUI.total()) })] : []));
-    num.value = n; minus.disabled = wlLock || annualOn() || n <= s.min_persons; plus.disabled = wlLock || annualOn() || n >= max; num.readOnly = wlLock || annualOn();
+    num.value = n; const ar = annualOn() ? annualRange() : null;
+    minus.disabled = wlLock || (ar ? ar.fixed : false) || n <= (ar ? ar.min : s.min_persons); plus.disabled = wlLock || (ar ? ar.fixed : false) || n >= (ar ? Math.min(ar.max, max) : max); num.readOnly = wlLock || !!ar?.fixed;
     for (const r of addonRows) r.sync();
     rit.sync?.();
+    syncCodeUi();
     syncPay();
   };
-  const num = h('input', { id: 'bk-n', type: 'number', min: s.min_persons, max, inputmode: 'numeric', 'aria-label': t.persons, onchange: () => { if (locked()) { upd(); return; } n = Math.min(Math.max(+num.value || s.min_persons, s.min_persons), max); upd(); } });
+  let syncCodeUi = () => {};
+  const num = h('input', { id: 'bk-n', type: 'number', min: s.min_persons, max, inputmode: 'numeric', 'aria-label': t.persons, onchange: () => { if (locked()) { upd(); return; } n = annualOn() ? clampAnnualPersons(+num.value, annualRange(), max) : Math.min(Math.max(+num.value || s.min_persons, s.min_persons), max); upd(); } });
   const minus = h('button', { type: 'button', class: 'bk-step', 'aria-label': '−', onclick: () => { n--; upd(); } }, '−');
   const plus = h('button', { type: 'button', class: 'bk-step', 'aria-label': '+', onclick: () => { n++; upd(); } }, '+');
   let syncPay = () => {};
@@ -1043,22 +1150,31 @@ async function viewCheckout(ruleId, ds, productId, via) {
   const submitLabel = () => { if (!submit.disabled) submit.textContent = free() ? t.codeConfirm : paysOnline() && hmode.on ? ht(S.lang, 'checkout.button') : t.book; };
   const codeHint = h('p', { id: 'bk-code-hint', class: 'bk-hint bk-code-hint', 'data-testid': 'code-gift-hint', text: t.codeGiftHint });
   const codeInput = h('input', { id: 'bk-code', name: 'discount_code', maxlength: 40, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-describedby': 'bk-code-hint bk-code-status',
-    oninput: (e) => { const v = normalizeCode(e.target.value); if (v !== e.target.value) e.target.value = v; },
+    oninput: (e) => { const v = normalizeCode(e.target.value); if (v !== e.target.value) e.target.value = v; if (code.rejected && v !== code.rejected) code.rejected = ''; upd(); },
     onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!codeInput.readOnly) applyCode(normalizeCode(codeInput.value)); } } });
   const codeStatus = h('p', { id: 'bk-code-status', class: 'bk-code-status', role: 'status', 'aria-live': 'polite' });
   const codeApply = h('button', { type: 'button', class: 'btn sm', 'data-testid': 'code-apply', text: t.codeApply, onclick: () => applyCode(normalizeCode(codeInput.value)) });
   const codeRemove = h('button', { type: 'button', class: 'bk-code-remove', 'data-testid': 'code-remove', hidden: true, text: t.codeRemove, onclick: () => clearCode(true) });
+  // Hylätty tai käyttämätön koodi: selvä poisto, jonka jälkeen varaus tehdään normaalihinnalla (fokus lähetysnappiin).
+  const codeDrop = h('button', { type: 'button', class: 'btn sm bk-code-drop', 'data-testid': 'code-drop', hidden: true, text: t.codeDropContinue,
+    onclick: () => { clearCode(false); setStatus(t.codeDropped, true); errorsFor(form).clear(); submit.focus(); } });
   const codeBox = h('details', { class: 'bk-section bk-code', 'data-testid': 'checkout-code' }, h('summary', { text: t.codeToggle }),
-    h('div', { class: 'bk-code-body' }, h('label', { for: 'bk-code', text: t.codeLabel }), h('div', { class: 'bk-code-row' }, h('div', { class: 'bk-code-field' }, codeInput, codeHint), codeApply), codeStatus, codeRemove));
+    h('div', { class: 'bk-code-body' }, h('label', { for: 'bk-code', text: t.codeLabel }), h('div', { class: 'bk-code-row' }, h('div', { class: 'bk-code-field' }, codeInput, codeHint), codeApply), codeStatus, codeRemove, codeDrop));
   const setStatus = (text, ok) => { codeStatus.textContent = text || ''; codeStatus.classList.toggle('ok', !!ok); codeStatus.classList.toggle('err', !!text && !ok); };
+  syncCodeUi = () => {
+    const g = gate();
+    codeDrop.hidden = !['rejected', 'unapplied'].includes(g);
+    codeInput.setAttribute('aria-invalid', g === 'rejected' ? 'true' : 'false');
+  };
   function clearCode(focus) {
-    code.value = ''; code.quote = null; code.sig = ''; clearTimeout(code.timer);
+    code.value = ''; code.quote = null; code.sig = ''; code.rejected = ''; clearTimeout(code.timer);
+    codeInput.value = '';   // poisto tyhjentää myös kentän: muuten vanha teksti jäisi estämään jatkamisen
     codeInput.readOnly = false; codeApply.hidden = false; codeRemove.hidden = true; setStatus('');
     upd(); if (focus) codeInput.focus();
   }
   async function applyCode(v, quiet = false) {
     if (!v) { setStatus(t.codeEmpty, false); codeInput.focus(); return; }
-    codeApply.disabled = true; if (!quiet) setStatus(t.codeChecking, true);
+    codeApply.disabled = true; code.checking = true; if (!quiet) setStatus(t.codeChecking, true);
     const fd = new FormData(form);
     const chosen = chosenAddons();
     let r = null;
@@ -1066,14 +1182,16 @@ async function viewCheckout(ruleId, ds, productId, via) {
       r = await rpc('public_check_code', { p_code: v, p_rule_id: s.rule_id, p_date: ds, p_persons: n, p_addons: chosen.length ? chosen : null,
         p_email: String(fd.get('email') || '').trim() || null, p_phone: String(fd.get('phone') || '').trim() || null });
     } catch { r = { ok: false, code: 'generic' }; }
-    codeApply.disabled = false;
-    if (!r?.ok) { code.value = ''; code.quote = null; code.sig = ''; codeInput.readOnly = false; codeApply.hidden = false; codeRemove.hidden = true; setStatus(codeFailText(S.lang, r, v), false); upd(); return; }
-    code.value = v; code.quote = r;
-    if (isAnnualQuote(r)) { n = +r.persons || 1; for (const a of addons) qty.set(a.id, 0); rit.sel = { key: null, qty: 0 }; }
-    code.sig = sig();
+    codeApply.disabled = false; code.checking = false;
+    // Mikä tahansa hylkäys (myös uudelleentarkistus): hinta palaa normaaliksi ja jatkaminen estyy, kunnes koodi korjataan tai poistetaan (codeDrop).
+    if (!r?.ok) { code.value = ''; code.quote = null; code.sig = ''; code.rejected = v; codeInput.readOnly = false; codeApply.hidden = false; codeRemove.hidden = true; setStatus(`${notStartedText(r) || codeFailText(S.lang, r, v)}${r?.code === 'invalid_code' && !String(fd.get('email') || '').trim() && !String(fd.get('phone') || '').trim() ? ' ' + t.codeAnnualOwnerFirst : ''} ${t.codeBlocked}`, false); upd(); return; }
+    code.value = v; code.quote = r; code.rejected = '';
+    errorsFor(form).clear();   // vanha koodivirhe pois koosteesta; seuraava lähetys tarkistaa lomakkeen uudelleen
+    if (isAnnualQuote(r)) { n = clampAnnualPersons(n, annualPersonsRange(r), max); for (const a of addons) qty.set(a.id, 0); rit.sel = { key: null, qty: 0 }; }
+    code.sig = !isAnnualQuote(r) || n === +r.persons ? sig() : '';   // henkilömäärä rajattiin vuoron mukaan → upd tarkistaa koodin uudelleen
     codeInput.readOnly = true; codeApply.hidden = true; codeRemove.hidden = false;
     if (r.discount_source === 'quiet') setStatus(t.quietCodeNote, true);   // booking_162: ale on edullisempi → koodia ei käytetä (etuja ei yhdistetä)
-    else setStatus(isAnnualQuote(r) ? `${t.codeAnnualApplied} ${t.codeAnnualLocked}${r.type === 'annual_card' ? ' ' + t.codeAnnualOwner : ''}` : `${t.codeApplied}: ${r.code} · −${money(r.discount)}`, true);
+    else setStatus(isAnnualQuote(r) ? `${t.codeAnnualApplied} ${annualPersonsRange(r).max > 1 ? fillText(t.codeAnnualLockedRange, { n: annualPersonsRange(r).max }) : t.codeAnnualLocked}${r.type === 'annual_card' ? ' ' + t.codeAnnualOwner : ''}` : `${t.codeApplied}: ${r.code} · −${money(r.discount)}`, true);
     upd();
   }
   // Henkilömäärä tai lisäpalvelut muuttuivat → sama koodi tarkistetaan uudelleen palvelimella (viive: ei kutsua joka napautuksesta).
@@ -1084,6 +1202,15 @@ async function viewCheckout(ruleId, ds, productId, via) {
   const form = h('form', { class: 'bk-form', novalidate: true, onsubmit: async (ev) => {
     ev.preventDefault(); msg.replaceChildren();
     const f = new FormData(form), extra = [];
+    // Hyväksyntä vanhentui (henkilöt, lisäpalvelut tai yhteystiedot muuttuivat) → tarkistetaan ennen lähetystä; hylkäys estää jatkamisen alla.
+    if (code.value && code.sig !== sig() && !code.checking) { clearTimeout(code.timer); await applyCode(code.value, true); }
+    const cg = gate();
+    if (cg) {
+      codeBox.open = true;
+      const gm = cg === 'rejected' ? t.codeBlocked : cg === 'unapplied' ? t.codeUnapplied : t.codeRecheck;
+      if (cg !== 'rejected') setStatus(gm, false);   // hylkäyksen syy + ohje näkyy jo kentän alla
+      extra.push({ el: codeInput, msg: gm, label: t.codeLabel, inline: true });
+    }
     if (ritWant() && !rit.sel.key && rit.ui) { ritErr(rtx('ritualTimeRequired')); extra.push({ el: rit.sel, msg: rtx('ritualTimeRequired'), inline: true }); }   // määrä ≥ 1 mutta aikaa ei valittu → kortin oma virhe + koontirivi
     if (!terms.checked) extra.push({ el: terms, msg: t.acceptTermsErr });
     const cust = cf.read(form, msg, extra); if (!cust) return;
@@ -1098,7 +1225,7 @@ async function viewCheckout(ruleId, ds, productId, via) {
       if (code.value && extras.length) throw Object.assign(new Error(upsellUI.text('code_conflict') || t.errorGeneric), { mapped: true });
       // Koodi vain kun se on hyväksytty: muuten sama public_create_booking kuin ennen (booking_142 ei muuta sitä).
       const r = code.value ? await rpc('public_create_booking_code', withAttribution('public_create_booking_code', { ...args, p_code: code.value })) : await rpc('public_create_booking', withAttribution('public_create_booking', args));
-      if (!r.ok) throw Object.assign(new Error((isCodeError(r.code) && t.codeErrors[r.code]) || holdError(S.lang, r.code) || t.errors[r.code] || RITUAL_ERRORS[S.lang]?.[r.code] || t.errorGeneric), { code: r.code, mapped: true });
+      if (!r.ok) throw Object.assign(new Error(notStartedText(r) || (r.code === 'annual_card_persons' && +r.max_persons > 1 && fillText(t.codeAnnualPersonsMax, { n: r.max_persons })) || (isCodeError(r.code) && t.codeErrors[r.code]) || holdError(S.lang, r.code) || t.errors[r.code] || RITUAL_ERRORS[S.lang]?.[r.code] || t.errorGeneric), { code: r.code, mapped: true });
       state.months.clear();
       if (extras.length || upsellUI.hasSuggestedAddon(chosen)) {
         const attached = await rpc('public_upsell_checkout_attach', { p_token: r.token, p_upsell: extras, p_session_id: upsellUI.session }).catch(() => null);
@@ -1128,6 +1255,7 @@ async function viewCheckout(ruleId, ds, productId, via) {
     codeBox, legal.nodes,
     msg, payBar.node);
   form.addEventListener('input', () => msg.replaceChildren());   // vanha virheilmoitus pois kun käyttäjä korjaa tietoja
+  form.addEventListener('change', (e) => { if (code.value && ['email', 'phone'].includes(e.target?.name)) upd(); });   // yhteystieto vaihtui hyväksynnän jälkeen → uusi tarkistus
   // Lyhyt yhteenveto otsikon alla (tuote, päivä, kellonaika) + linkki takaisin valintaan (korvaa erillisen "Takaisin"-linkin):
   // päivänäkymästä tultaessa (?via=day) päivään ja avoimeen tuotteeseen, muuten tuotesivulle samalle päivälle. Tiedot samasta vuorodatasta kuin lomake.
   const tm = (iso) => fmt(iso, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).replace('.', ':');

@@ -61,7 +61,7 @@ test('pending-import-108 vastaa sanakirjaa, FI+EN, ei päällekkäin', () => {
 });
 
 test('booking_348 (K1): oikaisukuitti – migraatio, raporttien etumerkki ja näkymät', () => {
-  const m = src('supabase/migrations/20261125000400_booking_348_correction_receipt.sql');
+  const m = src('supabase/migrations/20261203103448_booking_348_correction_receipt.sql');
   assert.match(m, /'receipt'::text, 'refund_receipt'::text, 'correction'::text/);
   assert.match(m, /kind = 'correction'::text\) and \(refund_id is null\) and \(original_receipt_id is not null\)/);
   assert.match(m, /create trigger receipts_refund_cap before insert on booking\.receipts/);
@@ -71,7 +71,7 @@ test('booking_348 (K1): oikaisukuitti – migraatio, raporttien etumerkki ja nä
   assert.match(m, /-sum\(net\) n, -sum\(vat\) v, -sum\(gross\) g from vat_rows where kind = 'refund_receipt'/);
   assert.doesNotMatch(m, /sum\(abs\(net\)\)|-abs\(\(e ->> 'net'\)/);
   assert.doesNotMatch(m, /email_outbox|accounting_outbox\(kind, order_id, payment_id, receipt_id, dedupe_key, payload, environment\)\s*values \('correction'/);
-  const rb = src('supabase/rollbacks/20261125000400_booking_348_ROLLBACK.sql');
+  const rb = src('supabase/rollbacks/20261203103448_booking_348_ROLLBACK.sql');
   assert.match(rb, /drop trigger if exists receipts_refund_cap/);
   assert.match(rb, /sum\(abs\(net\)\) n/);
   const tx = src('admin/views/talous-reports.js');

@@ -201,7 +201,7 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
       { id: 2, code: 'X7KQ2M', description: 'Esimerkki: hyvitys asiakkaalle', kind: 'fixed', value: 10, valid_from: null, valid_to: null, max_uses: 1, used_count: 0, product_ids: [1], active: true, target_scope: 'product', usage_type: 'single', is_annual_card_code: false, state: 'active' },
       { id: 3, code: 'KUMPPANI-VK', description: 'Esimerkki: yhteinen vuosikorttikoodi', kind: 'percent', value: 100, valid_from: null, valid_to: addDays(today, 200), max_uses: null, used_count: 12, product_ids: [1], active: true, target_scope: 'product', usage_type: 'permanent', is_annual_card_code: true, state: 'active' }],
     annualCards: [{ id: 1, code: 'HONKA417', customer_id: 2, customer_name: 'Eero Esimerkki', customer_email: 'eero@example.com', valid_from: addDays(today, -30), valid_to: addDays(today, 334), active: true, revoked_at: null, notes: null, purchase_order_no: 7001, future_bookings: 1, reservations_count: 1, deletable: false },
-      { id: 2, code: 'TS5DSYAH2X', customer_id: 3, customer_name: 'Helmi Hiljainen', customer_email: 'helmi@example.com', valid_from: today, valid_to: addDays(today, 364), active: true, revoked_at: null, notes: 'Esimerkki: myönnetty hallinnasta, käyttämätön', purchase_order_no: null, future_bookings: 0, reservations_count: 0, deletable: true }],
+      { id: 2, code: 'SAUKKO42', customer_id: 3, customer_name: 'Helmi Hiljainen', customer_email: 'helmi@example.com', valid_from: today, valid_to: addDays(today, 364), active: true, revoked_at: null, notes: 'Esimerkki: myönnetty hallinnasta, käyttämätön', purchase_order_no: null, future_bookings: 0, reservations_count: 0, deletable: true }],
     // Sulkukonflikti (booking_73). Kuittaus ei koske availabilityBlocked-lippua.
     availabilityBlocked: true,
     blockConflicts: [{
@@ -326,6 +326,30 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
     }
     return [...byKey.values()].filter((h) => h.hit).slice(0, lim).map(({ hit, ...h }) => h);
   }
+  function enqueuePosReceipt(o) {
+    if (o.payment_status !== 'paid') {
+      o.payment_status = 'paid';
+      o.status = 'confirmed';
+    }
+    if (!o.receipts || !o.receipts.length) {
+      o.receipts = [{ id: o.order_id, receipt_no: 'R-' + o.order_no, token: o.public_token, total: o.total }];
+    }
+    const email = o.receipt_email;
+    if (!email || !EMAIL_RE.test(email)) return false;
+    const receiptId = o.receipts[0].id || o.order_id;
+    const dedupe = `pos_receipt:${receiptId}`;
+    if (st.posMail.some((m) => m.dedupe === dedupe)) return false;
+    st.posMail.push({
+      id: st.posMail.length + 1, order_id: o.order_id, payment_id: o.payment_id || null,
+      receipt_id: receiptId, receipt_no: o.receipts[0].receipt_no, kind: 'receipt', dedupe,
+      status: st.resendMode === 'off' ? 'skipped' : 'pending', attempts: 0, max_attempts: 6,
+      sent_at: null, last_error: st.resendMode === 'off' ? 'receipt_auto_send disabled' : null,
+      payload: { to_email: email, source: 'pikakassa' }, created: Date.now(),
+    });
+    return true;
+  }
+
+
   const handlers = {
     current_staff_role: () => role,
     admin_analytics_summary: (a) => { needAny('reports.view', 'reports.daily'); return analyticsMock(a.p_from || today, a.p_to || today); },   // Paketti 11 / booking_144
@@ -825,7 +849,7 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
       if (raw && (raw.length > 254 || !EMAIL_RE.test(raw))) throw err('invalid_email', 'Sähköposti ei ole kelvollinen');
       const customerId = raw ? ensurePosCustomer(raw) : null;
       const id = ++st.seq.order;
-      const row = { order_id: id, order_no: id, public_token: `00000000-0000-4000-8000-${String(id).padStart(12, '0')}`, total, status: 'pending', payment_status: 'unpaid', source_channel: 'pikakassa', customer_id: customerId, customer_email: raw || null, lines, receipts: [], polls: 0, arm: false };
+      const row = { order_id: id, order_no: id, public_token: `00000000-0000-4000-8000-${String(id).padStart(12, '0')}`, total, status: 'pending', payment_status: 'unpaid', source_channel: 'pikakassa', customer_id: customerId, customer_email: raw || null, receipt_email: null, lines, receipts: [], polls: 0, arm: false };
       st.posOrders.push(row);
       return { ok: true, ...row };
     },
@@ -834,7 +858,7 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
       const o = st.posOrders.find((x) => x.order_id === a.p_order_id);
       if (!o) throw err('not_found', 'Kassatilausta ei löydy');
       o.polls += 1;
-      if (o.arm && o.polls >= 1) { o.payment_status = 'paid'; o.status = 'confirmed'; o.receipts = [{ receipt_no: 'R-' + o.order_no, token: o.public_token, total: o.total }]; }
+      if (o.arm && o.polls >= 1) enqueuePosReceipt(o);
       return { ok: true, order_id: o.order_id, order_no: o.order_no, public_token: o.public_token, status: o.status, payment_status: o.payment_status, total: o.total, source_channel: 'pikakassa', lines: o.lines, receipts: o.receipts };
     },
     admin_pos_void: (a) => {
@@ -902,6 +926,41 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
         sent_at: row?.sent_at ?? null,
         last_error: row?.last_error ? String(row.last_error).slice(0, 120) : null,
         masked_to: maskEmail(o.customer_email),
+      };
+    },
+    // booking_358: kuittiosoite ei luo asiakasriviä. Jonotus vasta maksun jälkeen (tai heti, jos jo maksettu).
+    admin_pos_set_receipt_email: (a) => {
+      need('pos.use');
+      const o = st.posOrders.find((x) => x.order_id === a.p_order_id && x.source_channel === 'pikakassa');
+      if (!o) throw err('not_found', 'Kassatilausta ei löydy');
+      if (o.status === 'cancelled' || o.status === 'expired') throw err('order_not_editable', 'Tilaus on peruttu');
+      const v = String(a.p_email || '').trim().toLowerCase() || null;
+      if (v && (v.length > 254 || !EMAIL_RE.test(v))) throw err('invalid_email', 'Sähköposti ei ole kelvollinen');
+      o.receipt_email = v;
+      let queued = 0;
+      if (v && ['paid', 'partially_refunded', 'refunded'].includes(o.payment_status)) {
+        const before = st.posMail.length;
+        enqueuePosReceipt(o);
+        if (st.posMail.length > before) queued = 1;
+      }
+      return { ok: true, order_id: o.order_id, receipt_email_set: !!v, masked_to: v ? maskEmail(v) : undefined, queued_now: queued };
+    },
+    admin_pos_receipt_status: (a) => {
+      need('pos.use');
+      const o = st.posOrders.find((x) => x.order_id === a.p_order_id && x.source_channel === 'pikakassa');
+      if (!o) throw err('not_found', 'Kassatilausta ei löydy');
+      const row = [...st.posMail].reverse().find((m) => m.order_id === o.order_id && m.kind === 'receipt' && String(m.dedupe || '').startsWith('pos_receipt:'));
+      return {
+        ok: true,
+        receipt_email_set: !!o.receipt_email,
+        masked_to: o.receipt_email ? maskEmail(o.receipt_email) : null,
+        status: row?.status ?? null,
+        attempts: row?.attempts ?? null,
+        max_attempts: row?.max_attempts ?? null,
+        sent_at: row?.sent_at ?? null,
+        last_error: row?.last_error ? String(row.last_error).slice(0, 120) : null,
+        receipt_id: row?.receipt_id ?? null,
+        receipt_no: row?.receipt_no ?? (o.receipts?.[0]?.receipt_no || null),
       };
     },
     admin_set_pos_product: (a) => {
