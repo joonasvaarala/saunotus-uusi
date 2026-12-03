@@ -198,14 +198,14 @@ test('migraatiot 362 ja 363 tavu-identtisinä (Bottiavustuksen ajamat), 364 + ro
   assert.equal(md5('booking/supabase/migrations/20261203102554_booking_362_treatment_buffer_after_3h.sql'), '383717a7e23e204bf6c75987fab1ceed');
   assert.equal(md5('booking/supabase/migrations/20261203103521_booking_363_svc_adjust_redeemed_voucher_order_price.sql'), '21684a05d9ed582079b994d7da1e6f9f');
   assert.equal(md5('booking/supabase/rollbacks/20261203103521_booking_363_ROLLBACK.sql'), 'ef280ced247004e7a5945f99fb1c9c15');
-  const m = rd('booking/supabase/migrations/20261203125000_booking_364_site_texts_since.sql');
+  const m = rd('booking/supabase/migrations/20261203110724_booking_364_site_texts_since.sql');
   assert.match(m, /create or replace function booking\.public_site_texts_since\(p_since timestamptz, p_prefixes text\[\] default null, p_lang text default null\)/);
   assert.match(m, /security definer set search_path = ''/);
   assert.match(m, /grant execute on function booking\.public_site_texts_since\(timestamptz, text\[\], text\) to anon, authenticated, service_role/);
   assert.match(m, /t\.class <> 'locked'/);
   assert.match(m, /\^\(ui\\\.admin\|admin\)\\\./);
   assert.doesNotMatch(m, /\b(insert|update|delete)\s+(into|from)?\s*booking\./i, 'vain luku');
-  const rb = rd('booking/supabase/rollbacks/20261203125000_booking_364_ROLLBACK.sql');
+  const rb = rd('booking/supabase/rollbacks/20261203110724_booking_364_ROLLBACK.sql');
   assert.match(rb, /drop function if exists booking\.public_site_texts_since\(timestamptz, text\[\], text\)/);
   assert.match(rd('booking/supabase/tests/t364_site_texts_since.sql'), /SUMMARY/);
 });
