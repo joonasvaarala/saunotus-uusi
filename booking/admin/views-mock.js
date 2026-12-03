@@ -1,4 +1,4 @@
-// YHT-08: kokeilutilan (?mock=1) puuttuvat näkymät: Resurssit (vuorosäännöt, sulut), Kalenterisulut, Käyttäjät ja asiakasnäkymä.
+// YHT-08: kokeilutilan (?mock=1) puuttuvat näkymät: Resurssit (vuorosäännöt, sulut), Kalenterisulut, Käyttäjät ja asiakasnäkymä. Osa 5: Aukiolot.
 // Vain selaimen muistissa (options-mock.js liittää nämä handlereihin); ei verkkokutsuja, mikään ei tallennu. Muodot kuten tuotannon RPC:t.
 const clone = (x) => structuredClone(x);
 
@@ -56,6 +56,58 @@ export function viewsMockHandlers({ st, need, err, now = new Date(), resources =
       const allowed = ['label', 'active', 'min_persons', 'max_persons', 'deadline_minutes', 'valid_from', 'valid_to'];
       for (const [k, v] of Object.entries(a.p_patch || {})) if (allowed.includes(k)) r[k] = v;
       return { ok: true };
+    },
+    // UX-vaihe 3 / osa 5: Aukiolot (muisti; muodot kuten booking_367:n RPC:t)
+    admin_opening_hours_overview: () => {
+      const today = now.toISOString().slice(0, 10);
+      st.sessionOverrides ??= []; st.extraSessions ??= [];
+      const rj = (r) => ({ ...clone(r), start_time: String(r.start_time).slice(0, 5), kind: r.kind || 'regular', splittable: (r.kind || 'regular') === 'regular',
+        product_name: (st.products || []).find((p) => p.id === r.product_id)?.name || '', price: { price_mode: r.price_mode, price: null, variant_id: r.price_variant_id ?? null, variant_label: null }, pools: [] });
+      return {
+        from: today, to: today, today, can_edit: st.perms.includes('rules.edit'),
+        rules: st.scheduleRules.filter((r) => r.active && (r.kind || 'regular') === 'regular' && (!r.valid_to || r.valid_to >= today)).map(rj),
+        extras: st.extraSessions.filter((r) => r.active).map((r) => ({ ...rj(r), reservations: [] })),
+        overrides: clone(st.sessionOverrides), variants: [],
+        site_hours: [{ id: 1, session_name: 'Yleiset vuorot ke–su (esimerkki)', swimsuit_rule: null, language: 'fi' }],
+      };
+    },
+    admin_session_override_set: (a) => {
+      need('rules.edit'); st.sessionOverrides ??= [];
+      const ids = (a.p_rule_ids || []).map(Number);
+      const rows = ids.map((id) => byId([...st.scheduleRules, ...(st.extraSessions || [])], id, 'Vuoroa'));
+      if (a.p_capacity != null && rows.some((r) => r.mode === 'exclusive')) throw err('capacity_shared_only', 'Kapasiteetin voi muuttaa vain yleiselle vuorolle');
+      const clear = !a.p_closed && a.p_capacity == null;
+      const sessions = rows.map((r) => ({ rule_id: r.id, label: r.label, mode: r.mode, start_time: String(r.start_time).slice(0, 5), duration_minutes: r.duration_minutes, reservations: [], reserved_persons: 0, current: null }));
+      if (a.p_preview === false) {
+        st.sessionOverrides = st.sessionOverrides.filter((o) => !(ids.includes(o.rule_id) && o.session_date === a.p_date));
+        if (!clear) for (const r of rows) st.sessionOverrides.push({ id: st.sessionOverrides.length + 1, rule_id: r.id, session_date: a.p_date, closed: !!a.p_closed, capacity: a.p_capacity ?? null, note: a.p_note || null, label: r.label, start_time: String(r.start_time).slice(0, 5), mode: r.mode, reserved_persons: 0 });
+      }
+      return { ok: true, preview: a.p_preview !== false, date: a.p_date, action: clear ? 'clear' : a.p_closed ? 'close' : 'capacity', capacity: a.p_capacity ?? null, sessions, saved: a.p_preview === false ? rows.length : 0 };
+    },
+    admin_extra_session_create: (a) => {
+      need('rules.edit'); st.extraSessions ??= [];
+      const t = byId(st.scheduleRules, a.p_template_rule_id, 'Pohjavuoroa');
+      const dow = ((new Date(`${a.p_date}T12:00:00Z`).getUTCDay() + 6) % 7) + 1;
+      const n = { ...clone(t), ...(a.p_patch || {}), kind: 'extra', valid_from: a.p_date, valid_to: a.p_date, weekdays: [dow], active: true };
+      const starts = `${a.p_date}T${String(n.start_time).slice(0, 5)}:00+02:00`;
+      if (a.p_preview !== false) return { ok: true, preview: true, rule: n, starts_at: starts, ends_at: starts, conflicts: { sessions: [], blocks: [] } };
+      n.id = 1000 + st.extraSessions.length; st.extraSessions.push(n);
+      return { ok: true, preview: false, id: n.id, starts_at: starts, ends_at: starts, conflicts: { sessions: [], blocks: [] } };
+    },
+    admin_extra_session_cancel: (a) => { need('rules.edit'); const r = byId(st.extraSessions || [], a.p_id, 'Kertavuoroa'); r.active = false; return { ok: true }; },
+    admin_schedule_rule_split: (a) => {
+      need('rules.edit');
+      const r = byId(st.scheduleRules, a.p_id, 'Vuorosääntöä');
+      const patch = a.p_patch || {};
+      if (!Object.keys(patch).length) throw err('no_change', 'Muutoksia ei ole');
+      const changes = Object.fromEntries(Object.entries(patch).map(([k, v]) => [k, { from: r[k] ?? null, to: v }]));
+      const segs = [{ kind: 'old', valid_from: r.valid_from, valid_to: a.p_from }, { kind: 'new', valid_from: a.p_from, valid_to: a.p_until || r.valid_to }];
+      if (a.p_until) segs.push({ kind: 'tail', valid_from: a.p_until, valid_to: r.valid_to });
+      if (a.p_preview !== false) return { ok: true, preview: true, changes, segments: segs, dates_affected: 4, reservations: [], move_count: 0, keep_count: 0, waitlist_count: 0, override_count: 0, price_before: { price: null }, price_after: { price: null } };
+      const id = Math.max(...st.scheduleRules.map((x) => x.id)) + 1;
+      st.scheduleRules.push({ ...clone(r), ...patch, id, valid_from: a.p_from, valid_to: a.p_until || r.valid_to });
+      r.valid_to = a.p_from;
+      return { ok: true, preview: false, old_rule_id: r.id, new_rule_id: id, tail_rule_id: null, moved: 0, kept: 0, reservations: [] };
     },
     admin_closure_overview: () => {
       need('blocks.manage');

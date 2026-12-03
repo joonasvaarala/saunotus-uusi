@@ -5,7 +5,8 @@
 // content/site-texts.pending-import-118.json (Lahjakortit) ja
 // content/site-texts.pending-import-126.json (Koulutukset) ja
 // content/site-texts.pending-import-151.json (HALL-KUORI-01: Lahjakortit ja koodit, Tarjonta, Kassa) ja
-// content/site-texts.pending-import-203.json (UX-vaihe 3: Asetukset › Tekstit). Ei ylikirjoita olemassa olevia.
+// content/site-texts.pending-import-203.json (UX-vaihe 3: Asetukset › Tekstit) ja
+// content/site-texts.pending-import-207.json (UX-vaihe 3 / osa 5: Tarjonta › Aukiolot). Ei ylikirjoita olemassa olevia.
 import { getLang } from './talous-i18n.js';
 import { getSiteTexts } from './site-texts-cache.js';
 
@@ -55,6 +56,7 @@ export const NAV_TEXTS = {
     'ui.admin.nav.discounts': 'Alennuskoodit',
     'ui.admin.nav.quiet_hours': 'Hiljaiset ajat',
     'ui.admin.nav.resources': 'Resurssit',
+    'ui.admin.nav.opening_hours': 'Aukiolot',   // UX-vaihe 3 / osa 5 (tuonti 207; EN Kääntäjältä)
     'ui.admin.nav.closures': 'Kalenterisulut',
     'ui.admin.nav.settings': 'Asetukset',
     'ui.admin.nav.users': 'Käyttäjät',

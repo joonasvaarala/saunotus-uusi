@@ -1,0 +1,1271 @@
+[
+ {
+  "key": "ui.admin.nav.opening_hours",
+  "lang": "fi",
+  "text": "Aukiolot",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.title",
+  "lang": "fi",
+  "text": "Aukiolot",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.lead",
+  "lang": "fi",
+  "text": "Viikkopohja näyttää vuorot sellaisina kuin ne ovat nyt myynnissä. Täältä voit sulkea yksittäisen päivän vuoron, muuttaa yhden päivän kapasiteettia, lisätä kertavuoron ja muuttaa vuoroa tietystä päivästä alkaen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.readonly",
+  "lang": "fi",
+  "text": "Sinulla on lukuoikeus. Muutokset tekee esihenkilö tai pääkäyttäjä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.site_title",
+  "lang": "fi",
+  "text": "Sivuston aukiolotekstit",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.site_warn",
+  "lang": "fi",
+  "text": "Sivuston alatunnisteen aukiolo ja viikko-ohjelman tekstit eivät päivity tästä näkymästä. Jos muutat vuoroja pysyvästi, tarkista myös nämä tekstit (Asetukset › Tekstit).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.site_none",
+  "lang": "fi",
+  "text": "Sivustolla ei ole erillisiä aukiolotekstejä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.week_title",
+  "lang": "fi",
+  "text": "Viikkopohja",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.week_lead",
+  "lang": "fi",
+  "text": "Vuorot viikonpäivittäin. Yleiseen vuoroon voi tulla useita asiakkaita, yksityisvuoro varataan koko tilalle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.week_empty",
+  "lang": "fi",
+  "text": "Ei vuoroja tälle päivälle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.wd_1",
+  "lang": "fi",
+  "text": "Maanantai",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.wd_2",
+  "lang": "fi",
+  "text": "Tiistai",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.wd_3",
+  "lang": "fi",
+  "text": "Keskiviikko",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.wd_4",
+  "lang": "fi",
+  "text": "Torstai",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.wd_5",
+  "lang": "fi",
+  "text": "Perjantai",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.wd_6",
+  "lang": "fi",
+  "text": "Lauantai",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.wd_7",
+  "lang": "fi",
+  "text": "Sunnuntai",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.mode_shared",
+  "lang": "fi",
+  "text": "yleinen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.mode_exclusive",
+  "lang": "fi",
+  "text": "yksityinen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.max_persons",
+  "lang": "fi",
+  "text": "enintään {{var:n}} hlö",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.starts_from",
+  "lang": "fi",
+  "text": "alkaa {{var:date}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:date}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ends_on",
+  "lang": "fi",
+  "text": "päättyy {{var:date}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:date}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.price_base",
+  "lang": "fi",
+  "text": "perushinta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.price_variant",
+  "lang": "fi",
+  "text": "hinta: {{var:name}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:name}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.act_change",
+  "lang": "fi",
+  "text": "Muuta alkaen…",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.act_extra",
+  "lang": "fi",
+  "text": "Lisää kertavuoro…",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.not_splittable",
+  "lang": "fi",
+  "text": "Tätä vuoroa muutetaan tapahtuma- tai koulutusnäkymässä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_title",
+  "lang": "fi",
+  "text": "Poikkeuspäivät",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_lead",
+  "lang": "fi",
+  "text": "Valitse päivä ja vuorot. Voit sulkea vuorot siltä päivältä tai rajata yleisen vuoron paikkamäärää. Jo tehdyt varaukset säilyvät, ja näet ne ennen tallennusta.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_date",
+  "lang": "fi",
+  "text": "Päivä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_sessions",
+  "lang": "fi",
+  "text": "Vuorot tänä päivänä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_none_on_day",
+  "lang": "fi",
+  "text": "Tälle päivälle ei ole vuoroja.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_select_all",
+  "lang": "fi",
+  "text": "Valitse kaikki",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_action",
+  "lang": "fi",
+  "text": "Toimenpide",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_close",
+  "lang": "fi",
+  "text": "Sulje valitut vuorot tältä päivältä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_capacity",
+  "lang": "fi",
+  "text": "Rajaa paikkamäärä (vain yleiset vuorot)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_capacity_label",
+  "lang": "fi",
+  "text": "Paikkoja enintään (hlö)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_note",
+  "lang": "fi",
+  "text": "Syy henkilökunnalle (ei näy asiakkaalle)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_preview",
+  "lang": "fi",
+  "text": "Esikatsele",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_list_title",
+  "lang": "fi",
+  "text": "Tulevat poikkeukset",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_list_empty",
+  "lang": "fi",
+  "text": "Ei tulevia poikkeuksia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_closed",
+  "lang": "fi",
+  "text": "suljettu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_cap_value",
+  "lang": "fi",
+  "text": "paikkoja {{var:n}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_reserved",
+  "lang": "fi",
+  "text": "varattuna {{var:n}} hlö",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_remove",
+  "lang": "fi",
+  "text": "Poista poikkeus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_removed",
+  "lang": "fi",
+  "text": "Poikkeus poistettu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_saved",
+  "lang": "fi",
+  "text": "Poikkeus tallennettu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_confirm_title",
+  "lang": "fi",
+  "text": "Vahvista poikkeus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_confirm_lead",
+  "lang": "fi",
+  "text": "{{var:date}}: {{var:n}} vuoroa. Asiakas ei voi enää varata näitä vuoroja tältä päivältä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:date}}",
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_confirm_cap_lead",
+  "lang": "fi",
+  "text": "{{var:date}}: paikkoja enintään {{var:cap}} henkilölle vuoroa kohden.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:date}}",
+   "{{var:cap}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_has_res",
+  "lang": "fi",
+  "text": "Vuorossa on jo varauksia. Ne säilyvät. Ota tarvittaessa yhteyttä asiakkaisiin itse.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ov_save",
+  "lang": "fi",
+  "text": "Tallenna poikkeus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.err_select",
+  "lang": "fi",
+  "text": "Valitse vähintään yksi vuoro.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.err_capacity",
+  "lang": "fi",
+  "text": "Anna paikkamäärä kokonaislukuna 0–1000.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.err_cap_shared",
+  "lang": "fi",
+  "text": "Paikkamäärää voi rajata vain yleiselle vuorolle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_title",
+  "lang": "fi",
+  "text": "Kertavuorot",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_lead",
+  "lang": "fi",
+  "text": "Kertavuoro on yhden päivän lisävuoro. Se kopioi pohjavuoron tuotteen, tilan, hinnoittelun ja kapasiteetin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_empty",
+  "lang": "fi",
+  "text": "Ei tulevia kertavuoroja.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_dialog_title",
+  "lang": "fi",
+  "text": "Lisää kertavuoro",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_template",
+  "lang": "fi",
+  "text": "Pohjavuoro: {{var:name}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:name}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_date",
+  "lang": "fi",
+  "text": "Päivä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_start",
+  "lang": "fi",
+  "text": "Alkaa (HH:MM)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_duration",
+  "lang": "fi",
+  "text": "Kesto (min)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_label",
+  "lang": "fi",
+  "text": "Nimi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_conflicts",
+  "lang": "fi",
+  "text": "Samassa tilassa on samaan aikaan muita vuoroja tai sulkuja:",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_no_conflicts",
+  "lang": "fi",
+  "text": "Samassa tilassa ei ole päällekkäisiä vuoroja eikä sulkuja.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_save",
+  "lang": "fi",
+  "text": "Lisää kertavuoro",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_saved",
+  "lang": "fi",
+  "text": "Kertavuoro lisätty",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_cancel",
+  "lang": "fi",
+  "text": "Peru kertavuoro",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_cancel_confirm",
+  "lang": "fi",
+  "text": "Perutaanko kertavuoro {{var:name}}? Vuoro poistuu myynnistä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:name}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.ex_cancelled",
+  "lang": "fi",
+  "text": "Kertavuoro peruttu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_title",
+  "lang": "fi",
+  "text": "Muuta vuoroa alkaen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_lead",
+  "lang": "fi",
+  "text": "Vanha vuoro päättyy alkupäivää edeltävänä päivänä ja muutettu vuoro alkaa. Jos annat loppupäivän, vuoro palaa sen jälkeen ennalleen. Näin teet myös kausihinnan: valitse hintavariantti ja kauden alku- ja loppupäivä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_from",
+  "lang": "fi",
+  "text": "Voimassa alkaen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_until",
+  "lang": "fi",
+  "text": "Voimassa asti (valinnainen)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_until_hint",
+  "lang": "fi",
+  "text": "Tyhjä = muutos jää voimaan toistaiseksi.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_weekdays",
+  "lang": "fi",
+  "text": "Viikonpäivät",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_min",
+  "lang": "fi",
+  "text": "Vähintään (hlö)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_max",
+  "lang": "fi",
+  "text": "Enintään (hlö)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_deadline",
+  "lang": "fi",
+  "text": "Myynti päättyy (min ennen alkua)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_variant",
+  "lang": "fi",
+  "text": "Hinta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_variant_base",
+  "lang": "fi",
+  "text": "Perushinta (ei hintavarianttia)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_preview",
+  "lang": "fi",
+  "text": "Esikatsele muutos",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_changes",
+  "lang": "fi",
+  "text": "Muutokset",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_segments",
+  "lang": "fi",
+  "text": "Jaksot",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_seg_old",
+  "lang": "fi",
+  "text": "Nykyinen vuoro voimassa {{var:range}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:range}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_seg_new",
+  "lang": "fi",
+  "text": "Muutettu vuoro voimassa {{var:range}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:range}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_seg_tail",
+  "lang": "fi",
+  "text": "Palaa ennalleen {{var:range}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:range}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_dates",
+  "lang": "fi",
+  "text": "Muutos koskee {{var:n}} päivää (enintään vuoden ajalta).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_res_none",
+  "lang": "fi",
+  "text": "Muutosjaksolla ei ole varauksia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_res_move",
+  "lang": "fi",
+  "text": "{{var:n}} varausta siirtyy muutettuun vuoroon ennallaan (aika ja hinta säilyvät).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_res_keep",
+  "lang": "fi",
+  "text": "{{var:n}} varausta jää varattuun aikaansa, koska vuoron aika tai päivä muuttuu. Siirrä ne tarvittaessa itse.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_price",
+  "lang": "fi",
+  "text": "Hinta: {{var:before}} → {{var:after}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:before}}",
+   "{{var:after}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_waitlist",
+  "lang": "fi",
+  "text": "Jonossa {{var:n}} henkilöä (siirtyvät samaan aikaan olevaan vuoroon).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_save",
+  "lang": "fi",
+  "text": "Tallenna muutos",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_saved",
+  "lang": "fi",
+  "text": "Vuoron muutos tallennettu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.sp_need_preview",
+  "lang": "fi",
+  "text": "Esikatsele muutos ennen tallennusta.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.err_from",
+  "lang": "fi",
+  "text": "Valitse alkupäivä (aikaisintaan huomenna).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.err_until",
+  "lang": "fi",
+  "text": "Loppupäivän on oltava alkupäivän jälkeen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.err_time",
+  "lang": "fi",
+  "text": "Anna alkamisaika muodossa HH:MM.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.err_duration",
+  "lang": "fi",
+  "text": "Anna kesto kokonaislukuna 15–1440 minuuttia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.err_weekdays",
+  "lang": "fi",
+  "text": "Valitse vähintään yksi viikonpäivä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.err_persons",
+  "lang": "fi",
+  "text": "Tarkista henkilömäärät (vähintään 1, enintään vähintään yhtä suuri).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.err_deadline",
+  "lang": "fi",
+  "text": "Anna myynnin päättyminen kokonaislukuna 0–10080 minuuttia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.err_label",
+  "lang": "fi",
+  "text": "Nimi ei voi olla tyhjä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.err_no_change",
+  "lang": "fi",
+  "text": "Et muuttanut mitään.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.field_start_time",
+  "lang": "fi",
+  "text": "Alkamisaika",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.field_duration_minutes",
+  "lang": "fi",
+  "text": "Kesto",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.field_weekdays",
+  "lang": "fi",
+  "text": "Viikonpäivät",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.field_min_persons",
+  "lang": "fi",
+  "text": "Vähintään",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.field_max_persons",
+  "lang": "fi",
+  "text": "Enintään",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.field_deadline_minutes",
+  "lang": "fi",
+  "text": "Myynnin päättyminen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.field_label",
+  "lang": "fi",
+  "text": "Nimi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.field_price_variant_id",
+  "lang": "fi",
+  "text": "Hinta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.res_title",
+  "lang": "fi",
+  "text": "Resurssit",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.res_lead",
+  "lang": "fi",
+  "text": "Tilat ovat saunoja ja huoneita. Kapasiteettipooli kertoo, montako henkilöä yleisille vuoroille mahtuu samaan aikaan.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.res_space",
+  "lang": "fi",
+  "text": "tila",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.res_pool",
+  "lang": "fi",
+  "text": "kapasiteettipooli",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.res_pool_cap",
+  "lang": "fi",
+  "text": "Henkilöä yhtä aikaa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.res_rules_title",
+  "lang": "fi",
+  "text": "Vuorot",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.res_rules_lead",
+  "lang": "fi",
+  "text": "Kaikki vuorot ja niiden perustiedot. Voit muuttaa nimen, myynnissä-tilan, henkilömäärät, myynnin päättymisen ja voimassaolon. Kellonajat, viikonpäivät, kertavuorot, poikkeuspäivät ja kausihinnat muutetaan Aukiolot-näkymässä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.res_open_hours",
+  "lang": "fi",
+  "text": "Avaa Aukiolot",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ },
+ {
+  "key": "ui.admin.hours.res_blocks_title",
+  "lang": "fi",
+  "text": "Sulut",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 5: Aukiolot, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (booking_367)"
+ }
+]

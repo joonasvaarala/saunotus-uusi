@@ -15,6 +15,8 @@ export const NAV_GROUPS = [
     { id: 'tuotteet', path: 'tuotteet', labelKey: 'ui.admin.nav.products', view: 'products' },
     { id: 'tapahtumat', path: 'tapahtumat', labelKey: 'ui.admin.nav.events', view: 'events' },
     { id: 'hiljaiset-ajat', path: 'hiljaiset-ajat', labelKey: 'ui.admin.nav.quiet_hours', view: 'quiet', any: ['catalog.edit', 'settings.edit'] },
+    // UX-vaihe 3 / osa 5: viikkopohja, poikkeuspäivät, kertavuorot ja vuoron muutos voimassa alkaen (luku kaikille, muokkaus rules.edit).
+    { id: 'aukiolot', path: 'aukiolot', labelKey: 'ui.admin.nav.opening_hours', view: 'opening-hours' },
     { id: 'resurssit', path: 'resurssit', labelKey: 'ui.admin.nav.resources', view: 'resources' },
     { id: 'sulkukalenterit', path: 'sulkukalenterit', labelKey: 'ui.admin.nav.closures', view: 'closures', any: ['blocks.manage'] },
   ] },
