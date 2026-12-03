@@ -222,8 +222,8 @@ function flatMoney(s) { return String(s || '').replace(/[\s\u00a0\u202f]/g, '');
 
 // booking_349 (K9): tilitykset ja CSV-tuonti. SQL: booking/supabase/tests/talous/t349_settlements.sql (paikallinen PG).
 test('booking_349: tilitykset, CSV-tuonti, kulutili asetuksista, ei kirjausta', async () => {
-  const mig = src('supabase/migrations/20261125000500_booking_349_settlements.sql');
-  const rb = src('supabase/rollbacks/20261125000500_booking_349_ROLLBACK.sql');
+  const mig = src('supabase/migrations/20261203103452_booking_349_settlements.sql');
+  const rb = src('supabase/rollbacks/20261203103452_booking_349_ROLLBACK.sql');
   for (const t of ['booking.settlements', 'booking.settlement_items']) {
     assert.match(mig, new RegExp(`create table if not exists ${t.replace('.', '\\.')}`));
     assert.match(rb, new RegExp(`drop table if exists ${t.replace('.', '\\.')}`));
