@@ -1,0 +1,102 @@
+[
+ {
+  "key": "ui.pos.receipt_email",
+  "lang": "fi",
+  "text": "Kuitti sähköpostiin (vapaaehtoinen)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Hallinta › Pikakassa: SumUp-korttimaksussa vapaaehtoinen kuittiosoite ja maksettu-näkymän lähetys (booking_358). Kenttä ei ole pakollinen. FI+EN, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.receipt_email",
+  "lang": "en",
+  "text": "Receipt by email (optional)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Hallinta › Pikakassa: SumUp-korttimaksussa vapaaehtoinen kuittiosoite ja maksettu-näkymän lähetys (booking_358). Kenttä ei ole pakollinen. FI+EN, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.receipt_email_help",
+  "lang": "fi",
+  "text": "Hae asiakasrekisteristä tai kirjoita osoite. Tyhjä kenttä = kuittia ei lähetetä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 160,
+  "placeholders": [],
+  "reason": "Hallinta › Pikakassa: SumUp-korttimaksussa vapaaehtoinen kuittiosoite ja maksettu-näkymän lähetys (booking_358). Kenttä ei ole pakollinen. FI+EN, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.receipt_email_help",
+  "lang": "en",
+  "text": "Search the customer register or type an address. Leave empty to skip the email receipt.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 160,
+  "placeholders": [],
+  "reason": "Hallinta › Pikakassa: SumUp-korttimaksussa vapaaehtoinen kuittiosoite ja maksettu-näkymän lähetys (booking_358). Kenttä ei ole pakollinen. FI+EN, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.receipt_send",
+  "lang": "fi",
+  "text": "Lähetä kuitti sähköpostiin",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 60,
+  "placeholders": [],
+  "reason": "Hallinta › Pikakassa: SumUp-korttimaksussa vapaaehtoinen kuittiosoite ja maksettu-näkymän lähetys (booking_358). Kenttä ei ole pakollinen. FI+EN, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.receipt_send",
+  "lang": "en",
+  "text": "Send receipt by email",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 60,
+  "placeholders": [],
+  "reason": "Hallinta › Pikakassa: SumUp-korttimaksussa vapaaehtoinen kuittiosoite ja maksettu-näkymän lähetys (booking_358). Kenttä ei ole pakollinen. FI+EN, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.receipt_sent_to",
+  "lang": "fi",
+  "text": "Kuitti lähtee osoitteeseen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 60,
+  "placeholders": [],
+  "reason": "Hallinta › Pikakassa: SumUp-korttimaksussa vapaaehtoinen kuittiosoite ja maksettu-näkymän lähetys (booking_358). Kenttä ei ole pakollinen. FI+EN, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.receipt_sent_to",
+  "lang": "en",
+  "text": "The receipt is sent to",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 60,
+  "placeholders": [],
+  "reason": "Hallinta › Pikakassa: SumUp-korttimaksussa vapaaehtoinen kuittiosoite ja maksettu-näkymän lähetys (booking_358). Kenttä ei ole pakollinen. FI+EN, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.receipt_queued",
+  "lang": "fi",
+  "text": "Kuitti on jonossa lähetettäväksi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Hallinta › Pikakassa: SumUp-korttimaksussa vapaaehtoinen kuittiosoite ja maksettu-näkymän lähetys (booking_358). Kenttä ei ole pakollinen. FI+EN, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.receipt_queued",
+  "lang": "en",
+  "text": "The receipt has been queued for sending",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 80,
+  "placeholders": [],
+  "reason": "Hallinta › Pikakassa: SumUp-korttimaksussa vapaaehtoinen kuittiosoite ja maksettu-näkymän lähetys (booking_358). Kenttä ei ole pakollinen. FI+EN, luokka normal. Tuo admin_texts_importilla."
+ }
+]

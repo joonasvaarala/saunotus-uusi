@@ -39,6 +39,8 @@ export async function renderPos({ ctx, rpc, fn }) {
   const suggest = { items: [], hi: -1, gen: 0, req: 0, timer: null };
   let mail = null;
   let mailError = '';
+  let receiptMail = null;
+  let receiptMailError = '';
   let order = null;
   let phase = 'cart';
   let payInfo = null;
@@ -286,7 +288,7 @@ export async function renderPos({ ctx, rpc, fn }) {
     if (!linkPending()) return false;
     const no = order.order_no;
     stopPoll();
-    order = null; phase = 'cart'; payInfo = null; mail = null; mailError = ''; payError = ''; linkCancelAsk = false;
+    order = null; phase = 'cart'; payInfo = null; mail = null; mailError = ''; receiptMail = null; receiptMailError = ''; payError = ''; linkCancelAsk = false;
     cart = []; email = '';
     stopSuggest();
     toast(withOrderNo(t('link_released'), no));
@@ -336,6 +338,8 @@ export async function renderPos({ ctx, rpc, fn }) {
           phase = 'paid';
           payInfo = { ...(payInfo || {}), receipt: st.receipts?.[0] || null, order_no: st.order_no };
           cart = [];
+          try { receiptMail = await rpc('admin_pos_receipt_status', { p_order_id: orderId }); } catch { receiptMail = null; }
+          receiptMailError = '';
           draw();
         }
       } catch { /* seuraava kysely */ }
@@ -378,10 +382,16 @@ export async function renderPos({ ctx, rpc, fn }) {
       }
       if (chosen.handler === 'checkoutx' && !cx.terminal) { payError = t('cx_no_terminal'); payOpen = true; toast(payError, 'err'); return; }
       let mailTo = null;
+      let receiptTo = null;
       if (chosen.handler === 'payment_link') {
         mailTo = String(email || '').trim();
         if (!mailTo) { payError = t('email_required'); payOpen = true; toast(payError, 'err'); return; }
         if (!validEmail(mailTo)) { payError = t('email_invalid'); payOpen = true; toast(payError, 'err'); return; }
+        receiptTo = mailTo;
+      } else if (chosen.handler === 'sumup') {
+        const raw = String(email || '').trim();
+        if (raw && !validEmail(raw)) { payError = t('email_invalid'); payOpen = true; toast(payError, 'err'); return; }
+        receiptTo = raw || null;
       }
       payError = '';
       draw();
@@ -392,6 +402,7 @@ export async function renderPos({ ctx, rpc, fn }) {
       phase = 'paying';
       try {
         if (chosen.handler === 'payment_link') {
+          await rpc('admin_pos_set_receipt_email', { p_order_id: res.order_id, p_email: receiptTo });
           const link = await rpc('admin_pos_send_link', { p_order_id: res.order_id, p_email: mailTo });
           const url = joinUrl(modes.site_base_url, link.link_path);
           payInfo = { kind: 'link', url, amount: link.amount };
@@ -402,6 +413,7 @@ export async function renderPos({ ctx, rpc, fn }) {
         } else if (chosen.handler === 'checkoutx') {
           await startCheckoutx(res.order_id);
         } else if (chosen.handler === 'sumup') {
+          if (receiptTo) await rpc('admin_pos_set_receipt_email', { p_order_id: res.order_id, p_email: receiptTo });
           await startSumup(res.order_id);
         }
         payOpen = true;
@@ -570,7 +582,7 @@ export async function renderPos({ ctx, rpc, fn }) {
   function nextCustomer() {
     cx.state = null; cx.failure = null; clearPending(store); su.state = null; suClearPending(store);
     order = null; phase = 'cart'; payInfo = null; cart = [];
-    email = ''; mail = null; mailError = '';
+    email = ''; mail = null; mailError = ''; receiptMail = null; receiptMailError = '';
     stopSuggest();
     payOpen = false; returnFocus = null; modalWasOpen = false;
     stopPoll();
@@ -602,6 +614,57 @@ export async function renderPos({ ctx, rpc, fn }) {
     return t('mail_pending');
   }
 
+  async function sendReceiptEmail() {
+    if (busy || !order || phase !== 'paid') return;
+    const raw = String(email || '').trim();
+    if (!raw || !validEmail(raw)) { receiptMailError = t('email_invalid'); payOpen = true; toast(receiptMailError, 'err'); draw(); return; }
+    busy = true;
+    receiptMailError = '';
+    draw();
+    try {
+      await rpc('admin_pos_set_receipt_email', { p_order_id: order.order_id, p_email: raw });
+      try { receiptMail = await rpc('admin_pos_receipt_status', { p_order_id: order.order_id }); } catch { /* osoite tallennettiin */ }
+      toast(t('receipt_queued'));
+    } catch (e) {
+      receiptMailError = errMsg(e);
+      toast(receiptMailError, 'err');
+    } finally {
+      busy = false;
+      draw();
+    }
+  }
+
+  function receiptBox() {
+    if (phase !== 'paid') return null;
+    const box = h('div', { class: 'fld pos-receipt-mail', 'data-testid': 'pos-receipt-mail' });
+    if (receiptMail?.receipt_email_set && receiptMail.masked_to) {
+      box.append(h('p', { 'data-testid': 'pos-receipt-to', text: `${t('receipt_sent_to')} ${receiptMail.masked_to}` }));
+    }
+    if (receiptMail?.status) {
+      box.append(h('p', { 'data-testid': 'pos-receipt-status', text: mailLabel(receiptMail.status) }));
+      if (receiptMail.sent_at) box.append(h('p', { 'data-testid': 'pos-receipt-sent-at', class: 'muted', text: String(receiptMail.sent_at) }));
+      if (receiptMail.receipt_no) box.append(h('p', { 'data-testid': 'pos-receipt-no', text: receiptMail.receipt_no }));
+      if (receiptMail.last_error && ['failed', 'dead'].includes(receiptMail.status)) {
+        box.append(h('p', { role: 'alert', class: 'err', 'data-testid': 'pos-receipt-error', text: receiptMail.last_error }));
+      }
+    }
+    const inp = h('input', {
+      type: 'email', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
+      value: email, 'data-testid': 'pos-receipt-send-email', 'aria-label': t('receipt_email'),
+      oninput: (e) => { email = String(e.target.value || ''); },
+    });
+    box.append(
+      h('label', { class: 'fld' }, h('span', { text: t('receipt_email') }), inp),
+      receiptMailError ? h('p', { role: 'alert', class: 'err', 'data-testid': 'pos-receipt-send-error', text: receiptMailError }) : null,
+      h('button', {
+        type: 'button', class: 'btn', 'data-testid': 'pos-receipt-send',
+        text: busy ? t('wait') : t('receipt_send'), disabled: busy || null,
+        onclick: () => sendReceiptEmail(),
+      }),
+    );
+    return box;
+  }
+
   function methodBox() {
     const box = h('div', { class: 'pos-methods', role: 'radiogroup', 'aria-label': t('method'), 'data-testid': 'pos-methods' });
     for (const m of tenders) {
@@ -617,7 +680,9 @@ export async function renderPos({ ctx, rpc, fn }) {
   }
 
   function emailBox() {
-    if (tender !== 'payment_link' || phase !== 'cart') return null;
+    const forLink = tender === 'payment_link' && phase === 'cart';
+    const forSumup = tender === 'sumup' && phase === 'cart';
+    if (!forLink && !forSumup) return null;
     const gen = ++suggest.gen;
     clearTimeout(suggest.timer);
     suggest.timer = null;
@@ -722,11 +787,11 @@ export async function renderPos({ ctx, rpc, fn }) {
       }, 200);
     });
 
-    return h('div', { class: 'fld pos-customer', 'data-testid': 'pos-customer' },
-      h('label', { id: 'pos-customer-label', for: 'pos-customer-input', text: t('customer') }),
+    return h('div', { class: 'fld pos-customer', 'data-testid': forSumup ? 'pos-receipt-email' : 'pos-customer' },
+      h('label', { id: 'pos-customer-label', for: 'pos-customer-input', text: forSumup ? t('receipt_email') : t('customer') }),
       inp,
       list,
-      h('small', { id: 'pos-customer-hint', class: 'muted', text: t('customer_help') }));
+      h('small', { id: 'pos-customer-hint', class: 'muted', text: forSumup ? t('receipt_email_help') : t('customer_help') }));
   }
 
   function statusBlock() {
@@ -786,6 +851,7 @@ export async function renderPos({ ctx, rpc, fn }) {
       box.append(h('div', { class: 'pos-paid', 'data-testid': 'pos-paid-dialog' },
         h('p', { text: t('paid') }),
         payInfo?.receipt ? h('p', { text: payInfo.receipt.receipt_no || '' }) : null,
+        receiptBox(),
         h('button', { type: 'button', class: 'btn primary pos-pay', 'data-testid': 'pos-next-dialog', text: t('next'), onclick: () => nextCustomer() })));
     }
     return box;
@@ -977,6 +1043,7 @@ export async function renderPos({ ctx, rpc, fn }) {
       side.append(h('div', { class: 'pos-paid', 'data-testid': 'pos-paid' },
         h('p', { text: t('paid') }),
         payInfo?.receipt ? h('p', { text: payInfo.receipt.receipt_no || '' }) : null,
+        receiptBox(),
         h('button', { type: 'button', class: 'btn primary pos-pay', 'data-testid': 'pos-next', text: t('next'), onclick: () => nextCustomer() })));
     } else {
       side.append(h('button', {

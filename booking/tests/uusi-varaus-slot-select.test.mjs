@@ -196,6 +196,9 @@ const tmpAdmin = join(mkdtempSync(join(tmpdir(), 'nb-slot-')), 'admin');
 mkdirSync(tmpAdmin, { recursive: true });
 cpSync(join(root, 'admin'), tmpAdmin, { recursive: true });
 cpSync(join(root, 'shared/sb.js'), join(tmpAdmin, 'sb.js'));
+// booking_354: newbooking/resbooking normalisoivat koodin kaupan yhteisellä normalizeCodella (../../shop/src/discount-code-logic.js)
+mkdirSync(join(tmpAdmin, '../shop/src'), { recursive: true });
+for (const f of ['discount-code-logic.js', 'discount-texts.js']) cpSync(join(root, 'shop/src', f), join(tmpAdmin, '../shop/src', f));
 const dom = installDom();
 const sbMod = await import(pathToFileURL(join(tmpAdmin, 'sb.js')).href);
 const { render: renderNewBooking } = await import(pathToFileURL(join(tmpAdmin, 'views/newbooking.js')).href);

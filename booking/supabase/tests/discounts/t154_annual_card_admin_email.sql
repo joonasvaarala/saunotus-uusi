@@ -44,7 +44,8 @@ begin
     and has_function_privilege('service_role', 'booking.email_outbox_claim(integer)', 'execute'), 'T1: oikeudet');
   perform pg_temp.ck(md5(pg_get_functiondef('booking.admin_create_annual_card(bigint,date,date,text,text)'::regprocedure)) = 'b80c1d146fc6b57ea99bb1635f8814ca'
     and md5(pg_get_functiondef('booking._enqueue_email(text,bigint,bigint,bigint,text,jsonb)'::regprocedure)) = 'e2eee7206bd6006ed93a81b1cdeecb32'
-    and md5(pg_get_functiondef('booking.admin_annual_card_for_order(bigint)'::regprocedure)) = 'bcb6357539f043c779c7dab808a4618c', 'T2: 5-param. myöntö ja admin_annual_card_for_order ennallaan, _enqueue_email = booking_191');
+    -- booking_357 laajentaa (cards[], seats, holder): 357-tila hyväksytään
+    and md5(pg_get_functiondef('booking.admin_annual_card_for_order(bigint)'::regprocedure)) in ('bcb6357539f043c779c7dab808a4618c', '92b7b7b66ddd6b8057946e476d9fe06d'), 'T2: 5-param. myöntö ja admin_annual_card_for_order ennallaan, _enqueue_email = booking_191');
   perform pg_temp.ck((select pg_get_triggerdef(oid) from pg_trigger where tgname = 'annual_cards_email' and tgrelid = 'booking.annual_cards'::regclass)
     ~* 'AFTER INSERT ON booking.annual_cards FOR EACH ROW EXECUTE', 'T3: trigger AFTER INSERT (ei UPDATE), ilman ostoehtoa');
 

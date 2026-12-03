@@ -126,7 +126,7 @@ begin
       and md5(pg_get_functiondef('booking.public_payment_link_info(uuid)'::regprocedure)) in ('647c556562046c75b7e7e33703c050a0', '1b729ef4d72dc925001169c38bad3315', '2c9e06b3153aa5c0edd25341024ae6a8')
       and md5(pg_get_functiondef('booking.vismapay_payment_prepare(uuid,uuid)'::regprocedure)) in ('703c03c301f5a3008192cdbe65e559e2', 'cca997c4e900e78b8bb9e2e0c7da25d4', 'd1f8df803a45c2b77aa9f8554fc41890', 'd22cda7beb5cea5967b267e52d79ab99')
       and md5(pg_get_functiondef('booking._order_balance(bigint)'::regprocedure)) = 'a6b31f93559de53d75a52d8a285f1170'
-      and md5(pg_get_functiondef('booking.is_staff()'::regprocedure)) = '40d8b86aa41ab71f29ef4e6c5257aa77', 'A5 riippuvuudet ennallaan (asiakkaan 14 vrk, pikakassa 1 vrk)');
+      and md5(pg_get_functiondef('booking.is_staff()'::regprocedure)) = 'd5d905d00c2fe676caed875ba9f936c5', 'A5 riippuvuudet ennallaan (asiakkaan 14 vrk, pikakassa 1 vrk; is_staff = booking_351, OR _svc_ctx_active())');
 
   -- ===== fixture (feikki, vain tässä transaktiossa)
   insert into booking.integration_config(key, mode, settings) values ('vismapay', 'test', '{"approved_by":"t184"}'::jsonb)

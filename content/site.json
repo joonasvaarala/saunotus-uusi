@@ -61,9 +61,9 @@
    "fi": "/lahjakortti/",
    "en": "/en/gift-card/"
   },
-  "mustaViikko": {
-   "fi": "/musta-viikko/",
-   "en": "/en/black-week/"
+  "annual": {
+   "fi": "/vuosikortti/",
+   "en": "/en/annual-pass/"
   },
   "book": {
    "fi": "/varaa/",
@@ -119,6 +119,10 @@
     [
      "companies",
      "Yrityksille"
+    ],
+    [
+     "info",
+     "Käytännön info"
     ]
    ],
    "book": "Varaa",
@@ -267,6 +271,10 @@
     [
      "companies",
      "For companies"
+    ],
+    [
+     "info",
+     "Practical info"
     ]
    ],
    "book": "Book",

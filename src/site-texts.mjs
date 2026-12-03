@@ -72,6 +72,8 @@ export async function loadSiteTexts({ env = process.env, log = console, rpc = nu
     catalog ||= snap?.context?.catalog || fb?.context?.catalog || kbCatalog();
     settings ||= snap?.context?.settings || fb?.context?.settings || {};
   }
+  // Tuotteet, joita public_catalog ei listaa (esim. vuosikortti 43, myydään omalla sivullaan): hinta/kesto kb-snapshotista, jotta {{price:43}} ei kaada rakennusta.
+  { const have = new Set(catalog.map((p) => String(p.id))); catalog = catalog.concat(kbCatalog().filter((p) => !have.has(String(p.id)))); }
   const ctx = makeContext({ catalog, settings, format: buildFormat });
   const problems = validateTexts(rows, makeContext({ catalog, settings, format: buildFormat, vars: true }));   // {{var:…}} tarkistetaan vain muodoltaan; arvo tulee kutsuhetkellä
   if (problems.length) throw new Error(`site-texts: PAIKKAMERKKIVIRHE – rakennus keskeytetty (§18.3):\n${problems.map((p) => `  ${p.key} [${p.lang}]: ${p.problem}`).join('\n')}`);
