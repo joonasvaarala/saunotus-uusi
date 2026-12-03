@@ -9,7 +9,7 @@
 --       Ei asiakasviestiä. Kirjaus: payments (manual, card_terminal) → payment_mark_paid (sama polku kuin muissa maksuissa) → kuitti olemassa olevalla triggerillä.
 -- SumUp-maksun kovaa suojaa (sumup_pos_apply: vain rajapinnan vahvistus) ei muuteta eikä kierretä.
 -- Ei kosketa sulkudataan (space_blocks, closure_*). Kytkimiä receipt_auto_send, call_button_enabled, annual_card_sale_enabled ja Procountor-asetuksia ei kosketa.
--- Rollback: rollbacks/20261203210000_booking_370_ROLLBACK.sql
+-- Rollback: rollbacks/20261203190822_booking_370_ROLLBACK.sql
 
 insert into booking.settings(key, value, description, is_public)
 values ('pos_external_terminal_enabled', 'false'::jsonb, 'Pikakassa: "Maksettu erillisellä päätteellä" -toiminto päällä. Oletus pois.', false)

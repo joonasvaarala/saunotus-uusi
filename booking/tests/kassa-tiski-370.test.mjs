@@ -11,8 +11,8 @@ const L = await import(href('../admin/pos-logic.js'));
 const TX = await import(href('../admin/pos-texts.js'));
 const { createAdminMock } = await import(href('../admin/options-mock.js'));
 
-const MIG = '../supabase/migrations/20261203210000_booking_370_pos_counter_sales.sql';
-const ROLL = '../supabase/rollbacks/20261203210000_booking_370_ROLLBACK.sql';
+const MIG = '../supabase/migrations/20261203190822_booking_370_pos_counter_sales.sql';
+const ROLL = '../supabase/rollbacks/20261203190822_booking_370_ROLLBACK.sql';
 const base = [
   { code: 'payment_link', handler: 'payment_link', channels: ['pos'], active: true, sort_order: 10 },
   { code: 'sumup', handler: 'sumup', channels: ['pos'], active: true, sort_order: 14 },
@@ -131,7 +131,7 @@ test('migraatio 370: 3 uutta funktiota + uusi kytkin (false), ei muutoksia olema
   assert.equal([...r.matchAll(/^drop function /gm)].length, 3);
   assert.match(r, /delete from booking\.settings where key = 'pos_external_terminal_enabled' and value = 'false'::jsonb/);
   assert.ok(existsSync(href('../supabase/tests/t370_pos_counter_sales.sql')));
-  assert.match(m, /Rollback: rollbacks\/20261203210000_booking_370_ROLLBACK\.sql/);
+  assert.match(m, /Rollback: rollbacks\/20261203190822_booking_370_ROLLBACK\.sql/);
   assert.equal(readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((f) => f.includes('booking_370')).length, 1);
 });
 
