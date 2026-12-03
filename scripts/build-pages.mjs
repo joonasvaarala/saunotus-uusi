@@ -186,6 +186,25 @@ if (ANALYTICS_ON) {
   })(OUT);
 }
 
+// 3f) UX-vaihe 3: tekstit ilman uutta julkaisua. Sivut, joiden elementit build on merkinnyt (data-tx + meta tx-since, scripts/build.mjs), saavat pienen selainkoodin
+//     (public/js/live-texts.js), joka hakee vain buildin jälkeen julkaistut tekstit (booking.public_site_texts_since) ja päivittää merkityt elementit.
+//     Sama julkinen anon-avain kuin kaupassa. Ei hallintaan, ei /vuoro/-linkkeihin eikä ohjaussivuille. Vika ei vaikuta sivuun (sivu näyttää buildin tekstit).
+let nLiveTexts = 0;
+(function injectLive(d) {
+  for (const n of readdirSync(d)) {
+    const p = join(d, n);
+    if (statSync(p).isDirectory()) { if (!['hallinta', 'vuoro', 'juomat', 'drinks', 'booking'].includes(n)) injectLive(p); continue; }
+    if (n !== 'index.html' && n !== '404.html') continue;
+    const content = readFileSync(p, 'utf8');
+    if (!content.includes('name="tx-since"') || content.includes('SAUNA_TEXTS_CONFIG') || /data-redirect="legacy"/.test(content)) continue;
+    const setup = '<script>window.SAUNA_TEXTS_CONFIG=' + JSON.stringify({ url: SUPA, anonKey: KEY, rest: '/rest/v1', schema: 'booking' }) + '</script>'
+      + '<script type="module" src="' + BASE + '/js/live-texts.js' + VER + '"></script>';
+    writeFileSync(p, content.replace('</head>', setup + '</head>'));
+    nLiveTexts++;
+  }
+})(OUT);
+console.log('build-pages: live-texts-koodi ' + nLiveTexts + ' sivulle');
+
 // 4) varmistukset
 const fail = (m) => { console.error('build-pages: VIRHE: ' + m); process.exit(1); };
 const adminHtml = readFileSync(join(A, 'index.html'), 'utf8');

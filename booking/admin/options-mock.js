@@ -12,6 +12,7 @@ import { analyticsMock } from './analytics-mock.js';
 import { createEventsMock, EVENT_MOCK_RESOURCES } from './events-mock.js';
 import { generatedAnnualCardCode, generatedDiscountCode, normalizeCode } from '../shop/src/discount-code-logic.js';
 import { paylinkWatchHandlers } from './paylink-watch-mock.js';
+import { textsMockHandlers } from './texts-mock.js';   // UX-vaihe 3: Asetukset › Tekstit
 import { viewsMockHandlers } from './views-mock.js';   // YHT-08: Resurssit, Kalenterisulut, Käyttäjät, asiakasnäkymä
 const MOCK_COMPANY_ORDER_NO = 7002;   // HALL-TILAUS-01: yritystilaus + peruutuspyyntö kokeilutilassa
 const MOCK_MIXED_PAY_ORDER_NO = 7001;   // maksutavat: sekamaksu (lahjakortti + verkkomaksu) ja peruttu verkkomaksu, joka ei kuulu erittelyyn
@@ -1338,6 +1339,7 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
     },
   };
   Object.assign(handlers, paylinkWatchHandlers({ st, need, err, now }), refundWatchHandlers({ st, err, role, now }));
+  Object.assign(handlers, textsMockHandlers({ st, need, err }));
   Object.assign(handlers, viewsMockHandlers({ st, need, err, now, resources: st.mockResources ??= EVENT_MOCK_RESOURCES.map((r) => ({ ...r })) }));   // YHT-08
   // booking_158: tapahtumat ja koulutukset (events-mock.js) + tuotteen kopio (admin_product_copy: 'Kopio: nimi', piilotettu, ei myynnissä)
   const eventsMock = createEventsMock({ today, products: st.products });

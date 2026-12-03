@@ -155,6 +155,11 @@ export function applyContentTexts(state, { log = console } = {}) {
   }
   return res;
 }
+const getAt = (obj, path) => { let o = obj; for (const k of path) { if (o == null) return undefined; o = o[k]; } return o; };
+/** Sivulle nyt (buildissa, peiton jälkeen) päätyvät lehtitekstit: [{ key, lang, value, raw }]. Käytössä live-texts.mjs:ssä DOM-merkintään. */
+export function appliedContentValues() {
+  return collectContentDefaults().map((r) => ({ key: r.key, lang: r.lang, value: getAt(LIVE[r.srcId], r.path), raw: !!r.raw })).filter((r) => typeof r.value === 'string');
+}
 /** Palauttaa oliot repon oletuksiin (testit). */
 export const resetContentTexts = () => applyContentTexts(null);
 export { tokensOf };

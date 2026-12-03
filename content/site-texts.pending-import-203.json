@@ -1,0 +1,1113 @@
+[
+  {
+    "key": "ui.admin.nav.texts",
+    "lang": "fi",
+    "text": "Tekstit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.nav.texts",
+    "lang": "en",
+    "text": "Texts",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.title",
+    "lang": "fi",
+    "text": "Tekstit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.intro",
+    "lang": "fi",
+    "text": "Sähköpostien, kaupan ja sivuston tekstit suomeksi ja englanniksi. Hinnat, ALV ja linkkien osoitteet ovat lukittuja eikä niitä voi muuttaa täältä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.no_access",
+    "lang": "fi",
+    "text": "Sinulla ei ole oikeutta tekstien hallintaan.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.loading",
+    "lang": "fi",
+    "text": "Ladataan tekstejä…",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.load_failed",
+    "lang": "fi",
+    "text": "Tekstien lataus epäonnistui: {{var:error}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:error}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.retry",
+    "lang": "fi",
+    "text": "Yritä uudelleen",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.more",
+    "lang": "fi",
+    "text": "Näytä lisää",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.count",
+    "lang": "fi",
+    "text": "Näytetään {{var:shown}} tekstiä (yhteensä {{var:total}} hakuehdoilla)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:shown}}",
+      "{{var:total}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.empty",
+    "lang": "fi",
+    "text": "Tässä osiossa ei ole tekstejä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.empty_filtered",
+    "lang": "fi",
+    "text": "Hakuehdoilla ei löytynyt tekstejä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.list_label",
+    "lang": "fi",
+    "text": "Tekstit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.areas_label",
+    "lang": "fi",
+    "text": "Tekstialueet",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.area_email",
+    "lang": "fi",
+    "text": "Sähköpostit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.area_shop",
+    "lang": "fi",
+    "text": "Kauppa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.area_site",
+    "lang": "fi",
+    "text": "Sivusto",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_label",
+    "lang": "fi",
+    "text": "Osio",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_all",
+    "lang": "fi",
+    "text": "Kaikki osiot",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_email",
+    "lang": "fi",
+    "text": "Sähköpostit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_shop",
+    "lang": "fi",
+    "text": "Kauppa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_order",
+    "lang": "fi",
+    "text": "Tilaus ja maksu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_gift",
+    "lang": "fi",
+    "text": "Lahjakortit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_treatment",
+    "lang": "fi",
+    "text": "Hoidot ja lisät",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_payments",
+    "lang": "fi",
+    "text": "Maksutavat",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_session",
+    "lang": "fi",
+    "text": "Istunto",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_pages",
+    "lang": "fi",
+    "text": "Sivut",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_seo",
+    "lang": "fi",
+    "text": "Hakukonetekstit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_nav",
+    "lang": "fi",
+    "text": "Valikko",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_ui",
+    "lang": "fi",
+    "text": "Yleiset tekstit ja kortit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_products",
+    "lang": "fi",
+    "text": "Tuotteet ja lisät",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.family_info",
+    "lang": "fi",
+    "text": "Tiedot ja ehdot",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.filter_label",
+    "lang": "fi",
+    "text": "Näytä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.filter_all",
+    "lang": "fi",
+    "text": "Kaikki",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.filter_pending",
+    "lang": "fi",
+    "text": "Odottaa hyväksyntää",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.filter_review",
+    "lang": "fi",
+    "text": "Tarkistettavat",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.filter_en_stale",
+    "lang": "fi",
+    "text": "Englanti vanhentunut",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.filter_missing",
+    "lang": "fi",
+    "text": "Tyhjät",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.search_label",
+    "lang": "fi",
+    "text": "Haku",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.search_ph",
+    "lang": "fi",
+    "text": "Hae avaimesta tai tekstistä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.flag_locked",
+    "lang": "fi",
+    "text": "Lukittu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.flag_protected",
+    "lang": "fi",
+    "text": "Suojattu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.flag_pending",
+    "lang": "fi",
+    "text": "Odottaa hyväksyntää",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.flag_en_stale",
+    "lang": "fi",
+    "text": "EN vanhentunut",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.flag_review",
+    "lang": "fi",
+    "text": "Tarkistettava",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.flag_missing",
+    "lang": "fi",
+    "text": "Tyhjä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.en_missing",
+    "lang": "fi",
+    "text": "(englanti puuttuu)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.lang_fi",
+    "lang": "fi",
+    "text": "Suomi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.lang_en",
+    "lang": "fi",
+    "text": "English",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.lang_missing",
+    "lang": "fi",
+    "text": "Tällä kielellä ei ole tekstiriviä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.version_n",
+    "lang": "fi",
+    "text": "versio {{var:n}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.en_stale_note",
+    "lang": "fi",
+    "text": "Suomenkielinen teksti on muuttunut tämän käännöksen jälkeen. Tarkista englanti tai pyydä uusi käännös.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.locked_note",
+    "lang": "fi",
+    "text": "Tämä teksti on lukittu (hinta, ALV, linkki tai vastaava). Sitä ei voi muuttaa täältä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.protected_note",
+    "lang": "fi",
+    "text": "Suojattu teksti: muutoksen hyväksyy pääkäyttäjä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.shown_email",
+    "lang": "fi",
+    "text": "Näkyy asiakkaan sähköpostissa. Muutos on käytössä noin 5 minuutin kuluessa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.shown_live",
+    "lang": "fi",
+    "text": "Näkyy verkkosivulla. Muutos on käytössä heti hetken kuluessa, uutta julkaisua ei tarvita.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.shown_release",
+    "lang": "fi",
+    "text": "Näkyy verkkosivulla. Tämä teksti päivittyy sivulle seuraavassa julkaisussa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.shown_unknown",
+    "lang": "fi",
+    "text": "Näkyy verkkosivulla.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.ph_label",
+    "lang": "fi",
+    "text": "Paikkamerkit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.ph_hint",
+    "lang": "fi",
+    "text": "Paikkamerkit täyttyvät automaattisesti (hinta, kesto, määrä). Napauta lisätäksesi kohdistimen kohtaan.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.preview",
+    "lang": "fi",
+    "text": "Esikatselu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.reason_label",
+    "lang": "fi",
+    "text": "Syy muutokseen (valinnainen)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.btn_publish",
+    "lang": "fi",
+    "text": "Hyväksy ja julkaise",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.btn_propose",
+    "lang": "fi",
+    "text": "Tallenna ehdotuksena",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.btn_reject",
+    "lang": "fi",
+    "text": "Hylkää",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.btn_rollback",
+    "lang": "fi",
+    "text": "Palauta",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.btn_reviewed",
+    "lang": "fi",
+    "text": "Merkitse tarkistetuksi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.btn_close",
+    "lang": "fi",
+    "text": "Sulje",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.btn_cancel",
+    "lang": "fi",
+    "text": "Peruuta",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.plan_self_approval",
+    "lang": "fi",
+    "text": "Omaa ehdotusta ei voi hyväksyä itse: tallenna ehdotuksena, niin toinen hyväksyjä julkaisee sen.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.plan_no_approve",
+    "lang": "fi",
+    "text": "Sinulla ei ole hyväksymisoikeutta: tallenna ehdotuksena.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.plan_needs_admin",
+    "lang": "fi",
+    "text": "Tämä muutos vaatii pääkäyttäjän hyväksynnän: tallenna ehdotuksena.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.plan_no_propose",
+    "lang": "fi",
+    "text": "Sinulla ei ole oikeutta ehdottaa tekstejä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.plan_locked",
+    "lang": "fi",
+    "text": "Lukittua tekstiä ei voi muuttaa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.esc_note",
+    "lang": "fi",
+    "text": "Muutos koskee kohtia: {{var:what}}. Se vaatii pääkäyttäjän hyväksynnän.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:what}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.esc_numbers",
+    "lang": "fi",
+    "text": "numerot",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.esc_currency",
+    "lang": "fi",
+    "text": "hinta tai valuutta",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.esc_percent",
+    "lang": "fi",
+    "text": "prosentit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.esc_time",
+    "lang": "fi",
+    "text": "kellonajat",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.esc_phone",
+    "lang": "fi",
+    "text": "puhelinnumero",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.esc_email",
+    "lang": "fi",
+    "text": "sähköpostiosoite",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.esc_link",
+    "lang": "fi",
+    "text": "linkki",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.err_empty",
+    "lang": "fi",
+    "text": "Teksti ei voi olla tyhjä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.err_too_long",
+    "lang": "fi",
+    "text": "Teksti on liian pitkä ({{var:n}} / {{var:max}} merkkiä).",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:max}}",
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.err_control",
+    "lang": "fi",
+    "text": "Tekstissä on kiellettyjä ohjausmerkkejä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.err_html",
+    "lang": "fi",
+    "text": "HTML ja skriptit eivät ole sallittuja, vain tekstiä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.err_markup",
+    "lang": "fi",
+    "text": "Linkkimerkintä ei ole sallittu tässä tekstissä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.err_placeholder_invalid",
+    "lang": "fi",
+    "text": "Virheellinen paikkamerkki: {{var:tokens}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:tokens}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.err_placeholder_mismatch",
+    "lang": "fi",
+    "text": "Paikkamerkkien pitää vastata sallittuja. Puuttuu: {{var:missing}}. Ylimääräiset: {{var:extra}}.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:extra}}",
+      "{{var:missing}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.saved_email",
+    "lang": "fi",
+    "text": "Julkaistu. Sähköpostit käyttävät uutta tekstiä noin 5 minuutin kuluessa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.saved_live",
+    "lang": "fi",
+    "text": "Julkaistu. Muutos näkyy asiakkaille hetken kuluessa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.saved_release",
+    "lang": "fi",
+    "text": "Julkaistu. Tämä teksti päivittyy sivulle seuraavassa julkaisussa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.saved_unknown",
+    "lang": "fi",
+    "text": "Julkaistu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.saved_proposed",
+    "lang": "fi",
+    "text": "Ehdotus tallennettu. Hyväksyjä julkaisee sen.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.rejected_ok",
+    "lang": "fi",
+    "text": "Ehdotus hylätty.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.reviewed_ok",
+    "lang": "fi",
+    "text": "Merkitty tarkistetuksi.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.stale",
+    "lang": "fi",
+    "text": "Teksti on muuttunut tallennuksen aikana. Tiedot päivitettiin, tarkista muutos ja tallenna uudelleen.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.hist_title",
+    "lang": "fi",
+    "text": "Historia ({{var:n}})",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.hist_empty",
+    "lang": "fi",
+    "text": "Ei aiempia versioita.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.vs_current",
+    "lang": "fi",
+    "text": "Voimassa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.vs_published",
+    "lang": "fi",
+    "text": "Julkaistu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.vs_superseded",
+    "lang": "fi",
+    "text": "Korvattu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.vs_proposed",
+    "lang": "fi",
+    "text": "Ehdotettu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.vs_draft",
+    "lang": "fi",
+    "text": "Luonnos",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.vs_approved",
+    "lang": "fi",
+    "text": "Hyväksytty",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.vs_rejected",
+    "lang": "fi",
+    "text": "Hylätty",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.vs_stale",
+    "lang": "fi",
+    "text": "Vanhentunut",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.rollback_title",
+    "lang": "fi",
+    "text": "Palauta aiempi versio",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  },
+  {
+    "key": "ui.admin.texts.rollback_body",
+    "lang": "fi",
+    "text": "Versio {{var:n}} julkaistaan uudelleen nykyisen tilalle. Muutos näkyy asiakkaille samalla tavalla kuin tavallinen julkaisu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 1: Tekstit-näkymä hallinnassa (SIVU-YHT-03)"
+  }
+]
