@@ -160,6 +160,20 @@ const getAt = (obj, path) => { let o = obj; for (const k of path) { if (o == nul
 export function appliedContentValues() {
   return collectContentDefaults().map((r) => ({ key: r.key, lang: r.lang, value: getAt(LIVE[r.srcId], r.path), raw: !!r.raw })).filter((r) => typeof r.value === 'string');
 }
+/**
+ * Mallitason merkintä (UX-vaihe 3, osa 2): kääri jokainen sivulle päätyvä lehtiteksti merkkijonoksi tag(key, lang, value) → render() → tuloksesta tunnistetaan avain ja teksti.
+ * Palauttaa palautusfunktion. Raakaa HTML:ää (raw) ja {n}-paikkamerkkejä sisältäviä ei kääritä (sivupohja täyttää/muotoilee ne vielä).
+ */
+export function tagContentTexts(tag) {
+  const saved = [];
+  for (const r of collectContentDefaults()) {
+    const v = getAt(LIVE[r.srcId], r.path);
+    if (typeof v !== 'string' || r.raw || !v.trim() || /\{[^{}]*\}/.test(v)) continue;
+    saved.push([r, v]);
+    setAt(LIVE[r.srcId], r.path, tag(r.key, r.lang, v));
+  }
+  return () => { for (const [r, v] of saved) setAt(LIVE[r.srcId], r.path, v); };
+}
 /** Palauttaa oliot repon oletuksiin (testit). */
 export const resetContentTexts = () => applyContentTexts(null);
 export { tokensOf };

@@ -112,6 +112,18 @@ export const TEXTS_FI = {
     'ui.admin.texts.vs_rejected': 'Hylätty',
     'ui.admin.texts.vs_stale': 'Vanhentunut',
     'ui.admin.texts.rollback_title': 'Palauta aiempi versio',
+    'ui.admin.texts.pencil_start': 'Muokkaa sivun tekstejä',
+    'ui.admin.texts.pencil_stop': 'Lopeta tekstien muokkaus',
+    'ui.admin.texts.pencil_hint': 'Muokkaustila on päällä. Napsauta korostettua tekstiä. Linkit ja hinnat eivät muutu.',
+    'ui.admin.texts.pencil_count': 'Sivulla on {{var:n}} muokattavaa kohtaa.',
+    'ui.admin.texts.pencil_none': 'Tällä sivulla ei ole suoraan muokattavia tekstejä. Käytä Tekstit-näkymää.',
+    'ui.admin.texts.pencil_title': 'Muokkaa tekstiä',
+    'ui.admin.texts.pencil_attr': 'Kenttä: {{var:attr}}',
+    'ui.admin.texts.pencil_loading': 'Haetaan tekstin tietoja…',
+    'ui.admin.texts.pencil_unavailable': 'Tekstin tietoja ei saatu. Voit silti ehdottaa muutosta: palvelin tarkistaa sen.',
+    'ui.admin.texts.pencil_no_perm': 'Sinulla ei ole oikeutta tähän toimintoon.',
+    'ui.admin.texts.pencil_open_texts': 'Avaa Tekstit-näkymässä',
+    'ui.admin.texts.pencil_other_lang': 'Toisen kielen versio muokataan Tekstit-näkymässä, ja siellä näkyy myös historia.',
     'ui.admin.texts.rollback_body': 'Versio {{var:n}} julkaistaan uudelleen nykyisen tilalle. Muutos näkyy asiakkaille samalla tavalla kuin tavallinen julkaisu.',
 };
 export const TEXTS_EN = {};

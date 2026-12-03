@@ -305,7 +305,7 @@ jobs:
       # Selaintesti booking/scripts/e2e-hallinta-nav.mjs (390 px ja työpöytä, mock-tila) vaatii Chromen, ajetaan paikallisesti.
       - run: node --test booking/tests/hallinta-nav-ylapalkki.test.mjs
       # UX-vaihe 3 / osa 1: Asetukset › Tekstit + tekstit ilman uutta julkaisua (booking_364 public_site_texts_since, data-tx-merkinnät, selain- ja kauppalataaja). SQL-testi t364 ajetaan psql:llä (Bottiavustus).
-      - run: node --test booking/tests/tekstit-nakyma.test.mjs booking/tests/live-tekstit.test.mjs
+      - run: node --test booking/tests/tekstit-nakyma.test.mjs booking/tests/live-tekstit.test.mjs booking/tests/kynamuokkaus.test.mjs
       # Hallinta PWA: manifesti ja kuvakkeet vain /hallinta/-polussa, service worker ei välimuistita Supabasea eikä koske kauppaan.
       # Julkaisun version.json: avoin hallinta latautuu uudelleen, kun ASSET_VER vaihtuu (ei sekoita vanhaa muistia ja uusia moduuleja).
       - run: node --test booking/tests/hallinta-pwa.test.mjs booking/tests/hallinta-version.test.mjs

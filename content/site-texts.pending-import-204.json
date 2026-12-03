@@ -1,0 +1,126 @@
+[
+  {
+    "key": "ui.admin.texts.pencil_start",
+    "lang": "fi",
+    "text": "Muokkaa sivun tekstejä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 2: tekstien muokkaus suoraan sivulla (#48)"
+  },
+  {
+    "key": "ui.admin.texts.pencil_stop",
+    "lang": "fi",
+    "text": "Lopeta tekstien muokkaus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 2: tekstien muokkaus suoraan sivulla (#48)"
+  },
+  {
+    "key": "ui.admin.texts.pencil_hint",
+    "lang": "fi",
+    "text": "Muokkaustila on päällä. Napsauta korostettua tekstiä. Linkit ja hinnat eivät muutu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 2: tekstien muokkaus suoraan sivulla (#48)"
+  },
+  {
+    "key": "ui.admin.texts.pencil_count",
+    "lang": "fi",
+    "text": "Sivulla on {{var:n}} muokattavaa kohtaa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 2: tekstien muokkaus suoraan sivulla (#48)"
+  },
+  {
+    "key": "ui.admin.texts.pencil_none",
+    "lang": "fi",
+    "text": "Tällä sivulla ei ole suoraan muokattavia tekstejä. Käytä Tekstit-näkymää.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 2: tekstien muokkaus suoraan sivulla (#48)"
+  },
+  {
+    "key": "ui.admin.texts.pencil_title",
+    "lang": "fi",
+    "text": "Muokkaa tekstiä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 2: tekstien muokkaus suoraan sivulla (#48)"
+  },
+  {
+    "key": "ui.admin.texts.pencil_attr",
+    "lang": "fi",
+    "text": "Kenttä: {{var:attr}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:attr}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 2: tekstien muokkaus suoraan sivulla (#48)"
+  },
+  {
+    "key": "ui.admin.texts.pencil_loading",
+    "lang": "fi",
+    "text": "Haetaan tekstin tietoja…",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 2: tekstien muokkaus suoraan sivulla (#48)"
+  },
+  {
+    "key": "ui.admin.texts.pencil_unavailable",
+    "lang": "fi",
+    "text": "Tekstin tietoja ei saatu. Voit silti ehdottaa muutosta: palvelin tarkistaa sen.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 2: tekstien muokkaus suoraan sivulla (#48)"
+  },
+  {
+    "key": "ui.admin.texts.pencil_no_perm",
+    "lang": "fi",
+    "text": "Sinulla ei ole oikeutta tähän toimintoon.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 2: tekstien muokkaus suoraan sivulla (#48)"
+  },
+  {
+    "key": "ui.admin.texts.pencil_open_texts",
+    "lang": "fi",
+    "text": "Avaa Tekstit-näkymässä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 2: tekstien muokkaus suoraan sivulla (#48)"
+  },
+  {
+    "key": "ui.admin.texts.pencil_other_lang",
+    "lang": "fi",
+    "text": "Toisen kielen versio muokataan Tekstit-näkymässä, ja siellä näkyy myös historia.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 2: tekstien muokkaus suoraan sivulla (#48)"
+  }
+]
