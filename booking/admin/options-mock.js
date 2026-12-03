@@ -124,6 +124,7 @@ export const MOCK_SALES_CHANNELS = [
 export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, role = 'manager', latePaymentScenario = false, checkoutx = false, sumup = false } = {}) {
   const today = todayHel(now);
   const st = {
+    variantRules: { 901: { active: 1, all: 1 } },   // booking_366: hintavariantti 901 on liitetty aktiiviseen vuorosääntöön (muoto lukittu, voimassaolon muutos vaatii vahvistuksen)
     calls: [], perms: [...perms],
     salesChannels: MOCK_SALES_CHANNELS.map((c) => ({ ...c })), giftShop: new Set([3, 7, 10, 104]), adminCh: null,   // booking_316 (adminCh: Hallinta (varaus), alustetaan backfillin säännöllä)
     dayNotes: [], dayBulletins: [], dayMemoSeq: 1, dayBulletinSeq: 1, ownShifts: [], staffShifts: [],
@@ -170,8 +171,8 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
       ],
     },
     products: [
-      { id: 10, name: 'Saunahoito', name_en: 'Sauna treatment', price: 85, vat_rate: 25.5, active: true, category: 'treatment', description: 'Hoitosauna Rauni', config: { resource_class: 'resourced', lifecycle: 'current', sale_kind: 'other', duration_minutes: 90, min_persons: 1, max_persons: 4, bookable: true, shop_visible: true, public_slots: true, time_window_class: 'therapy', required_skill: 'treatment', audience: 'consumer' } },
-      { id: 8, name: 'Rituaali 90 min', price: 64, vat_rate: 25.5, active: true, category: 'ritual', config: { resource_class: 'resourced', lifecycle: 'current', sale_kind: 'other', duration_minutes: 90, min_persons: 1, max_persons: 6, bookable: true, shop_visible: true, public_slots: true, public_weekdays: [6, 7], time_window_class: 'ritual', audience: 'consumer' } },
+      { id: 10, name: 'Saunahoito', name_en: 'Sauna treatment', price: 85, vat_rate: 25.5, active: true, category: 'treatment', description: 'Hoitosauna Rauni', config: { resource_class: 'resourced', lifecycle: 'current', sale_kind: 'other', duration_minutes: 90, buffer_after_min: 60, min_persons: 1, max_persons: 4, bookable: true, shop_visible: true, public_slots: true, time_window_class: 'therapy', required_skill: 'treatment', audience: 'consumer' } },
+      { id: 8, name: 'Rituaali 90 min', price: 64, vat_rate: 25.5, active: true, category: 'ritual', config: { resource_class: 'resourced', lifecycle: 'current', sale_kind: 'other', duration_minutes: 90, buffer_after_min: 60, min_persons: 1, max_persons: 6, bookable: true, shop_visible: true, public_slots: true, public_weekdays: [6, 7], time_window_class: 'ritual', audience: 'consumer' } },
       { id: 7, name: 'Saunarituaali ja savusaunavuoro (la & su)', name_en: 'Sauna Ritual & Smoke Sauna Session', price: 49, price_type: 'per_person', vat_rate: 25.5, active: true, category: 'ritual', config: { resource_class: 'resourced', lifecycle: 'current', sale_kind: 'other', duration_minutes: 120, min_persons: 1, max_persons: 6, bookable: true, shop_visible: true, public_slots: true, public_weekdays: [6, 7], time_window_class: 'ritual', required_skill: 'yleinen', audience: 'consumer' } },
       { id: 3, name: 'Yleinen saunavuoro', price: 18, vat_rate: 25.5, active: true, category: 'public_sauna', variants: [{ id: 901, label: 'Talvihinta', price: 18, valid_from: '2026-11-01', valid_to: '2027-03-31' }, { id: 902, label: 'Kesähinta', price: 16, valid_from: '2027-04-01', valid_to: '2027-09-30' }], config: { resource_class: 'shift', lifecycle: 'current', sale_kind: 'slots', bookable: true, shop_visible: true, audience: 'consumer' } },
       { id: 31, slug: 'perinnesaunotusilta', name: 'Perinnesaunotusilta', name_en: 'Traditional sauna evening', price: 69, vat_rate: 25.5, active: true, category: 'event', config: { resource_class: 'shift', lifecycle: 'current', sale_kind: 'other', duration_minutes: 180, min_persons: 1, max_persons: 10, bookable: true, shop_visible: true, audience: 'consumer' } },
@@ -242,6 +243,24 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
   const required = (pid) => !!st.settings[pid]?.option_required && activeOpts(pid).length > 0;
   const missing = (r) => r.option_id == null && activeOpts(r.product_id).length > 0;
   const product = (id) => st.products.find((p) => p.id === id);
+  // booking_366: hintavariantin kenttien tarkistus (peilaa palvelinta; palauttaa uudet arvot). Vain muistissa.
+  const mockVariantFields = (patch, cur) => {
+    const out = {};
+    const int = (k, what, lo, hi) => { if (!(k in patch)) return; const v = patch[k]; if (v == null) { out[k] = null; return; } if (typeof v !== 'number' || !Number.isInteger(v) || v < lo || v > hi) throw err('invalid_value', `${what}: arvon on oltava kokonaisluku ${lo}–${hi}`); out[k] = v; };
+    int('included_persons', 'Hintaan sisältyvät henkilöt', 0, 100); int('duration_minutes', 'Kesto minuutteina', 5, 1440); int('persons_min', 'Henkilöitä vähintään', 1, 100); int('persons_max', 'Henkilöitä enintään', 1, 100);
+    if ('extra_person_price' in patch) { const v = patch.extra_person_price; if (v != null && (typeof v !== 'number' || v < 0 || v > 100000 || Math.abs(v * 100 - Math.round(v * 100)) > 1e-6)) throw err('invalid_value', 'Lisähenkilön hinta: virheellinen'); out.extra_person_price = v ?? null; }
+    if ('notes' in patch) out.notes = patch.notes == null || String(patch.notes).trim() === '' ? null : String(patch.notes).trim();
+    if ('label' in patch) out.label = String(patch.label).trim();
+    if ('active' in patch) { if (typeof patch.active !== 'boolean') throw err('invalid_value', 'Käytössä: tosi tai epätosi'); out.active = patch.active; }
+    for (const k of ['valid_from', 'valid_to']) if (k in patch) { const v = patch[k]; if (v != null && !(/^\d{4}-\d{2}-\d{2}$/.test(v) && new Date(`${v}T12:00:00Z`).toISOString().slice(0, 10) === v)) throw err('invalid_value', 'Päivämäärä muodossa VVVV-KK-PP'); out[k] = v ?? null; }
+    for (const k of ['time_start', 'time_end']) if (k in patch) { const v = patch[k]; if (v != null && !/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/.test(v)) throw err('invalid_value', 'Kellonaika muodossa TT:MM'); out[k] = v ?? null; }
+    if ('weekdays' in patch) { const v = patch.weekdays; if (v != null && (!Array.isArray(v) || !v.length || v.some((d) => !Number.isInteger(d) || d < 1 || d > 7))) throw err('invalid_value', 'Viikonpäivät: valitse 1–7 päivää'); out.weekdays = v == null ? null : [...new Set(v)].sort((x, y) => x - y); }
+    const m = { ...cur, ...out };
+    if (m.valid_from && m.valid_to && m.valid_to < m.valid_from) throw err('invalid_range', 'Voimassaolo päättyy ennen alkamista');
+    if (m.time_start && m.time_end && m.time_end <= m.time_start) throw err('invalid_range', 'Päättymisaika on oltava alkamisajan jälkeen');
+    if (m.persons_min != null && m.persons_max != null && m.persons_max < m.persons_min) throw err('invalid_range', 'Enimmäishenkilömäärä on pienempi kuin vähimmäismäärä');
+    return out;
+  };
   // Sama sääntö kuin _counter_checkout / admin_pos_send_link: osoite liitetään rekisterin asiakkaaseen (uusin id), muuten luodaan kassan asiakas. Osoite ei päivitä olemassa olevan asiakkaan kenttiä.
   const posCustomerEmail = (id) => {
     const reg = st.customers.find((c) => c.id === id && !c.anonymized_at);
@@ -1101,6 +1120,13 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
       if (!p?.config) throw err('not_found', 'Tuotteella ei ole varauskonfiguraatiota');
       const patch = a.p_patch || {};
       if (patch.price != null || patch.vat_rate != null) throw err('unknown_field', 'Kenttää ei saa muokata');
+      // booking_366: kesto 5–1440 (ei tyhjennystä, jos arvo on), puskuri 0–240; kokonaislukuja
+      const mockInt = (v, what, lo, hi) => { if (typeof v !== 'number' || !Number.isInteger(v) || v < lo || v > hi) throw err('invalid_value', `${what}: arvon on oltava kokonaisluku ${lo}–${hi}`); return v; };
+      if ('duration_minutes' in patch) {
+        if (patch.duration_minutes == null) { if (p.config.duration_minutes != null) throw err('invalid_value', 'Kesto minuutteina: arvoa ei voi tyhjentää'); }
+        else mockInt(patch.duration_minutes, 'Kesto minuutteina', 5, 1440);
+      }
+      if ('buffer_after_min' in patch) mockInt(patch.buffer_after_min, 'Puskuri minuutteina', 0, 240);
       if (patch.age_restricted && patch.fridge_sale) throw err('age_restricted', 'Ikärajallista tuotetta ei voi myydä kylmälaitteessa');
       if (patch.age_restricted && patch.fridge_sale == null) patch.fridge_sale = false;
       Object.assign(p.config, patch);
@@ -1127,10 +1153,42 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
       const v = st.products.flatMap((p) => p.variants || []).find((x) => x.id === a.p_variant_id);
       if (!v) throw err('not_found', 'Hintavarianttia ei löydy');
       const patch = a.p_patch || {};
-      if (Object.keys(patch).some((k) => k !== 'price')) throw err('unknown_field', 'Kenttää ei saa muokata');
-      if (!(Number.isFinite(+patch.price) && +patch.price >= 0)) throw err('invalid_price', 'Virheellinen hinta');
-      v.price = +patch.price;
-      return { ok: true };
+      const allowed = ['label', 'price', 'notes', 'active', 'included_persons', 'extra_person_price', 'duration_minutes', 'weekdays', 'time_start', 'time_end', 'persons_min', 'persons_max', 'valid_from', 'valid_to', 'confirm_in_use'];
+      if (Object.keys(patch).some((k) => !allowed.includes(k))) throw err('unknown_field', 'Kenttää ei saa muokata');
+      if ('price' in patch && !(Number.isFinite(+patch.price) && +patch.price >= 0 && +patch.price <= 100000)) throw err('invalid_price', 'Virheellinen hinta');
+      if ('label' in patch && !String(patch.label ?? '').trim()) throw err('invalid_label', 'Hintavariantin nimi ei voi olla tyhjä');
+      const vv = mockVariantFields(patch, v);
+      const use = st.variantRules?.[v.id] || { active: 0, all: 0 };
+      const shape = ['weekdays', 'time_start', 'time_end', 'duration_minutes', 'persons_min', 'persons_max'].some((k) => k in patch && JSON.stringify(vv[k] ?? null) !== JSON.stringify(v[k] ?? null));
+      if (shape && use.all > 0) throw err('variant_in_use', 'Vuoroon liitetyn hintavariantin viikonpäiviä, kellonaikoja, kestoa ja henkilömääriä ei voi muuttaa täältä. Muutos tehdään vuorosäännössä.');
+      const valid = ['valid_from', 'valid_to'].some((k) => k in patch && (vv[k] ?? null) !== (v[k] ?? null));
+      if (valid && use.active > 0 && patch.confirm_in_use !== true) throw err('confirm_required', 'Hintavariantti on käytössä vuoroissa: vahvista voimassaolon muutos');
+      Object.assign(v, vv);
+      if ('price' in patch) v.price = +patch.price;
+      return { ok: true, id: v.id };
+    },
+    admin_create_price_variant: (a) => {
+      need('catalog.edit');
+      const p = product(a.p_product_id);
+      if (!p) throw err('not_found', 'Tuotetta ei löydy');
+      const d = a.p_data || {};
+      const allowed = ['label', 'price', 'notes', 'active', 'included_persons', 'extra_person_price', 'duration_minutes', 'weekdays', 'time_start', 'time_end', 'persons_min', 'persons_max', 'valid_from', 'valid_to'];
+      if (Object.keys(d).some((k) => !allowed.includes(k))) throw err('unknown_field', 'Kenttää ei saa antaa');
+      if (!String(d.label ?? '').trim()) throw err('invalid_label', 'Hintavariantin nimi ei voi olla tyhjä');
+      const price = Number(d.price);
+      if (d.price == null || !Number.isFinite(price) || price < 0 || price > 100000 || Math.abs(price * 100 - Math.round(price * 100)) > 1e-6) throw err('invalid_price', 'Virheellinen hinta');
+      const vv = mockVariantFields(d, {});
+      p.variants ??= [];
+      if (p.variants.some((x) => String(x.label).toLowerCase() === String(d.label).trim().toLowerCase() && (x.valid_from ?? null) === (vv.valid_from ?? null) && (x.valid_to ?? null) === (vv.valid_to ?? null))) throw err('duplicate_variant', 'Samanniminen hintavariantti samalla voimassaololla on jo olemassa');
+      const id = Math.max(900, ...st.products.flatMap((x) => x.variants || []).map((x) => x.id)) + 1;
+      p.variants.push({ id, label: String(d.label).trim(), price, active: true, ...vv });
+      return { ok: true, id };
+    },
+    admin_price_variants_list: (a) => {
+      const p = product(a.p_product_id);
+      const vs = (p?.variants || []).map((v) => ({ weekdays: null, time_start: null, time_end: null, duration_minutes: null, persons_min: null, persons_max: null, included_persons: null, extra_person_price: null, notes: null, active: true, ...v,
+        rules_active: st.variantRules?.[v.id]?.active || 0, rules_all: st.variantRules?.[v.id]?.all || 0 }));
+      return { variants: vs, rules: [] };
     },
     admin_set_product_image: (a) => {
       need('catalog.edit');

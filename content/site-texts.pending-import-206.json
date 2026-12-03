@@ -1,0 +1,760 @@
+[
+ {
+  "key": "ui.admin.pricing.dur_title",
+  "lang": "fi",
+  "text": "Kesto ja puskuri",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dur_lead",
+  "lang": "fi",
+  "text": "Kesto on varauksen oletuskesto minuutteina. Puskuri on varauksen jälkeinen valmisteluaika: sinä aikana samaa huonetta tai hoitajaa ei voi varata seuraavalle asiakkaalle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dur_label",
+  "lang": "fi",
+  "text": "Kesto (min)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dur_hint",
+  "lang": "fi",
+  "text": "Sallittu 5–1440 minuuttia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.buf_label",
+  "lang": "fi",
+  "text": "Puskuri varauksen jälkeen (min)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.buf_hint",
+  "lang": "fi",
+  "text": "Sallittu 0–240 minuuttia. 0 = ei puskuria.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dur_shifts_note",
+  "lang": "fi",
+  "text": "Vuorojen (esim. saunavuorot) kesto määräytyy vuorosäännöstä, ei tästä kentästä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dur_changed_note",
+  "lang": "fi",
+  "text": "Muutos koskee uusia varauksia ja vapaita aikoja. Jo tehdyt varaukset säilyvät ennallaan.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.err_duration",
+  "lang": "fi",
+  "text": "Anna kesto kokonaislukuna 5–1440 minuuttia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.err_buffer",
+  "lang": "fi",
+  "text": "Anna puskuri kokonaislukuna 0–240 minuuttia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.step_config",
+  "lang": "fi",
+  "text": "Kesto ja puskuri",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_title",
+  "lang": "fi",
+  "text": "Hintavariantit",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_lead",
+  "lang": "fi",
+  "text": "Hintavariantti on tuotteen yksi hinta, esimerkiksi kausihinta. Hinta muokataan rivillä ja tallennetaan alapalkin Tallenna muutokset -painikkeella. Muut tiedot tallentuvat omassa ikkunassaan heti.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_season_note",
+  "lang": "fi",
+  "text": "Uusi hintavariantti ei vaikuta myyntiin eikä hintoihin ennen kuin vuorosääntö liitetään siihen. Voimassaoloaika rajaa, milloin liitetty hinta on käytössä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_none",
+  "lang": "fi",
+  "text": "Tuotteella ei ole hintavarianttia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_add",
+  "lang": "fi",
+  "text": "Lisää hintavariantti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_edit",
+  "lang": "fi",
+  "text": "Muokkaa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_price_aria",
+  "lang": "fi",
+  "text": "Hinta: {{var:name}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:name}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_use_none",
+  "lang": "fi",
+  "text": "Ei liitetty vuorosääntöön: ei vaikutusta myyntiin",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_use_active",
+  "lang": "fi",
+  "text": "Käytössä {{var:n}} aktiivisessa vuorosäännössä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_use_inactive",
+  "lang": "fi",
+  "text": "Vain ei-aktiivisissa vuorosäännöissä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_use_unknown",
+  "lang": "fi",
+  "text": "Käyttötietoa ei saatu ladattua",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_status_always",
+  "lang": "fi",
+  "text": "Aina voimassa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_status_current",
+  "lang": "fi",
+  "text": "Voimassa nyt",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_status_upcoming",
+  "lang": "fi",
+  "text": "Alkaa myöhemmin",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_status_ended",
+  "lang": "fi",
+  "text": "Päättynyt",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_inactive",
+  "lang": "fi",
+  "text": "Ei käytössä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_included",
+  "lang": "fi",
+  "text": "sis. {{var:n}} hlö",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_extra",
+  "lang": "fi",
+  "text": "lisähenkilö {{var:price}} euroa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:price}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.var_all_days",
+  "lang": "fi",
+  "text": "Kaikki päivät",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dlg_add_title",
+  "lang": "fi",
+  "text": "Uusi hintavariantti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dlg_edit_title",
+  "lang": "fi",
+  "text": "Muokkaa hintavarianttia",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dlg_price_note",
+  "lang": "fi",
+  "text": "Hinta muokataan rivin hintakentässä ja tallennetaan alapalkista.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dlg_locked_note",
+  "lang": "fi",
+  "text": "Tähän hintaan on liitetty vuorosääntö. Viikonpäivät, kellonajat, kesto ja henkilömäärät määräytyvät vuorosäännöstä, joten niitä ei voi muuttaa tässä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dlg_season_hint",
+  "lang": "fi",
+  "text": "Kausihinta: aseta voimassaoloaika. Hinta tulee käyttöön vasta, kun vuorosääntö liitetään tähän hintavarianttiin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dlg_confirm_use",
+  "lang": "fi",
+  "text": "Vahvistan voimassaolon muutoksen. Hinta on käytössä vuoroissa, ja muutos vaikuttaa siihen, milloin vuorot näkyvät ja millä hinnalla ne myydään.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dlg_confirm_needed",
+  "lang": "fi",
+  "text": "Vahvista voimassaolon muutos valitsemalla ruutu.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.dlg_no_changes",
+  "lang": "fi",
+  "text": "Ei muutoksia tallennettavaksi.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_label",
+  "lang": "fi",
+  "text": "Nimi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_price",
+  "lang": "fi",
+  "text": "Hinta euroina (sis. alv)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_valid_from",
+  "lang": "fi",
+  "text": "Voimassa alkaen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_valid_to",
+  "lang": "fi",
+  "text": "Voimassa asti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_weekdays",
+  "lang": "fi",
+  "text": "Viikonpäivät",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_weekdays_hint",
+  "lang": "fi",
+  "text": "Ei valintaa = kaikki päivät.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_time_start",
+  "lang": "fi",
+  "text": "Alkaa klo",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_time_end",
+  "lang": "fi",
+  "text": "Päättyy klo",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_duration",
+  "lang": "fi",
+  "text": "Kesto (min)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_persons_min",
+  "lang": "fi",
+  "text": "Henkilöitä vähintään",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_persons_max",
+  "lang": "fi",
+  "text": "Henkilöitä enintään",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_included",
+  "lang": "fi",
+  "text": "Hintaan sisältyvät henkilöt",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_extra",
+  "lang": "fi",
+  "text": "Lisähenkilön hinta euroina",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_notes",
+  "lang": "fi",
+  "text": "Huomautus (sisäinen)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.f_active",
+  "lang": "fi",
+  "text": "Käytössä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.btn_create",
+  "lang": "fi",
+  "text": "Luo hintavariantti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.btn_save",
+  "lang": "fi",
+  "text": "Tallenna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.btn_cancel",
+  "lang": "fi",
+  "text": "Peruuta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.saved",
+  "lang": "fi",
+  "text": "Hintavariantti tallennettu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.created",
+  "lang": "fi",
+  "text": "Hintavariantti luotu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.err_label",
+  "lang": "fi",
+  "text": "Anna nimi.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.err_notes",
+  "lang": "fi",
+  "text": "Huomautus saa olla enintään 1000 merkkiä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.err_price",
+  "lang": "fi",
+  "text": "Anna hinta euroina (0–100000, enintään kaksi desimaalia).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.err_money",
+  "lang": "fi",
+  "text": "Anna euromäärä, enintään kaksi desimaalia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.err_int",
+  "lang": "fi",
+  "text": "Anna kokonaisluku sallitulla välillä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.err_date",
+  "lang": "fi",
+  "text": "Anna päivämäärä muodossa VVVV-KK-PP.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.err_time",
+  "lang": "fi",
+  "text": "Anna kellonaika muodossa TT:MM.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.err_range_dates",
+  "lang": "fi",
+  "text": "Voimassaolo ei saa päättyä ennen alkamista.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.err_range_times",
+  "lang": "fi",
+  "text": "Päättymisajan on oltava alkamisajan jälkeen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.err_range_persons",
+  "lang": "fi",
+  "text": "Enimmäismäärä ei saa olla pienempi kuin vähimmäismäärä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.wd_1",
+  "lang": "fi",
+  "text": "Ma",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.wd_2",
+  "lang": "fi",
+  "text": "Ti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.wd_3",
+  "lang": "fi",
+  "text": "Ke",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.wd_4",
+  "lang": "fi",
+  "text": "To",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.wd_5",
+  "lang": "fi",
+  "text": "Pe",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.wd_6",
+  "lang": "fi",
+  "text": "La",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ },
+ {
+  "key": "ui.admin.pricing.wd_7",
+  "lang": "fi",
+  "text": "Su",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 4: tuotteen kesto, puskuri ja hintavariantit hallintaan (booking_366)"
+ }
+]

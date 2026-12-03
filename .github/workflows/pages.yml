@@ -308,6 +308,8 @@ jobs:
       - run: node --test booking/tests/tekstit-nakyma.test.mjs booking/tests/live-tekstit.test.mjs booking/tests/kynamuokkaus.test.mjs
       # UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin (admin_save_settings osio events_sale) ja vahvistuksen uudelleenlähetys (admin_resend_confirmation). SQL-testi t365 (booking/supabase/tests/t365_events_sale_resend_confirmation.sql) ajetaan paikallisessa PG17:ssä (työnkulussa ei ole Postgresia).
       - run: node --test booking/tests/tapahtumamyynti-uudelleenlahetys-365.test.mjs
+      # UX-vaihe 3 / osa 4: tuotteen kesto, puskuri (product_config.buffer_after_min) ja hintavariantit (admin_update_product_config, admin_update_price_variant, admin_create_price_variant, admin_price_variants_list). Ei muuta hintoja, ALV-arvoja, osoitteita eikä saatavuuslaskentaa. SQL-testi t366 (booking/supabase/tests/t366_product_duration_buffer_variants.sql) ajetaan paikallisessa PG17:ssä (työnkulussa ei ole Postgresia).
+      - run: node --test booking/tests/tuote-kesto-kausihinnat-366.test.mjs
       # Hallinta PWA: manifesti ja kuvakkeet vain /hallinta/-polussa, service worker ei välimuistita Supabasea eikä koske kauppaan.
       # Julkaisun version.json: avoin hallinta latautuu uudelleen, kun ASSET_VER vaihtuu (ei sekoita vanhaa muistia ja uusia moduuleja).
       - run: node --test booking/tests/hallinta-pwa.test.mjs booking/tests/hallinta-version.test.mjs
