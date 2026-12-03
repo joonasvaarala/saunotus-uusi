@@ -1,0 +1,22 @@
+[
+ {
+  "key": "nav.main.info",
+  "lang": "fi",
+  "text": "Käytännön info",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joonas 3.12.2026 klo 12.16 (backlog #67): Käytännön info päävalikkoon (fi+en, myös mobiilivalikko). EN-teksti sama kuin olemassa oleva ui.footer.info."
+ },
+ {
+  "key": "nav.main.info",
+  "lang": "en",
+  "text": "Practical info",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joonas 3.12.2026 klo 12.16 (backlog #67): Käytännön info päävalikkoon (fi+en, myös mobiilivalikko). EN-teksti sama kuin olemassa oleva ui.footer.info."
+ }
+]
