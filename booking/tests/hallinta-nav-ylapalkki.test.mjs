@@ -173,9 +173,14 @@ test('tekstit: ui.admin.nav.* FI+EN sanakirjassa ja pending-import-38/88:ssa, ei
   const rows151 = JSON.parse(readFileSync(join(root, '../content/site-texts.pending-import-151.json'), 'utf8'));   // HALL-KUORI-01
   const rows167 = JSON.parse(readFileSync(join(root, '../content/site-texts.pending-import-167.json'), 'utf8')).filter((r) => r.key.startsWith('ui.admin.nav.'));   // HALL-ASETUKSET-01
   const rows203 = JSON.parse(readFileSync(join(root, '../content/site-texts.pending-import-203.json'), 'utf8')).filter((r) => r.key.startsWith('ui.admin.nav.'));   // UX-vaihe 3: Asetukset › Tekstit
-  const rows = [...rows38, ...rows88, ...rows102, ...rows105, ...rows118, ...rows126, ...rows151, ...rows167, ...rows203];
-  assert.deepEqual(Object.keys(NAV_TEXTS.fi).sort(), Object.keys(NAV_TEXTS.en).sort());
-  assert.equal(rows.length, Object.keys(NAV_TEXTS.fi).length * 2);
+  // UX-vaihe 3 / osa 5: tuonti 207 tuo vain FI-rivin; EN kuuluu Kääntäjälle ja navText() putoaa FI:hin siihen asti.
+  const rows207 = JSON.parse(readFileSync(join(root, '../content/site-texts.pending-import-207.json'), 'utf8')).filter((r) => r.key.startsWith('ui.admin.nav.'));
+  const fiOnly = new Set(rows207.map((r) => r.key));
+  for (const r of rows207) assert.equal(r.lang, 'fi', r.key);
+  for (const k of fiOnly) assert.equal(NAV_TEXTS.en[k], undefined, `${k}: EN Kääntäjältä, ei koodiin`);
+  const rows = [...rows38, ...rows88, ...rows102, ...rows105, ...rows118, ...rows126, ...rows151, ...rows167, ...rows203, ...rows207];
+  assert.deepEqual(Object.keys(NAV_TEXTS.fi).filter((k) => !fiOnly.has(k)).sort(), Object.keys(NAV_TEXTS.en).sort());
+  assert.equal(rows.length, Object.keys(NAV_TEXTS.fi).length * 2 - fiOnly.size);
   const seen = new Set();
   for (const r of rows) {
     assert.ok(r.key.startsWith('ui.admin.nav.'), r.key);
@@ -191,7 +196,7 @@ test('tekstit: ui.admin.nav.* FI+EN sanakirjassa ja pending-import-38/88:ssa, ei
   for (const r of rows38) assert.equal(newKeys.has(r.key), false, r.key);
   const taken = new Set();
   for (const f of readdirSync(join(root, '../content'))) {
-    if (!/^site-texts\.(pending-import-(?!38\.|88\.|102\.|105\.|118\.|126\.|151\.|167\.|203\.)|imported)/.test(f) || !f.endsWith('.json')) continue;
+    if (!/^site-texts\.(pending-import-(?!38\.|88\.|102\.|105\.|118\.|126\.|151\.|167\.|203\.|207\.)|imported)/.test(f) || !f.endsWith('.json')) continue;
     const j = JSON.parse(readFileSync(join(root, '../content', f), 'utf8'));
     for (const r of Array.isArray(j) ? j : j.texts || []) taken.add(`${r.key}|${r.lang}`);
   }
@@ -217,7 +222,7 @@ test('ryhmät: vanhat osoitteet avaavat oikean välilehden, oikeus rajaa välile
   assert.deepEqual(resolveAdminPath('talous'), { path: 'talous', legacyReservations: false, groupId: 'cash', tabId: 'talous' });
   assert.deepEqual(resolveAdminPath('kassa'), { path: 'pikakassa', legacyReservations: false, groupId: null, tabId: null });   // vanha kirjanmerkki
   const off = (tabId) => ({ path: 'tarjonta', legacyReservations: false, groupId: 'offering', tabId });
-  for (const t of ['tuotteet', 'tapahtumat', 'hiljaiset-ajat', 'resurssit', 'sulkukalenterit']) assert.deepEqual(resolveAdminPath(t), off(t));
+  for (const t of ['tuotteet', 'tapahtumat', 'hiljaiset-ajat', 'aukiolot', 'resurssit', 'sulkukalenterit']) assert.deepEqual(resolveAdminPath(t), off(t));
   assert.deepEqual(resolveAdminPath('koulutukset'), { path: 'koulutukset', legacyReservations: false, groupId: null, tabId: null });   // oma pääkohta
   assert.deepEqual(resolveAdminPath('tilat'), off('resurssit'));   // vanha Tilat ja sulut -ryhmä
   assert.deepEqual(resolveAdminPath('tarjonta'), { path: 'tarjonta', legacyReservations: false, groupId: 'offering', tabId: null });
@@ -240,8 +245,8 @@ test('ryhmät: vanhat osoitteet avaavat oikean välilehden, oikeus rajaa välile
   assert.equal(selectGroupTab(cash, null, can(['invoices.manage', 'payments.manage'])).id, 'talous');   // ryhmä aukeaa tärkeimpään välilehteen
   assert.equal(selectGroupTab(cash, 'laskut', can(['invoices.manage'])).id, 'laskut');
   const offering = navGroupById('offering');
-  assert.deepEqual(visibleGroupTabs(offering, can([])).map((t) => t.id), ['tuotteet', 'tapahtumat', 'resurssit']);
-  assert.deepEqual(visibleGroupTabs(offering, can(['blocks.manage'])).map((t) => t.id), ['tuotteet', 'tapahtumat', 'resurssit', 'sulkukalenterit']);
+  assert.deepEqual(visibleGroupTabs(offering, can([])).map((t) => t.id), ['tuotteet', 'tapahtumat', 'aukiolot', 'resurssit']);
+  assert.deepEqual(visibleGroupTabs(offering, can(['blocks.manage'])).map((t) => t.id), ['tuotteet', 'tapahtumat', 'aukiolot', 'resurssit', 'sulkukalenterit']);
   assert.equal(selectGroupTab(offering, 'sulkukalenterit', can([])).id, 'tuotteet');
   const gifts = navGroupById('gifts');
   assert.deepEqual(visibleGroupTabs(gifts, can(['giftcards.manage', 'annual_cards.manage'])).map((t) => t.id), ['lahjakortit', 'alennuskoodit']);

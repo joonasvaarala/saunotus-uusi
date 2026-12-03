@@ -1,10 +1,14 @@
-// Resurssit: tila + kapasiteettipoolit (resources.edit), vuorosäännöt (rules.edit: turvalliset kentät; aikataulun muutos SQL-migraatiolla, ks. README) ja sulut.
+// Resurssit: tila + kapasiteettipoolit (resources.edit), vuorosäännöt (rules.edit: turvalliset kentät) ja sulut.
+// UX-vaihe 3 / osa 5: selkokieliset otsikot ja ohjeet (ui.admin.hours.res_*); kellonajat, viikonpäivät, kertavuorot, poikkeuspäivät ja
+// kausihinnat muutetaan Aukiolot-näkymässä (#/aukiolot).
 import { rpc, select } from '../sb.js';
 import { h, helsinkiIso, dialog, field, toast, run, fmtDT, badge, money } from '../ui.js';
 import { blockList, blockDialog } from './blocks.js';
+import { hoursText as T, loadHoursTexts } from '../opening-hours-texts.js';
 
 const WD = ['ma', 'ti', 'ke', 'to', 'pe', 'la', 'su'];
 export async function render({ ctx, refs, reload }) {
+  await loadHoursTexts(rpc);
   const isAdmin = ctx.can('resources.edit');
   const canRules = ctx.can('rules.edit');
   const [rules, blocks] = await Promise.all([
@@ -13,8 +17,8 @@ export async function render({ ctx, refs, reload }) {
   ]);
   const res = refs.resources.map((r) => {
     const cap = h('input', { type: 'number', min: 1, value: r.capacity ?? '', disabled: !isAdmin || r.kind === 'space', 'aria-label': `Kapasiteetti: ${r.name}` });
-    return h('div', { class: 'card resource' }, h('div', { class: 'grow' }, h('strong', { text: r.name }), h('small', { text: ` ${r.kind === 'space' ? 'tila' : 'kapasiteettipooli'} · ${r.code}` })),
-      r.kind === 'capacity_pool' ? h('label', { class: 'row' }, 'Henkilöä yhtä aikaa ', cap) : null,
+    return h('div', { class: 'card resource' }, h('div', { class: 'grow' }, h('strong', { text: r.name }), h('small', { text: ` ${r.kind === 'space' ? T('res_space') : T('res_pool')} · ${r.code}` })),
+      r.kind === 'capacity_pool' ? h('label', { class: 'row' }, `${T('res_pool_cap')} `, cap) : null,
       isAdmin && r.kind === 'capacity_pool' ? h('button', { class: 'btn sm', type: 'button', text: 'Tallenna', onclick: (e) => run(e.target, async () => { await rpc('admin_update_resource', { p_id: r.id, p_patch: { capacity: +cap.value } }); toast('Tallennettu'); reload(true); }) }) : null);
   });
   const pn = (id) => refs.productById.get(id)?.name || id;
@@ -24,10 +28,11 @@ export async function render({ ctx, refs, reload }) {
     h('td', { text: r.price_mode === 'per_person' ? '€/hlö' : r.price_mode === 'fixed' ? 'kiinteä' : `kiinteä + lisä (${r.included_persons ?? ''} sis.)` }),
     h('td', { text: [r.valid_from, r.valid_to].filter(Boolean).join(' – ') }), h('td', { text: r.active ? '' : 'pois' }),
     h('td', {}, canRules ? h('button', { type: 'button', class: 'btn sm', onclick: () => editRule(r, pn(r.product_id), reload) }, 'Muokkaa') : null)));
-  return [h('h1', { text: 'Resurssit' }), h('div', { class: 'stack' }, res),
-    h('h2', { text: 'Vuorosäännöt' }), h('p', { class: 'muted', text: 'Säännöt ovat dataa (booking.schedule_rules). Viikonlopun yleisillä vuoroilla on jokaisella alkamisajalla oma kapasiteettipooli (yllä): kapasiteetti on 6 hlö / alkamisaika, 1 h vuoroilla 10 hlö / vuoro. Muokkaus: nimi, päällä/pois, henkilömäärät, myynnin deadline, voimassaolo. Uusi vuoro tai aikataulumuutos tehdään SQL-migraatiolla – ks. README "Sääntöjen muuttaminen".' }),
+  return [h('h1', { text: T('res_title') }), h('p', { class: 'muted', 'data-testid': 'res-lead', text: T('res_lead') }), h('div', { class: 'stack' }, res),
+    h('h2', { text: T('res_rules_title') }), h('p', { class: 'muted', 'data-testid': 'res-rules-lead', text: T('res_rules_lead') }),
+    h('p', {}, h('a', { class: 'btn sm', href: '#/aukiolot', 'data-testid': 'res-open-hours', text: T('res_open_hours') })),
     h('div', { class: 'tablewrap' }, h('table', { class: 'tbl' }, h('thead', {}, h('tr', {}, ['Tuote', 'Päivät', 'Alkaa', 'Tyyppi', 'Max hlö', 'Hinnoittelu', 'Voimassa', '', ''].map((x) => h('th', { text: x })))), h('tbody', {}, ruleRows))),
-    h('h2', { text: 'Sulut' }), blockList(blocks, refs, reload, 'Ei tulevia sulkuja.'), h('button', { type: 'button', class: 'btn ghost', onclick: () => blockDialog(null, refs, reload) }, '+ Lisää sulku')];
+    h('h2', { text: T('res_blocks_title') }), blockList(blocks, refs, reload, 'Ei tulevia sulkuja.'), h('button', { type: 'button', class: 'btn ghost', onclick: () => blockDialog(null, refs, reload) }, '+ Lisää sulku')];
 }
 
 function editRule(r, productName, reload) {
