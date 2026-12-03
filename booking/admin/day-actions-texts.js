@@ -61,7 +61,7 @@ export const DAYACT_TEXTS_FI = {
   [`${P}cp_done_link`]: 'Tuote vaihdettu, maksulinkki luotu ({{var:amount}})',
   [`${P}cp_refund_followup_failed`]: 'Hyvityksen käsittely jäi kesken: {{var:error}}',
   [`${P}err_not_changeable`]: 'Vain vahvistetun tilauksen vahvistetun varauksen tuotteen voi vaihtaa.',
-  [`${P}err_unsupported`]: 'Tämän varauksen tuotetta ei voi vaihtaa täältä (Johku, vuosikortti, valinnat, legit, lisäpalvelut tai koulutus). Käytä tilausnäkymää.',
+  [`${P}err_unsupported`]: 'Tämän varauksen tuotetta ei voi vaihtaa täältä (Johku, vuosikortti, valinnat, useampiosaiset varaukset, lisäpalvelut tai koulutus). Käytä tilausnäkymää.',
   [`${P}err_order_invoiced`]: 'Tilaus on laskutettu: tuotetta ei voi vaihtaa. Tee korjaus hyvityslaskulla.',
   [`${P}err_already_checked_in`]: 'Sisäänkirjatun varauksen tuotetta ei voi vaihtaa.',
   [`${P}err_discount_code_present`]: 'Tilauksella on alennuskoodi: vaihda tuote tilausnäkymässä.',

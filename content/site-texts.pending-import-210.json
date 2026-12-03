@@ -1,0 +1,12 @@
+[
+ {
+  "key": "ui.admin.dayact.err_unsupported",
+  "lang": "fi",
+  "text": "Tämän varauksen tuotetta ei voi vaihtaa täältä (Johku, vuosikortti, valinnat, useampiosaiset varaukset, lisäpalvelut tai koulutus). Käytä tilausnäkymää.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: sanatarkennus, 'legit' → 'useampiosaiset varaukset' (import 210)"
+ }
+]

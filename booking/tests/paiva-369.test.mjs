@@ -10,8 +10,8 @@ const readRoot = (rel) => readFileSync(new URL(`../../${rel}`, import.meta.url),
 const L = await import(href('../admin/day-actions-logic.js'));
 const TX = await import(href('../admin/day-actions-texts.js'));
 
-const MIG = '../supabase/migrations/20261203190000_booking_369_day_quick_actions.sql';
-const ROLL = '../supabase/rollbacks/20261203190000_booking_369_ROLLBACK.sql';
+const MIG = '../supabase/migrations/20261203180922_booking_369_day_quick_actions.sql';
+const ROLL = '../supabase/rollbacks/20261203180922_booking_369_ROLLBACK.sql';
 const can = (...perms) => (p) => perms.includes(p);
 const NOW = new Date('2026-12-05T10:00:00Z');
 const row = (o = {}) => ({ reservation_id: 5, order_id: 50, order_no: 1005, status: 'confirmed', starts_at: '2026-12-06T12:00:00Z', ends_at: '2026-12-06T14:00:00Z', persons: 2, customer_phone: '040 123 4567', product_id: 6, ...o });
@@ -125,15 +125,16 @@ test('tekstit: FI-sanakirja, paikkamerkit ja tuonti 209 täsmäävät; ei pääl
   assert.equal(imp.length, keys.length);
   assert.ok(keys.every((k) => k.startsWith('ui.admin.dayact.')));
   assert.deepEqual(imp.map((r) => r.key).sort(), keys.slice().sort());
+  const ov = new Map(JSON.parse(readRoot('content/site-texts.pending-import-210.json')).map((x) => [x.key, x.text])); // tuonti 210 korvaa 209:n tekstin
   for (const r of imp) {
-    assert.equal(r.lang, 'fi', r.key); assert.equal(r.text, TX.DAYACT_TEXTS_FI[r.key], r.key);
+    assert.equal(r.lang, 'fi', r.key); assert.equal(ov.get(r.key) ?? r.text, TX.DAYACT_TEXTS_FI[r.key], r.key);
     assert.equal(r.class, 'normal'); assert.equal(r.kind, 'plain'); assert.ok(r.max_len >= r.text.length, r.key);
     assert.deepEqual(r.placeholders, [...new Set([...r.text.matchAll(/\{\{var:[a-z_]+\}\}/g)].map((m) => m[0]))], r.key);
     assert.doesNotMatch(r.text, /<|&[a-z]+;/, `${r.key}: ei HTML:ää`);
   }
   const taken = new Set();
   for (const f of readdirSync(new URL('../../content/', import.meta.url))) {
-    if (!/^site-texts\.(pending-import-|imported)/.test(f) || f === 'site-texts.pending-import-209.json' || !f.endsWith('.json')) continue;
+    if (!/^site-texts\.(pending-import-|imported)/.test(f) || f === 'site-texts.pending-import-209.json' || f === 'site-texts.pending-import-210.json' || !f.endsWith('.json')) continue;
     const j = JSON.parse(readRoot(`content/${f}`));
     for (const r of Array.isArray(j) ? j : j.texts || []) taken.add(`${r.key}|${r.lang}`);
   }
@@ -143,6 +144,17 @@ test('tekstit: FI-sanakirja, paikkamerkit ja tuonti 209 täsmäävät; ei pääl
   assert.equal(TX.dayActText('puuttuu', null, 'fi'), 'puuttuu');
   // hinnat/osoitteet eivät ole teksteissä: vain paikkamerkit
   assert.ok(!imp.some((r) => /\d+[,.]\d{2}\s*€|https?:\/\//.test(r.text)));
+});
+
+test('tuonti 210: err_unsupported ilman "legit"-sanaa, vain tämä yksi avain, muuttumaton muuten', () => {
+  const imp = JSON.parse(readRoot('content/site-texts.pending-import-210.json'));
+  const base = JSON.parse(readRoot('content/site-texts.pending-import-209.json')).find((r) => r.key === 'ui.admin.dayact.err_unsupported');
+  assert.equal(imp.length, 1);
+  assert.equal(imp[0].key, 'ui.admin.dayact.err_unsupported'); assert.equal(imp[0].lang, 'fi');
+  assert.equal(imp[0].text, base.text.replace('legit', 'useampiosaiset varaukset'));
+  assert.equal(imp[0].text, TX.DAYACT_TEXTS_FI['ui.admin.dayact.err_unsupported']);
+  assert.deepEqual(imp[0].placeholders, []); assert.ok(imp[0].max_len >= imp[0].text.length);
+  for (const t of Object.values(TX.DAYACT_TEXTS_FI)) assert.doesNotMatch(t, /\blegit\b/i);
 });
 
 test('migraatio 369: vain 3 uutta funktiota, ei datamuutoksia, ei nykyisten muutoksia', () => {
@@ -169,7 +181,7 @@ test('migraatio 369: vain 3 uutta funktiota, ei datamuutoksia, ei nykyisten muut
   assert.equal([...r.matchAll(/^drop function /gm)].length, 3);
   assert.doesNotMatch(r.split('\n').filter((l) => !l.startsWith('--')).join('\n'), /delete|\bupdate\b|truncate/i);
   assert.ok(existsSync(href('../supabase/tests/t369_day_quick_actions.sql')));
-  assert.match(m, /Rollback: rollbacks\/20261203190000_booking_369_ROLLBACK\.sql/);
+  assert.match(m, /Rollback: rollbacks\/20261203180922_booking_369_ROLLBACK\.sql/);
   const migs = readdirSync(new URL('../supabase/migrations/', import.meta.url)).filter((f) => f.includes('booking_369'));
   assert.equal(migs.length, 1);
 });

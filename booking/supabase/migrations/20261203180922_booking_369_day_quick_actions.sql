@@ -11,7 +11,7 @@
 --     p_notify (asiakasviesti). Mitään ei lähetetä eikä hyvitetä automaattisesti; UI kysyy vahvistuksen ennen kutsua.
 --  Ei kosketa: svc_change_product, _change_product_quote/_apply, admin_change_booking, _change_booking_core, admin_cancel_reservation, admin_day_view,
 --  _sessions, space_blocks, closure_*.
--- Rollback: rollbacks/20261203190000_booking_369_ROLLBACK.sql
+-- Rollback: rollbacks/20261203180922_booking_369_ROLLBACK.sql
 -- ============================================================
 set local lock_timeout = '5s';
 
