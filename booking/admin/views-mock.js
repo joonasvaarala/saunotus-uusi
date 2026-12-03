@@ -38,6 +38,20 @@ export function viewsMockHandlers({ st, need, err, now = new Date(), resources =
     return [...by.values()];
   };
 
+  const changeProductQuote = (a) => {
+    need('bookings.manage');
+    const r = (st.reservations || []).find((x) => x.reservation_id === Number(a.p_reservation_id)); if (!r) return { ok: false, error_code: 'not_found', message: 'Varausta ei löydy' };
+    const target = { 9001: { id: 3, name: 'Yleinen saunavuoro', from: '18:00', to: '20:00' }, 9002: { id: 8, name: 'Yksityisvuoro', from: '20:30', to: '22:30' } }[Number(a.p_rule_id)];
+    if (!target) return { ok: false, error_code: 'slot_invalid', message: 'Valittu vuoro ei kelpaa' };
+    if (target.id === r.product_id) return { ok: false, error_code: 'same_product', message: 'Kohdevuoro on samaa tuotetta' };
+    const price = Number((st.products || []).find((p) => p.id === target.id)?.price ?? 30) * (target.id === 3 ? r.persons : 1);
+    const old = Number(r.total_gross), paid = r.payment_status === 'paid' ? old : 0, diff = Math.round((price - old) * 100) / 100;
+    const hel = (hm) => new Date(`${a.p_date}T${hm}:00+02:00`).toISOString();
+    return { ok: true, quote: { order_no: r.order_no, old: { product_id: r.product_id, product_name: r.product_name, item_total: old, vat_rate: 25.5, starts_at: r.starts_at, ends_at: r.ends_at },
+      new: { product_id: target.id, product_name: target.name, rule_id: Number(a.p_rule_id), item_total: price, vat_rate: 25.5, starts_at: hel(target.from), ends_at: hel(target.to) },
+      old_total: old, new_total: price, diff, net_paid: paid, to_pay_after: Math.max(price - paid, 0), overpaid_after: Math.max(paid - price, 0), refundable_after: Math.max(paid - price, 0),
+      vat_changes: false, paid_any: paid > 0, open_payment_link: false, quiet_discount_reset: false, partial_refunds_enabled: true } };
+  };
   return {
     'select:schedule_rules': () => clone(st.scheduleRules),
     'select:space_blocks': () => clone(st.spaceBlocks.filter((b) => b.active && b.ends_at >= now.toISOString())),
@@ -87,6 +101,23 @@ export function viewsMockHandlers({ st, need, err, now = new Date(), resources =
       if (b.starts_at === a.p_starts_at && b.ends_at === a.p_ends_at && (b.reason || null) === reason) return { ok: true, id: b.id, unchanged: true };
       Object.assign(b, { starts_at: a.p_starts_at, ends_at: a.p_ends_at, reason });
       return { ok: true, id: b.id };
+    },
+    // UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot (muisti; muodot kuten booking_369:n RPC:t). Mikään ei lähetä eikä hyvitä mitään.
+    admin_day_row_actions: (a) => {
+      const day = String(a.p_date);
+      const rows = (st.reservations || []).filter((r) => String(r.starts_at).slice(0, 10) === day || new Date(r.starts_at).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }) === day)
+        .map((r) => { const ok = r.status === 'confirmed' && (r.legs || []).length <= 1; return { reservation_id: r.reservation_id, order_id: r.order_id, order_no: r.order_no, change_product: ok, change_product_block: ok ? null : (r.status === 'confirmed' ? 'unsupported' : 'not_changeable') }; });
+      return { date: day, can_manage: st.perms.includes('bookings.manage'), can_refund: st.perms.includes('payments.refund'), can_link: st.perms.includes('payments.manage'), partial_refunds_enabled: true, rows };
+    },
+    admin_change_product_preview: (a) => changeProductQuote(a),
+    admin_change_product: (a) => {
+      need('bookings.manage');
+      const pv = changeProductQuote({ p_reservation_id: a.p_reservation_id, p_rule_id: a.p_rule_id, p_date: a.p_date });
+      if (!pv.ok) throw err(pv.error_code, pv.message);
+      if (!String(a.p_note || '').trim()) throw err('note_required', 'Anna syy');
+      const r = st.reservations.find((x) => x.reservation_id === Number(a.p_reservation_id)); const q = pv.quote;
+      Object.assign(r, { product_id: q.new.product_id, product_name: q.new.product_name, starts_at: q.new.starts_at, ends_at: q.new.ends_at, total_gross: q.new_total });
+      return { ok: true, quote: q, reservation_id: r.reservation_id, old_total: q.old_total, total: q.new_total, refunds: [], refunded_total: 0, payment: a.p_create_link && q.to_pay_after > 0 ? { amount: q.to_pay_after } : null, notified: !!a.p_notify };
     },
     admin_update_resource: (a) => { need('resources.edit'); const r = byId(resources, a.p_id, 'Resurssia'); Object.assign(r, a.p_patch || {}); return { ok: true }; },
     admin_update_schedule_rule: (a) => {

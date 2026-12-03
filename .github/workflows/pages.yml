@@ -313,6 +313,7 @@ jobs:
       # UX-vaihe 3 / osa 5: Aukiolot (viikkopohja sellaisenaan, poikkeuspäivät session_overrides, kertavuorot kind extra, vuoron muutos voimassa alkaen ja kausihinta admin_schedule_rule_split). Saatavuus ennallaan ilman poikkeusrivejä. SQL-testi t367 (booking/supabase/tests/t367_opening_hours_overrides_split.sql) ajetaan paikallisessa PG17:ssä.
       - run: node --test booking/tests/aukiolot-367.test.mjs
       - run: node --test booking/tests/kalenteri-368.test.mjs
+      - run: node --test booking/tests/paiva-369.test.mjs
       # Hallinta PWA: manifesti ja kuvakkeet vain /hallinta/-polussa, service worker ei välimuistita Supabasea eikä koske kauppaan.
       # Julkaisun version.json: avoin hallinta latautuu uudelleen, kun ASSET_VER vaihtuu (ei sekoita vanhaa muistia ja uusia moduuleja).
       - run: node --test booking/tests/hallinta-pwa.test.mjs booking/tests/hallinta-version.test.mjs

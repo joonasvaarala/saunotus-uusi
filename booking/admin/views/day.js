@@ -14,6 +14,9 @@ import { dayLang, dayText, loadDayTexts } from '../day-texts.js';
 import { bulletinCard, dayNotesCard, loadDayMemos } from './day-memos.js';
 import { loadMemoTexts, memoText } from '../day-memos-texts.js';
 import { clockLabel } from '../day-refresh.js';
+import { dayRowItems } from './day-actions.js';
+import { rowInfoMap } from '../day-actions-logic.js';
+import { loadDayActTexts } from '../day-actions-texts.js';
 import { cachedDayBundle, seedDayBundle, clearDayBundles } from '../day-bundle-cache.js';
 
 // Tiedotteet ja päivän muistiinpanot (liput erikseen). HALL-PAIVA-05: päivän muistiinpanot ovat päällä kaikille
@@ -78,6 +81,14 @@ async function loadRevenue(date) {
   }
 }
 
+// Rivien pikatoiminnot (booking_369): kelpoisuus palvelimelta. Puuttuva funktio (vanha kanta) tai virhe → ei tuotteen vaihtoa, muu päivänäkymä ennallaan.
+let rowActionsMissing = 0;
+async function loadRowActions(date) {
+  if (Date.now() - rowActionsMissing < 60000) return rowInfoMap(null);
+  try { return rowInfoMap(await rpc('admin_day_row_actions', { p_date: date })); }
+  catch (e) { if (rpcMissing(e)) rowActionsMissing = Date.now(); return rowInfoMap(null); }
+}
+
 export async function render({ ctx, refs, reload, query }) {
   const date = /^\d{4}-\d\d-\d\d$/.test(query.get('d') || '') ? query.get('d') : todayHel();
   const seeMoney = canSeeDayRevenue(ctx.role);
@@ -112,6 +123,8 @@ export async function render({ ctx, refs, reload, query }) {
   const memos = (DAY_VIEW_SHOW_ANNOUNCEMENTS || DAY_VIEW_SHOW_DAY_NOTES)
     ? await loadDayMemos(date, bundle?.notes_bundle || null)
     : null;
+  const rowInfo = await loadRowActions(date);
+  await loadDayActTexts(rpc).catch(() => {});
   const codes = new Map((addonList || []).map((a) => [a.id, a.code]));
   const go = (d) => { location.hash = `#/?d=${d}`; };
   const intent = (d) => { let done = false; const f = () => { if (!done) { done = true; prefetchDay(d); } }; return { onpointerenter: f, onfocus: f, ontouchstart: f }; };
@@ -153,7 +166,7 @@ export async function render({ ctx, refs, reload, query }) {
   const resRow = (r) => { const x = dv.get(r.reservation_id) || {}; const ad = (x.addons && x.addons.length) ? x.addons : (r.addons || []); const src = { source: r.source ?? x.source, external_id: r.external_id ?? x.external_id };
     const kind = x.customer_kind || r.customer_kind; const company = x.company || r.company; const legs = (x.legs && x.legs.length) ? x.legs : (r.legs || []); const space = x.space_code || r.space_code;
     let stBadge = arrivalStatusBadge(r.status);
-    const arrive = arrivalControls(r, { can: ctx.can, onState: (st) => { clearDayBundleCache(); const nb = arrivalStatusBadge(st); stBadge.replaceWith(nb); stBadge = nb; } });
+    const arrive = arrivalControls(r, { can: ctx.can, extra: () => dayRowItems(r, { merged, info: rowInfo, ctx, refs, reload }), onState: (st) => { clearDayBundleCache(); const nb = arrivalStatusBadge(st); stBadge.replaceWith(nb); stBadge = nb; } });
     const unpaid = isDayUnpaidHighlight(r);
     return h('li', { class: `resrow ${r.status}${ad.length ? ' has-addons' : ''}${arrive ? ' has-arrive' : ''}${unpaid ? ' unpaid-pay' : ''}`, 'data-testid': unpaid ? 'unpaid-pay' : undefined },
     h('div', { class: 'resmain' }, h('button', { type: 'button', class: 'link', onclick: () => open(r) }, h('strong', { text: r.customer_name || '–' }), ` · ${r.persons} hlö`, kind === 'company' ? [' ', badge('warn', 'Yritys'), company ? ` ${company}` : ''] : null,

@@ -1,0 +1,747 @@
+[
+ {
+  "key": "ui.admin.dayact.menu_label",
+  "lang": "fi",
+  "text": "Pikatoiminnot: {{var:name}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:name}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.act_open_order",
+  "lang": "fi",
+  "text": "Avaa tilaus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.act_move",
+  "lang": "fi",
+  "text": "Siirrä…",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.act_change_product",
+  "lang": "fi",
+  "text": "Vaihda tuote…",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.act_call",
+  "lang": "fi",
+  "text": "Soita",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.act_cancel",
+  "lang": "fi",
+  "text": "Peruuta varaus…",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_title",
+  "lang": "fi",
+  "text": "Vaihda tuote: tilaus #{{var:no}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:no}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_current",
+  "lang": "fi",
+  "text": "Nykyinen: {{var:product}}, {{var:when}}, {{var:persons}} hlö",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:product}}",
+   "{{var:when}}",
+   "{{var:persons}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_date",
+  "lang": "fi",
+  "text": "Päivä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_pick",
+  "lang": "fi",
+  "text": "Valitse uusi vuoro (toinen tuote)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_none",
+  "lang": "fi",
+  "text": "Tälle päivälle ei ole vapaata vuoroa toisella tuotteella.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_slot_free",
+  "lang": "fi",
+  "text": "{{var:n}} vapaana",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_slot_private",
+  "lang": "fi",
+  "text": "vapaa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_loading",
+  "lang": "fi",
+  "text": "Ladataan…",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_load_failed",
+  "lang": "fi",
+  "text": "Vuorojen haku epäonnistui: {{var:error}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:error}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_preview_title",
+  "lang": "fi",
+  "text": "Hinta ja maksu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_preview_loading",
+  "lang": "fi",
+  "text": "Lasketaan hintaa…",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_preview_failed",
+  "lang": "fi",
+  "text": "Hinnan esikatselu epäonnistui: {{var:error}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:error}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_price_line",
+  "lang": "fi",
+  "text": "Tuotteen hinta: {{var:old}} → {{var:new}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:old}}",
+   "{{var:new}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_order_total",
+  "lang": "fi",
+  "text": "Tilauksen summa: {{var:old}} → {{var:new}} ({{var:diff}})",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:old}}",
+   "{{var:new}}",
+   "{{var:diff}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_paid",
+  "lang": "fi",
+  "text": "Maksettu: {{var:amount}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_to_pay",
+  "lang": "fi",
+  "text": "Maksettavaa jää: {{var:amount}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_overpaid",
+  "lang": "fi",
+  "text": "Ylimaksu: {{var:amount}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_no_diff",
+  "lang": "fi",
+  "text": "Hinta ei muutu.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_vat_changes",
+  "lang": "fi",
+  "text": "Tuotteen ALV-kanta vaihtuu ({{var:old}} % → {{var:new}} %).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:old}}",
+   "{{var:new}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_quiet_reset",
+  "lang": "fi",
+  "text": "Hiljaisen ajan alennus poistuu.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_open_link",
+  "lang": "fi",
+  "text": "Tilauksella on avoin maksulinkki. Vaihto korvaa sen uudella, joten maksulinkki luodaan.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_note",
+  "lang": "fi",
+  "text": "Syy (tallennetaan tilauksen muistiinpanoihin)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_note_default",
+  "lang": "fi",
+  "text": "Tuotteen vaihto päivänäkymästä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_note_required",
+  "lang": "fi",
+  "text": "Kirjoita syy.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_opt_title",
+  "lang": "fi",
+  "text": "Rahaliike ja viestit (kaikki pois päältä, ellet valitse)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_opt_link",
+  "lang": "fi",
+  "text": "Luo maksulinkki lisämaksulle ({{var:amount}}). Linkkiä ei lähetetä asiakkaalle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_opt_link_forced",
+  "lang": "fi",
+  "text": "Maksulinkki luodaan (vanha avoin linkki korvataan). Linkkiä ei lähetetä asiakkaalle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_opt_refund",
+  "lang": "fi",
+  "text": "Hyvitä ylimaksu asiakkaalle (enintään {{var:amount}})",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_opt_refund_off",
+  "lang": "fi",
+  "text": "Ylimaksun hyvitys ei ole käytössä tai sinulla ei ole oikeutta siihen. Ylimaksu jää tilille.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_opt_notify",
+  "lang": "fi",
+  "text": "Lähetä asiakkaalle viesti muutoksesta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_opt_notify_hint",
+  "lang": "fi",
+  "text": "Viesti lähtee vain, jos valitset tämän. Muuten asiakkaalle ei lähde mitään.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_confirm_title",
+  "lang": "fi",
+  "text": "Vahvista tuotteen vaihto",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_confirm_change",
+  "lang": "fi",
+  "text": "Tuote vaihdetaan: {{var:old}} → {{var:new}}, {{var:when}}.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:old}}",
+   "{{var:new}}",
+   "{{var:when}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_confirm_price",
+  "lang": "fi",
+  "text": "Tilauksen summa muuttuu {{var:old}} → {{var:new}}.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:old}}",
+   "{{var:new}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_confirm_link",
+  "lang": "fi",
+  "text": "Luodaan maksulinkki {{var:amount}}. Linkkiä ei lähetetä asiakkaalle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_confirm_refund",
+  "lang": "fi",
+  "text": "Asiakkaalle hyvitetään rahaa enintään {{var:amount}}.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_confirm_notify",
+  "lang": "fi",
+  "text": "Asiakkaalle lähetetään viesti muutoksesta.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_confirm_none",
+  "lang": "fi",
+  "text": "Asiakkaalle ei lähetetä viestiä eikä hyvitetä rahaa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_confirm_yes",
+  "lang": "fi",
+  "text": "Vaihda tuote",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_confirm_no",
+  "lang": "fi",
+  "text": "Takaisin",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_save",
+  "lang": "fi",
+  "text": "Vaihda tuote",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_cancel",
+  "lang": "fi",
+  "text": "Peruuta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_done",
+  "lang": "fi",
+  "text": "Tuote vaihdettu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_done_refund",
+  "lang": "fi",
+  "text": "Tuote vaihdettu, hyvitetty {{var:amount}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_done_link",
+  "lang": "fi",
+  "text": "Tuote vaihdettu, maksulinkki luotu ({{var:amount}})",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cp_refund_followup_failed",
+  "lang": "fi",
+  "text": "Hyvityksen käsittely jäi kesken: {{var:error}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:error}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_not_changeable",
+  "lang": "fi",
+  "text": "Vain vahvistetun tilauksen vahvistetun varauksen tuotteen voi vaihtaa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_unsupported",
+  "lang": "fi",
+  "text": "Tämän varauksen tuotetta ei voi vaihtaa täältä (Johku, vuosikortti, valinnat, legit, lisäpalvelut tai koulutus). Käytä tilausnäkymää.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_order_invoiced",
+  "lang": "fi",
+  "text": "Tilaus on laskutettu: tuotetta ei voi vaihtaa. Tee korjaus hyvityslaskulla.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_already_checked_in",
+  "lang": "fi",
+  "text": "Sisäänkirjatun varauksen tuotetta ei voi vaihtaa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_discount_code_present",
+  "lang": "fi",
+  "text": "Tilauksella on alennuskoodi: vaihda tuote tilausnäkymässä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_same_product",
+  "lang": "fi",
+  "text": "Valitse toisen tuotteen vuoro. Saman tuotteen aikaa muutat valinnalla Siirrä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_slot_invalid",
+  "lang": "fi",
+  "text": "Valittu vuoro ei kelpaa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_slot_taken",
+  "lang": "fi",
+  "text": "Vuoro ehti täyttyä. Valitse toinen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_vat_change_paid",
+  "lang": "fi",
+  "text": "Maksetun tilauksen ALV-kanta vaihtuisi: vaihda tuote tilausnäkymässä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_not_in_future",
+  "lang": "fi",
+  "text": "Uuden vuoron pitää alkaa tulevaisuudessa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_beyond_horizon",
+  "lang": "fi",
+  "text": "Uusi vuoro on liian kaukana.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_open_payment_link",
+  "lang": "fi",
+  "text": "Tilauksella on avoin maksulinkki: valitse maksulinkin luonti.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_partial_refunds_disabled",
+  "lang": "fi",
+  "text": "Osahyvitys ei ole käytössä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_nothing_to_refund",
+  "lang": "fi",
+  "text": "Muutoksesta ei synny hyvitettävää ylimaksua.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_forbidden",
+  "lang": "fi",
+  "text": "Ei oikeutta tähän toimintoon.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.err_generic",
+  "lang": "fi",
+  "text": "Tuotteen vaihto epäonnistui: {{var:error}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:error}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ },
+ {
+  "key": "ui.admin.dayact.cancel_load_failed",
+  "lang": "fi",
+  "text": "Tilausta ei saatu haettua: {{var:error}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:error}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 7: Päivänäkymän pikatoiminnot ja tuotteen vaihto (booking_369)"
+ }
+]

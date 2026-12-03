@@ -25,7 +25,7 @@ test('CSS: saapumismerkintä on 44 px pallo, merkin väri läpinäkyvä kun ei p
   assert.doesNotMatch(css, /\.arrive\{[^}]*padding:0 14px/);
 });
 test('Ei saapunut: ⋯-valikossa, no_show-RPC ja vahvistus tilausnäkymän tekstein', () => {
-  assert.match(parts, /overflowMenu\(\[\['noShow'/);
+  assert.match(parts, /overflowMenu\(\[\.\.\.more, \.\.\.\(!noShowOk \? \[\] : \[\['noShow', NO_SHOW_LABEL/); // osa 7: lisärivit (more) ennen Ei saapunut -riviä
   assert.match(parts, /p_status: 'no_show'/);
   assert.match(parts, /orderText\('ui\.admin\.res\.no_show_text'\)/);
   assert.match(parts, /arrivalActionsAllowed\(r, now\)/);

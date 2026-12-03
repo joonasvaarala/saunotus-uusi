@@ -55,21 +55,23 @@ export function arrivalButton(r, { can, onState } = {}) {
 
 // Päivänäkymän saapumisalue: saapumispallo + ⋯-valikko, jossa "Ei saapunut" (vahvistetulle varaukselle varauspäivästä alkaen).
 export const NO_SHOW_LABEL = 'Ei saapunut…';
-export function arrivalControls(r, { can, onState, now = new Date() } = {}) {
+export function arrivalControls(r, { can, onState, now = new Date(), extra = [] } = {}) {   // extra: osa 7:n lisäpikatoiminnot [[key, label, onclick]] ennen "Ei saapunut" -riviä
   const btn = arrivalButton(r, { can, onState: (st) => { renderMenu(); onState?.(st); } });
   if (!btn) return null;
   const wrap = h('div', { class: 'arrive-wrap', 'data-testid': 'arrive-wrap' }, btn);
   let menu = null;
   function renderMenu() {
     menu?.remove(); menu = null;
-    if (!arrivalActionsAllowed(r, now)) return;
-    menu = overflowMenu([['noShow', NO_SHOW_LABEL, async () => {
+    const noShowOk = arrivalActionsAllowed(r, now);
+    const more = typeof extra === 'function' ? extra() : extra;
+    if (!noShowOk && !more.length) return;
+    menu = overflowMenu([...more, ...(!noShowOk ? [] : [['noShow', NO_SHOW_LABEL, async () => {
       if (!(await confirmAsk(orderText('ui.admin.res.no_show_text'), { title: orderText('ui.admin.res.no_show_title'), yes: orderText('ui.admin.res.no_show_submit') }))) return;
       try {
         await rpc('admin_set_reservation_status', { p_reservation_id: r.reservation_id, p_status: 'no_show', p_reason: null });
         r.status = 'no_show'; toast('Merkitty: ei saapunut'); onState?.(r.status); wrap.remove();   // tila ei ole enää saapumismerkittävä
       } catch (e) { toast(errMsg(e), 'err'); }
-    }]], `Lisätoiminnot: ${r.customer_name || `#${r.order_no}`}`, 'arrive-more', { prefer: 'end' });
+    }]])], `Lisätoiminnot: ${r.customer_name || `#${r.order_no}`}`, 'arrive-more', { prefer: 'end' });
     wrap.append(menu);
   }
   renderMenu();
