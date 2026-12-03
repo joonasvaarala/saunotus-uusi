@@ -204,6 +204,15 @@ let nLiveTexts = 0;
   }
 })(OUT);
 console.log('build-pages: live-texts-koodi ' + nLiveTexts + ' sivulle');
+// Kynä (UX-vaihe 3, osa 2): muokkaustila /js/text-edit.js + sen tarvitsemat hallinnan moduulit omaan alikansioonsa (/js/text-edit/). Ladataan vain hallinnan istunnolla (live-texts.js).
+{
+  const TE = join(OUT, 'js', 'text-edit');
+  mkdirSync(TE, { recursive: true });
+  for (const [src, name] of [['booking/shared/sb.js', 'sb.js'], ['booking/admin/texts-logic.js', 'texts-logic.js'], ['booking/admin/texts-texts.js', 'texts-texts.js'], ['booking/admin/site-texts-cache.js', 'site-texts-cache.js']]) cpSync(src, join(TE, name));
+  for (const p of [join(OUT, 'js', 'text-edit.js'), ...readdirSync(TE).map((f) => join(TE, f))]) writeFileSync(p, versionImports(readFileSync(p, 'utf8'), VER).text);
+  const missing = missingImportTargets(TE, { recursive: false });
+  if (missing.length) { console.error('build-pages: VIRHE: text-edit: tuotu moduuli puuttuu: ' + missing.join('; ')); process.exit(1); }
+}
 
 // 4) varmistukset
 const fail = (m) => { console.error('build-pages: VIRHE: ' + m); process.exit(1); };

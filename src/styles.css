@@ -615,3 +615,5 @@ img,video,iframe,embed,object,table{max-width:100%}
 .ak-how li::before{content:counter(ak);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:600 14px/1 var(--label)}
 @media (max-width:900px){.ak-row{grid-template-columns:1fr}.ak-row-im{aspect-ratio:16/9}.ak-row-bd{padding:22px 20px}.ak-annual .tradition-photo{min-height:220px}}
 .ak-price{color:var(--gold)}
+/* Live-tekstit (UX-vaihe 3, osa 2): merkintäkääre ei muodosta laatikkoa, joten asettelu pysyy täsmälleen samana kuin ilman käärettä */
+tx-t{display:contents}

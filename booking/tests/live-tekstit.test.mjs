@@ -19,6 +19,7 @@ const imp = (p) => import(pathToFileURL(join(root, p)));
 const md5 = (p) => createHash('md5').update(readFileSync(join(root, p))).digest('hex');
 
 const LT = await imp('src/live-texts.mjs');
+const LTG = await imp('src/live-tag.mjs');
 const RT = await imp('public/js/live-texts.js');
 const SH = await imp('booking/shop/src/live-texts.js');
 const ST = await imp('booking/shop/src/site-texts.js');
@@ -27,8 +28,8 @@ const ST = await imp('booking/shop/src/site-texts.js');
 const el = (key, text, children = 0) => ({ attrs: { 'data-tx': key }, textContent: text, children: { length: children }, getAttribute(n) { return this.attrs[n] ?? null; } });
 const fakeDoc = ({ since = '2026-12-03T10:00:00.000Z', lang = 'fi', els = [] } = {}) => ({
   documentElement: { lang },
-  querySelector: (sel) => (sel.includes('tx-since') ? (since ? { getAttribute: () => since } : null) : (sel === '[data-tx]' && els.length ? els[0] : null)),
-  querySelectorAll: () => els,
+  querySelector: (sel) => (sel.includes('tx-since') ? (since ? { getAttribute: () => since } : null) : (sel.includes('[data-tx]') && els.length ? els[0] : null)),
+  querySelectorAll: (sel) => (sel === '[data-tx]' ? els : []),
 });
 const store = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), m }; };
 const resp = (body, ok = true) => ({ ok, json: async () => body });
@@ -72,13 +73,13 @@ test('build (fixture): data-tx + tx-since sivuille, HTML muuten identtinen', () 
     const run = (extraEnv) => spawnSync('node', ['scripts/build.mjs'], { cwd: root, encoding: 'utf8', env: { PATH: process.env.PATH, SITE_ENV: 'test', SITE_URL: 'http://localhost:4173', SITE_TEXTS_FIXTURE: '1', DIST: out, SITE_TEXTS_CACHE_DIR: join(out, '.c'), ...extraEnv } });
     const r = run({});
     assert.equal(r.status, 0, r.stderr + r.stdout.slice(-400));
-    assert.match(r.stdout, /live-texts: \d+ tekstielementtiä \d+ sivulla merkitty \(tx-since 2026-10-18T/);
+    assert.match(r.stdout, /live-texts: \d+ tekstielementtiä \d+ sivulla merkitty \(mallitaso \d+, jälkikäteen \d+ sivua; \d+ fi- ja \d+ en-avainta\) \(tx-since 2026-10-18T/);
     const fi = readFileSync(join(out, 'index.html'), 'utf8');
     assert.match(fi, /<meta name="tx-since" content="2026-10-18T11:26:35\.57876\+00:00">/);
     assert.match(fi, /data-tx="ui\.site\.skip"/);
     assert.doesNotMatch(fi, /SAUNA_TEXTS_CONFIG/, 'konfiguraatio lisätään vasta julkaisu-buildissa (build-pages)');
     // sama build ilman merkintää: poistetaan data-tx ja meta → identtinen
-    const strip = (h) => h.replace(/ data-tx="[^"]+"/g, '').replace(/<meta name="tx-since"[^>]*>/, '');
+    const strip = (h) => LTG.removeDataTx(h).replace(/<meta name="tx-since"[^>]*>/, '').replace('tx-t{display:contents}', '');
     const out2 = mkdtempSync(join(tmpdir(), 'live-build2-'));
     try {
       const r2 = spawnSync('node', ['scripts/build.mjs'], { cwd: root, encoding: 'utf8', env: { PATH: process.env.PATH, SITE_ENV: 'test', SITE_URL: 'http://localhost:4173', SITE_TEXTS_FIXTURE: '1', DIST: out2, SITE_TEXTS_CACHE_DIR: join(out2, '.c') } });

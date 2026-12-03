@@ -7,6 +7,7 @@
 const CACHE_KEY = 'saunotus_live_texts';
 export const TTL_MS = 60000;
 export const TIMEOUT_MS = 3000;
+export const TX_ATTRS = ['alt', 'aria-label', 'title', 'placeholder'];   // vain näkyvät/ruudunlukijalle luettavat tekstit; href/src eivät koskaan
 
 export function readSince(doc) {
   const v = doc?.querySelector?.('meta[name="tx-since"]')?.getAttribute?.('content') || '';
@@ -37,6 +38,15 @@ export function applyRows(doc, rows, lang) {
     el.textContent = row.text;
     n++;
   }
+  // Attribuutit (alt, aria-label, title, placeholder): data-tx-attr="alt:avain aria-label:avain"
+  for (const el of doc.querySelectorAll('[data-tx-attr]')) {
+    for (const pair of String(el.getAttribute('data-tx-attr') || '').split(' ')) {
+      const i = pair.indexOf(':'), attr = pair.slice(0, i), row = map.get(pair.slice(i + 1));
+      if (i < 1 || !row || !TX_ATTRS.includes(attr) || el.getAttribute(attr) === row.text) continue;
+      el.setAttribute(attr, row.text);
+      n++;
+    }
+  }
   return n;
 }
 
@@ -56,7 +66,7 @@ export function requestFor(cfg, since, lang) {
 export async function run({ doc, cfg, fetchImpl = globalThis.fetch, storage = null, now = Date.now(), timeoutMs = TIMEOUT_MS } = {}) {
   try {
     const since = readSince(doc);
-    if (!since || !cfg?.url || !cfg?.anonKey || !doc.querySelector('[data-tx]')) return { applied: 0, source: 'off' };
+    if (!since || !cfg?.url || !cfg?.anonKey || !doc.querySelector('[data-tx],[data-tx-attr]')) return { applied: 0, source: 'off' };
     const lang = pageLang(doc);
     const cached = readCache(storage, since, now);
     let applied = cached ? applyRows(doc, cached.rows, lang) : 0;
@@ -73,7 +83,21 @@ export async function run({ doc, cfg, fetchImpl = globalThis.fetch, storage = nu
   } catch { return { applied: 0, source: 'error' }; }
 }
 
+/** Onko selaimessa hallinnan istunto (sama localStorage-avain kuin booking/shared/sb.js:ssä)? Vain silloin ladataan muokkaustila. */
+export function hasHallintaSession(storage) {
+  try { const s = JSON.parse(storage?.getItem('booking.session') || 'null'); return !!(s && typeof s.access_token === 'string' && s.access_token); } catch { return false; }
+}
+
 if (typeof document !== 'undefined' && typeof window !== 'undefined' && window.SAUNA_TEXTS_CONFIG) {
   let storage = null; try { storage = window.sessionStorage; } catch { /* estetty */ }
   run({ doc: document, cfg: window.SAUNA_TEXTS_CONFIG, storage });
+  // Kynä (UX-vaihe 3, osa 2): vain kirjautuneelle henkilökunnalle. Asiakas ei lataa muokkauskoodia lainkaan. Oikeudet tarkistaa palvelin (admin_my_permissions, texts.propose).
+  let local = null; try { local = window.localStorage; } catch { /* estetty */ }
+  if (hasHallintaSession(local)) {
+    try {
+      const self = new URL(import.meta.url);
+      const base = self.pathname.replace(/\/js\/live-texts\.js$/, '');
+      import(new URL('./text-edit.js' + self.search, self).href).then((m) => m.start({ base, autoStart: /[?&]muokkaa(=|&|$)/.test(window.location.search) })).catch(() => {});
+    } catch { /* ei muokkaustilaa; sivu toimii normaalisti */ }
+  }
 }

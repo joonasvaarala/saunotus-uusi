@@ -109,7 +109,7 @@ test('sanakirja: kaikki näkymän tt()-avaimet (myös dynaamiset) löytyvät FI-
     ...['locked', 'protected', 'pending', 'en_stale', 'review', 'missing'].map((f) => `flag_${f}`),
   ];
   for (const k of [...used, ...dyn]) assert.ok(T.TEXTS_FI[T.PREFIX + k], `puuttuu: ${k}`);
-  const imp203 = JSON.parse(rd('content/site-texts.pending-import-203.json'));
+  const imp203 = [...JSON.parse(rd('content/site-texts.pending-import-203.json')), ...JSON.parse(rd('content/site-texts.pending-import-204.json'))];   // 204 = osa 2: kynän tekstit
   const mine = imp203.filter((r) => r.key.startsWith(T.PREFIX));
   assert.deepEqual(mine.map((r) => r.key).sort(), Object.keys(T.TEXTS_FI).sort());
   const seen = new Set();

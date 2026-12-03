@@ -85,6 +85,8 @@ export async function loadSiteTexts({ env = process.env, log = console, rpc = nu
 
 // ---- globaali tila staattisten sivujen renderöintiin (render.mjs voi kutsua tx()) ----
 let STATE = null;
+/** Merkintäkierroksen koukku (src/live-tag.mjs): fn(key, lang, text) → merkitty teksti; null = ei merkintää. */
+export const txTag = { fn: null };
 export const setSiteTexts = (s) => { STATE = s; };
 export const getSiteTexts = () => STATE;
 
@@ -95,7 +97,12 @@ export class MissingTextError extends Error { constructor(key, lang) { super(`si
  */
 export function tx(key, lang, { fallback = null, state = STATE, log = console, vars = null } = {}) {
   const r = state ? textFor(state.idx, key, lang, vars ? { ...state.ctx, var: (n) => vars[n] ?? null } : state.ctx, { strict: true }) : null;
-  if (r) { if (r.fallback) log.warn?.(`site-texts: ${key} puuttuu kielellä ${lang}; käytetään fi-tekstiä`); return r.text; }
+  if (r) {
+    if (r.fallback) log.warn?.(`site-texts: ${key} puuttuu kielellä ${lang}; käytetään fi-tekstiä`);
+    // Mallitason merkintä (UX-vaihe 3, osa 2; vain buildin merkintäkierroksella): vain sellaisenaan käytetty tietokantateksti, ei täytettyjä paikkamerkkejä
+    else if (txTag.fn && r.text === state.idx.get(key)?.[lang]?.text && !/\{[^{}]*\}/.test(r.text)) return txTag.fn(key, lang, r.text);
+    return r.text;
+  }
   if (fallback != null && String(fallback).trim()) { log.warn?.(`site-texts: avain ${key} puuttuu tietokannasta; käytetään siirtymäajan varatekstiä`); return String(fallback); }
   throw new MissingTextError(key, lang);
 }
