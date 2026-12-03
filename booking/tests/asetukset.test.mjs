@@ -84,6 +84,8 @@ test('mock säilyttää logon, synkkaa pidon eikä koske live-tilaan', async () 
   assert.equal(state.resend.allowlist_on, false);
 });
 
+const SALE205 = new Set(JSON.parse(readFileSync(new URL('../../content/site-texts.pending-import-205.json', import.meta.url), 'utf8')).map((r) => r.key));
+
 test('pending-import-31: uudet asetustekstit, FI+EN, ei päällekkäin', () => {
   const taken = new Set(older.map((r) => `${r.key}|${r.lang}`));
   const seen = new Set();
@@ -110,6 +112,7 @@ test('pending-import-31: uudet asetustekstit, FI+EN, ei päällekkäin', () => {
   for (const lang of ['fi', 'en']) {
     for (const [key, text] of Object.entries(SETTINGS_TEXTS[lang])) {
       if (!key.startsWith('ui.admin.settings.') && !key.startsWith('ui.admin.qr.')) continue;
+      if (lang === 'fi' && SALE205.has(key)) continue;   // booking_365: FI-only, EN tulee Kääntäjältä omana tuontinaan (pending-import-205 testataan tapahtumamyynti-uudelleenlahetys-365.test.mjs)
       const row = pending167.find((r) => r.key === key && r.lang === lang) || pending109.find((r) => r.key === key && r.lang === lang) || pending31.find((r) => r.key === key && r.lang === lang) || older.find((r) => r.key === key && r.lang === lang);
       assert.ok(row, key + ' ' + lang);
       assert.equal(row.text, text);

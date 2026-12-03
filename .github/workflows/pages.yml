@@ -306,6 +306,8 @@ jobs:
       - run: node --test booking/tests/hallinta-nav-ylapalkki.test.mjs
       # UX-vaihe 3 / osa 1: Asetukset › Tekstit + tekstit ilman uutta julkaisua (booking_364 public_site_texts_since, data-tx-merkinnät, selain- ja kauppalataaja). SQL-testi t364 ajetaan psql:llä (Bottiavustus).
       - run: node --test booking/tests/tekstit-nakyma.test.mjs booking/tests/live-tekstit.test.mjs booking/tests/kynamuokkaus.test.mjs
+      # UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin (admin_save_settings osio events_sale) ja vahvistuksen uudelleenlähetys (admin_resend_confirmation). SQL-testi t365 (booking/supabase/tests/t365_events_sale_resend_confirmation.sql) ajetaan paikallisessa PG17:ssä (työnkulussa ei ole Postgresia).
+      - run: node --test booking/tests/tapahtumamyynti-uudelleenlahetys-365.test.mjs
       # Hallinta PWA: manifesti ja kuvakkeet vain /hallinta/-polussa, service worker ei välimuistita Supabasea eikä koske kauppaan.
       # Julkaisun version.json: avoin hallinta latautuu uudelleen, kun ASSET_VER vaihtuu (ei sekoita vanhaa muistia ja uusia moduuleja).
       - run: node --test booking/tests/hallinta-pwa.test.mjs booking/tests/hallinta-version.test.mjs

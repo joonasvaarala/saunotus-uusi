@@ -703,11 +703,24 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
         reservations: [{ id: r.reservation_id, item_id: r.reservation_id * 10, status: r.status, product_name: r.product_name, mode: r.mode, starts_at: r.starts_at, ends_at: r.ends_at, persons: r.persons, notes: r.notes, item_total: total, product_id: r.product_id,
           option: optJson(r.option_id), option_choices: choicesJson(r.product_id), option_missing: missing(r), addons: (r.mock_addons || []).map((x) => ({ ...x })) }], items: mockOrderItems(r), payments: mockPayments(r, paid),
         balance: { total, paid, refunded: 0, pending_link: 0, unpaid, unpaid_unlinked: unpaid, net_paid: paid },
+        emails: (r.mock_mail_log || []).map(({ resend, ...x }) => x),   // booking_365
         is_native: r.source !== 'johku', staff_can_add: r.source !== 'johku' && ['confirmed', 'completed'].includes(r.order_status),
         // HALL-TILAUS-01: toinen esimerkkitilaus on yritystilaus, jolla on avoin peruutuspyyntö → tilausnäkymän osiot nähtävissä kokeilutilassa
         ...(r.order_no === MOCK_COMPANY_ORDER_NO ? { customer_kind: 'company', invoice_reference: 'PO-4471',
           billing: { company: 'Esimerkki Oy', business_id: '1234567-8', street: 'Testikatu 1', zip: '00100', city: 'Helsinki', invoice_method: 'einvoice', einvoice_address: '003712345678', einvoice_operator: 'OKOYFIHH', contact_name: r.customer_name, contact_email: r.customer_email },
           requests: [{ id: 1, kind: 'cancel', status: 'open', reason: 'Asiakas sairastui.', created_at: r.created_at }] } : {}) };
+    },
+    // booking_365: admin_resend_confirmation(p_order_id) → jonoon yksi rivi (r.mock_mail_log), ei lähetä mitään
+    admin_resend_confirmation: (a) => {
+      need('bookings.manage');
+      const r = st.reservations.find((x) => x.order_id === a.p_order_id); if (!r) throw err('not_found', 'Tilausta ei löydy');
+      if (r.source === 'johku') throw err('external_order', 'Ulkoisen tilauksen vahvistusta ei lähetetä täältä');
+      if (!['confirmed', 'completed'].includes(r.order_status)) throw err('order_not_confirmed', 'Vahvistuksen voi lähettää vain vahvistetulle tilaukselle');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(r.customer_email || ''))) return { ok: true, email_queued: false, reason: 'no_email' };
+      const last = (r.mock_mail_log || []).filter((x) => x.resend).pop();
+      if (last && Date.now() - Date.parse(last.created_at) < 120000) throw err('resend_too_soon', 'Vahvistus lähetettiin juuri. Odota pari minuuttia.');
+      (r.mock_mail_log ||= []).push({ kind: 'order_confirmation', status: 'pending', sent_at: null, created_at: new Date().toISOString(), resend: true });
+      return { ok: true, email_queued: true, status: 'pending', mode: 'dry_run', outbox_id: 9000 + r.mock_mail_log.length };
     },
     admin_set_reservation_status: (a) => {   // HALL-PAIVA-02: Saapui (completed) / takaisin (confirmed) / Ei saapunut (no_show) kokeilutilassa
       need('bookings.manage');
@@ -1353,6 +1366,22 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
     },
   });
   st.events = eventsMock.state;
+  // booking_365: tapahtumamyynnin kytkin. Asetusten mock (st.settingsUi) ja tapahtumien mock (eventsMock.state.saleEnabled) pysyvät samassa tilassa.
+  st.settingsUi.settings['events.sale_enabled'] = eventsMock.state.saleEnabled === true;
+  const saveSettingsBase = handlers.admin_save_settings;
+  handlers.admin_save_settings = (a) => {
+    if (a.p_section === 'events_sale') {
+      need('settings.edit');
+      const on = a.p?.sale_enabled;
+      if (typeof on !== 'boolean') throw err('invalid_value', 'Tapahtumien ja koulutusten verkkomyynti on joko päällä tai pois');
+      if (on !== eventsMock.state.saleEnabled && a.p.confirm !== true) throw err('confirm_required', 'Vahvista verkkomyynnin muutos');
+      const changed = on !== eventsMock.state.saleEnabled;
+      eventsMock.state.saleEnabled = on;
+      st.settingsUi.settings['events.sale_enabled'] = on;
+      return { ok: true, section: 'events_sale', changed };
+    }
+    return saveSettingsBase(a);
+  };
   async function rpc(name, args = {}) {
     st.calls.push({ name, args });
     if (delay) await new Promise((r) => setTimeout(r, delay));

@@ -184,6 +184,9 @@ function bookingPanel(bundle, bar) {
   const sync = () => { daysWrap.hidden = Number(grp.input.value) === 0; };
   grp.input.addEventListener('input', sync);
   sync();
+  const evSale = toggle(tx('events_sale_label'), tx('events_sale_help'), s['events.sale_enabled'] === true,
+    { testid: 'events-sale', confirmOff: tx('events_sale_confirm_off'), confirmOn: tx('events_sale_confirm_on') });
+  bar.section('events_sale', () => ({ sale_enabled: evSale.input.checked }));
   bar.section('booking_window', () => ({ booking_horizon_days: Number(horizon.input.value), public_treatment_horizon_days: Number(treat.input.value) }));
   bar.section('booking_deadlines', () => ({ public_treatment_min_lead_minutes: Number(lead.input.value), customer_change_hours_before: Number(change.input.value) }));
   bar.section('booking_group', () => ({
@@ -194,7 +197,8 @@ function bookingPanel(bundle, bar) {
   return h('div', { class: 'stack', 'data-testid': 'panel-varaukset' },
     card(tx('win_title'), tx('win_help'), horizon.node, treat.node),
     card(tx('dead_title'), tx('dead_help'), lead.node, change.node),
-    card(tx('group_title'), tx('group_help'), grp.node, daysWrap, annual.node, h('p', { class: 'muted', text: tx('annual_help') })));
+    card(tx('group_title'), tx('group_help'), grp.node, daysWrap, annual.node, h('p', { class: 'muted', text: tx('annual_help') })),
+    card(tx('events_sale_title'), null, evSale.row));
 }
 
 function paymentsPanel(bundle, bar, ctx) {

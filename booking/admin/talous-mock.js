@@ -219,7 +219,7 @@ export function createMock({ n = 12000, seed = 20261017, today = new Date().toLo
       public_token: `00000000-0000-4000-8000-${pad(o.order_id, 12)}`, order_page_path: `/tilaus/?t=00000000-0000-4000-8000-${pad(o.order_id, 12)}`, balance: balanceOf(o), can_add: can, add_until: can ? `${today}T21:00:00Z` : null, staff_can_add: can,
       invoice_locked: false, invoice_no: null,
       items, payments: payments_, receipts: o.receipts.map((x) => ({ id: x.id, receipt_no: x.receipt_no, kind: x.kind, issued_at: x.issued_at, public_token: x.public_token, sent_at: x.sent_at, total: x.total_gross, payment_id: x.payment_id ?? null, refund_id: null })),
-      refunds: payments_.flatMap((p) => p.refunds), emails: [], requests: o.order_id % 11 === 0 && o.is_native ? [{ id: o.order_id, kind: 'cancel', status: 'open', reason: 'Mock-peruutuspyyntö', created_at: o.created_at }] : [],
+      refunds: payments_.flatMap((p) => p.refunds), emails: (o.mail_log || []).map(({ resend, ...x }) => x), requests: o.order_id % 11 === 0 && o.is_native ? [{ id: o.order_id, kind: 'cancel', status: 'open', reason: 'Mock-peruutuspyyntö', created_at: o.created_at }] : [],
       reservations: o.reservations.map((x) => ({ id: x.id, item_id: x.item_id, status: x.status, product_name: x.product_name, mode: 'shared', starts_at: x.starts_at, ends_at: x.ends_at, persons: x.persons, notes: null, item_total: x.item_total, addons: x.addons })) };
   }
 
@@ -725,7 +725,18 @@ const PREPAID_ON = '2026-10-15';
     for (const p of o.payments) if (p.status === 'pending') p.status = 'cancelled';
     return { ok: true, mock: true, order_id: o.order_id, order_no: o.order_no, archived_at: o.archived_at, notified };
   }
-  const HANDLERS = { admin_order_delete_check: adminOrderDeleteCheck, admin_delete_unpaid_order: adminDeleteUnpaidOrder, admin_analytics_summary: (a) => analyticsMock(a.p_from || today, a.p_to || today), admin_list_orders: adminListOrders, admin_get_order: adminGetOrder, admin_list_payments: adminListPayments, admin_list_addons: () => ADDON_LIST, admin_add_to_order: adminAddToOrder, admin_create_payment_link: adminCreatePaymentLink,
+  // booking_365: admin_resend_confirmation(p_order_id) → lisää jonoon yhden rivin (mock: o.mail_log). Ei lähetä mitään.
+  function adminResendConfirmation(a = {}) {
+    const o = byId.get(+a.p_order_id); if (!o) throw fail('not_found', 'Tilausta ei löydy', 404);
+    if (!o.is_native) throw fail('external_order', 'Ulkoisen tilauksen vahvistusta ei lähetetä täältä', 400);
+    if (!['confirmed', 'completed'].includes(orderStatus(o))) throw fail('order_not_confirmed', 'Vahvistuksen voi lähettää vain vahvistetulle tilaukselle', 400);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(o.email || ''))) return { ok: true, email_queued: false, reason: 'no_email', mock: true };
+    const last = (o.mail_log || []).filter((x) => x.resend).pop();
+    if (last && Date.now() - Date.parse(last.created_at) < 120000) throw fail('resend_too_soon', 'Vahvistus lähetettiin juuri. Odota pari minuuttia.', 400);
+    (o.mail_log ||= []).push({ kind: 'order_confirmation', status: 'pending', sent_at: null, created_at: new Date().toISOString(), resend: true });
+    return { ok: true, email_queued: true, status: 'pending', mode: 'dry_run', outbox_id: 9000 + o.mail_log.length, mock: true };
+  }
+  const HANDLERS = { admin_resend_confirmation: adminResendConfirmation, admin_order_delete_check: adminOrderDeleteCheck, admin_delete_unpaid_order: adminDeleteUnpaidOrder, admin_analytics_summary: (a) => analyticsMock(a.p_from || today, a.p_to || today), admin_list_orders: adminListOrders, admin_get_order: adminGetOrder, admin_list_payments: adminListPayments, admin_list_addons: () => ADDON_LIST, admin_add_to_order: adminAddToOrder, admin_create_payment_link: adminCreatePaymentLink,
     admin_refund: adminRefund, admin_refund_order: adminRefundOrder, admin_reservation_refund_preview: adminReservationRefundPreview, admin_cancel_reservation: adminCancelReservation, admin_reservation_cancel_options: adminReservationCancelOptions, admin_record_payment: adminRecordPayment, admin_list_vat_rates: adminListVatRates, admin_report_daily: adminReportDaily, admin_report_month: adminReportMonth, admin_report_range: adminReportRange, admin_report_csv: adminReportCsv, admin_report_accrual: adminReportAccrual, admin_report_accrual_csv: adminReportAccrualCsv, admin_report_gift_cards: adminReportGiftCards, admin_report_transactions: adminReportTransactions, admin_report_invoices: adminReportInvoices, admin_report_provider_fees: adminReportProviderFees, admin_sales_chart: adminSalesChart, admin_get_receipt: adminGetReceipt, admin_resend_receipt: adminResendReceipt, admin_annual_card_for_order: adminAnnualCardForOrder };
   // sama kutsutapa kuin sb.js:n rpc(): rpc(nimi, parametrit) → Promise. Tuntematon nimi = puuttuva RPC (404 / PGRST202) kuten PostgRESTissä.
   async function rpc(name, args = {}) {
