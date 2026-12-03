@@ -9,6 +9,9 @@ import { h, field, toast, errMsg, badge, tabs, setLeaveGuard } from '../ui.js';
 import { richText } from '../rich-texts.js';
 import { mountRichFields, syncRichFields } from '../rich-editor.js';
 import { productText } from '../product-texts.js';
+import { pricingText, loadPricingTexts } from '../product-pricing-texts.js';
+import { variantsBox } from './product-variants.js';
+import { intOrNull, syncVariantBaseline } from '../product-pricing-logic.js';
 import { posText } from '../pos-texts.js';
 import { looksLikeAlcohol } from '../pos-logic.js';
 import { evText } from '../events-texts.js';
@@ -24,6 +27,7 @@ import {
 const askSafe = (...a) => { const r = confirmDialogAsk(...a); queueMicrotask(() => globalThis.document?.querySelector?.('dialog[open] [data-testid=confirm-no]')?.focus?.()); return r; };
 const RICH = ['description', 'description_en', 'short_description', 'short_description_en'];
 const newPath = (id, ext) => `products/${id}-${[...crypto.getRandomValues(new Uint8Array(6))].map((b) => (b % 36).toString(36)).join('')}.${ext}`;
+const PRICING_ERR = new Set(['err_duration', 'err_buffer']);
 const TAB_TEXT = { perustiedot: 'tab_basic', hinnat: 'tab_prices', myynti: 'tab_sales', kuva: 'tab_image', valinnat: 'tab_options', lisamyynti: 'tab_upsell' };
 
 /**
@@ -34,6 +38,7 @@ const TAB_TEXT = { perustiedot: 'tab_basic', hinnat: 'tab_prices', myynti: 'tab_
 export async function productEditor({ p, all, ctx, isAdmin, deps, backHash, onSaved, onReset, onCopy }) {
   const T = productText;
   const training = p.category === 'training';
+  await loadPricingTexts(rpc);   // booking_366: keston, puskurin ja hintavarianttien tekstit (virhe → sanakirja)
   const offers = training ? await rpc('admin_training_addons_get', { p_product_id: p.id }).catch(() => []) : [];
   const alcohol = looksLikeAlcohol([p.name, p.name_en, p.description, p.description_en].filter(Boolean).join(' '));
   // booking_316: myyntikanavat ovat dataa (booking.sales_channels); tuotteen valinnat liitostaulusta. Virhe → kanavia ei voi muuttaa.
@@ -66,11 +71,18 @@ export async function productEditor({ p, all, ctx, isAdmin, deps, backHash, onSa
   const priceReset = h('button', { type: 'button', class: 'btn sm ghost', hidden: true, 'data-testid': 'price-text-reset', text: T('price_text_reset'), disabled: dis });
   const priceTextFld = h('label', { class: 'fld' }, h('span', { text: T('price_text') }), inp('price_text', p.price_text, { maxlength: 200 }), priceHint, priceWarn);
   const variantInputs = new Map();
-  const vars = (p.variants || []).length ? h('div', { class: 'box stack', 'data-testid': 'product-variants' }, h('h3', { text: 'Hintavariantit' }), ...p.variants.map((v) => {
-    const i = h('input', { type: 'number', step: '0.01', min: '0', value: v.price, disabled: dis, 'aria-label': `Hinta: ${v.label}`, name: `variant_${v.id}` });
-    variantInputs.set(String(v.id), i);
-    return h('div', { class: 'row wrap varrow' }, h('span', { class: 'grow' }, h('strong', { text: v.label }), h('small', { text: ` ${v.valid_from || ''}${v.valid_to ? '–' + v.valid_to : ''}${v.included_persons ? ` · sis. ${v.included_persons} hlö` : ''}${v.extra_person_price ? ` · lisählö ${v.extra_person_price} €` : ''}` })), i, errFor(`variant:${v.id}`));
-  })) : null;
+  // booking_366: hintavariantit omassa osiossaan (rivin hinta tallentuu palkista; muut kentät Muokkaa-ikkunassa, lisäys Lisää hintavariantti -ikkunassa).
+  const variantsUi = (p.variants || []).length || isAdmin ? variantsBox({
+    p, dis, canEdit: isAdmin, variantInputs, errFor, rpc,
+    onChanged: async () => {
+      try { await refreshProduct(); } catch (e) { console.warn(e); }
+      base.variants = syncVariantBaseline(base.variants, p.variants);
+      await variantsUi.rebuild(p.variants);
+      onSaved?.();
+      refresh();
+    },
+  }) : null;
+  const vars = variantsUi ? variantsUi.node : null;
   const prices = h('div', { class: 'stack', 'data-testid': 'product-tab-prices' },
     h('div', { class: 'row wrap' }, fld('price', training ? 'Varausmaksu € (maksetaan verkossa)' : T('price'), inp('price', base.product.price, { type: 'number', step: '0.01', min: '0', inputmode: 'decimal', 'data-testid': 'product-deposit' })), field(T('vat'), vat), errFor('vat_rate')),
     training ? h('div', { class: 'row wrap', 'data-testid': 'product-training-prices' }, fld('course_price', 'Kurssin hinta € (loppusumma, laskutetaan myöhemmin)', inp('course_price', base.training?.course_price ?? '', { type: 'number', step: '0.01', min: '0', 'data-testid': 'product-course-price' }))) : null,
@@ -135,12 +147,20 @@ export async function productEditor({ p, all, ctx, isAdmin, deps, backHash, onSa
       if (why) { why.hidden = !blocked; why.textContent = blocked ? ` – ${T('channels_qr_blocked')}` : ''; }
     }
   }
+  let durNote = null;
   const sales = h('div', { class: 'stack', 'data-testid': 'product-tab-sales' },
     hiddenBox,
     channelBox,
     c ? h('div', { class: 'stack box' }, h('h3', { text: 'Verkkokaupan asetukset' }),
       'audience' in c ? field('Kalenteri', (ctl.audience = h('select', { name: 'audience', disabled: dis }, h('option', { value: 'consumer', text: 'Kuluttajien kalenteri' }), h('option', { value: 'business', text: 'Yrityksille' }))), 'Yrityksille-valinta näyttää vuoron vain yritysten kalenterissa.') : null,
       h('div', { class: 'row wrap' }, field('Järjestys', inp('sort_order', c.sort_order, { type: 'number' })), field('Min hlö', inp('min_persons', c.min_persons, { type: 'number', min: 1 })), field('Max hlö', inp('max_persons', c.max_persons ?? '', { type: 'number', min: 1 })), errFor('sort_order'), errFor('min_persons'), errFor('max_persons')),
+      'duration_minutes' in c || 'buffer_after_min' in c ? h('div', { class: 'stack', 'data-testid': 'product-duration-buffer' },
+        h('h3', { text: pricingText('dur_title') }), h('p', { class: 'muted', text: pricingText('dur_lead') }),
+        h('div', { class: 'row wrap' },
+          'duration_minutes' in c ? fld('duration_minutes', pricingText('dur_label'), inp('duration_minutes', c.duration_minutes ?? '', { type: 'number', min: 5, max: 1440, step: 1, inputmode: 'numeric', 'data-testid': 'product-duration' }), pricingText('dur_hint')) : null,
+          'buffer_after_min' in c ? fld('buffer_after_min', pricingText('buf_label'), inp('buffer_after_min', c.buffer_after_min ?? 0, { type: 'number', min: 0, max: 240, step: 1, inputmode: 'numeric', 'data-testid': 'product-buffer' }), pricingText('buf_hint')) : null),
+        h('p', { class: 'muted', text: pricingText('dur_shifts_note') }),
+        (durNote = h('p', { class: 'muted', role: 'status', hidden: true, 'data-testid': 'product-duration-note', text: pricingText('dur_changed_note') }))) : null,
       h('h3', { text: posText('nav') }),
       field(posText('product_pos_sort'), inp('pos_sort', c.pos_sort ?? 100, { type: 'number', min: 0, max: 10000 })), errFor('pos_sort'),
       chk('age_restricted', posText('product_age'), bc.age_restricted),
@@ -228,7 +248,9 @@ export async function productEditor({ p, all, ctx, isAdmin, deps, backHash, onSa
         price: numOrNull(ctl.price.value), price_text: ctl.price_text.value, vat_rate: numOrNull(vat.value), active: !ctl.hidden.checked },
       config: c ? { ...(ctl.audience ? { audience: ctl.audience.value } : {}),
         sort_order: numOrNull(ctl.sort_order.value), min_persons: numOrNull(ctl.min_persons.value), max_persons: numOrNull(ctl.max_persons.value),
-        pos_sort: numOrNull(ctl.pos_sort.value), age_restricted: ctl.age_restricted.checked } : null,
+        pos_sort: numOrNull(ctl.pos_sort.value), age_restricted: ctl.age_restricted.checked,
+        ...(ctl.duration_minutes ? { duration_minutes: intOrNull(ctl.duration_minutes.value) } : {}),
+        ...(ctl.buffer_after_min ? { buffer_after_min: intOrNull(ctl.buffer_after_min.value) } : {}) } : null,
       channels: readChannels(),
       training: training ? { course_price: numOrNull(ctl.course_price.value), addon_single: ctl.addon_single.checked, addon_single_price: numOrNull(ctl.addon_single_price.value), addon_intern: ctl.addon_intern.checked, addon_intern_price: numOrNull(ctl.addon_intern_price.value) } : null,
       variants: Object.fromEntries([...variantInputs].map(([id, i]) => [id, numOrNull(i.value)])),
@@ -253,6 +275,7 @@ export async function productEditor({ p, all, ctx, isAdmin, deps, backHash, onSa
     for (const t of TAB_IDS) { const b = tabList.button(t); b.setAttribute('data-dirty', String(tabsDirty.includes(t))); }
     syncPriceText();
     syncChannelNotes();
+    if (durNote) durNote.hidden = !(d.config.includes('duration_minutes') || d.config.includes('buffer_after_min'));
     const dirtyNow = isDirty(d);
     status.textContent = dirtyNow ? fmt(T('dirty'), { tabs: tabsDirty.map((t) => T(TAB_TEXT[t])).join(', ') }) : T('clean');
     status.classList.toggle('is-dirty', dirtyNow);
@@ -261,7 +284,7 @@ export async function productEditor({ p, all, ctx, isAdmin, deps, backHash, onSa
   }
   function showErrors(list) {
     for (const [name, el] of errs) { el.hidden = true; el.textContent = ''; ctl[name]?.setAttribute?.('aria-invalid', 'false'); }
-    for (const e of list) { const el = errs.get(e.field); if (el) { el.hidden = false; el.textContent = T(e.key); } (ctl[e.field] || variantInputs.get(e.field.replace('variant:', '')))?.setAttribute?.('aria-invalid', 'true'); }
+    for (const e of list) { const el = errs.get(e.field); if (el) { el.hidden = false; el.textContent = PRICING_ERR.has(e.key) ? pricingText(e.key) : T(e.key); } (ctl[e.field] || variantInputs.get(e.field.replace('variant:', '')))?.setAttribute?.('aria-invalid', 'true'); }
   }
   async function save() {
     if (saving || !isAdmin) return;
@@ -355,6 +378,7 @@ export async function productEditor({ p, all, ctx, isAdmin, deps, backHash, onSa
     async mount() {
       for (let i = 0; root.isConnected === false && i < 50; i++) await new Promise((r) => setTimeout(r, 20));   // reititin liittää näkymän sivulle vasta renderöinnin jälkeen
       try { await mountRichFields(root); } catch (e) { console.error(e); }
+      variantsUi?.loadUsage?.();
       const cur = read();
       for (const k of RICH) base.product[k] = cur.product[k];
       refresh();

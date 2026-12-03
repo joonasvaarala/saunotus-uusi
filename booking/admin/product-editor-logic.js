@@ -3,11 +3,13 @@
 // vain muuttuneet osat, yksi RPC-jono. Näkymä (views/product-editor.js) ajaa suunnitelman ja kertoo, mikä osa epäonnistui.
 
 import { codesKey } from './sales-channels.js';
+import { validateDurationBuffer, intOrNull } from './product-pricing-logic.js';
 
 export const TAB_IDS = ['perustiedot', 'hinnat', 'myynti', 'kuva', 'valinnat', 'lisamyynti'];
 // booking_316: shop_visible, pos_enabled ja fridge_sale ovat nyt myyntikanavia (snapshot.channels), eivät config-kenttiä.
 // bookable (Varattavissa verkossa) ei ole enää lomakkeella (Joonas 15.11.): julkinen kanava asettaa sen kannassa.
-export const CONFIG_FIELDS = ['audience', 'sort_order', 'min_persons', 'max_persons', 'pos_sort', 'age_restricted'];
+// booking_366: duration_minutes ja buffer_after_min (kesto ja puskuri) ovat mukana vain, jos tuoterivillä on kenttä.
+export const CONFIG_FIELDS = ['audience', 'sort_order', 'min_persons', 'max_persons', 'pos_sort', 'age_restricted', 'duration_minutes', 'buffer_after_min'];
 
 /** Syöte → luku. Tyhjä → null, virheellinen → NaN. Pilkku kelpaa desimaalierottimena. */
 export const numOrNull = (v) => {
@@ -47,6 +49,8 @@ export function baselineFromProduct(p, { offers = [], alcohol = false, channels 
       ...('audience' in c ? { audience: c.audience === 'business' ? 'business' : 'consumer' } : {}),
       sort_order: numOrNull(c.sort_order), min_persons: numOrNull(c.min_persons), max_persons: numOrNull(c.max_persons),
       pos_sort: numOrNull(c.pos_sort ?? 100), age_restricted: !!c.age_restricted,
+      ...('duration_minutes' in c ? { duration_minutes: intOrNull(c.duration_minutes) } : {}),
+      ...('buffer_after_min' in c ? { buffer_after_min: intOrNull(c.buffer_after_min ?? 0) } : {}),
     } : null,
     // booking_316: myyntikanavat (monivalinta). Alkoholituote tai ikärajallinen: lomake näyttää QR-myynnin pois päältä,
     // ja tallennus poistaa sen myös kannasta (kuten ennen fridge_sale).
@@ -114,6 +118,7 @@ export function validateSnapshot(cur, base = null) {
     // Tyhjä luku on virhe vain, jos kentällä oli ennen arvo (vanhassa product_config-rivissä kenttä voi puuttua kokonaan).
     for (const k of ['sort_order', 'min_persons', 'pos_sort']) if (Number.isNaN(c[k]) || (c[k] == null && base?.config?.[k] != null)) errs.push({ tab: 'myynti', field: k, key: 'err_number' });
     if (Number.isNaN(c.max_persons)) errs.push({ tab: 'myynti', field: 'max_persons', key: 'err_number' });
+    errs.push(...validateDurationBuffer(c, base?.config));
   }
   return errs;
 }
