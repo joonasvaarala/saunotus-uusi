@@ -245,6 +245,23 @@ export const EMAIL_TEXTS: TextTable = {
   "email.annual_card.book_button": { fi: "Avaa varauskalenteri", en: "Open the booking calendar" },
   "email.annual_card.keep": { fi: "Säilytä tämä viesti. Koodi on henkilökohtainen, älä jaa sitä muille.", en: "Keep this message. The code is personal, so please do not share it." },
   "email.annual_card.sign_name": { fi: "Tapio", en: "Tapio" },
+  // booking_356: usean vuosikortin osto. Yhteinen koodi (seats N): henkilöraja; erilliset koodit (card_count > 1): kaikki koodit samassa viestissä.
+  "email.annual_card.intro_seats": { fi: "Kiitos vuosikorttien ostosta. Tällä yhteisellä koodilla varaat saunavuoroja verkossa enintään {{var:n}} hengelle kerrallaan.", en: "Thank you for buying annual cards. Use this shared code to book sauna sessions online for up to {{var:n}} people at a time." },
+  "email.annual_card.seats": { fi: "Koodilla voi varata enintään {{var:n}} henkilöä samaan saunavuoroon.", en: "This code can be used to book up to {{var:n}} people in the same sauna session." },
+  "email.annual_card.how_2_seats": { fi: "Varaa koodilla 1–{{var:n}} henkilöä samaan saunavuoroon. Vuosikorttivaraukseen ei lisätä lisäpalveluja.", en: "Book 1–{{var:n}} people in the same sauna session with the code. Extras are not added to an annual card booking.", cls: "protected" },
+  "email.annual_card.subject_many": { fi: `Vuosikorttiesi koodit – ${SN}`, en: `Your annual card codes – ${SN}` },
+  "email.annual_card.title_many": { fi: "Vuosikorttisi ovat valmiit", en: "Your annual cards are ready" },
+  "email.annual_card.intro_many": { fi: "Kiitos vuosikorttien ostosta. Jokaisella kortilla on oma koodi, jolla varataan saunavuoroja verkossa.", en: "Thank you for buying annual cards. Each card has its own code for booking sauna sessions online." },
+  "email.annual_card.code_label_n": { fi: "Vuosikorttikoodi {{var:n}}", en: "Annual card code {{var:n}}" },
+  "email.annual_card.how_4_many": { fi: "Jokaisella koodilla voi olla yksi tuleva varaus kerrallaan.", en: "Each code can have one upcoming booking at a time.", cls: "protected" },
+  "email.annual_card.keep_many": { fi: "Säilytä tämä viesti. Anna kukin koodi vain sille, joka käyttää korttia.", en: "Keep this message. Give each code only to the person who uses that card." },
+  // booking_357: haltijat ja myöhempi alkupäivä. Haltijan oma viesti: recipient_role 'holder' (source 'admin' → granted-ohje how_3 sopii haltijalle).
+  "email.annual_card.holder": { fi: "Kortinhaltija: {{var:name}}", en: "Cardholder: {{var:name}}" },
+  "email.annual_card.how_3_holder": { fi: "Kirjoita koodi kassalla kohtaan Alennus- tai vuosikorttikoodi. Käytä kortinhaltijan sähköpostiosoitetta tai puhelinnumeroa.", en: "At checkout, enter the code in the Discount or annual card code field. Use the cardholder’s email address or phone number.", cls: "protected" },
+  "email.annual_card.holders_notice": { fi: "Muut kortinhaltijat saavat koodinsa myös omaan sähköpostiinsa.", en: "The other cardholders also receive their codes by email." },
+  "email.annual_card.starts_later": { fi: "Kortti on voimassa {{var:from}} alkaen. Sitä aiemmille vuoroille koodia ei voi käyttää.", en: "The card is valid from {{var:from}}. The code cannot be used for sessions before that date." },
+  "email.annual_card.starts_later_many": { fi: "Koodeilla voi varata vuoroja vasta kortin voimassaolon alusta.", en: "The codes can only be used for sessions from the start of each card’s validity." },
+  "email.annual_card_holder.intro": { fi: "Sinulle on hankittu vuosikortti, ja olet sen haltija. Tällä henkilökohtaisella koodilla varaat saunavuorosi verkossa.", en: "An annual card has been bought for you, and you are its cardholder. Use this personal code to book your sauna sessions online." },
   // booking_154: hallinnasta myönnetty vuosikortti (ei ostoa) → oma johdanto ja ohje 3
   "email.annual_card_granted.intro": { fi: "Sinulle on myönnetty vuosikortti. Tällä koodilla varaat saunavuorosi verkossa.", en: "You have been given an annual card. Use this code to book your sauna sessions online." },
   "email.annual_card_granted.how_3": { fi: "Kirjoita koodi kassalla kohtaan Alennus- tai vuosikorttikoodi. Käytä samaa sähköpostiosoitetta, johon tämä viesti lähetettiin, tai asiakastiedoissasi olevaa puhelinnumeroa.", en: "At checkout, enter the code in the Discount or annual card code field. Use the email address this message was sent to, or the phone number in your customer details.", cls: "protected" },

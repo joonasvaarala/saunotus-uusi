@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import {
-  normalizeCode, validCodeFormat, generatedDiscountCode, generatedAnnualCardCode, ANNUAL_ALPHABET, DISCOUNT_ALPHABET,
+  normalizeCode, validCodeFormat, generatedDiscountCode, generatedAnnualCardCode, ANNUAL_CODE_RE, ANNUAL_CODE_WORDS, DISCOUNT_ALPHABET,
   discountSplit, quoteSignature, isAnnualQuote, codeError, codeFailText, looksLikeGiftCard, CODE_ERROR_CODES, isCodeError,
 } from '../shop/src/discount-code-logic.js';
 import { DISCOUNT_TEXTS } from '../shop/src/discount-texts.js';
@@ -25,22 +25,25 @@ const SQL143 = rd('booking/supabase/migrations/20261024111622_booking_143_annual
 const SHOP = rd('booking/shop/src/shop.js'), ORDER = rd('booking/shop/src/order.js'), ADMIN = rd('booking/admin/admin.js');
 const DISC = rd('booking/admin/views/discounts.js'), CUST = rd('booking/admin/views/customer-cards.js'), CSS = rd('booking/shop/src/shop.css');
 
-test('koodin normalisointi vastaa palvelimen _norm_code-funktiota (välilyönnit pois, isot kirjaimet)', () => {
-  assert.equal(normalizeCode(' kesä 15 '), 'KESÄ15');
+test('koodin normalisointi vastaa palvelimen _norm_code-funktiota (välilyönnit pois, isot kirjaimet) + ä/ö/å → A/O/A (booking_354)', () => {
+  assert.equal(normalizeCode(' kesä 15 '), 'KESA15');
   assert.equal(normalizeCode(' norppa15\t'), 'NORPPA15');
+  assert.equal(normalizeCode('Mäyrä 12'), 'MAYRA12');
+  assert.equal(normalizeCode('grönlanninhylje05'), 'GRONLANNINHYLJE05');
+  assert.equal(normalizeCode('Ålandsorava1'), 'ALANDSORAVA1');
   assert.equal(normalizeCode(null), '');
-  assert.ok(validCodeFormat('kesa-15') && !validCodeFormat('AB') && !validCodeFormat('KESÄ15') && !validCodeFormat('A'.repeat(41)));
+  assert.ok(validCodeFormat('kesa-15') && !validCodeFormat('AB') && validCodeFormat('KESÄ15') && !validCodeFormat('KE€15') && !validCodeFormat('A'.repeat(41)));
   assert.match(SQL, /function booking\._norm_code\(p_code text\)[\s\S]*?upper\(regexp_replace\(coalesce\(p_code, ''\), '\\s', '', 'g'\)\)/);
 });
 
-test('arvotut koodit: alennuskoodi 6 merkkiä ilman sekoittuvia merkkejä, vuosikorttikoodi 10 satunnaismerkkiä (booking_143)', () => {
+test('arvotut koodit: alennuskoodi 6 merkkiä ilman sekoittuvia merkkejä, vuosikorttikoodi = nisäkäs + 2 numeroa (booking_354)', () => {
   for (let i = 0; i < 300; i++) {
     const c = generatedDiscountCode();
     assert.match(c, /^[A-HJ-NP-Z2-9]{6}$/);
     assert.ok([...c].every((x) => DISCOUNT_ALPHABET.includes(x)));
     const a = generatedAnnualCardCode();
-    assert.match(a, /^[A-HJKMNP-Z2-9]{10}$/, a);
-    assert.ok([...a].every((x) => ANNUAL_ALPHABET.includes(x)));
+    assert.match(a, ANNUAL_CODE_RE, a);
+    assert.ok(ANNUAL_CODE_WORDS.includes(a.slice(0, -2)) && a.length <= 19, a);
     assert.ok(validCodeFormat(a) && validCodeFormat(c));
   }
   assert.match(SQL, /'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'/);
@@ -79,7 +82,11 @@ test('kassan tila: allekirjoitus sitoo koodin henkilömäärään ja lisäpalvel
 });
 
 test('virhekoodit: jokaisella palvelimen _code_msg-koodilla on FI- ja EN-teksti; tuntematon → yleinen', () => {
-  const server = [...SQL.matchAll(/when '([a-z_]+)' then '/g)].map((m) => m[1]);
+  // booking_357 korvaa _code_msg:n (lisää annual_card_not_started): uusin määrittely ratkaisee
+  const SQL357 = rd('booking/supabase/migrations/20261130143952_booking_357_annual_card_holders_start.sql');
+  const msg357 = SQL357.slice(SQL357.indexOf('create or replace function booking._code_msg'), SQL357.indexOf('create or replace function booking._annual_rule_check'));
+  assert.ok(msg357.includes("when 'annual_card_not_started' then"), '357: _code_msg');
+  const server = [...new Set([...SQL.matchAll(/when '([a-z_]+)' then '/g), ...msg357.matchAll(/when '([a-z_]+)' then '/g)].map((m) => m[1]))];
   assert.ok(server.length >= 10, 'palvelimen koodit');
   for (const c of server) { assert.ok(isCodeError(c), `${c} puuttuu kaupasta`); assert.ok(DISCOUNT_TEXTS.fi.codeErrors[c] && DISCOUNT_TEXTS.en.codeErrors[c], c); }
   for (const c of CODE_ERROR_CODES) assert.ok(server.includes(c), `${c}: kaupassa mutta ei palvelimella`);
@@ -94,7 +101,9 @@ test('lahjakortin muoto: oma/Johku 12 merkkiä, KK ja Offerilla; epävarmaa Elä
   assert.equal(looksLikeGiftCard('KK12AB34'), true);
   assert.equal(looksLikeGiftCard('OK12345ABC'), true);
   assert.equal(looksLikeGiftCard('SUMMER26'), false);       // alennuskoodi
-  assert.equal(looksLikeGiftCard('ABCDEFGHJK'), false);     // vuosikortti, 10 merkkiä
+  assert.equal(looksLikeGiftCard('ABCDEFGHJK'), false);     // vanha vuosikortti, 10 merkkiä
+  assert.equal(looksLikeGiftCard('PARTAHYLJE37'), false);   // booking_354: eläinkoodi, vaikka 12 merkkiä lahjakortin merkistöstä
+  assert.equal(looksLikeGiftCard('partahylje 37'), false);
   assert.equal(looksLikeGiftCard('B3479ACEFHJK'), false);   // 12 merkkiä, kirjain merkistön ulkopuolelta (Elämyslahjat-arvaus)
   assert.equal(looksLikeGiftCard('KK1'), false);            // liian lyhyt KK-alku
   assert.equal(looksLikeGiftCard(''), false);
@@ -226,7 +235,7 @@ test('hallinta: Alennuskoodit-reitti (oikeus catalog.edit tai annual_cards.manag
   const g = await m.rpc('admin_save_discount_code', { p_id: null, p_data: { code: '', kind: 'fixed', value: '5', usage_type: 'permanent' } });
   assert.match(g.code, /^[A-HJ-NP-Z2-9]{6}$/);
   const c = await m.rpc('admin_create_annual_card', { p_customer_id: 1, p_valid_from: '2026-11-01', p_valid_to: '2027-10-31', p_code: null, p_notes: null });
-  assert.match(c.code, /^[A-HJKMNP-Z2-9]{10}$/);
+  assert.match(c.code, /^[A-Z]{3,17}[0-9]{2}$/);   // booking_354: nisäkäs + 2 numeroa
   const staff = createAdminMock({ role: 'staff' });
   await assert.rejects(staff.rpc('admin_list_annual_cards_details'), /annual_cards\.manage/);
 });

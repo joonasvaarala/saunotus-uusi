@@ -18,6 +18,7 @@ import { loadBookingTexts, bookingText, noticeText } from '../booking-texts.js';
 import { confirmDialog } from '../confirm.js';
 import { typeSwitch, render as renderResource } from './resbooking.js';
 import { invoiceHref, openInvoiceAfterBooking } from '../invoice-link.js';
+import { normalizeCode } from '../../shop/src/discount-code-logic.js';
 const clockSpan = (start, end) => (spansDays(start, end) ? formatWhenRange(start, end, getLang() === 'en' ? 'en' : 'fi') : `${fmtTime(start)}–${fmtTime(end)}`);
 
 export async function render({ ctx, refs, query, reload }) {
@@ -200,7 +201,7 @@ export async function render({ ctx, refs, query, reload }) {
       restWrap.hidden = false;
     }
     async function useDiscount(raw) {
-      const code = String(raw || '').replace(/\s/g, '').toUpperCase();
+      const code = normalizeCode(raw);   // booking_354: sama normalisointi kuin kaupassa (välilyönnit pois, isot kirjaimet, ä/ö/å → A/O/A)
       codeStatus.hidden = false;
       if (!code) { st.discount = null; codeStatus.textContent = ''; codeStatus.hidden = true; codeRemove.hidden = true; upd(); return; }
       codeStatus.textContent = bookingText('discount_checking');

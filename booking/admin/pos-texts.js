@@ -228,6 +228,10 @@ export const POS_CUSTOM_TEXTS = {
     price_invalid: 'Anna hinta euroina (esim. 5,50)',
     vat_invalid: 'Valitse sallittu ALV-kanta',
     vat_breakdown: 'ALV-erittely',
+    custom_preset_book: 'Kirja 13,5 %',
+    custom_preset_book_desc: 'Kirja',
+    custom_vat_opt_book: '13,5 % (kirjat)',
+    custom_vat_book_hint: 'Kirjan ALV on 13,5 %. Tarkista ALV-kanta.',
   },
   en: {
     custom_add: 'Add custom line',
@@ -246,6 +250,10 @@ export const POS_CUSTOM_TEXTS = {
     price_invalid: 'Enter the price in euros (e.g. 5.50)',
     vat_invalid: 'Choose an allowed VAT rate',
     vat_breakdown: 'VAT breakdown',
+    custom_preset_book: 'Book 13.5 %',
+    custom_preset_book_desc: 'Book',
+    custom_vat_opt_book: '13.5 % (books)',
+    custom_vat_book_hint: 'The VAT rate for books is 13.5 %. Check the VAT rate.',
   },
 };
 
@@ -458,9 +466,27 @@ export const POS_SUMUP_SETTINGS_TEXTS = {
   }
 };
 
+// booking_358: kuitti sähköpostilla SumUp-korttimaksussa ja maksettu-näkymässä (pending-import-200).
+export const POS_RECEIPT_TEXTS = {
+  fi: {
+    receipt_email: 'Kuitti sähköpostiin (vapaaehtoinen)',
+    receipt_email_help: 'Hae asiakasrekisteristä tai kirjoita osoite. Tyhjä kenttä = kuittia ei lähetetä.',
+    receipt_send: 'Lähetä kuitti sähköpostiin',
+    receipt_sent_to: 'Kuitti lähtee osoitteeseen',
+    receipt_queued: 'Kuitti on jonossa lähetettäväksi',
+  },
+  en: {
+    receipt_email: 'Receipt by email (optional)',
+    receipt_email_help: 'Search the customer register or type an address. Leave empty to skip the email receipt.',
+    receipt_send: 'Send receipt by email',
+    receipt_sent_to: 'The receipt is sent to',
+    receipt_queued: 'The receipt has been queued for sending',
+  },
+};
+
 export function posText(key, lang = getLang()) {
   const live = db.get(`${PREFIX}${key}|${lang}`);
   if (live) return live;
-  return POS_TEXTS[lang]?.[key] || POS_EDIT_TEXTS[lang]?.[key] || POS_PAY_TEXTS[lang]?.[key] || POS_LINK_TEXTS[lang]?.[key] || POS_CUSTOMER_TEXTS[lang]?.[key] || POS_CUSTOM_TEXTS[lang]?.[key] || POS_CHECKOUTX_TEXTS[lang]?.[key] || POS_CART_TEXTS[lang]?.[key] || POS_LINK_HOLD_TEXTS[lang]?.[key] || POS_SUMUP_TEXTS[lang]?.[key] || POS_SUMUP_SETTINGS_TEXTS[lang]?.[key]
-    || POS_TEXTS.fi[key] || POS_EDIT_TEXTS.fi[key] || POS_PAY_TEXTS.fi[key] || POS_LINK_TEXTS.fi[key] || POS_CUSTOMER_TEXTS.fi[key] || POS_CUSTOM_TEXTS.fi[key] || POS_CHECKOUTX_TEXTS.fi[key] || POS_CART_TEXTS.fi[key] || POS_LINK_HOLD_TEXTS.fi[key] || POS_SUMUP_TEXTS.fi[key] || POS_SUMUP_SETTINGS_TEXTS.fi[key] || key;
+  return POS_TEXTS[lang]?.[key] || POS_EDIT_TEXTS[lang]?.[key] || POS_PAY_TEXTS[lang]?.[key] || POS_LINK_TEXTS[lang]?.[key] || POS_CUSTOMER_TEXTS[lang]?.[key] || POS_CUSTOM_TEXTS[lang]?.[key] || POS_CHECKOUTX_TEXTS[lang]?.[key] || POS_CART_TEXTS[lang]?.[key] || POS_LINK_HOLD_TEXTS[lang]?.[key] || POS_SUMUP_TEXTS[lang]?.[key] || POS_SUMUP_SETTINGS_TEXTS[lang]?.[key] || POS_RECEIPT_TEXTS[lang]?.[key]
+    || POS_TEXTS.fi[key] || POS_EDIT_TEXTS.fi[key] || POS_PAY_TEXTS.fi[key] || POS_LINK_TEXTS.fi[key] || POS_CUSTOMER_TEXTS.fi[key] || POS_CUSTOM_TEXTS.fi[key] || POS_CHECKOUTX_TEXTS.fi[key] || POS_CART_TEXTS.fi[key] || POS_LINK_HOLD_TEXTS.fi[key] || POS_SUMUP_TEXTS.fi[key] || POS_SUMUP_SETTINGS_TEXTS.fi[key] || POS_RECEIPT_TEXTS.fi[key] || key;
 }

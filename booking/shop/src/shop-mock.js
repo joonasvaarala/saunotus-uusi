@@ -129,6 +129,7 @@ export function createShopMock({ storage = globalThis.sessionStorage, now = () =
   try { for (const row of JSON.parse(storage?.getItem(waitlistKey) || '[]')) waitlist.set(row.token, row); } catch { /* mock toimii myös ilman sessionStoragea */ }
   const saveWaitlist = () => { try { storage?.setItem(waitlistKey, JSON.stringify([...waitlist.values()])); } catch { /* storage pois */ } };
   const annualSale = /[?&]annual=1(&|$)/.test(globalThis.location?.search || '');
+  const mockDay = (n) => new Date(now() + n * 86400000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' });   // vuosikortin alkupäivät (booking_357)
   const quietOn = /[?&]quiet=1(&|$)/.test(globalThis.location?.search || '');   // booking_162
   const eventsOn = /[?&]events=1(&|$)/.test(globalThis.location?.search || '');   // tapahtuman päivänapit: myynnissä oleva Perinnesaunotusilta (oletus pois, muut mockit ennallaan)
   const privOn = /[?&]priv=1(&|$)/.test(globalThis.location?.search || '');   // yksityisvuoro + jälkilöylyt (koko tila, ei "N vapaana")
@@ -185,8 +186,49 @@ export function createShopMock({ storage = globalThis.sessionStorage, now = () =
         return { ok: true, cancelled: !!row };
       }
       // vuosikortti (booking_142): ?mock=1&annual=1 näyttää myynnin (oletus pois kuten tuotannossa); osto ohjaa tilaussivun mockiin (scenario=annual)
-      case 'public_annual_card_offer': return annualSale ? { available: true, product_id: 43, name: 'Vuosikortti', name_en: 'Annual card', price: 290, vat_rate: 25.5, valid_months: 12 } : { available: false };
-      case 'public_buy_annual_card': return annualSale ? { ok: true, order_no: 9142, token: '00000000-0000-4000-8000-000000000142', status: 'pending', total: 290, payment_mode: 'pay_later' } : { ok: false, code: 'sale_disabled', message: 'Vuosikorttien verkkomyynti ei ole käytössä' };
+      // booking_356: max_quantity, code_modes, default_code_mode, max_persons_per_card; osto p_quantity/p_code_mode (puuttuu = 1 kortti, vanha kutsu)
+      case 'public_annual_card_offer': return annualSale ? { available: true, product_id: 43, name: 'Vuosikortti', name_en: 'Annual card', price: 290, vat_rate: 25.5, valid_months: 12,
+        max_quantity: 10, code_modes: ['shared', 'separate'], default_code_mode: 'shared', max_persons_per_card: 1,
+        max_start_days: 180, min_start_date: mockDay(0), max_start_date: mockDay(180), separate_requires_holders: true } : { available: false };
+      case 'public_buy_annual_card': {
+        if (!annualSale) return { ok: false, code: 'sale_disabled', message: 'Vuosikorttien verkkomyynti ei ole käytössä' };
+        const q = args.p_quantity == null ? 1 : Number(args.p_quantity), mode = args.p_code_mode == null ? 'shared' : String(args.p_code_mode);
+        if (!Number.isInteger(q) || q < 1 || q > 10) return { ok: false, code: 'invalid_quantity', max_quantity: 10, message: 'Vuosikortteja voi ostaa kerralla 1–10' };
+        if (!['shared', 'separate'].includes(mode)) return { ok: false, code: 'invalid_code_mode', message: 'Tuntematon koodimuoto' };
+        // booking_357: alkupäivä ja haltijat kuten palvelin (holder_index 1 = ensimmäinen haltija; ostaja, jos p_holders = N−1)
+        const sd = args.p_start_date ?? null;
+        if (sd != null && (sd < mockDay(0) || sd > mockDay(180))) return { ok: false, code: 'invalid_start_date', min_start_date: mockDay(0), max_start_date: mockDay(180) };
+        let holders = null;
+        if (q > 1 && mode === 'separate') {
+          let hs = Array.isArray(args.p_holders) ? args.p_holders : [];
+          if (hs.length === q - 1) hs = [{ name: args.p_name, email: args.p_email, phone: args.p_phone }, ...hs];
+          else if (hs.length !== q) return { ok: false, code: 'invalid_holders', holders_expected: q - 1, holders_expected_all: q };
+          const seen = [];
+          for (const [k, x] of hs.entries()) {
+            const i = k + 1, nm = String(x?.name || '').trim(), em = String(x?.email || '').trim().toLowerCase(), ph = String(x?.phone || '').trim();
+            if (nm.length < 2) return { ok: false, code: 'holder_invalid_name', holder_index: i };
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) || em.endsWith('@virhe.test')) return { ok: false, code: 'holder_invalid_email', holder_index: i };   // @virhe.test = palvelimen hylkäys (testi)
+            if (!/^[0-9+()\- ]{6,30}$/.test(ph)) return { ok: false, code: 'holder_invalid_phone', holder_index: i };
+            if (seen.includes(em)) return { ok: false, code: 'holder_duplicate', holder_index: i };
+            seen.push(em);
+          }
+          holders = hs.map((x, k) => ({ index: k + 1, name: String(x.name).trim(), is_buyer: String(x.email).trim().toLowerCase() === String(args.p_email || '').trim().toLowerCase() }));
+        }
+        return { ok: true, order_no: 9142, token: '00000000-0000-4000-8000-000000000142', status: 'pending', total: 290 * q, quantity: q, unit_price: 290, code_mode: q === 1 ? 'shared' : mode,
+          start_date: sd, holders, max_persons: q === 1 || mode === 'shared' ? q : 1, payment_mode: 'pay_later' };
+      }
+      // Kassan koodi (mock): OMA01 = vuosikortti, omistaja omistaja@test.fi (tyhjä yhteystieto ohittaa omistajatarkistuksen kuten palvelin);
+      // RAJA01 = annual_card_limit, TURVE01 = annual_card_product, RYHMA03 = yhteinen koodi 3 hengelle (booking_356), ALKAA01 = alkaa myöhemmin (annual_card_not_started, booking_357), muut = invalid_code. Ei tallenna mitään.
+      case 'public_check_code': {
+        const c = String(args.p_code || '').toUpperCase(), email = String(args.p_email || '').trim().toLowerCase();
+        if (c === 'RAJA01') return { ok: false, code: 'annual_card_limit' };
+        if (c === 'TURVE01') return { ok: false, code: 'annual_card_product' };
+        if (c === 'ALKAA01') return { ok: false, code: 'annual_card_not_started', valid_from: mockDay(30), message: 'Vuosikortti on voimassa myöhemmin' };
+        if (c !== 'OMA01' && c !== 'RYHMA03') return { ok: false, code: 'invalid_code' };
+        if (email && email !== 'omistaja@test.fi') return { ok: false, code: 'annual_card_customer_mismatch' };
+        const seats = c === 'RYHMA03' ? 3 : 1, p = Math.min(Math.max(Number(args.p_persons) || 1, 1), seats);
+        return { ok: true, type: 'annual_card', code: c, persons: p, min_persons: 1, max_persons: seats, seats, valid_from: mockDay(-1), addons_allowed: false, subtotal: 29 * p, discount: 29 * p, total: 0, discount_source: 'code' };
+      }
       case 'public_catalog': return [...catalogEntries(), ...(eventsOn ? [EVENT_DEMO] : []), ...(privOn ? PRIV_DEMO : [])];
       case 'public_catalog_for': {
         const rows = [...pickCatalog(catalogEntries(), args.p_audience), ...(eventsOn ? [EVENT_DEMO] : []), ...(privOn ? PRIV_DEMO : [])];
