@@ -56,8 +56,8 @@ const dom = installDom();
 const sb = await import(pathToFileURL(join(tmp, 'sb.js')).href);
 const koulutukset = await import(pathToFileURL(join(tmp, 'views/koulutukset.js')).href);
 const flat = (out) => { dom.body.replaceChildren(...[out].flat(Infinity)); return dom.body; };
-const MIG = 'booking/supabase/migrations/20261203230000_booking_372_training_overview.sql';
-const ROLL = 'booking/supabase/rollbacks/20261203230000_booking_372_ROLLBACK.sql';
+const MIG = 'booking/supabase/migrations/20261203212136_booking_372_training_overview.sql';
+const ROLL = 'booking/supabase/rollbacks/20261203212136_booking_372_ROLLBACK.sql';
 
 function setup({ withOverview = true } = {}) {
   const mock = createEventsMock({ today: '2026-11-06' });
@@ -141,7 +141,7 @@ test('migraatio 372: vain luku, yksi funktio, vain kirjautunut henkilökunta', (
   assert.ok(/revoke all on function booking\.admin_training_overview\(boolean, bigint, text\) from public, anon/i.test(sql));
   assert.ok(/grant execute on function booking\.admin_training_overview\(boolean, bigint, text\) to authenticated, service_role/i.test(sql));
   assert.ok(!/public\./.test(body.replace(/from public/gi, '')), 'public-skeemaan ei kosketa');
-  assert.ok(sql.includes('Rollback: rollbacks/20261203230000_booking_372_ROLLBACK.sql'));
+  assert.ok(sql.includes('Rollback: rollbacks/20261203212136_booking_372_ROLLBACK.sql'));
   const rb = read(ROLL);
   assert.ok(/drop function if exists booking\.admin_training_overview\(boolean, bigint, text\)/i.test(rb));
   assert.ok(!/drop table|delete from|update /i.test(rb));

@@ -13,7 +13,7 @@
 --       (esim. Full-koulutus näkyy myös osakerran Intro-jaksolla), eikä sitä lasketa kahdesti.
 --       p_rule_id: yksi jakso (myös menneet); muuten tulevat ja käynnissä olevat (p_include_past: kaikki).
 --       p_group: 'training' tai 'trip' (Koulutukset / Matkat -välilehti); null = molemmat. Yhteenveto lasketaan vain valitusta ryhmästä.
--- Rollback: rollbacks/20261203230000_booking_372_ROLLBACK.sql
+-- Rollback: rollbacks/20261203212136_booking_372_ROLLBACK.sql
 
 create function booking.admin_training_overview(p_include_past boolean default false, p_rule_id bigint default null, p_group text default null) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
