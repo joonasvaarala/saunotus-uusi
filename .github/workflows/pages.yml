@@ -499,6 +499,8 @@ jobs:
       - run: node --test booking/tests/vuosikortti-monta-356-357.test.mjs
       # booking_360/361: svc-tapahtumatoiminnot ja pimeän kuun kapasiteetti 9; edge svc-product-image.
       - run: node --test booking/tests/booking-360-361-repo.test.mjs
+      # UX-vaihe 3 / osa 11 (#55, #80, #81): lisäpalvelut pikkukortteina, lahjakortin koodi ja PDF heti, maksunapin teksti. Ei migraatiota; tekstit pending-import-214.
+      - run: node --test booking/tests/kaupan-nakymat-osa11.test.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

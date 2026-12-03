@@ -157,37 +157,45 @@ export function claimsSection({ S, L, api, token, claims, notice = null, onChang
 }
 
 // Ostetut kortit + koodin näyttö
+const CODE_CACHE = new Map();   // token → public_get_gift_card -vastaus (vain onnistuneet)
 export function cardsSection({ S, L, api, cards }) {
   const F = makeFmt(L), { tx, money, date } = F;
   const items = cards.map((c) => {
-    const panel = h('div', { class: 'gc-reveal', hidden: true, 'data-testid': 'gc-reveal' });
     const status = GT[L][`cst.${c.status}`] ? tx(`cst.${c.status}`) : c.status;
     // Toimitusvalinta (sopimus §13.11): suoraan saajalle toimitettavan kortin koodia ja PDF-linkkiä ei näytetä ostajalle (yllätyslahja)
     const rec = c.delivery_to === 'recipient', hhmm = (t) => String(t || '09:00').replace(/^0/, '');
     const dlvNote = rec ? (c.delivered_at ? tx('o.dlvRecipientSent', { date: date(G.helsinkiNow(new Date(c.delivered_at)).date) }) : c.deliver_on ? tx('o.dlvRecipientAt', { date: date(c.deliver_on), time: hhmm(c.deliver_time) }) : tx('o.dlvRecipientNow'))
       : (c.delivered_at ? tx('o.dlvBuyerSent', { date: date(G.helsinkiNow(new Date(c.delivered_at)).date) }) : !c.ready ? tx('o.dlvBuyer') : '');
-    const btn = h('button', { type: 'button', class: 'btn light ord-btn', 'data-testid': 'gc-show', text: tx('o.showCode'), 'aria-expanded': 'false', onclick: async () => {
-      if (!panel.hidden) { panel.hidden = true; btn.textContent = tx('o.showCode'); btn.setAttribute('aria-expanded', 'false'); return; }
-      btn.disabled = true;
+    // UX 3 / osa 11 (#80): koodi, saldo ja PDF näkyvät heti ilman paljastusnappia. Haku on sama public_get_gift_card kuin ennen (vain ostajalle menevä, valmis kortti);
+    // tulos muistetaan tokenin mukaan, ettei sivun uudelleenpiirto kuluta haun nopeusrajaa. Virhe → "Näytä koodi" -painike yrittää uudelleen.
+    const panel = h('div', { class: 'gc-reveal', 'data-testid': 'gc-reveal', 'aria-busy': 'true' });
+    const draw = (r) => {
+      const pdf = pdfHref(S, c.token, functionUrl, L);
+      panel.replaceChildren(h('p', { class: 'gc-codelabel', text: tx('o.codeLabel') }), h('p', { class: 'gc-code', 'data-testid': 'gc-codetext', text: r.code }), h('dl', { class: 'bk-sum' }, h('dt', { text: tx('o.codeBalance') }), h('dd', { text: money(r.balance) }), r.greeting ? [h('dt', { text: tx('o.codeGreeting') }), h('dd', { class: 'gc-greet', text: r.greeting })] : []),
+        h('div', { class: 'bk-actions' }, h('button', { type: 'button', class: 'btn light ord-btn', 'data-testid': 'gc-copy', text: tx('o.copy'), onclick: async (ev) => { try { await navigator.clipboard.writeText(r.code); ev.currentTarget.textContent = tx('o.copied'); } catch { /* leikepöytä ei käytettävissä: koodi on näkyvissä */ } } }),
+          pdf ? h('a', { class: 'btn ord-btn', 'data-testid': 'gc-pdf', href: pdf, target: '_blank', rel: 'noopener', text: tx('o.pdf') }) : null));
+      panel.removeAttribute('aria-busy');
+    };
+    const fail = (notReady) => {
+      const retry = h('button', { type: 'button', class: 'btn light ord-btn', 'data-testid': 'gc-show', text: tx('o.showCode'), onclick: () => load(true) });
+      panel.replaceChildren(h('p', { class: notReady ? 'bk-note' : 'bk-error', role: 'alert', text: notReady ? tx('o.codeNotReady') : tx('o.codeError') }), notReady ? null : retry);
+      panel.removeAttribute('aria-busy');
+    };
+    const load = async (force = false) => {
+      panel.setAttribute('aria-busy', 'true');
       try {
-        const r = await api.card(c.token);
-        if (!r?.ok) { panel.replaceChildren(h('p', { class: r?.code === 'not_ready' ? 'bk-note' : 'bk-error', role: 'alert', text: r?.code === 'not_ready' ? tx('o.codeNotReady') : tx('o.codeError') })); }
-        else {
-          const pdf = pdfHref(S, c.token, functionUrl, L);
-          panel.replaceChildren(h('p', { class: 'gc-code', 'data-testid': 'gc-codetext', text: r.code }), h('dl', { class: 'bk-sum' }, h('dt', { text: tx('o.codeBalance') }), h('dd', { text: money(r.balance) }), r.greeting ? [h('dt', { text: tx('o.codeGreeting') }), h('dd', { class: 'gc-greet', text: r.greeting })] : []),
-            h('div', { class: 'bk-actions' }, h('button', { type: 'button', class: 'btn light ord-btn', text: tx('o.copy'), onclick: async (ev) => { try { await navigator.clipboard.writeText(r.code); ev.currentTarget.textContent = tx('o.copied'); } catch { /* leikepöytä ei käytettävissä: koodi on näkyvissä */ } } }),
-              pdf ? h('a', { class: 'btn ord-btn', 'data-testid': 'gc-pdf', href: pdf, target: '_blank', rel: 'noopener', text: tx('o.pdf') }) : null));
-        }
-        panel.hidden = false; btn.textContent = tx('o.hideCode'); btn.setAttribute('aria-expanded', 'true');
-      } catch { panel.replaceChildren(h('p', { class: 'bk-error', role: 'alert', text: tx('o.codeError') })); panel.hidden = false; }
-      finally { btn.disabled = false; if (!panel.hidden) revealIfHidden(panel); }
-    } });
+        let r = !force ? CODE_CACHE.get(c.token) : null;
+        if (!r) { r = await api.card(c.token); if (r?.ok) CODE_CACHE.set(c.token, r); }
+        if (r?.ok) draw(r); else fail(r?.code === 'not_ready');
+      } catch { fail(false); }
+    };
+    if (!rec && c.ready) load();
     return h('li', { class: 'gc-ocard', 'data-testid': 'gc-card' },
       h('span', { class: 'ord-l-main' }, h('strong', { text: `${c.package_name || c.package_code}${c.persons ? ` · ${tx('persons', { n: c.persons })}` : ''}` }), ' ', h('span', { class: `ord-badge ${badgeClass(c.status)}`, text: status })),
       h('span', { class: 'ord-l-sum', text: money(c.amount) }),
       h('span', { class: 'ord-l-meta', text: [c.recipient_name ? `${tx('o.cardTo')}: ${c.recipient_name}` : '', c.valid_to ? `${tx('o.cardValidTo')}: ${date(c.valid_to)}` : tx('o.cardNotReady')].filter(Boolean).join(' · ') }),
       dlvNote ? h('span', { class: 'ord-l-meta gc-dlvnote', 'data-testid': 'gc-delivery', text: dlvNote }) : null,
-      rec ? (c.ready ? h('span', { class: 'ord-l-meta gc-dlvnote', text: tx('o.dlvSurprise') }) : null) : (c.ready ? h('div', { class: 'gc-oact' }, btn, panel) : null));
+      rec ? (c.ready ? h('span', { class: 'ord-l-meta gc-dlvnote', text: tx('o.dlvSurprise') }) : null) : (c.ready ? h('div', { class: 'gc-oact' }, panel) : null));
   });
   return h('section', { class: 'ord-card', 'aria-labelledby': 'ord-gcs', 'data-testid': 'gc-cards' }, h('h3', { id: 'ord-gcs', text: tx('o.cardsTitle') }), h('p', { class: 'bk-note', text: tx('o.cardsLead') }), h('ul', { class: 'ord-lines gc-olist' }, items));
 }

@@ -83,7 +83,7 @@ test('tilauksen ja hallinnan tulosviestit vierittävät vain siirtymistä, eivä
   const order = source('../shop/src/order.js'), gift = source('../shop/src/order-gift.js');
   const newBooking = source('../admin/views/newbooking.js'), resource = source('../admin/views/resbooking.js');
   assert.match(order, /revealIfHidden\(m\)/);
-  assert.match(gift, /finally \{ btn\.disabled = false; if \(!panel\.hidden\) revealIfHidden\(panel\)/);
+  assert.doesNotMatch(gift, /revealIfHidden\(panel\)/);   // osa 11 (#80): koodipaneeli ei ole enää piilossa eikä sitä vieritetä esiin: koodi haetaan heti
   assert.match(newBooking, /if \(reveal\) revealForm\(f\)/);
   assert.match(newBooking, /revealSection\(f, f\.querySelector\('h3'\)\)/);
   assert.match(newBooking, /revealSection\(result, title\)/);

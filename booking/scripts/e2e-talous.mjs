@@ -607,7 +607,7 @@ async function shopSuite() {
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-testid=receipt-dl]')]);
     expect(/^K-2026-000321\.txt$/.test(dl.suggestedFilename()), `${name}: kuitin lataus ${dl.suggestedFilename()}`);
     // lisäys
-    expect(await page.locator('[data-testid=add-reservation] option').count() === 2, `${name}: varausvalinta (2 varausta)`); await page.selectOption('[data-testid=add-select]', 'turvenaamio_jalkakylpy'); await page.fill('[data-testid=add-qty]', '2'); await page.click('[data-testid=add-submit]');
+    expect(await page.locator('[data-testid=add-reservation] input[type=radio]').count() === 2, `${name}: varausvalinta (2 varausta)`); await page.check('[data-testid=add-chip-turvenaamio_jalkakylpy]', { force: true }); await page.click('[data-testid=add-qty-inc]'); expect(await page.locator('[data-testid=add-qty]').inputValue() === '2' && /2/.test(await page.locator('[data-testid=add-summary]').innerText()), `${name}: määrä 2 ja yhteissumma`); await page.click('[data-testid=add-submit]');
     await page.waitForFunction(() => document.querySelectorAll('[data-testid=order-lines] li').length === 4);
     expect(num(await page.locator('[data-testid=order-total]').innerText()) === 155, `${name}: lisäyksen jälkeen 155`);
     expect(await page.locator('[data-testid=order-msg] .bk-ok').count() === 1, `${name}: lisäyksen kuittaus`);

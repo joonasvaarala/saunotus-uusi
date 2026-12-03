@@ -195,6 +195,27 @@ export function createOrderMock({ delay = 0, scenario = '', mpResult = '', giftS
       sync();
       return { ok: true, mock: true, added_total: r2(added), balance: { total: o.total, paid: o.paid, unpaid: o.unpaid }, payment: null, online_payment_enabled: false };
     },
+    // UX 3 / osa 11 (#55): ehdotuspaneelin mock (public_upsell_for_order / _add / _event, booking_179 + 186): hoito (valinta pakollinen) ja saunarituaali saman päivän vapaine aikoineen + yksi lisäpalvelu.
+    public_upsell_for_order: () => {
+      if (!o.can_add || !o.reservations.length) return { products: [], addons: [] };
+      const d = day(3), at = (hh) => `${d}T${hh}:00Z`;
+      return { products: [
+        { product_id: 10, origin: 1, suggested: true, name: 'Saunahoito', name_en: 'Sauna treatment', slug: 'saunahoito', price_from: 99, short_description: 'Hieronta ja vihtahoito savusaunassa.', short_description_en: 'Massage and whisking treatment in the smoke sauna.', option_required: true, option_label: 'Valitse hoito', option_label_en: 'Choose a treatment',
+          options: OPTION_CHOICES.map((c) => ({ id: c.id, code: c.code, name: c.name, name_en: c.name_en, price_delta: 0, active: true })), slots: [{ start: at('14:30'), end: at('15:30'), total: 99 }, { start: at('16:00'), end: at('17:00'), total: 99 }] },
+        { product_id: 11, origin: 1, suggested: true, name: 'Saunarituaali', name_en: 'Sauna ritual', slug: 'saunarituaali', price_from: 45, short_description: 'Ohjattu löylyrituaali pienelle ryhmälle.', short_description_en: 'A guided löyly ritual for a small group.', slots: [{ start: at('14:00'), end: at('15:00'), total: 45 }, { start: at('15:30'), end: at('16:30'), total: 45 }] }],
+        addons: [{ addon_id: 3, origin: 1, name: 'Turvenaamio ja jalkakylpy', name_en: 'Peat mask and foot bath', price: 12 }] };
+    },
+    public_upsell_add: ({ p_item }) => {
+      if (!o.can_add) return bad('order_closed', 'Lisäysaika on päättynyt');
+      if (p_item?.type === 'addon') { const a = ADDONS.find((x) => x.id === p_item.addon_id); if (!a) return bad('item_not_found', 'Lisäpalvelua ei löytynyt'); o.items.push({ id: 100 + o.items.length, name: a.name, name_en: a.name_en, quantity: 1, line_total: a.price, vat_rate: 25.5 }); sync(); return { ok: true, mock: true }; }
+      const c = OPTION_CHOICES.find((x) => x.code === String(p_item?.option_code || '').toLowerCase());
+      if (+p_item?.product_id === 10 && !c) return bad('option_required', 'Valitse hoito');
+      const name = +p_item?.product_id === 10 ? 'Saunahoito' : 'Saunarituaali', price = +p_item?.product_id === 10 ? 99 : 45;
+      o.items.push({ id: 100 + o.items.length, name, name_en: name, quantity: 1, line_total: price, vat_rate: 25.5 });
+      o.reservations.push({ reservation_id: 800 + o.reservations.length, product_id: +p_item.product_id, product_name: name, starts_at: p_item.start, ends_at: new Date(Date.parse(p_item.start) + 36e5).toISOString(), persons: 1, status: 'confirmed', addons: [], option_choices: [], option: null });
+      sync(); return { ok: true, mock: true };
+    },
+    public_upsell_event: () => ({ ok: true }),
     public_change_order_time: ({ p_reservation_id, p_start, p_rule_id, p_date, p_persons, p_option_code }) => {
       if (!o.can_change) return bad('change_too_late', 'Muutosaika on päättynyt');
       const res = o.reservations.find((x) => x.reservation_id === p_reservation_id); if (!res) return bad('not_found', 'Varausta ei löytynyt');
