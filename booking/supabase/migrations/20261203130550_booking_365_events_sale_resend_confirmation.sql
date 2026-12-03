@@ -13,7 +13,7 @@
 --     Sisältö muodostetaan lähetyshetken tilauksesta (ajantasainen). Enintään yksi uudelleenlähetys / tilaus / 2 min (resend_too_soon).
 --     Audit: audit_log (table orders, action RESEND_CONFIRMATION; ei sähköpostiosoitetta). Näkyy tilauksen historiassa tekijän nimellä.
 --     Ei automaattista lähetystä: vain tämä kutsu, ja se vaatii kirjautuneen henkilökunnan.
--- Rollback: rollbacks/20261203142500_booking_365_ROLLBACK.sql
+-- Rollback: rollbacks/20261203130550_booking_365_ROLLBACK.sql
 -- ============================================================
 set local lock_timeout = '5s';
 

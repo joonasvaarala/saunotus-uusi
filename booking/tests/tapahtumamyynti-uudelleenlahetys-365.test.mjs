@@ -145,7 +145,7 @@ test('tekstit: uudet avaimet ovat koodissa ja tuonnissa 205 (vain FI, paikkamerk
 
 test('migraatio 365: rakenne, oikeudet ja rollback', () => {
   const dir = 'booking/supabase/migrations';
-  const mig = read(`${dir}/20261203142500_booking_365_events_sale_resend_confirmation.sql`);
+  const mig = read(`${dir}/20261203130550_booking_365_events_sale_resend_confirmation.sql`);
   assert.match(mig, /alter function booking\.admin_save_settings\(text, jsonb\) rename to admin_save_settings_base_365/);
   assert.match(mig, /revoke all on function booking\.admin_save_settings_base_365\(text, jsonb\) from public, anon, authenticated/);
   assert.match(mig, /create function booking\.admin_resend_confirmation\(p_order_id bigint\)/);
@@ -157,7 +157,7 @@ test('migraatio 365: rakenne, oikeudet ja rollback', () => {
   assert.doesNotMatch(mig, /insert into booking\.email_outbox/i, 'jonotus vain _enqueue_email:n kautta (noudattaa resend.mode)');
   assert.doesNotMatch(mig, /update booking\.settings|annual_card_sale_enabled|receipt_auto_send|call_button_enabled|'procountor'/i, 'ei kosketa kytkimiin');
   assert.doesNotMatch(mig, /\bpublic\./, 'ei public-skeemaa');
-  const rb = read('booking/supabase/rollbacks/20261203142500_booking_365_ROLLBACK.sql');
+  const rb = read('booking/supabase/rollbacks/20261203130550_booking_365_ROLLBACK.sql');
   assert.match(rb, /rename to admin_save_settings;/);
   assert.match(rb, /drop function if exists booking\.admin_resend_confirmation\(bigint\)/);
   assert.ok(existsSync(join(repo, 'booking/supabase/tests/t365_events_sale_resend_confirmation.sql')));
