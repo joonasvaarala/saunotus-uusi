@@ -277,8 +277,8 @@ test('Toimitusvalinta: tekstit FI/EN jokaiselle virhekoodille ja toimitustiloill
 
 // booking_345 (K2 + K8): lahjakortin oston hyvitys lukitsee kortit (suspended), kumppanikoodin lunastus vaatii viitteen. SQL: supabase/tests/talous/t345_gc_refund_hold.sql (paikallinen PG17, 33/33).
 test('booking_345: migraatio + rollback rakenteena; hallinta tuntee tilan suspended', async () => {
-  const m = readFileSync(join(root, 'supabase/migrations/20261125000100_booking_345_gc_refund_hold_partner_ref.sql'), 'utf8');
-  const r = readFileSync(join(root, 'supabase/rollbacks/20261125000100_booking_345_ROLLBACK.sql'), 'utf8');
+  const m = readFileSync(join(root, 'supabase/migrations/20261203103432_booking_345_gc_refund_hold_partner_ref.sql'), 'utf8');
+  const r = readFileSync(join(root, 'supabase/rollbacks/20261203103432_booking_345_ROLLBACK.sql'), 'utf8');
   for (const s of ["'suspended'::text", 'refund_hold_id bigint references booking.refunds(id)', 'create trigger gift_cards_suspended_guard', 'create trigger refunds_gc_guard before insert',
     'create trigger refunds_gc_hold after insert or update of status', "booking._err('gift_card_in_use'", 'grant execute on function booking.svc_refund_gift_card_hold(bigint, text) to service_role',
     "'pending_verification', 'suspended') then perform booking._err('gift_card_inactive'", 'create trigger voucher_claims_partner_ref_guard', "booking._err('partner_ref_required'"]) assert.ok(m.includes(s), s);
