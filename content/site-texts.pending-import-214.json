@@ -1,0 +1,50 @@
+[
+  {
+    "key": "ui.order.pay_all",
+    "lang": "fi",
+    "text": "Jatka maksamaan",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 200,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 11: tilaussivun lisäpalvelut pikkukortteina (#55) ja maksunapin teksti (#81)"
+  },
+  {
+    "key": "ui.order.add_qty_less",
+    "lang": "fi",
+    "text": "Vähennä: {{var:name}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 200,
+    "placeholders": [
+      "{{var:name}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 11: tilaussivun lisäpalvelut pikkukortteina (#55) ja maksunapin teksti (#81)"
+  },
+  {
+    "key": "ui.order.add_qty_more",
+    "lang": "fi",
+    "text": "Lisää: {{var:name}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 200,
+    "placeholders": [
+      "{{var:name}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 11: tilaussivun lisäpalvelut pikkukortteina (#55) ja maksunapin teksti (#81)"
+  },
+  {
+    "key": "ui.order.add_chosen",
+    "lang": "fi",
+    "text": "{{var:qty}} × {{var:name}}, yhteensä {{var:total}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 200,
+    "placeholders": [
+      "{{var:qty}}",
+      "{{var:name}}",
+      "{{var:total}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 11: tilaussivun lisäpalvelut pikkukortteina (#55) ja maksunapin teksti (#81)"
+  }
+]

@@ -122,6 +122,7 @@ test('tuontitiedosto on generoitu koodista: scripts/site-texts-extract-shop.mjs 
     ...J('content/site-texts.pending-import-188.json').map((r) => `${r.key}|${r.lang}`),   // t1885u: yliviivattu normaalihinta
     ...J('content/site-texts.pending-import-198.json').map((r) => `${r.key}|${r.lang}`),   // kassa: hylätty koodi estää jatkamisen
     ...J('content/site-texts.pending-import-199.json').filter((r) => /^ui\.(shop|order)\./.test(r.key)).map((r) => `${r.key}|${r.lang}`),   // booking_356/357: usean vuosikortin osto, haltijat, alkupäivä
+    ...J('content/site-texts.pending-import-214.json').flatMap((r) => [`${r.key}|fi`, `${r.key}|en`]),   // osa 11 (#55/#81): FI tuotu; EN-rivit tulevat Kääntäjältä (EN-oletus on koodissa)
   ]);
   const imp = new Set(PENDING.map((r) => r.key));
   writeFileSync(prod, JSON.stringify({ ok: true, texts: FALLBACK.texts.filter((r) => !imp.has(r.key)) }));   // tuotanto ennen #61:n tuontia
@@ -173,7 +174,7 @@ test('generaattori ei lisää riviä jos avain on jo tuotannossa (vain uudet ava
   const trainingOrderUi = J('content/site-texts.pending-import-114.json').filter((r) => r.key.startsWith('ui.order.'));   // booking_226
   const giftCodeHintUi = J('content/site-texts.pending-import-122.json').filter((r) => r.key.startsWith('ui.shop.'));   // lahjakorttivihje alennuskoodikentässä
   // Myöhemmät tuonnit (33–122 ym.) ovat jo tuotannon varatekstissä, joten generaattori ei lisää niitä.
-  const dialogUi = [...J('content/site-texts.pending-import-152.json'), ...J('content/site-texts.pending-import-164.json'), ...J('content/site-texts.pending-import-168.json'), ...J('content/site-texts.pending-import-177.json'), ...J('content/site-texts.pending-import-184.json'), ...J('content/site-texts.pending-import-198.json'), ...J('content/site-texts.pending-import-199.json').filter((r) => /^ui\.(shop|order)\./.test(r.key))];   // KAUPPA-DIALOGI-01 + KAUPPA-KASSA-02 + KAUPPA-VAHVISTUS-01 + suora lahjakorttilinkki + hylätty koodi: ei vielä varatekstissä → generaattori lisää (t1885u normaalihinta, tuonti 188, poistettu koodista 1.12.2026 musta viikko -siivouksessa)
+  const dialogUi = [...J('content/site-texts.pending-import-152.json'), ...J('content/site-texts.pending-import-164.json'), ...J('content/site-texts.pending-import-168.json'), ...J('content/site-texts.pending-import-177.json'), ...J('content/site-texts.pending-import-184.json'), ...J('content/site-texts.pending-import-198.json'), ...J('content/site-texts.pending-import-199.json').filter((r) => /^ui\.(shop|order)\./.test(r.key)), ...J('content/site-texts.pending-import-214.json'), ...R.collectDefaults().filter((r) => r.lang === 'en' && J('content/site-texts.pending-import-214.json').some((p) => p.key === r.key))];   // KAUPPA-DIALOGI-01 + KAUPPA-KASSA-02 + KAUPPA-VAHVISTUS-01 + suora lahjakorttilinkki + hylätty koodi: ei vielä varatekstissä → generaattori lisää (t1885u normaalihinta, tuonti 188, poistettu koodista 1.12.2026 musta viikko -siivouksessa)
   assert.equal(rows.length, PENDING.length - have.length + dialogUi.length);
   for (const d of dialogUi) assert.ok(rows.some((x) => x.key === d.key && x.lang === d.lang && x.text === d.text), `${d.key} [${d.lang}]: koodin oletus = tuontirivi`);
   assert.ok(!rows.some((x) => haveKeys.has(x.key)));

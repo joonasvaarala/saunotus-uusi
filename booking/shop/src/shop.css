@@ -309,6 +309,7 @@ a.bk-sd:hover{filter:brightness(.97)}
 
 /* ---- asiakkaan tilaussivu (/tilaus/) ---- */
 .ord{display:grid;gap:16px;max-width:720px;margin-inline:auto}
+.ord>*,.ord-extra>*{min-width:0}   /* osa 11: vaakasuunnassa vieritettävä ehdotusrivi ei saa venyttää koko tilaussivua mobiilissa */
 .ord-extra{display:grid;gap:16px;align-items:start}
 @media(min-width:700px){.ord-extra{grid-template-columns:1fr 1fr}}
 .ord-guide-text{white-space:pre-wrap;margin:0 0 8px}
@@ -336,6 +337,22 @@ a.bk-sd:hover{filter:brightness(.97)}
 .ord-btn{min-height:48px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.ord-btn:disabled{opacity:1;background:transparent;border:1px dashed #8b7f73;color:var(--muted);cursor:not-allowed}
 .ord-form{display:grid;gap:10px}.ord-form select,.ord-form input,.ord-form textarea{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:1px solid var(--field);border-radius:var(--r-md);background:#fff;color:var(--ink)}
 .ord-form textarea{min-height:90px}.ord-form .bk-field{margin:0}
+/* UX 3 / osa 11 (#55): Lisää tilaukseen pikkukortteina; #80: lahjakortin koodi ja PDF heti näkyvissä */
+.ord-chips{margin:0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.ord-chips>legend{grid-column:1/-1;padding:0;margin:0 0 2px;font-weight:600;color:var(--ink)}
+.ord-chip{position:relative;display:block;min-width:0;cursor:pointer}
+.ord-form .ord-chip input{position:absolute;opacity:0;width:1px;min-height:0;height:1px;padding:0;border:0;margin:0}
+.ord-chip-body{display:flex;flex-direction:column;gap:2px;min-height:64px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);color:var(--ink);overflow-wrap:anywhere}
+.ord-chip-price{color:var(--muted);font-size:15px}
+.ord-chip:hover .ord-chip-body{border-color:var(--gold)}
+.ord-chip input:checked+.ord-chip-body{border-color:var(--green);background:var(--green);color:#fff}
+.ord-chip input:checked+.ord-chip-body .ord-chip-price{color:#fff}
+.ord-chip input:focus-visible+.ord-chip-body{outline:3px solid var(--gold);outline-offset:2px}
+.ord-add-qty{display:grid;gap:6px}.ord-add-qty[hidden]{display:none}
+.ord-add-qty label{font-weight:600}
+.ord-form .ord-add-qty .bk-stepper input{width:72px}
+.ord-add-summary{margin:0;font-weight:600;color:var(--ink)}.ord-add-summary:empty{display:none}
+@media(prefers-reduced-motion:no-preference){.ord-chip-body{transition:border-color .15s}}
 .ord-mock{max-width:720px;margin:0 auto 12px;background:#EDE3D0;border:1px solid rgba(122,85,48,.55);color:#3d2f1f;border-radius:10px;padding:10px 14px;font-size:15px}
 .ord-msg:empty{display:none}
 .ord a,.ord .bk-contact a,#order-app .bk-contact a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
@@ -408,6 +425,8 @@ a.bk-sd:hover{filter:brightness(.97)}
 .gc-reveal{margin-top:10px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px;grid-column:1/-1}
 .gc-code{margin:0 0 6px;font:700 clamp(22px,6vw,30px) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--ink);overflow-wrap:anywhere}
 .gc-greet{white-space:pre-wrap;font-weight:400}
+.gc-codelabel{margin:0 0 2px;font:600 13px var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gc-reveal[aria-busy=true]:empty{min-height:84px}
 
 .ord-lines li.gc-ocard{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m s" "t s" "a a";gap:2px 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .gc-ocard .gc-oact{grid-area:a;margin-top:8px}
@@ -430,6 +449,7 @@ a.bk-sd:hover{filter:brightness(.97)}
 .gc-when-fields input[type=date],.gc-when-fields input[type=time]{min-height:44px}
 .gc-line.to-recipient{border-color:var(--green)}
 .gc-dlvnote{display:block;margin-top:2px}
+.gc-ocard .gc-dlvnote{grid-area:auto;grid-column:1/-1}   /* osa 11: toimitus- ja yllätysrivi eivät saa mennä päällekkäin kortin metatiedon kanssa */
 @media(min-width:560px){.gc-when-fields{grid-template-columns:1fr 1fr}}
 /* Kumppanilahjakortit (sopimus §13.12): lähdevalinta, vahvistus, pyyntölista, koodin korjaus. Hiekka + tummanvihreä; ei sinistä; kosketuskohteet ≥44 px; nappitekstit tummalla vihreällä/valkoisella (ei valkoista kullalla). */
 .vc-choose{margin-top:16px;padding:16px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:#fff;display:grid;gap:10px}

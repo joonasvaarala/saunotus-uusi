@@ -4,6 +4,8 @@ import { annualCodesOf } from './annual-multi-logic.js';
 import { rpc, functionUrl } from './sb.js';
 import { richHost } from './rich-view.js';
 import { orderUpsellSection } from './upsell-ui.js';
+import { addonPicker } from './order-addons-ui.js';
+import { payButtonKey } from './order-pay-logic.js';
 import { OT } from './order-texts.js';
 import { siteConfirm } from './site-confirm.js';
 import { oneKey } from './plural.js';   // yksikkö: {hours}/{minutes} = 1 → <avain>One
@@ -289,6 +291,7 @@ async function main() {
     const onOn = onState.show && !checking && unpaid > 0;
     const onBlock = onOn ? onlinePayBlock({ L, api: onlineApi, method: onState.method, env: mpEnv, testid: 'ord-method', showTest: false, onFail: (code) => { if (['order_expired', 'order_preliminary', 'payment_in_progress'].includes(code)) holdCtl?.poll(true); } }) : null;
     const due = money(unpaid);
+    const payLabel = payButtonKey(o, unpaid) === 'payRest' ? t.payRest : t.payAll;   // UX 3 / osa 11 (#81): "maksamaton osa" vain osasuorituksessa, muuten "Jatka maksamaan"
     const payLead = onOn ? t.payLeadOnline : '';
     const payAmount = onOn ? pt(L, 'amountDue', { amount: due }) : '';
     const payTest = onOn && onState.method?.test === true ? t.payTestOnline : '';
@@ -307,8 +310,8 @@ async function main() {
       payTest ? h('p', { class: 'bk-note op-testnote', role: 'note', 'data-testid': 'op-test', text: payTest }) : null,
       co?.awaiting ? h('p', { class: 'bk-note', 'data-testid': 'ord-hold-choose', text: ht(L, 'chooseOnline') }) : null,
       onBlock ? h('div', { class: 'ord-pay-methods', 'data-testid': 'ord-pay-methods' }, onBlock) : null,
-      checking ? null : link ? h('a', { class: 'btn ord-btn', 'data-testid': 'pay-link', href: S.base ? S.base + link.link_path : link.link_path, text: `${t.payRest} (${money(unpaid)})` })
-        : onBlock ? null : h('button', { type: 'button', class: 'btn light ord-btn', disabled: true, 'data-testid': 'pay-rest', text: `${t.payRest} (${money(unpaid)})` }),
+      checking ? null : link ? h('a', { class: 'btn ord-btn', 'data-testid': 'pay-link', href: S.base ? S.base + link.link_path : link.link_path, text: `${payLabel} (${money(unpaid)})` })
+        : onBlock ? null : h('button', { type: 'button', class: 'btn light ord-btn', disabled: true, 'data-testid': 'pay-rest', text: `${payLabel} (${money(unpaid)})` }),
       link || onBlock || checking ? null : h('p', { class: 'bk-note', text: t.payRestSoon })) : (refundNote ? h('section', { class: 'ord-card', 'data-testid': 'order-pay' }, h('h3', { text: t.paymentTitle }), refundNote) : null);
     const giftCards = gift.cards.length ? cardsSection({ S, L, api: gapi, cards: gift.cards }) : null;
     const giftUse = !inv.locked && !byInvoice && gift.redeem && unpaid > 0 && !payHidden && !gift.cards.length && ['confirmed', 'pending'].includes(o.status) ? redeemSection({ L, api: gapi, token, onApplied: reloadAfterGift, onClaimed: reloadAfterClaim, onFail: (code) => { if (['order_expired', 'order_preliminary', 'payment_in_progress'].includes(code)) holdCtl?.poll(true); } }) : null;
@@ -357,27 +360,16 @@ async function main() {
   // palvelimen virhe {ok:false, code, message}: tunnetut koodit omilla teksteillään, muuten palvelimen (suomenkielinen) viesti
   const failText = (r) => (r?.code && (t[`err.${r.code}`] || holdError(L, r.code))) || (T[L] || T.fi).errorGeneric;   // palvelimen raaka message ei asiakkaalle (ui.shop.error_generic)
   function addForm(o) {
-    const sel = h('select', { id: 'ord-addon', 'data-testid': 'add-select' }, o.upsell_addons.map((x) => h('option', { value: x.code, text: `${nm(x)} (${money(x.price)})` })));
-    const res = o.reservations.filter((r) => r.status !== 'cancelled');
-    const resSel = res.length > 1 ? h('select', { id: 'ord-res', 'data-testid': 'add-reservation' }, res.map((r) => h('option', { value: r.reservation_id, text: `${r.product_name} · ${dt(r.starts_at)}` }))) : null;
-    const qty = h('input', { id: 'ord-qty', type: 'number', min: 1, max: 20, value: 1, inputmode: 'numeric', 'data-testid': 'add-qty' });
-    const syncMax = () => { const a = o.upsell_addons.find((x) => x.code === sel.value); qty.max = a?.max || 20; if (+qty.value > +qty.max) qty.value = qty.max; };
-    sel.addEventListener('change', syncMax); syncMax();
-    const btn = h('button', { type: 'submit', class: 'btn ord-btn', 'data-testid': 'add-submit', text: t.addSubmit });
-    const f = h('form', { class: 'ord-form', onsubmit: async (ev) => {
-      ev.preventDefault(); btn.disabled = true;
+    // UX 3 / osa 11 (#55): lisäpalvelut pikkukortteina (radiopainikkeet) + määrä; sama RPC ja rivi kuin ennen (order-addons-logic.js addItem).
+    const picker = addonPicker({ h, t, L, addons: o.upsell_addons, reservations: o.reservations, money, when: dt, onSubmit: async (item) => {
       try {
-        const item = { type: 'addon', code: sel.value, quantity: Math.min(+qty.max, Math.max(1, Math.trunc(+qty.value) || 1)) };
-        const rid = resSel ? +resSel.value : res[0]?.reservation_id; if (rid) item.reservation_id = rid;
         const r = await api.addToOrder({ items: [item] });
         if (r?.notReady) throw new Error('add');
-        if (r?.ok === false) { flash(false, failText(r)); btn.disabled = false; return; }
+        if (r?.ok === false) { flash(false, failText(r)); return; }
         const fresh = await api.get(); if (!fresh?.ok) throw new Error('get'); await redraw(fresh); flash(true, t.addDone);
-      } catch { flash(false, t.error); btn.disabled = false; }
-    } }, h('p', { class: 'bk-note', text: t.addLead }),
-    resSel ? h('div', { class: 'bk-field' }, h('label', { for: 'ord-res', text: t.addReservation }), resSel) : null,
-    h('div', { class: 'bk-field' }, h('label', { for: 'ord-addon', text: t.addAddon }), sel), h('div', { class: 'bk-field' }, h('label', { for: 'ord-qty', text: t.addQty }), qty), btn);
-    return f;
+      } catch { flash(false, t.error); }
+    } });
+    return picker.node;
   }
   // Hoidon valinta/vaihto (booking_50): varaukset, joilla on option_choices; vaihto public_change_order_time (vain p_option_code), vain kun can_change. Null (vanha varaus) → "valitsematta" + pyyntö valita (ei pakollinen).
   function optionSection(o) {
