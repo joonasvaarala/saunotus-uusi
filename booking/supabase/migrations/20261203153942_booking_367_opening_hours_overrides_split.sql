@@ -20,7 +20,7 @@
 --     varattuun aikaansa. Esikatselu näyttää päivät ja varaukset ennen tallennusta.
 --  4) admin_opening_hours_overview: viikkopohja, kertavuorot, poikkeukset ja sivuston aukiolotekstit (kb.opening_hours) varoitusta varten.
 --  Ei kosketa: _resolve_session, _rule_price, _pools_remaining, _check_claim, reservations_validate, public_*-funktiot, hinnat.
--- Rollback: rollbacks/20261203170000_booking_367_ROLLBACK.sql
+-- Rollback: rollbacks/20261203153942_booking_367_ROLLBACK.sql
 -- ============================================================
 set local lock_timeout = '5s';
 
