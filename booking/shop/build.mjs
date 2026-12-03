@@ -53,6 +53,8 @@ const cfg = {
   mobilepayTestUi: process.env.BOOKING_MOBILEPAY_TEST_UI ? /^(1|true)$/i.test(process.env.BOOKING_MOBILEPAY_TEST_UI) : process.env.SITE_ENV === 'test', mobilepayOfficialButton: !/^(0|false)$/i.test(process.env.BOOKING_MOBILEPAY_OFFICIAL_BUTTON || ''), siteEnv: process.env.SITE_ENV || '',
   giftCardPdf: /^(0|false)$/i.test(process.env.BOOKING_GIFT_CARD_PDF || '') ? false : (/^(1|true)?$/i.test(process.env.BOOKING_GIFT_CARD_PDF || '') ? true : process.env.BOOKING_GIFT_CARD_PDF),
   payMarks: `${BASE}/img/pay/`,
+  // UX-vaihe 3: buildin tekstien hakuhetki; kauppa hakee vain sen jälkeen julkaistut tekstit (src/live-texts.js). Ei leimaa → ei delta-hakua.
+  ...(siteTexts.generatedAt ? { textsSince: siteTexts.generatedAt } : {}),
   ...(imageTransformsOn() ? {} : { imageTransforms: false }),
 };
 writeFileSync(join(A, 'config.js'), `// Muokkaa tätä tiedostoa julkaisussa (ei vaadi uudelleenrakennusta). anon-avain saa olla julkinen.\nwindow.BOOKING_CONFIG=${JSON.stringify(cfg, null, 2)};\n`);

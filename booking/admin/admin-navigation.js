@@ -27,6 +27,8 @@ export const NAV_GROUPS = [
   { id: 'settings', path: 'asetukset', labelKey: 'ui.admin.nav.settings', tabs: [
     { id: 'asetukset', path: 'asetukset', labelKey: 'ui.admin.nav.settings', view: 'settings', any: ['settings.edit'] },
     { id: 'kayttajat', path: 'kayttajat', labelKey: 'ui.admin.nav.users', view: 'users', any: ['staff.manage'] },
+    // UX-vaihe 3 / osa 1: sähköpostien, kaupan ja sivuston tekstit (hyväksyjille: manager, admin).
+    { id: 'tekstit', path: 'tekstit', labelKey: 'ui.admin.nav.texts', view: 'texts', any: ['texts.approve', 'texts.approve_protected', 'texts.manage'] },
   ] },
 ];
 /** Poistuneet ryhmäosoitteet → uusi välilehti (kirjanmerkit). */

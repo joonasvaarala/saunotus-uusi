@@ -4,7 +4,8 @@
 // content/site-texts.pending-import-88.json (ryhmien ja välilehtien nimet) ja
 // content/site-texts.pending-import-118.json (Lahjakortit) ja
 // content/site-texts.pending-import-126.json (Koulutukset) ja
-// content/site-texts.pending-import-151.json (HALL-KUORI-01: Lahjakortit ja koodit, Tarjonta, Kassa). Ei ylikirjoita olemassa olevia.
+// content/site-texts.pending-import-151.json (HALL-KUORI-01: Lahjakortit ja koodit, Tarjonta, Kassa) ja
+// content/site-texts.pending-import-203.json (UX-vaihe 3: Asetukset › Tekstit). Ei ylikirjoita olemassa olevia.
 import { getLang } from './talous-i18n.js';
 import { getSiteTexts } from './site-texts-cache.js';
 
@@ -13,6 +14,7 @@ export const PREFIX = 'ui.admin.nav.';
 export const NAV_TEXTS = {
   fi: {
     'ui.admin.nav.orders': 'Tilaukset',
+    'ui.admin.nav.texts': 'Tekstit',
     'ui.admin.nav.reservations': 'Varaukset',
     'ui.admin.nav.orders_tabs': 'Tilaukset ja varaukset',
     'ui.admin.nav.loading': 'Ladataan…',
@@ -119,6 +121,7 @@ export const NAV_TEXTS = {
     'ui.admin.nav.offering': 'Offering',
     'ui.admin.nav.pos_quick': 'Till',
     'ui.admin.nav.giftcards_settings': 'Settings',
+    'ui.admin.nav.texts': 'Texts',
   },
 };
 

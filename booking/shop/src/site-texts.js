@@ -4,11 +4,25 @@
 // tx(key) → teksti (en puuttuu → fi) tai null kun avainta ei ole / paikkamerkin arvoa ei löydy. Kutsuja päättää varatekstin (esim. palvelimen message), EI koskaan raakaa avainta.
 import { indexTexts, textFor, makeContext, fmtMinutes, fmtPrice } from './site-texts-logic.js';
 import { applySiteTexts } from './text-registry.js';
+import { fetchTextDelta, mergeRows } from './live-texts.js';
 
-/** Hakee build-aikaisen tekstitiedoston. Virhe / puuttuva tiedosto → [] (kauppa toimii ilman: kutsujien varatekstit). */
-export async function loadShopTexts(url, fetchImpl = globalThis.fetch) {
+/**
+ * Hakee build-aikaisen tekstitiedoston ja peittää sen päälle buildin jälkeen julkaistut tekstit (live-texts.js; vain selaimessa, kun BOOKING_CONFIG on asetettu).
+ * Virhe / puuttuva tiedosto → [] (kauppa toimii ilman: kutsujien varatekstit); deltan virhe → pelkät buildin tekstit.
+ * Delta haetaan rinnakkain tiedoston kanssa, kun build on kirjoittanut BOOKING_CONFIG.textsSince; muuten tiedoston generated_at:n jälkeen.
+ */
+export async function loadShopTexts(url, fetchImpl = globalThis.fetch, { cfg = globalThis.BOOKING_CONFIG, storage = undefined } = {}) {
   if (!url) return [];
-  try { const r = await fetchImpl(url); if (!r.ok) return []; const j = await r.json(); return Array.isArray(j?.texts) ? j.texts : []; } catch { return []; }
+  let st = storage; if (st === undefined) { try { st = globalThis.sessionStorage ?? null; } catch { st = null; } }
+  const liveOn = !!(cfg?.url && cfg?.anonKey);
+  const early = liveOn && cfg.textsSince ? fetchTextDelta({ cfg, since: cfg.textsSince, fetchImpl, storage: st }) : null;
+  try {
+    const r = await fetchImpl(url); if (!r.ok) return [];
+    const j = await r.json(); const rows = Array.isArray(j?.texts) ? j.texts : [];
+    if (!liveOn) return rows;
+    const delta = await (early || fetchTextDelta({ cfg, since: cfg.textsSince || j?.generated_at, fetchImpl, storage: st }));
+    return delta.length ? mergeRows(rows, delta).rows : rows;
+  } catch { return []; }
 }
 
 /**

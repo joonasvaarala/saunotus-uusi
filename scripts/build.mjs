@@ -8,6 +8,7 @@ import { loadSiteTexts, setSiteTexts } from '../src/site-texts.mjs';
 import { refreshLiveCatalog } from '../src/catalog-live.mjs';
 import { refreshProductImages } from '../src/product-images.mjs';
 import { applyContentTexts } from '../src/content-texts.mjs';
+import { buildLiveIndex, annotateHtml, pageLang } from '../src/live-texts.mjs';
 import { validLegacyRedirects, redirectHtml } from '../src/seo-enhance.mjs';
 import { imageTransformsOn } from '../booking/shop/src/product-image.js';
 import { assertNoRenderImageUrls } from './check-image-urls.mjs';
@@ -26,7 +27,18 @@ setSiteTexts(siteTexts);
 const ct = applyContentTexts(siteTexts);
 console.log(`site-texts: staattiset sivut: ${ct.used} tekstiä tietokannasta, ${ct.fallback} repon oletuksella (avain ei vielä tietokannassa)${ct.failed ? `, ${ct.failed} ohitettu virheen vuoksi` : ''}`);
 
+// Live-tekstit (UX-vaihe 3): yksiselitteiset tekstielementit saavat data-tx-avaimen ja sivu meta tx-since -leiman (hetki, jolloin tekstit haettiin).
+// Selain hakee vain leiman jälkeen julkaistut tekstit ja päivittää merkityt elementit (public/js/live-texts.js). Ilman leimaa (haku epäonnistui, ei tunnettua hetkeä) sivu ei päivity itsestään.
+const liveIndex = buildLiveIndex();
+const liveSince = siteTexts.generatedAt || null;
+const liveStats = { pages: 0, elements: 0 };
+const liveKeys = { fi: new Set(), en: new Set() };
 const write = (urlPath, html) => {
+  if (liveSince && typeof html === 'string' && /<html[\s>]/i.test(html) && !/data-redirect="legacy"/.test(html)) {
+    const lang = pageLang(html);
+    const r = annotateHtml(html, lang, liveIndex);
+    if (r.n) { for (const k of r.keys) liveKeys[lang === 'en' ? 'en' : 'fi'].add(k); html = r.html.replace('</head>', `<meta name="tx-since" content="${liveSince}"></head>`); liveStats.pages++; liveStats.elements += r.n; }
+  }
   const file = urlPath.endsWith('/') ? join(OUT, urlPath, 'index.html') : join(OUT, urlPath);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
@@ -48,6 +60,9 @@ for (const [key, paths] of Object.entries(site.pages)) {
   }
 }
 write('/404.html', R.notFound());
+// Hallinnan Tekstit-näkymä lukee tästä, mitkä avaimet päivittyvät sivulle heti (muut vasta seuraavassa julkaisussa). Ei salaisuuksia: vain avainlista.
+if (liveSince) writeFileSync(join(OUT, 'texts-live.json'), JSON.stringify({ since: liveSince, keys: { fi: [...liveKeys.fi].sort(), en: [...liveKeys.en].sort() } }) + '\n');
+console.log(`live-texts: ${liveStats.elements} tekstielementtiä ${liveStats.pages} sivulla merkitty (${liveSince ? 'tx-since ' + liveSince : 'ei leimaa: ei päivitystä selaimessa'})`);
 // Paketti 11: vanhat WordPress-polut HTML-ohjauksina (aina noindex, eivät sitemap.xml:ään). Nykyiset polut ohitetaan (validLegacyRedirects).
 // Jos sisältöosio (artikkelit) on jo kirjoittanut saman polun, olemassa olevaa sivua ei koskaan korvata ohjauksella.
 const legacy = validLegacyRedirects().filter(([oldPath]) => !existsSync(join(OUT, oldPath, 'index.html')));
