@@ -11,8 +11,8 @@ const L = await import(href('../admin/calendar-fill-logic.js'));
 const TX = await import(href('../admin/calendar-texts.js'));
 const { viewsMockHandlers } = await import(href('../admin/views-mock.js'));
 
-const MIG = '../supabase/migrations/20261203180000_booking_368_calendar_capacity_block_edit.sql';
-const ROLL = '../supabase/rollbacks/20261203180000_booking_368_ROLLBACK.sql';
+const MIG = '../supabase/migrations/20261203164531_booking_368_calendar_capacity_block_edit.sql';
+const ROLL = '../supabase/rollbacks/20261203164531_booking_368_ROLLBACK.sql';
 
 test('täyttöasteen luokat ja päivähaku', () => {
   assert.equal(L.fillBand(null), 'none');
@@ -122,7 +122,7 @@ test('migraatio 368: vain uusia funktioita, ei datamuutoksia eikä nykyisten muu
   assert.equal([...r.matchAll(/^drop function /gm)].length, 4);
   assert.doesNotMatch(r.split('\n').filter((l) => !l.startsWith('--')).join('\n'), /delete|\bupdate\b|truncate/i);
   assert.ok(existsSync(href('../supabase/tests/t368_calendar_capacity_block_edit.sql')));
-  assert.match(m, /Rollback: rollbacks\/20261203180000_booking_368_ROLLBACK\.sql/);
+  assert.match(m, /Rollback: rollbacks\/20261203164531_booking_368_ROLLBACK\.sql/);
 });
 
 test('migraatio 368 ei kosketa Tapion eikä sulkujen nykyisiä polkuja', () => {

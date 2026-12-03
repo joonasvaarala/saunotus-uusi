@@ -11,7 +11,7 @@
 --     event_block_id) eivät muutu: sama suoja kuin space_blocks_managed_guard. Nykyiset space_blocks-triggerit (jonon avaus, kalenterin kirjoitusjono,
 --     audit) hoitavat muutoksen kuten ennenkin; Työvuoro-Tapion polut (shift_offer_ensure_closure, svc_*) eivät muutu.
 --  Ei kosketa: _sessions, _resolve_session, admin_create_block, admin_delete_block, admin_calendar_space_blocks, admin_day_view, apply_closure_events, closure_*.
--- Rollback: rollbacks/20261203180000_booking_368_ROLLBACK.sql
+-- Rollback: rollbacks/20261203164531_booking_368_ROLLBACK.sql
 -- ============================================================
 set local lock_timeout = '5s';
 
