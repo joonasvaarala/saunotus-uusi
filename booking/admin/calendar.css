@@ -90,3 +90,17 @@
 
 /* Päivänäkymä: lahjakorttivarauksen merkki (monokromi, ei emojia). Kulta #7A5530 hiekalla #F4EFE7 = 5,8:1 (≥ 4,5:1); tumma vihreä Johku-merkki ennallaan. */
 .badge.gift{background:#F4EFE7;color:#7A5530;border:1px solid rgba(122,85,48,.55);letter-spacing:.02em}
+
+/* UX-vaihe 3 / osa 6: täyttöaste (linkki päivänäkymään). Värit myös tekstinä (%), ei pelkkää väriä. */
+.cal .chip.fill{display:inline-block;align-self:flex-start;text-decoration:none;font-weight:700;font-size:12px;padding:2px 8px;min-height:24px;border:1px solid var(--line,#d9d2c6);background:#fff;color:var(--ink,#2b2620)}
+.cal .chip.fill.band-low{background:#f3f7f1;color:#1d4d2b;border-color:#bcd3bf}
+.cal .chip.fill.band-mid{background:#f1ead2;color:#5e4a12;border-color:#d8c88d}
+.cal .chip.fill.band-high{background:#efe4d6;color:#6b4a2b;border-color:#c9a982}
+.cal .chip.fill.band-full{background:#5b2a22;color:#fff;border-color:#5b2a22}
+.cal .chip.fill:focus-visible{outline:3px solid var(--gold,#b08d3c);outline-offset:1px}
+.cal-dayline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cal-fill-legend{font-size:12px;margin:0 0 10px}
+.blk-preview{border-top:1px solid var(--line,#d9d2c6);margin-top:8px;padding-top:6px}
+.blk-preview h3{font-size:14px;margin:10px 0 4px}
+.blk-presets{border:1px solid var(--line,#d9d2c6);border-radius:8px;padding:6px 10px}
+.blk-act{margin-left:auto}

@@ -10,6 +10,9 @@ import { openOrderView } from '../order-open.js';
 import { loadTrainingTexts, trainingText as T } from '../training-texts.js';
 import { calendarSpaceDays, calendarTrainingDays, withoutTrainingBlocks } from '../training-logic.js';
 import { getLang } from '../talous-i18n.js';
+import { calText as CT, loadCalTexts } from '../calendar-texts.js';
+import { fillBand, fillByDay, blockKinds, blockEditable, dayHref } from '../calendar-fill-logic.js';
+import { blockDialog, blockEditDialog } from './blocks.js';
 
 const TZ = 'Europe/Helsinki';
 const dayKey = (iso) => new Date(iso).toLocaleDateString('sv-SE', { timeZone: TZ });
@@ -33,6 +36,7 @@ function isoWeek(ds) { const d = new Date(`${ds}T12:00:00Z`); const day = (d.get
 
 export async function render({ ctx, refs, reload }) {
   await loadTrainingTexts(rpc);
+  await loadCalTexts(rpc);
   const canShifts = ctx.can('shifts.view') || ctx.can('shifts.view_all');
   const allShifts = ctx.can('shifts.view_all');
   const state = { mode: 'month', date: todayHel(), sel: todayHel(), show: { shift: true, booking: true, training: true } };
@@ -49,13 +53,16 @@ export async function render({ ctx, refs, reload }) {
   };
   async function load({ start, days }) {
     const from = dayStartIso(start), to = dayStartIso(addDays(start, days));
-    const out = { bookings: [], shifts: [], blocks: [], trainings: [], notice: null };
+    const out = { bookings: [], shifts: [], blocks: [], trainings: [], notice: null, cap: null };
     const bk = (async () => { let all = [], off = 0; for (;;) { const rows = await rpc('admin_list_reservations', { p_from: from, p_to: to, p_status: 'active', p_limit: 500, p_offset: off }); all = all.concat(rows || []); if (!rows || rows.length < 500 || off >= 1000) break; off += 500; } return all; })();
     const sh = canShifts ? rpc('admin_upcoming_shifts', { p_from: from, p_to: to }).catch((e) => { out.notice = `Työvuorotietoja ei saatu haettua (${errMsg(e)}). Varaukset näytetään silti.`; return []; }) : Promise.resolve([]);
     if (!canShifts) out.notice = 'Sinulla ei ole oikeutta nähdä työvuoroja; näytetään vain varaukset.';
     const bl = rpc('admin_calendar_space_blocks', { p_from: from, p_to: to }).catch(() => { out.notice = [out.notice, T('unavailable')].filter(Boolean).join(' '); return []; });
     const tr = state.show.training ? loadTrainings() : Promise.resolve({ rows: [], failed: false });
-    const [b, s, blocks, trs] = await Promise.all([bk, sh, bl, tr]);
+    // UX-vaihe 3 / osa 6: täyttöaste ja sulkujen lajit (admin_capacity_range, vain luku). Virhe ei estä kalenteria.
+    const cp = rpc('admin_capacity_range', { p_from: start, p_to: addDays(start, days - 1) }).catch(() => { out.notice = [out.notice, CT('fill_failed')].filter(Boolean).join(' '); return null; });
+    const [b, s, blocks, trs, cap] = await Promise.all([bk, sh, bl, tr, cp]);
+    out.cap = cap;
     out.trainings = trs.rows;
     if (trs.failed) out.notice = [out.notice, T('cal_unavailable')].filter(Boolean).join(' ');
     out.blocks = state.show.training ? withoutTrainingBlocks(blocks || [], out.trainings) : (blocks || []);
@@ -89,7 +96,12 @@ export async function render({ ctx, refs, reload }) {
         ? h('ul', { class: 'cal-train-spaces' }, t.spaces.length ? t.spaces.map((sp) => h('li', { text: `${spanTxt(sp)} · ${sp.name}` })) : h('li', { class: 'muted', text: T('cal_no_space') }))
         : (t.spaces.length ? [h('br'), h('span', { text: t.spaces.length === 1 ? t.spaces[0].name : t.spaces.map((sp) => `${sp.name} ${spanTxt(sp)}`).join(', ') })] : null),
       detail ? [h('br'), h('a', { class: 'btn sm ghost cal-train-link', href: t.href, text: T('cal_open') })] : null));
-  const blockItem = b => h('li', { class: 'cal-item training-cal-block', 'data-kind': 'space-block' }, h('strong', { text: b.space_name }), h('span', { text: `${fmtTime(b.starts_at)}–${fmtTime(b.ends_at)} · ${b.reason || T('spaces_ok')}` }));
+  // Sulun muokkaus (booking_368): vain käsin tehty sulku (laji palvelimelta) ja oikeus blocks.manage; kalenteri- ja tapahtumasulut ovat vain luettavia.
+  let kinds = new Map();
+  const canBlocks = ctx.can?.('blocks.manage');
+  const blockItem = (b) => h('li', { class: 'cal-item training-cal-block', 'data-kind': 'space-block' }, h('strong', { text: b.space_name }), h('span', { text: `${fmtTime(b.starts_at)}–${fmtTime(b.ends_at)} · ${b.reason || T('spaces_ok')}` }),
+    canBlocks && blockEditable(kinds.get(Number(b.id))) ? h('button', { type: 'button', class: 'btn ghost sm', 'data-act': 'edit-block', text: CT('blk_edit'), onclick: () => blockEditDialog(b, refs, () => draw()) })
+      : (kinds.get(Number(b.id)) === 'calendar' ? h('small', { class: 'muted', text: ` ${CT('kind_calendar')}` }) : null));
 
   async function draw() {
     const rg = rangeOf();
@@ -99,6 +111,8 @@ export async function render({ ctx, refs, reload }) {
     const sh = state.show.shift ? group(data.shifts, 'starts_at') : new Map(), bk = state.show.booking ? group(data.bookings, 'starts_at') : new Map();
     const tdays = state.show.training ? calendarTrainingDays(data.trainings, rg.start, addDays(rg.start, rg.days), { lang: getLang() }) : new Map();
     const blocked = calendarSpaceDays(data.blocks, rg.start, addDays(rg.start, rg.days));
+    const fill = fillByDay(data.cap);
+    kinds = blockKinds(data.cap);
     const today = todayHel();
     // Koko päiväruutu avaa saman päivän kuin päivänumeron painike. Painike peittää ruudun (näppäimistö, Enter/Space, aria-label).
     // Viikon varauslinkki on ruudun päällä ja tekee vain oman toimintonsa: se ei vaihda valittua päivää.
@@ -114,6 +128,11 @@ export async function render({ ctx, refs, reload }) {
         ? h('ul', { class: 'cal-list' }, ...nt.map((t) => trainingItem(t)), ...(sh.get(ds) || []).map(shiftItem), ...nb.slice().sort((a, c) => a.starts_at.localeCompare(c.starts_at)).map(bookingItem), ...(blocked.get(ds) || []).map(blockItem))
         : h('span', { class: 'cal-chips' }, ns ? h('span', { class: 'chip shift', title: countText(ns, 'työvuoro', 'työvuoroa') }, h('b', { text: String(ns) }), h('span', { class: 'lbl', text: ' vuoroa' })) : null, nb.length ? h('span', { class: 'chip booking', title: `${nb.length} varausta, ${persons} henkilöä` }, h('b', { text: String(nb.length) }), h('span', { class: 'lbl', text: ` var. · ${persons} hlö` })) : null);
       if (state.mode === 'month') for (const t of nt) items.append(h('span', { class: 'chip training', title: [t.name, trainingSpacesTxt(t)].filter(Boolean).join(' · ') }, h('span', { class: `tn${t.space_names.length ? ' has-space' : ''}`, text: t.name }), t.space_names.length ? [h('span', { class: 'ts', text: trainingSpacesTxt(t) }), h('span', { class: 'tsm', 'aria-hidden': 'true', text: t.space_names.map(spaceMini).join(' ') })] : null));
+      const fd = fill.get(ds); let fillChip = null;
+      if (fd && fd.fill_pct != null) {
+        const pct = fd.fill_pct;
+        fillChip = (h('a', { class: `chip fill band-${fillBand(pct)}`, href: dayHref(ds), 'data-testid': 'cal-fill', 'data-pct': String(pct), title: CT('fill_title'), 'aria-label': `${fmtLong(ds)}: ${CT('fill_aria', { pct, booked: fd.booked, capacity: fd.capacity })}`, text: CT('fill_pct', { pct }) }));
+      }
       const blockCount = (blocked.get(ds) || []).length;
       if (blockCount && state.mode === 'month') items.append(h('span', { class: 'chip training-cal-block', text: `${T('spaces')}: ${blockCount}` }));
       const label = `${fmtLong(ds)}: ${countText(ns, 'työvuoro', 'työvuoroa')}, ${countText(nb.length, 'varaus', 'varausta')}, ${T('spaces')}: ${blockCount}${nt.length ? `, ${T('cal_heading')}: ${nt.map((t) => [t.name, trainingSpacesTxt(t)].filter(Boolean).join(' – ')).join('; ')}` : ''}`;
@@ -133,7 +152,7 @@ export async function render({ ctx, refs, reload }) {
         onclick: (ev) => { if (hitControl(ev)) return; openDay(ds); },
       }, opener, h('div', { class: 'cal-day-face' },
         h('span', { class: 'cal-num', 'aria-hidden': 'true' }, h('span', { class: 'wd', text: WD[dowMon(ds)] }), h('span', { class: 'n', text: String(+ds.slice(8)) })),
-        items));
+        fillChip, items));
     };
     const cells = Array.from({ length: rg.days }, (_, i) => addDays(rg.start, i));
     const grid = h('div', { class: `cal-grid ${state.mode}` },
@@ -141,11 +160,15 @@ export async function render({ ctx, refs, reload }) {
       cells.map((ds) => dayCell(ds, state.mode === 'week' || ds.slice(0, 7) === state.date.slice(0, 7))));
     const selShifts = sh.get(state.sel) || [], selBk = (bk.get(state.sel) || []).slice().sort((a, c) => a.starts_at.localeCompare(c.starts_at));
     const selTr = tdays.get(state.sel) || [];
+    const sf = fill.get(state.sel);
+    const fillLine = sf ? (sf.fill_pct != null ? CT('fill_detail', { booked: sf.booked, capacity: sf.capacity, pct: sf.fill_pct, sessions: sf.sessions }) : CT('fill_detail_none')) : null;
     const detail = h('section', { class: 'cal-detail card', 'aria-live': 'polite' }, h('h2', { text: fmtLong(state.sel) }),
+      h('p', { class: 'cal-dayline' }, h('a', { class: 'btn sm', href: dayHref(state.sel), 'data-testid': 'cal-open-day', text: CT('open_day') }), fillLine ? h('span', { class: 'muted', 'data-testid': 'cal-fill-detail', text: ` ${fillLine}` }) : null),
       state.show.training ? [h('h3', { class: 'training-h', text: `${T('cal_heading')} (${selTr.length})` }), selTr.length ? h('ul', { class: 'cal-list', 'data-testid': 'calendar-trainings' }, selTr.map((t) => trainingItem(t, { detail: true }))) : empty(T('cal_none'))] : null,
       state.show.shift ? [h('h3', { class: 'shift-h', text: `Työvuorot (${selShifts.length})` }), selShifts.length ? h('ul', { class: 'cal-list' }, selShifts.map(shiftItem)) : empty(canShifts && !data.notice ? 'Ei työvuoroja tänä päivänä.' : 'Ei työvuorotietoja.')] : null,
       state.show.booking ? [h('h3', { class: 'booking-h', text: `Varaukset (${selBk.length})` }), selBk.length ? h('ul', { class: 'cal-list' }, selBk.map(bookingItem)) : empty('Ei varauksia tänä päivänä.')] : null,
-      h('h3', { text: T('spaces') }), (blocked.get(state.sel) || []).length ? h('ul', { class: 'cal-list', 'data-testid': 'calendar-space-blocks' }, blocked.get(state.sel).map(blockItem)) : empty(T('none_spaces')));
+      h('h3', { text: T('spaces') }), (blocked.get(state.sel) || []).length ? h('ul', { class: 'cal-list', 'data-testid': 'calendar-space-blocks' }, blocked.get(state.sel).map(blockItem)) : empty(T('none_spaces')),
+      canBlocks ? h('p', {}, h('button', { type: 'button', class: 'btn ghost sm', 'data-testid': 'cal-add-block', text: CT('blk_add'), onclick: () => blockDialog(state.sel, refs, () => draw()) }), ' ', h('a', { href: '#/sulkukalenterit', text: CT('link_closures') })) : null);
     body.replaceChildren(...[data.notice ? h('p', { class: 'notice', role: 'status', text: data.notice }) : null, grid, detail].filter(Boolean));
     titleEl.textContent = state.mode === 'month'
       ? new Intl.DateTimeFormat('fi-FI', { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(new Date(`${state.date.slice(0, 7)}-01T12:00:00Z`))
@@ -167,6 +190,7 @@ export async function render({ ctx, refs, reload }) {
       h('span', { class: 'cal-mode', role: 'group', 'aria-label': 'Näkymä' }, [['month', 'Kuukausi'], ['week', 'Viikko']].map(([m, l]) => h('button', { class: 'btn sm', type: 'button', 'data-mode': m, onclick: () => { state.mode = m; draw(); } }, l)))),
     h('p', { class: 'cal-legend', role: 'group', 'aria-label': T('cal_filters') }, [['shift', allShifts ? 'Työvuorot (kaikki)' : 'Työvuorot (omat)'], ['booking', 'Varaukset'], ['training', T('cal_filter')]].map(([k, l]) =>
       [h('button', { type: 'button', class: `chip ${k} cal-filter`, 'data-filter': k, 'aria-pressed': 'true', text: l, onclick: () => { state.show[k] = !state.show[k]; draw(); } }), ' '])),
+    h('p', { class: 'muted cal-fill-legend', 'data-testid': 'cal-fill-legend', text: CT('fill_legend') }),
     body);
   await draw();
   return root;
