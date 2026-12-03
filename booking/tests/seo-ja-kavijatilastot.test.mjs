@@ -142,7 +142,7 @@ test('tekstit: ohjaussivun tekstit pending-import-44:ssä FI+EN, ei <-merkkejä,
 test('hallinta: Kävijät-välilehti Raporttien oikeudella, tekstit FI+EN, teeman värit', async () => {
   const tl = read('booking/admin/views/talous.js');
   assert.match(tl, /\['analytics', 'tab\.analytics'\]/);
-  assert.match(tl, /k === 'reports' \|\| k === 'analytics' \? canDaily/);
+  assert.match(tl, /k === 'reports' \|\| k === 'analytics' (?:\|\| k === 'closing' )?\? canDaily/);
   assert.match(tl, /analytics: \(\) => createAnalyticsTab\(\)/);
   const v = read('booking/admin/views/talous-analytics.js');
   assert.match(v, /rpcCall\('admin_analytics_summary', ?\{ ?p_from: ?from, ?p_to: ?to ?\}\)/);

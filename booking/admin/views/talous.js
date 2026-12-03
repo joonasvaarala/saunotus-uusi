@@ -10,23 +10,29 @@ import { createOrdersTab } from './talous-orders.js';
 import { createPaymentsTab } from './talous-payments.js';
 import { createReportsTab } from './talous-reports.js';
 import { createAnalyticsTab } from './talous-analytics.js';
+import { createClosingTab } from './talous-closing.js';   // osa 13: Päivän tilitys
+import { createManagementTab } from './talous-management.js';   // osa 13: Johdon raportti
+import { createClosingApi } from '../closing-api.js';
+import { loadClosingTexts, closingText } from '../closing-texts.js';
 import { createSalesChart } from './talous-sales-chart.js';
 import { loadOrderTexts } from '../orders-texts.js';
 import { loadReportTexts } from '../reports-texts.js';
 import { loadRcTexts } from '../refund-cancel-texts.js';
 import { loadAcTexts } from '../annual-card-texts.js';
 
-const ALL_TABS = [['orders', 'tab.orders'], ['payments', 'tab.payments'], ['reports', 'tab.reports'], ['analytics', 'tab.analytics']];
+const ALL_TABS = [['orders', 'tab.orders'], ['payments', 'tab.payments'], ['reports', 'tab.reports'], ['closing', '@tab_closing'], ['management', '@tab_management'], ['analytics', 'tab.analytics']];
+const tabLabel = (l) => (l.startsWith('@') ? closingText(l.slice(1)) : t(l));   // '@avain' = closing-texts.js (site_texts ui.admin.closing.*)
 
 export async function render({ ctx, reload, query }) {
   const api = createTalousApi({ rpc, io: { select: dbSelect, functionUrl, fnBlob, fn } });
   // Tekstit jaetusta site_texts-välimuistista rinnakkain (yksi haku istunnossa).
-  await Promise.all([loadOrderTexts(rpc), loadReportTexts(rpc), loadRcTexts(rpc), loadAcTexts(rpc)]);
+  await Promise.all([loadOrderTexts(rpc), loadReportTexts(rpc), loadRcTexts(rpc), loadAcTexts(rpc), loadClosingTexts(rpc)]);
   // Raportit (sopimus §11): välilehti ja päiväraportti = reports.daily TAI reports.view; kuukausi + CSV = vain reports.view (muuten selkeä ilmoitus). Oikeudet luetaan aina oikealta käyttäjältä (myös ?mock=1).
   const canFull = !!ctx.can('reports.view'), canDaily = canFull || !!ctx.can('reports.daily');
   // Tilaukset/Maksut: payments.manage. Pelkkä giftcards.manage ei näe näitä (lahjakortit ovat omassa valikossa).
   const gift = createGiftApi({ rpc, io: { functionUrl } }), canGift = !!ctx.can('giftcards.manage'), canPay = !!ctx.can('payments.manage');
-  const TABS = ALL_TABS.filter(([k]) => (k === 'reports' || k === 'analytics' ? canDaily : canPay || !canGift));
+  const TABS = ALL_TABS.filter(([k]) => (k === 'reports' || k === 'analytics' || k === 'closing' ? canDaily : k === 'management' ? canFull : canPay || !canGift));
+  const closingApi = createClosingApi({ rpc });   // osa 13: Päivän tilitys ja Johdon raportti (booking_373); puuttuva RPC → rauhallinen ilmoitus, ei mock-lukuja
   if (!TABS.length) {
     return h('div', { class: 'tl', 'data-testid': 'talous' },
       h('h1', { text: t('title') }),
@@ -58,6 +64,8 @@ export async function render({ ctx, reload, query }) {
     orders: () => createOrdersTab({ api, ctx, gift, rpc }),   // booking_173: rpc kumppanilahjakortin laatikolle
     payments: () => createPaymentsTab({ api, ctx, onOpenOrder: (no) => { select('orders'); tabs.orders.setSearch(String(no)); } }),
     reports: () => createReportsTab({ api, canFull, ctx }),
+    closing: () => createClosingTab({ api: closingApi }),
+    management: () => createManagementTab({ api: closingApi }),
     analytics: () => createAnalyticsTab(),   // Paketti 11: Kävijät (reports.daily/reports.view), admin_analytics_summary
   };
   function ensure(k) {
@@ -74,7 +82,7 @@ export async function render({ ctx, reload, query }) {
     if (focus) tabBtns[k].focus();
   }
   const list = tabList({ label: t('tabs'), idPrefix: 'tl-tab', selected: tab, onSelect: (k, focus) => select(k, focus),
-    items: TABS.map(([k, label]) => ({ id: k, text: t(label), controls: `tl-pnl-${k}`, testid: `tab-${k}-btn` })) });
+    items: TABS.map(([k, label]) => ({ id: k, text: tabLabel(label), controls: `tl-pnl-${k}`, testid: `tab-${k}-btn` })) });
   for (const [k] of TABS) tabBtns[k] = list.button(k);
   for (const [k] of TABS) panels[k] = h('div', { role: 'tabpanel', id: `tl-pnl-${k}`, 'aria-labelledby': `tl-tab-${k}`, hidden: true, class: 'tl-panel-wrap' });
   const langs = h('div', { class: 'tl-langs tl-noprint', role: 'group', 'aria-label': t('lang.label') }, LANGS.map((l) => h('button', { type: 'button', class: 'tl-lang', 'aria-pressed': String(getLang() === l), 'data-testid': `lang-${l}`, lang: l,

@@ -1629,3 +1629,25 @@ a.listrow{text-decoration:none}
 .training-metrics { display: grid; gap: .5rem; margin: 0 0 1rem; }
 .training-recipients { margin: 0 0 1rem; }
 .training-recipients p { margin: .2rem 0; }
+
+/* UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti. Vain teeman muuttujia. */
+.cl { display: grid; gap: .75rem; min-width: 0; }
+.cl-title { margin: 0; }
+.cl-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+.cl-controls .fld { margin: 0; }
+.cl-facts { display: grid; gap: .35rem; margin: 0 0 .5rem; }
+.cl-facts > div { display: flex; flex-wrap: wrap; gap: .25rem .75rem; justify-content: space-between; border-bottom: 1px solid var(--line); padding: .25rem 0; }
+.cl-facts dt { color: var(--muted); }
+.cl-facts dd { margin: 0; font-weight: 600; text-align: right; }
+.cl-sumup textarea, .cl-sumup input[type=text] { width: 100%; max-width: 32rem; }
+.cl-diff { margin: .25rem 0 .5rem; font-weight: 600; }
+.cl-diff[data-state="diff"], .cl-diff[data-state="invalid"] { color: var(--err); }
+.cl-diff[data-state="ok"] { color: var(--ok); }
+.cl-actions { margin: .25rem 0; }
+.cl-days { list-style: none; margin: 0 0 .75rem; padding: 0; display: grid; gap: .25rem; }
+.cl-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .5rem; }
+.cl-kpi { display: grid; gap: .15rem; padding: .6rem .75rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.cl-kpi-label { color: var(--muted); font-size: .9rem; }
+.cl-kpi-value { font-size: 1.35rem; color: var(--ink); overflow-wrap: anywhere; }
+.cl-notes p { margin: .25rem 0; }
+@media print { .cl-kpis { grid-template-columns: repeat(3, 1fr); } .cl-kpi { break-inside: avoid; } .cl input, .cl textarea { border: 0; padding: 0; } }
