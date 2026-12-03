@@ -198,6 +198,31 @@ export function viewsMockHandlers({ st, need, err, now = new Date(), resources =
       e.effective_block = e.override === 'block' ? true : e.override === 'ignore' ? false : e.class === 'closure';
       return { ok: true, blocks_inserted: !before && e.effective_block ? 1 : 0, blocks_updated: 0, blocks_deleted: before && !e.effective_block ? 1 : 0 };
     },
+    // booking_371: käyttäjänäkymä (vain muistissa; ei lähetä kutsuja). Kutsun tila: mock-3 kutsuttu eikä ole kirjautunut.
+    admin_staff_overview: () => {
+      need('staff.manage');
+      const ROLE_INFO = {
+        admin: { label: 'Pääkäyttäjä (admin)', description: 'Kaikki oikeudet, myös henkilöstön ja roolien hallinta', permissions: ['bookings.manage', 'messages.edit', 'pos.use', 'settings.edit', 'staff.manage'] },
+        manager: { label: 'Ylläpitäjä (manager)', description: 'Varaukset + hinnat, kuvaukset, tuoteasetukset, asetukset, resurssit ja vuorosäännöt; ei henkilöstön hallintaa', permissions: ['bookings.manage', 'messages.edit', 'pos.use', 'settings.edit'] },
+        staff: { label: 'Peruskäyttäjä (staff)', description: 'Näkee ja luo/muokkaa varauksia ja asiakkaita; ei hinnan/tuotteen/asetusten muokkausta', permissions: ['bookings.manage', 'pos.use'] },
+      };
+      const day = 864e5;
+      return { ok: true, invite_resend_available: false,
+        staff: st.staff.map((s) => ({ user_id: s.user_id, email: s.email, name: s.name, role: s.role, role_label: ROLE_INFO[s.role]?.label || s.role, role_description: ROLE_INFO[s.role]?.description || '',
+          active: s.active, public_staff_id: s.public_staff_id,
+          invite_status: !s.active ? 'inactive' : s.user_id === 'mock-3' ? 'invited' : 'active',
+          invited_at: s.user_id === 'mock-3' ? new Date(now.getTime() - 2 * day).toISOString() : null,
+          last_sign_in_at: s.active && s.user_id !== 'mock-3' ? new Date(now.getTime() - day).toISOString() : null })),
+        roles: Object.entries(ROLE_INFO).map(([code, r]) => ({ code, label: r.label, description: r.description, permissions: [...r.permissions] })) };
+    },
+    admin_update_staff: (a) => {
+      need('staff.manage');
+      const s = st.staff.find((x) => x.user_id === a.p_user_id); if (!s) throw err('no_such_staff', 'Käyttäjää ei löydy henkilökunnasta (booking.staff)');
+      const name = String(a.p_name ?? '').replace(/\s+/g, ' ').trim();
+      if (name.length < 1 || name.length > 100 || /[<>]/.test(name)) throw err('invalid_name', 'Anna nimelle 1–100 merkkiä');
+      const changed = s.name !== name; s.name = name;
+      return { ok: true, user_id: s.user_id, name, changed };
+    },
     admin_list_staff: () => { need('staff.manage'); return clone(st.staff); },
     admin_list_roles: () => clone(ROLES),
     admin_list_public_staff: () => clone(PUBLIC_STAFF),

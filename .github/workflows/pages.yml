@@ -316,6 +316,8 @@ jobs:
       - run: node --test booking/tests/paiva-369.test.mjs
       # UX-vaihe 3 / osa 8: Pikakassan tiskimyynti (QR-linkki ilman sähköpostia, esivalittu maksutapa, erillisellä päätteellä veloitetun maksun kirjaus; kytkin pos_external_terminal_enabled oletus pois). SQL-testi t370 ajetaan paikallisessa PG17:ssä.
       - run: node --test booking/tests/kassa-tiski-370.test.mjs
+      # UX-vaihe 3 / osa 9: Viestit ja käyttäjät (viestikomponentti: paikkamerkit, esikatselu, arkistointi; käyttäjät: kutsun tila, roolit, nimi). Ei lähetä mitään. SQL-testi t371 ajetaan paikallisessa PG17:ssä.
+      - run: node --test booking/tests/viestit-kayttajat-371.test.mjs
       # Hallinta PWA: manifesti ja kuvakkeet vain /hallinta/-polussa, service worker ei välimuistita Supabasea eikä koske kauppaan.
       # Julkaisun version.json: avoin hallinta latautuu uudelleen, kun ASSET_VER vaihtuu (ei sekoita vanhaa muistia ja uusia moduuleja).
       - run: node --test booking/tests/hallinta-pwa.test.mjs booking/tests/hallinta-version.test.mjs

@@ -7,6 +7,7 @@ import { fiReference, validBusinessId, validOvt, validOperator, normBusinessId, 
 import { storedLineFromInput } from './invoice-lines.js';
 import { calendarIdError } from './calendar-export-logic.js';
 import { validateMessage } from './messages-logic.js';
+import { placeholderReport, PLACEHOLDER_SETS } from './message-compose-logic.js';
 import { applySection, exampleBundle } from './settings-logic.js';
 import { analyticsMock } from './analytics-mock.js';
 import { createEventsMock, EVENT_MOCK_RESOURCES } from './events-mock.js';
@@ -1390,6 +1391,47 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
     },
     admin_retry_invoice_dispatch: (a) => { need('invoices.manage'); const inv = st.invoices.find((i) => i.id === a.p_id); if (!inv) throw err('not_found', 'Laskua ei löydy'); inv.dispatch_status = 'dry_run'; return inv; },
     admin_list_invoice_dispatch: (a) => { need('invoices.manage'); return st.invLog.filter((d) => d.invoice_id === a.p_invoice_id); },
+    // booking_371: arkistointi ja esikatselu (vain muistissa; ei lähetä mitään). Sama säännöstö kuin booking.admin_archive_message / admin_message_preview.
+    admin_list_messages_ex: (a) => {
+      need('messages.edit');
+      const inc = a?.p_include_archived === true;
+      st.messageArchive ??= {};
+      const rows = st.messages.filter((m) => inc || !st.messageArchive[m.id]);
+      return { timed_enabled: st.messagesTimed === true, include_archived: inc, archived_count: Object.keys(st.messageArchive).length,
+        messages: rows.map((m) => ({ ...m, delivery_mode: m.delivery_mode || 'scheduled', archived_at: st.messageArchive[m.id] || null, product_ids: [...m.product_ids] })) };
+    },
+    admin_archive_message: (a) => {
+      need('messages.edit');
+      st.messageArchive ??= {};
+      const m = st.messages.find((x) => x.id === a.p_id);
+      if (!m) throw err('not_found', 'Viestiä ei löydy');
+      if (a.p_archived === false) { const was = !!st.messageArchive[m.id]; delete st.messageArchive[m.id]; return { ok: true, id: m.id, archived: false, changed: was }; }
+      if (m.active) throw err('message_active', 'Ota viesti ensin pois käytöstä, sitten voit arkistoida sen');
+      const was = !!st.messageArchive[m.id];
+      if (!was) st.messageArchive[m.id] = new Date().toISOString();
+      return { ok: true, id: m.id, archived: true, changed: !was };
+    },
+    admin_message_preview: (a) => {
+      need('messages.edit');
+      const kind = a.p_kind;
+      if (!['template', 'customer', 'event'].includes(kind)) throw err('invalid_kind', 'Tuntematon viestityyppi');
+      const t = (v) => String(v ?? '').trim();
+      const f = { subject_fi: t(a.p_subject_fi), short_fi: t(a.p_short_fi), body_fi: t(a.p_body_fi), subject_en: t(a.p_subject_en), short_en: t(a.p_short_en), body_en: t(a.p_body_en) };
+      const rep = placeholderReport(kind, f);
+      const vars = kind === 'template'
+        ? { fi: { asiakas_nimi: 'Matti Meikäläinen', tilaus_linkki: 'https://saunotus.fi/tilaus/?t=esimerkki', tuote: 'Savusauna', saapumisaika: '12.12.2026 klo 17.00', linkki: 'https://saunotus.fi/' },
+          en: { asiakas_nimi: 'Matti Meikäläinen', tilaus_linkki: 'https://saunotus.fi/tilaus/?t=esimerkki', tuote: 'Smoke sauna', saapumisaika: '12.12.2026 at 17:00', linkki: 'https://saunotus.fi/' } }
+        : { fi: { tuote: 'Savusauna', 'päivämäärä': '12.12.2026', kellonaika: '17.00', 'asiakkaan nimi': 'Matti Meikäläinen', 'henkilömäärä': '2', tilauslinkki: 'https://saunotus.fi/tilaus/?t=esimerkki' },
+          en: { tuote: 'Smoke sauna', 'päivämäärä': '12.12.2026', kellonaika: '17:00', 'asiakkaan nimi': 'Matti Meikäläinen', 'henkilömäärä': '2', tilauslinkki: 'https://saunotus.fi/tilaus/?t=esimerkki' } };
+      const known = PLACEHOLDER_SETS[kind];
+      const fill = (s, v) => (kind === 'event' ? s : s.replace(/\{([^{}\n]{1,40})\}/g, (raw, k) => (known.includes(k) ? String(v[k] ?? '') : raw)));
+      const pick = (en, fi) => (en === '' ? { s: fi, v: vars.fi } : { s: en, v: vars.en });
+      const enSide = (en, fi) => { const p = pick(en, fi); return fill(p.s, p.v); };
+      return { ok: true, kind,
+        fi: { subject: fill(f.subject_fi, vars.fi), short: kind === 'template' ? fill(f.short_fi, vars.fi) : '', body: fill(f.body_fi, vars.fi) },
+        en: { subject: enSide(f.subject_en, f.subject_fi), short: kind === 'template' ? enSide(f.short_en, f.short_fi) : '', body: enSide(f.body_en, f.body_fi) },
+        en_fallback: rep.en_fallback, known: rep.known, used: rep.used, unknown: rep.unknown, only_in_fi: rep.only_in_fi, only_in_en: rep.only_in_en };
+    },
     admin_list_messages: () => {
       need('messages.edit');
       return { timed_enabled: st.messagesTimed === true, messages: st.messages.map((m) => ({ ...m, delivery_mode: m.delivery_mode || 'scheduled', product_ids: [...m.product_ids] })) };

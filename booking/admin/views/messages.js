@@ -10,6 +10,10 @@ import { loadCustomerMessageTexts } from '../customer-message-texts.js';
 import { loadNewsletterTexts } from '../newsletter-texts.js';
 import { mailSettingsPanel } from '../settings-cards.js';
 import { currentMessagesTab, messagesTabBar, renderCustomerMessagePanel } from './customer-message-panel.js';
+import { confirmAsk } from '../confirm.js';
+import { messageCompose } from '../message-compose.js';
+import { archiveState, archiveErrorKey } from '../message-compose-logic.js';
+import { msgxText as T, loadMsgxTexts } from '../viestit-texts.js';
 
 const ERR = {
   invalid_name: 'Anna nimelle 1–120 merkkiä.',
@@ -25,7 +29,8 @@ const ERR = {
 const catLabel = (id) => CATEGORIES.find((c) => c.id === id)?.label || id;
 
 export async function render({ ctx, refs }) {
-  await Promise.all([loadRichTexts(rpc), loadCustomerMessageTexts(rpc), loadNewsletterTexts(rpc)]);
+  await Promise.all([loadRichTexts(rpc), loadCustomerMessageTexts(rpc), loadNewsletterTexts(rpc), loadMsgxTexts(rpc)]);
+  let showArchived = false;   // booking_371: arkistoidut piilossa oletuksena
   const can = ctx.can('messages.edit');
   const wrap = h('section', { class: 'stack', 'data-testid': 'messages-page', 'aria-labelledby': 'messages-h' });
   if (!can) {
@@ -45,7 +50,8 @@ export async function render({ ctx, refs }) {
   const products = [...(refs?.products || [])].sort((a, b) => String(a.name).localeCompare(String(b.name), 'fi'));
 
   async function draw() {
-    const bundle = await rpc('admin_list_messages');
+    // booking_371: arkistotieto. Vanha kanta (ei admin_list_messages_ex) → entinen lista ilman arkistoa.
+    const bundle = await rpc('admin_list_messages_ex', { p_include_archived: showArchived }).catch(() => rpc('admin_list_messages'));
     const rows = bundle?.messages || [];
     const sw = h('input', { type: 'checkbox', 'data-testid': 'messages-timed', checked: bundle?.timed_enabled === true || null });
     sw.addEventListener('change', () => run(sw, async () => {
@@ -54,14 +60,44 @@ export async function render({ ctx, refs }) {
     }));
     const list = h('div', { class: 'list', 'data-testid': 'message-list' }, rows.length ? rows.map((m) => h('button', { type: 'button', class: 'listrow', 'data-testid': `message-${m.id}`, onclick: () => edit(m) },
       h('span', { class: 'what' }, h('strong', { text: m.name }), h('small', { text: timingLabel(m) })),
-      h('span', { class: 'meta' }, badge(m.active ? 'ok' : 'muted', m.active ? 'Käytössä' : 'Pois'), badge('muted', catLabel(m.category)), h('small', { text: `${(m.product_ids || []).length} tuotetta` })))) : [empty('Ei viestejä. Lisää ensimmäinen pohja.')]);
+      h('span', { class: 'meta' }, badge(m.active ? 'ok' : 'muted', m.active ? 'Käytössä' : 'Pois'), m.archived_at ? badge('muted', T('arch_badge')) : null, badge('muted', catLabel(m.category)), h('small', { text: `${(m.product_ids || []).length} tuotetta` })))) : [empty(showArchived ? T('arch_list_empty') : 'Ei viestejä. Lisää ensimmäinen pohja.')]);
+    // booking_371: arkistoitujen näyttö (vain jos arkistoituja on tai ne ovat jo näkyvissä)
+    const archiveToggle = (bundle?.archived_count > 0 || showArchived)
+      ? h('button', { type: 'button', class: 'btn sm ghost', 'data-testid': 'messages-archive-toggle', 'aria-pressed': String(showArchived),
+        text: showArchived ? T('arch_hide') : T('arch_show', { n: bundle?.archived_count ?? 0 }), onclick: async () => { showArchived = !showArchived; await draw(); } })
+      : null;
     wrap.replaceChildren(
       messagesTabBar('pohjat'),
       h('div', { class: 'row between wrap' }, h('h1', { id: 'messages-h' }, icon('mail', 22), ' Viestit'), h('button', { type: 'button', class: 'btn', 'data-testid': 'message-new', onclick: () => edit(emptyMessage()) }, 'Uusi viesti')),
       h('p', { class: 'muted', text: 'Ohjeen lyhyt teksti näkyy tilausvahvistuksessa ja tilaussivulla, ja täysi teksti avautuu napista Näytä ohjeet. Jälkimarkkinointi ja palautepyyntö lähtevät vain ajastettuna. Jälkimarkkinointi lähtee vain, jos asiakkaalla on markkinointilupa, ja viestin loppuun tulee peruutuslinkki. Ohje ja palautepyyntö ovat palveluviestejä. Sama viesti lähtee tilauksesta kerran, vaikka tuotteita olisi useita.' }),
       h('label', { class: 'check big', 'data-testid': 'messages-timed-label' }, sw, h('span', {}, h('strong', { text: 'Ajastetut viestit päällä' }), h('small', { text: 'Oletus pois. Ennen päälle kytkemistä tarkista pohjat. Lähetys kunnioittaa yhä sähköpostin tilaa (pois / harjoitus / käytössä) ja vastaanottajarajausta. Kytkin ei lähetä yli 36 tuntia myöhässä olevia vanhoja viestejä.' }))),
+      ...(archiveToggle ? [archiveToggle] : []),
       list,
       ctx.can('settings.edit') ? h('div', { 'data-testid': 'messages-mail-settings' }, await mailSettingsPanel({ reload: draw })) : null);
+  }
+
+  // booking_371: arkistointi. Vain pois käytöstä oleva viesti voidaan arkistoida; arkistoitu palautetaan ennen käyttöönottoa.
+  function archiveControls(row) {
+    const st = archiveState(row);
+    if (st === 'new') return null;
+    const act = (archived) => run(null, async () => {
+      try {
+        await rpc('admin_archive_message', { p_id: row.id, p_archived: archived });
+      } catch (e) {
+        const key = archiveErrorKey(e);
+        throw new Error(key ? T(key) : T('arch_err_generic', { error: e?.message || '' }));
+      }
+      toast(archived ? T('arch_done') : T('arch_restored'));
+      document.querySelector('dialog[open]')?.close();
+      await draw();
+    });
+    if (st === 'archived') return h('button', { type: 'button', class: 'btn', 'data-testid': 'message-restore', text: T('arch_restore'), onclick: () => act(false) });
+    if (st === 'needs_off') return h('span', { class: 'muted', 'data-testid': 'message-archive-hint', text: T('arch_need_off') });
+    return h('button', { type: 'button', class: 'btn ghost', 'data-testid': 'message-archive', text: T('arch_button'),
+      onclick: async () => {
+        if (!(await confirmAsk(T('arch_confirm_body', { name: row.name }), { title: T('arch_confirm_title'), yes: T('arch_confirm_yes'), no: T('arch_confirm_no'), testid: 'message-archive-confirm' }))) return;
+        await act(true);
+      } });
   }
 
   async function edit(row) {
@@ -86,11 +122,13 @@ export async function render({ ctx, refs }) {
         field('Yksikkö', sel('send_unit', UNITS, row.send_unit || '', '—')),
         field('Suunta', sel('send_direction', DIRECTIONS, row.send_direction || '', '—')),
         field('Verrattuna', sel('send_anchor', ANCHORS, row.send_anchor || '', '—'))));
+    const composeSlot = h('div', { 'data-testid': 'message-compose-slot' });
     const f = h('form', { class: 'stack', 'data-testid': 'message-form' },
       field('Nimi hallinnassa', inp('name', row.name, { required: true, maxlength: 120 })),
       field('Luokka', cat),
       field('Toimitustapa', deliveryMode),
-      h('label', { class: 'check' }, h('input', { type: 'checkbox', name: 'active', checked: row.active === true || null }), ' Käytössä'),
+      row.archived_at ? h('p', { class: 'notice', role: 'status', 'data-testid': 'message-archived-notice', text: T('arch_notice') }) : null,
+      h('label', { class: 'check' }, h('input', { type: 'checkbox', name: 'active', checked: row.active === true || null, disabled: row.archived_at ? true : null }), ' Käytössä'),
       h('div', { class: 'row wrap' }, field('Aihe (FI)', inp('subject_fi', row.subject_fi, { maxlength: 200 })), field('Aihe (EN)', inp('subject_en', row.subject_en, { maxlength: 200 }))),
       shortBox,
       field('Teksti (FI)', inp('body_fi', row.body_fi, { area: true, 'data-rich': '1' }), `Ohjeessa tämä on täysi ohje tilaussivulla. Muissa luokissa tämä on sähköpostin teksti. ${richText('hint_message')}`),
@@ -100,10 +138,13 @@ export async function render({ ctx, refs }) {
       h('fieldset', { class: 'box' }, h('legend', { text: 'Tuotteet' }),
         h('p', { class: 'muted', text: 'Viesti koskee valittuja tuotteita. Yksi viesti voi olla monella tuotteella. Tilauksesta lähtee yksi sähköposti, ei yksi per tuote.' }),
         products.length ? productBox : h('p', { class: 'muted', text: 'Tuotteita ei löytynyt.' })),
+      composeSlot,
       h('div', { class: 'box', 'data-testid': 'message-placeholders' }, h('strong', { text: 'Paikkamerkit' }),
         h('ul', {}, PLACEHOLDERS.map((p) => h('li', {}, h('code', { text: `{${p.key}}` }), ` ${p.help}`))),
         h('p', { class: 'muted', text: 'Jälkimarkkinointiin lisätään peruutuslinkki automaattisesti. Se ei ole paikkamerkki. Linkki asettaa markkinointiluvan pois ja estää myöhemmät jälkimarkkinointiviestit.' })),
-      h('button', { class: 'btn primary', type: 'submit', text: isNew ? 'Lisää viesti' : 'Tallenna' }));
+      h('div', { class: 'row wrap' },
+        h('button', { class: 'btn primary', type: 'submit', text: isNew ? 'Lisää viesti' : 'Tallenna' }),
+        archiveControls(row)));
     const syncMode = () => {
       const orderOnly = deliveryMode.value === 'order_only';
       timingBox.hidden = orderOnly;
@@ -121,6 +162,16 @@ export async function render({ ctx, refs }) {
     syncCat();
     const d = dialog(isNew ? 'Uusi viesti' : row.name, f, { wide: true });
     try { await mountRichFields(f); } catch (e) { console.error(e); }
+    // booking_371: yksi viestikomponentti (paikkamerkkipainikkeet, FI/EN-tarkistus, esikatselu). Vain luku, ei lähetä mitään.
+    const readFields = () => {
+      syncRichFields(f);
+      const g = (n) => String(f.elements[n]?.value ?? '');
+      const instruction = cat.value === 'instruction';
+      return { subject_fi: g('subject_fi'), subject_en: g('subject_en'), short_fi: instruction ? g('short_fi') : '', short_en: instruction ? g('short_en') : '', body_fi: g('body_fi'), body_en: g('body_en') };
+    };
+    const compose = messageCompose({ kind: 'template', form: f, readFields, rpc });
+    composeSlot.replaceChildren(compose.el);
+    d.addEventListener('close', () => compose.destroy());
     f.addEventListener('submit', (ev) => {
       ev.preventDefault();
       const btn = f.querySelector('button[type=submit]');

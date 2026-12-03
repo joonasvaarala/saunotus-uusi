@@ -1,0 +1,755 @@
+[
+ {
+  "key": "ui.admin.msgx.ph_title",
+  "lang": "fi",
+  "text": "Paikkamerkit",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.ph_help",
+  "lang": "fi",
+  "text": "Napsauta paikkamerkkiä, niin se lisätään kenttään, jossa kohdistin oli viimeksi. Asiakkaan kohdalla paikkamerkin tilalle tulee oikea tieto.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.ph_insert",
+  "lang": "fi",
+  "text": "Lisää paikkamerkki {{var:name}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:name}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.ph_none",
+  "lang": "fi",
+  "text": "Tässä viestityypissä ei ole paikkamerkkejä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.ph_consistent",
+  "lang": "fi",
+  "text": "Suomen- ja englanninkielisissä teksteissä on samat paikkamerkit.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.warn_unknown",
+  "lang": "fi",
+  "text": "Tuntematon paikkamerkki ({{var:lang}}): {{var:list}}. Se jää viestiin sellaisenaan.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:lang}}",
+   "{{var:list}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.warn_only_fi",
+  "lang": "fi",
+  "text": "Englanninkielisestä tekstistä puuttuu: {{var:list}}.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:list}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.warn_only_en",
+  "lang": "fi",
+  "text": "Suomenkielisestä tekstistä puuttuu: {{var:list}}.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:list}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.warn_en_fallback",
+  "lang": "fi",
+  "text": "Englanninkielinen teksti puuttuu. Englanninkieliselle asiakkaalle käytetään silloin suomea.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_title",
+  "lang": "fi",
+  "text": "Esikatselu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_help",
+  "lang": "fi",
+  "text": "Esimerkkiarvoilla (ei oikean asiakkaan tietoja). Esikatselu ei lähetä mitään.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_tab_fi",
+  "lang": "fi",
+  "text": "Suomi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_tab_en",
+  "lang": "fi",
+  "text": "English",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_tabs",
+  "lang": "fi",
+  "text": "Esikatselun kieli",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_subject",
+  "lang": "fi",
+  "text": "Aihe",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_short",
+  "lang": "fi",
+  "text": "Lyhyt ohje",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_body",
+  "lang": "fi",
+  "text": "Teksti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_empty",
+  "lang": "fi",
+  "text": "(tyhjä)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_refresh",
+  "lang": "fi",
+  "text": "Päivitä esikatselu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_loading",
+  "lang": "fi",
+  "text": "Ladataan esikatselua…",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_failed",
+  "lang": "fi",
+  "text": "Esikatselu epäonnistui: {{var:error}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:error}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.pv_en_fallback",
+  "lang": "fi",
+  "text": "Englanninkielistä tekstiä ei ole, joten tässä näkyy suomenkielinen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_button",
+  "lang": "fi",
+  "text": "Arkistoi viesti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_restore",
+  "lang": "fi",
+  "text": "Palauta arkistosta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_confirm_title",
+  "lang": "fi",
+  "text": "Arkistoidaanko viesti?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_confirm_body",
+  "lang": "fi",
+  "text": "Viesti {{var:name}} piilotetaan listasta. Sisältö säilyy ja voit palauttaa viestin milloin tahansa. Asiakkaille ei lähde mitään.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:name}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_confirm_yes",
+  "lang": "fi",
+  "text": "Arkistoi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_confirm_no",
+  "lang": "fi",
+  "text": "Peruuta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_done",
+  "lang": "fi",
+  "text": "Viesti arkistoitu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_restored",
+  "lang": "fi",
+  "text": "Viesti palautettu arkistosta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_show",
+  "lang": "fi",
+  "text": "Näytä arkistoidut ({{var:n}})",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_hide",
+  "lang": "fi",
+  "text": "Piilota arkistoidut",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_badge",
+  "lang": "fi",
+  "text": "Arkistoitu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_need_off",
+  "lang": "fi",
+  "text": "Ota viesti ensin pois käytöstä, sitten voit arkistoida sen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_notice",
+  "lang": "fi",
+  "text": "Viesti on arkistoitu. Palauta se arkistosta, ennen kuin otat sen käyttöön.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_err_active",
+  "lang": "fi",
+  "text": "Ota viesti ensin pois käytöstä, sitten voit arkistoida sen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_err_archived",
+  "lang": "fi",
+  "text": "Arkistoitua viestiä ei voi ottaa käyttöön. Palauta se arkistosta ensin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_err_generic",
+  "lang": "fi",
+  "text": "Arkistointi epäonnistui: {{var:error}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:error}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.msgx.arch_list_empty",
+  "lang": "fi",
+  "text": "Ei arkistoituja viestejä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Viestikomponentti (paikkamerkit, esikatselu, arkistointi), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.status_invited",
+  "lang": "fi",
+  "text": "Kutsuttu, ei ole vielä kirjautunut",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.status_active",
+  "lang": "fi",
+  "text": "Aktiivinen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.status_blocked",
+  "lang": "fi",
+  "text": "Estetty",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.status_inactive",
+  "lang": "fi",
+  "text": "Ei aktiivinen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.status_no_auth",
+  "lang": "fi",
+  "text": "Ei kirjautumistunnusta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.last_login",
+  "lang": "fi",
+  "text": "Viimeksi kirjautunut {{var:when}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:when}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.invited_on",
+  "lang": "fi",
+  "text": "Kutsuttu {{var:when}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:when}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.never_login",
+  "lang": "fi",
+  "text": "Ei ole vielä kirjautunut",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.invite_note",
+  "lang": "fi",
+  "text": "Kutsulinkkiä ei ole vielä käytetty. Kutsun uudelleenlähetys ei ole vielä käytettävissä: jos kutsu ei mennyt perille, ota yhteyttä ylläpitoon.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.roles_title",
+  "lang": "fi",
+  "text": "Roolit ja niiden oikeudet",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.roles_help",
+  "lang": "fi",
+  "text": "Rooli määrää, mitä käyttäjä voi hallinnassa tehdä. Muutos tulee voimaan heti.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.role_perms_show",
+  "lang": "fi",
+  "text": "Näytä oikeudet",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.role_perms_count",
+  "lang": "fi",
+  "text": "{{var:n}} oikeutta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.role_confirm_title",
+  "lang": "fi",
+  "text": "Vaihdetaanko käyttäjän rooli?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.role_confirm_body",
+  "lang": "fi",
+  "text": "Käyttäjän {{var:name}} rooli vaihtuu: {{var:from}} → {{var:to}}.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:name}}",
+   "{{var:from}}",
+   "{{var:to}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.role_confirm_new",
+  "lang": "fi",
+  "text": "Uusi rooli: {{var:desc}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:desc}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.role_confirm_up",
+  "lang": "fi",
+  "text": "Käyttäjä saa lisää oikeuksia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.role_confirm_down",
+  "lang": "fi",
+  "text": "Käyttäjä menettää oikeuksia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.role_confirm_admin",
+  "lang": "fi",
+  "text": "Pääkäyttäjä voi hallita käyttäjiä ja rooleja.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.role_confirm_yes",
+  "lang": "fi",
+  "text": "Vaihda rooli",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.role_confirm_no",
+  "lang": "fi",
+  "text": "Peruuta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.role_changed",
+  "lang": "fi",
+  "text": "Rooli päivitetty",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.name_edit",
+  "lang": "fi",
+  "text": "Muokkaa nimeä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.name_edit_for",
+  "lang": "fi",
+  "text": "Muokkaa nimeä: {{var:name}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:name}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.name_title",
+  "lang": "fi",
+  "text": "Muokkaa käyttäjän nimeä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.name_label",
+  "lang": "fi",
+  "text": "Nimi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.name_hint",
+  "lang": "fi",
+  "text": "Nimi näkyy hallinnassa ja työvuoroissa. Sähköpostiosoite ja rooli eivät muutu.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.name_save",
+  "lang": "fi",
+  "text": "Tallenna nimi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.name_cancel",
+  "lang": "fi",
+  "text": "Peruuta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.name_saved",
+  "lang": "fi",
+  "text": "Nimi tallennettu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.name_unchanged",
+  "lang": "fi",
+  "text": "Nimi ei muuttunut",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.name_err_invalid",
+  "lang": "fi",
+  "text": "Anna nimelle 1–100 merkkiä. Kulmasulkeet eivät kelpaa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ },
+ {
+  "key": "ui.admin.usrx.err_generic",
+  "lang": "fi",
+  "text": "Käyttäjän päivitys epäonnistui: {{var:error}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:error}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 9: Käyttäjät (kutsun tila, roolit, nimen muokkaus), booking_371"
+ }
+]
