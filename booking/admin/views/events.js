@@ -18,6 +18,8 @@ import { loadProductTexts, productText } from '../product-texts.js';
 import { buildSeries, defaultLabel, validateBlock, blockToRow, blocksPayload, timeline, selectableResources, channelsOf, normChannels, CHANNELS,
   copyArgs, copyName, conflictsOf, localParts, MAX_BLOCKS, occurrenceFlags, bookingCount, isPastMove, messageDraft, customerMessageText, participantsToCsv, weekdayIso, publicShopLink } from '../events-logic.js';
 import { eventQueueParts } from '../event-waitlist.js';
+import { eventsSaleCard } from '../events-sale.js';
+import { loadSettingsTexts } from '../settings-texts.js';
 
 const ERR_CODES = new Set(['conflict', 'has_reservations', 'has_waitlist', 'max_below_sold', 'past_move', 'multi_day_training_only', 'invalid_resource', 'not_event', 'event_managed',
   'no_subject', 'subject_long', 'no_body', 'body_long', 'provider_name', 'no_recipients', 'no_confirm', 'bad_range', 'no_weekdays']);
@@ -46,6 +48,7 @@ const SAFE_PHONE = /^\+?[0-9][0-9 ().-]{5,28}$/;
 
 export async function render({ ctx, refs, reload, query, section = null }) {
   await loadEventsTexts(rpc);
+  await loadSettingsTexts(rpc);   // booking_365: myyntikytkimen tekstit (ei heitä virhettä, puuttuessa FI-oletus)
   const trainingSection = section === 'training';
   BASE = trainingSection ? 'koulutukset' : 'tapahtumat';
   const canEdit = ctx.can('catalog.edit');
@@ -145,6 +148,7 @@ export async function render({ ctx, refs, reload, query, section = null }) {
     const body = state.viewMode === 'kalenteri' ? calendarBlock(rows, products) : tableBlock(rows);
     return [h('h1', { text: sectionTitle }), h('p', { class: 'muted', text: trainingSection ? tx('trainings_lead') : (canEdit ? T('lead_manage') : T('lead_staff')) }),
       saleOff ? h('p', { class: 'ev-note', role: 'note', 'data-testid': 'events-sale-off', text: T('sale_off_note') }) : null,
+      products.length ? eventsSaleCard({ on: !saleOff, canChange: ctx.can('settings.edit'), rpc, onChanged: refresh }) : null,   // booking_365
       h('div', { class: 'ev-filters stack', 'data-testid': 'events-overview' },
         h('div', { class: 'row wrap' }, seg('evwhen', state.when, [['tulevat', T('when_upcoming')], ['menneet', T('when_past')], ['kaikki', T('when_all')]], 'events-when'),
           seg('evview', state.viewMode, [['lista', T('view_list')], ['kalenteri', T('view_calendar')]], 'events-view')),

@@ -192,6 +192,8 @@ test('näkymät eivät avaa tyhjää ikkunaa ja Procountor-kortti säilyy', () =
   assert.match(en, /noindex, nofollow/);
 });
 
+const SALE205 = new Set(JSON.parse(readFileSync(new URL('../../content/site-texts.pending-import-205.json', import.meta.url), 'utf8')).map((r) => r.key));
+
 test('pending-import-16: vain uudet avaimet, FI+EN, ei numeroita', () => {
   const old = new Set(pending12.map((r) => `${r.key}|${r.lang}`));
   const seen = new Set();
@@ -217,6 +219,7 @@ test('pending-import-16: vain uudet avaimet, FI+EN, ei numeroita', () => {
   }
   for (const lang of ['fi', 'en']) {
     for (const [key, text] of Object.entries(SETTINGS_TEXTS[lang])) {
+      if (lang === 'fi' && SALE205.has(key)) continue;   // booking_365: FI-only (import 205)
       const row16 = pending16.find((r) => r.key === key && r.lang === lang);
       const row = pending167.find((r) => r.key === key && r.lang === lang) || pending109.find((r) => r.key === key && r.lang === lang) || row16 || pending24.find((r) => r.key === key && r.lang === lang) || pending31.find((r) => r.key === key && r.lang === lang);
       assert.ok(row, key);

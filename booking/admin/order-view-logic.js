@@ -5,6 +5,7 @@
 import { orderInvoiceLocked } from './addon-lock-logic.js';
 import { moveTarget, addonsEditable, arrivalActionsAllowed } from './reservation-dialog-logic.js';
 import { pendingRefundTotal, paymentRefundLeft } from './refund-pending.js';
+import { canResendConfirmation } from './order-resend-logic.js';
 
 const EPS = 0.005;
 const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
@@ -367,6 +368,7 @@ export function moreMenu(m, { can = can0 } = {}) {
   if (box.actions.copyLink) out.push({ key: 'copyLink', link_path: box.openLink.link_path });
   if (box.actions.refund) out.push({ key: 'refund' });
   if (!m.locked && m.staff_can_add && c('bookings.manage') && m.is_native) out.push({ key: 'addPurchase' });
+  if (canResendConfirmation(m, c)) out.push({ key: 'resendConfirmation' });
   if (m.customer?.id) out.push({ key: 'openCustomer', customer_id: m.customer.id });
   return out;
 }
@@ -425,6 +427,7 @@ export function buildTimeline(m, history = null) {
     if (r.cancelled_at) add(r.cancelled_at, 'res_cancelled', { i: r.index, n: r.count }, 'warn', 'reservations');
   }
   for (const h of history?.events || []) {
+    if (h.action === 'RESEND_CONFIRMATION') { add(h.at, 'h_resend_confirmation', { who: h.actor_name || '' }, 'info', 'history'); continue; }   // booking_365
     if (h.action === 'INSERT') continue;   // luonti näkyy jo omana rivinään
     const status = (h.changes || []).find((x) => x.field === 'status' && x.to != null);
     const fields = (h.changes || []).map((x) => x.field);

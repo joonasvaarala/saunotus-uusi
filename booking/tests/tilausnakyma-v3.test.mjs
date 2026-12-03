@@ -85,7 +85,7 @@ test('laskulukko piilottaa Ota maksu, maksulinkin, Kopioi linkki ja hyvityksen; 
   assert.equal(L.paymentBox(locked, { can: MANAGER }).headline, 'invoice_open');
   const menu = L.moreMenu(locked, { can: MANAGER }).map((x) => x.key);
   assert.ok(!menu.includes('copyLink') && !menu.includes('refund') && !menu.includes('addPurchase'));
-  assert.deepEqual(L.moreMenu(open, { can: MANAGER }).map((x) => x.key), ['copyLink', 'refund', 'addPurchase', 'openCustomer']);
+  assert.deepEqual(L.moreMenu(open, { can: MANAGER }).map((x) => x.key), ['copyLink', 'refund', 'addPurchase', 'resendConfirmation', 'openCustomer']);
   assert.equal(L.moreMenu(open, { can: MANAGER }).find((x) => x.key === 'copyLink').link_path, '/maksa/?p=x', 'payments[].link_path');
   assert.equal(L.moreMenu(model({ receipts: [{ id: 3, receipt_no: 'K-1', kind: 'receipt' }] }), { can: MANAGER })[0].key, 'receipt');
   assert.equal(L.nextStep(locked, { now: NOW }).kind, 'invoice_locked');
@@ -218,11 +218,12 @@ test('asiakasnäkymä: tulevat / menneet, tunnusluvut palvelimelta, ei yhdistä/
 });
 
 test('tekstit: FI = EN, pending-import-137 täsmää, paikkamerkit, ei HTML:ää, ei päällekkäisyyttä muiden tuontien kanssa', () => {
-  assert.deepEqual(Object.keys(ORDER_VIEW_TEXTS.fi).sort(), Object.keys(ORDER_VIEW_TEXTS.en).sort());
+  const SALE205 = new Set(JSON.parse(read('content/site-texts.pending-import-205.json')).map((r) => r.key));   // booking_365: FI-only, EN tulee Kääntäjältä omana tuontinaan
+  assert.deepEqual(Object.keys(ORDER_VIEW_TEXTS.fi).filter((k) => !SALE205.has(k)).sort(), Object.keys(ORDER_VIEW_TEXTS.en).sort());
   // import 140 (summalaatikko, ui.admin.order_view.amt.*) jatkaa 137:ää samalla etuliitteellä; import 142 (PR 4: asiakkaan yhdistäminen/anonymisointi, customer_view.merge.*); import 144 (amt.refund_pending*); import 161 (HALL-ASIAKKAAT-01: paikallaan muokattavat asiakaskortit); import 170 (maksutavat)
   const OWN = ['site-texts.pending-import-137.json', 'site-texts.pending-import-140.json', 'site-texts.pending-import-142.json', 'site-texts.pending-import-144.json', 'site-texts.pending-import-161.json', 'site-texts.pending-import-170.json'];
   const rows = OWN.flatMap((f) => JSON.parse(read(`content/${f}`)));
-  assert.equal(rows.length, Object.keys(ORDER_VIEW_TEXTS.fi).length * 2);
+  assert.equal(rows.length, Object.keys(ORDER_VIEW_TEXTS.fi).filter((k) => !SALE205.has(k)).length * 2);
   const seen = new Set();
   for (const r of rows) {
     assert.ok(PREFIXES.some((p) => r.key.startsWith(p)), r.key);
@@ -233,7 +234,7 @@ test('tekstit: FI = EN, pending-import-137 täsmää, paikkamerkit, ei HTML:ää
     assert.doesNotMatch(r.text, /<|>|https?:/, r.key);
     assert.equal(seen.has(`${r.key}|${r.lang}`), false); seen.add(`${r.key}|${r.lang}`);
   }
-  for (const f of readdirSync(join(root, 'content')).filter((n) => /^site-texts\.(pending-import|imported).*\.json$/.test(n) && !OWN.includes(n))) {
+  for (const f of readdirSync(join(root, 'content')).filter((n) => /^site-texts\.(pending-import|imported).*\.json$/.test(n) && !OWN.includes(n) && n !== 'site-texts.pending-import-205.json')) {
     const j = JSON.parse(read(`content/${f}`)); const other = Array.isArray(j) ? j : j.texts || [];
     for (const r of other) assert.ok(!PREFIXES.some((p) => String(r.key).startsWith(p)), `${r.key} myös ${f}`);
   }

@@ -1,0 +1,324 @@
+[
+ {
+  "key": "ui.admin.settings.events_sale_title",
+  "lang": "fi",
+  "text": "Tapahtumien ja koulutusten verkkomyynti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_help",
+  "lang": "fi",
+  "text": "Kun myynti on päällä, tapahtumien ja koulutusten kerrat näkyvät verkkokaupassa ja ne voi varata verkossa. Kun myynti on kiinni, kerrat näkyvät suljettuina eikä niitä voi varata verkossa. Henkilökunta voi silti tehdä käsivarauksen. Kytkin koskee kaikkia tapahtumia ja koulutuksia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_label",
+  "lang": "fi",
+  "text": "Verkkomyynti käytössä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_confirm_off",
+  "lang": "fi",
+  "text": "Suljetaanko tapahtumien ja koulutusten verkkomyynti? Asiakkaat eivät voi sen jälkeen varata niitä verkossa. Jo tehdyt varaukset säilyvät.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_confirm_on",
+  "lang": "fi",
+  "text": "Avataanko tapahtumien ja koulutusten verkkomyynti? Asiakkaat voivat sen jälkeen varata ne verkossa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_state_on",
+  "lang": "fi",
+  "text": "Verkkomyynti on päällä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_state_off",
+  "lang": "fi",
+  "text": "Verkkomyynti on kiinni",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_close",
+  "lang": "fi",
+  "text": "Sulje verkkomyynti…",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_open",
+  "lang": "fi",
+  "text": "Avaa verkkomyynti…",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_yes_close",
+  "lang": "fi",
+  "text": "Sulje myynti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_yes_open",
+  "lang": "fi",
+  "text": "Avaa myynti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_cancel",
+  "lang": "fi",
+  "text": "Peruuta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_saved_on",
+  "lang": "fi",
+  "text": "Verkkomyynti on nyt päällä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_saved_off",
+  "lang": "fi",
+  "text": "Verkkomyynti on nyt kiinni.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_no_perm",
+  "lang": "fi",
+  "text": "Verkkomyynnin muuttaminen vaatii asetusten muokkausoikeuden.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.settings.events_sale_where",
+  "lang": "fi",
+  "text": "Kytkin on myös Asetukset › Varaukset -sivulla.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.more_resend_confirmation",
+  "lang": "fi",
+  "text": "Lähetä vahvistus uudelleen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.title",
+  "lang": "fi",
+  "text": "Lähetä vahvistus uudelleen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.confirm",
+  "lang": "fi",
+  "text": "Lähetetäänkö tilausvahvistus uudelleen osoitteeseen {{var:email}}? Viesti muodostetaan tilauksen nykyisistä tiedoista ja lisätään sähköpostijonoon. Lähetys kirjataan tilauksen historiaan.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:email}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.cancel",
+  "lang": "fi",
+  "text": "Peruuta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.submit",
+  "lang": "fi",
+  "text": "Lähetä vahvistus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.mode_live",
+  "lang": "fi",
+  "text": "Sähköpostin lähetys on käytössä: viesti lähtee asiakkaalle minuutin sisällä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.mode_dry_run",
+  "lang": "fi",
+  "text": "Huom: sähköpostin lähetys on testitilassa, joten viesti ei lähde oikealle asiakkaalle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.mode_off",
+  "lang": "fi",
+  "text": "Huom: sähköpostin lähetys on pois päältä, joten viestiä ei lähetetä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.mode_unknown",
+  "lang": "fi",
+  "text": "Sähköpostin lähetystilaa ei voitu tarkistaa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.queued",
+  "lang": "fi",
+  "text": "Vahvistus on lisätty sähköpostijonoon.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.skipped",
+  "lang": "fi",
+  "text": "Vahvistusta ei lähetetä, koska sähköpostin lähetys on pois päältä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.no_email",
+  "lang": "fi",
+  "text": "Vahvistusta ei jonotettu: asiakkaalla ei ole kelvollista sähköpostiosoitetta.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.not_queued",
+  "lang": "fi",
+  "text": "Vahvistusta ei jonotettu.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.too_soon",
+  "lang": "fi",
+  "text": "Vahvistus lähetettiin juuri. Odota pari minuuttia ennen uutta lähetystä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.resend_conf.close",
+  "lang": "fi",
+  "text": "Sulje",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ },
+ {
+  "key": "ui.admin.order_view.tl.h_resend_confirmation",
+  "lang": "fi",
+  "text": "Vahvistus lähetetty uudelleen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 3: tapahtumamyynnin kytkin ja vahvistuksen uudelleenlähetys"
+ }
+]

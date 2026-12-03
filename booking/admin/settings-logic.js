@@ -153,6 +153,13 @@ export function validateSection(section, raw) {
       if (on == null) return fail('invalid_value', 'Verkkovaraus on joko päällä tai pois.');
       return { ok: true, value: { public_booking_enabled: on } };
     }
+    case 'events_sale': {   // booking_365: tapahtumien ja koulutusten verkkomyynti (events.sale_enabled); confirm lisätään vasta, kun käyttäjä on vahvistanut muutoksen
+      const bad = only(body, ['sale_enabled']);
+      if (bad) return bad;
+      const on = bool(body.sale_enabled);
+      if (on == null) return fail('invalid_value', 'Verkkomyynti on joko päällä tai pois.');
+      return { ok: true, value: { sale_enabled: on, confirm: true } };
+    }
     case 'business': {
       const bad = only(body, ['business_name', 'seller']);
       if (bad) return bad;
@@ -299,6 +306,9 @@ export function applySection(state, section, raw) {
     case 'pause':
       s.public_booking_enabled = v.public_booking_enabled;
       break;
+    case 'events_sale':
+      s['events.sale_enabled'] = v.sale_enabled;
+      break;
     case 'business':
       s.business_name = v.business_name;
       s.seller = { ...(s.seller && typeof s.seller === 'object' ? s.seller : {}), ...v.seller };
@@ -403,6 +413,7 @@ export function exampleBundle() {
       checkout_mobilepay_grace_minutes: 15,
       checkout_mobilepay_max_wait_minutes: 30,
       checkout_company_invoice_enabled: true,
+      'events.sale_enabled': true,
       'gift_cards.sale_enabled': false,
       'gift_cards.redeem_enabled': false,
       'gift_cards.max_cards_per_order': 10,

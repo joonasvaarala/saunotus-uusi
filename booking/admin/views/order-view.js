@@ -18,6 +18,7 @@ import { optionPicker, ot, optErr, optionOf } from '../options.js';
 import { resName } from './legs.js';
 import { addonPicker } from './addons.js';
 import { showReceipt, resendDialog } from './talous-receipts.js';
+import { openResendConfirmation } from './order-resend-confirmation.js';
 import { openOrderPaymentLink, openOrderRecordPayment, openAddToOrder } from './order-add.js';
 import { openCancelFlow } from './order-cancel-flow.js';
 import { loadRefundInfo, openOverpaymentFlow, overpaymentButton } from './partial-refund-flow.js';
@@ -111,6 +112,7 @@ export function createActionRunner(env) {
       const r = [...(m.receipts || [])].pop();
       if (r) resendDialog({ api: env.api, receipt: r });
     },
+    resendConfirmation(m) { openResendConfirmation({ rpc, api: env.api, model: m, onDone: () => done() }); },   // booking_365
     openCustomer(m) { if (m.customer?.id) location.hash = `#/asiakkaat/${m.customer.id}`; },
     cancel(m, a = {}) { openCancelFlow({ model: m, reservationId: a.reservation_id || null, ctx, rpc, api: env.api, onDone: done }); },
     // HALL-TILAUS-01: Ei saapunut (admin_set_reservation_status no_show), vahvistus ensin; samat tekstit kuin vanhassa kortissa
@@ -471,6 +473,7 @@ function headMenu(m, env, runner) {
     if (x.key === 'copyLink') return [['copyLink', ov('order_view.more_copy_link'), () => runner.copyLink(m, x)]];
     if (x.key === 'refund') return [['refund', ov('order_view.more_refund'), () => runner.refund(m)]];
     if (x.key === 'addPurchase') return [['addPurchase', ov('order_view.more_add'), () => runner.addPurchase(m)]];
+    if (x.key === 'resendConfirmation') return [['resendConfirmation', ov('order_view.more_resend_confirmation'), () => runner.resendConfirmation(m)]];
     if (x.key === 'openCustomer') return [['openCustomer', ov('order_view.more_customer'), () => runner.openCustomer(m)]];
     return [];
   }).flat().filter(Boolean);
