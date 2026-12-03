@@ -483,7 +483,7 @@ test('booking_347 (K7, K10): Johku-korttien lunastukset näkyvät täsmäytykses
     const other = JSON.parse(readFileSync(join(repo, 'content', f), 'utf8'));
     if (Array.isArray(other)) assert.equal(other.some((x) => rows.some((y) => y.key === x.key)), false, f);
   }
-  const m = src('supabase/migrations/20261125000300_booking_347_report_procountor_k5_k10.sql');
+  const m = src('supabase/migrations/20261203103441_booking_347_report_procountor_k5_k10.sql');
   assert.match(m, /sum\(round\(bal \* rate \/ \(100 \+ rate\), 2\)\)/);
   assert.match(m, /'by_rate'/);
   assert.match(m, /'cards_without_rate'/);
