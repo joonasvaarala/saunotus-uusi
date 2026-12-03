@@ -213,7 +213,7 @@ test('tekstit: koodi = tuonti 206, vain FI, paikkamerkit täsmäävät, ei hinto
 
 test('migraatio 366: rakenne, oikeudet, rollback ja koskemattomat funktiot', () => {
   const dir = 'booking/supabase/migrations';
-  const f = existsSync(new URL(`../../${dir}/20261203153000_booking_366_product_duration_buffer_variants.sql`, import.meta.url)) ? '20261203153000' : null;
+  const f = '20261203141144';
   const name = f ? `${dir}/${f}_booking_366_product_duration_buffer_variants.sql` : null;
   assert.ok(name, 'migraatio 366 on olemassa (versio voi vaihtua tuotantoversioon)');
   const mig = readRoot(name);
@@ -233,7 +233,7 @@ test('migraatio 366: rakenne, oikeudet, rollback ja koskemattomat funktiot', () 
   assert.doesNotMatch(mig, /insert into kb\.product_price_variants[^;]*\bselect\b/i, 'ei massa-lisäystä: ei kausihintarivejä');
   assert.doesNotMatch(mig, /annual_card_sale_enabled|receipt_auto_send|call_button_enabled|'procountor'/i);
   assert.doesNotMatch(mig, /\bpublic\./, 'ei public-skeemaa');
-  const rb = readRoot('booking/supabase/rollbacks/20261203153000_booking_366_ROLLBACK.sql');
+  const rb = readRoot('booking/supabase/rollbacks/20261203141144_booking_366_ROLLBACK.sql');
   assert.match(rb, /drop function if exists booking\.admin_create_price_variant\(bigint, jsonb\)/);
   assert.match(rb, /drop function if exists booking\.admin_price_variants_list\(bigint\)/);
   assert.match(rb, /rename to admin_update_product_config/);

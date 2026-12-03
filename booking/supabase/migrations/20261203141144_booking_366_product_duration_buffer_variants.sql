@@ -15,7 +15,7 @@
 --  public_*) ei kosketa: variantin voimassaolo (valid_from/valid_to/active) huomioidaan jo nykyisin _sessions- ja _resolve_session-funktioissa,
 --  joten hinta vaihtuu kauden mukaan vuorosäännön ja variantin kautta ilman muutoksia hinnanlaskentaan.
 --  Ei muuta yhtään nykyistä hintaa, ALV-arvoa, kestoa, puskuria, varianttia eikä vuorosääntöä.
--- Rollback: rollbacks/20261203153000_booking_366_ROLLBACK.sql
+-- Rollback: rollbacks/20261203141144_booking_366_ROLLBACK.sql
 -- ============================================================
 set local lock_timeout = '5s';
 
