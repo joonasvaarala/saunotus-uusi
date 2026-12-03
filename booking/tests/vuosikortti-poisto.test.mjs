@@ -102,22 +102,29 @@ test('käyttöliittymä: korttilistassa Peru (samat vahvistukset kuin asiakaskor
 test('Myönnä vuosikortti -dialogi: Arvo koodi (generatedAnnualCardCode) ja ajantasainen vihje; asiakaskortin vihje sama', () => {
   assert.match(DISC, /import \{ normalizeCode, generatedDiscountCode, generatedAnnualCardCode \} from '\.\.\/\.\.\/shop\/src\/discount-code-logic\.js';/);
   assert.match(DISC, /onclick: \(\) => \{ code\.value = generatedAnnualCardCode\(\); \} \}, amText\('ui\.admin\.annual_manage\.generate'\)\)/);
-  assert.match(DISC, /field\(amText\('ui\.admin\.annual_manage\.code_label'\), h\('div', \{ class: 'row wrap' \}, code, gen\), amText\('ui\.admin\.annual_manage\.code_hint'\)\)/);
-  assert.match(CUST, /amText\('ui\.admin\.annual_manage\.code_hint'\)/);
+  assert.match(DISC, /field\(amText\('ui\.admin\.annual_manage\.code_label'\), h\('div', \{ class: 'row wrap' \}, code, gen\), amText\('ui\.admin\.annual_manage\.code_hint_animal'\)\)/);
+  assert.match(CUST, /amText\('ui\.admin\.annual_manage\.code_hint_animal'\)/);
+  assert.doesNotMatch(DISC + CUST, /annual_manage\.code_hint'/, 'vanha 10 merkin vihje ei enää käytössä');
   assert.doesNotMatch(DISC + CUST, /luontosana|Tyhjä = palvelin luo koodin/);
-  assert.match(ANNUAL_MANAGE_TEXTS.fi['ui.admin.annual_manage.code_hint'], /10 merkin satunnaiskoodin \(esim\. TS5DSYAH2X\)/);
-  assert.match(ANNUAL_MANAGE_TEXTS.en['ui.admin.annual_manage.code_hint'], /random 10-character code \(e\.g\. TS5DSYAH2X\)/);
+  assert.match(ANNUAL_MANAGE_TEXTS.fi['ui.admin.annual_manage.code_hint_animal'], /nisäkkään nimi ja kaksi numeroa \(esim\. ILVES07\)/);
+  assert.match(ANNUAL_MANAGE_TEXTS.en['ui.admin.annual_manage.code_hint_animal'], /a mammal name and two digits \(e\.g\. ILVES07\)/);
+  assert.ok(!('ui.admin.annual_manage.code_hint' in ANNUAL_MANAGE_TEXTS.fi) && !/10 merkin|10-character/.test(JSON.stringify(ANNUAL_MANAGE_TEXTS)));
   assert.ok(validCodeFormat('TS5DSYAH2X'));
-  for (let i = 0; i < 50; i++) assert.match(generatedAnnualCardCode(), /^[A-HJKMNP-Z2-9]{10}$/);
+  assert.ok(validCodeFormat('HARMAAKUVEMYYRA42') && validCodeFormat('VAIVAISPAASTAINEN99'));
+  for (let i = 0; i < 50; i++) assert.match(generatedAnnualCardCode(), /^[A-Z]{3,17}[0-9]{2}$/);
   assert.match(DISC, /loadAmTexts\(rpc\)/); assert.match(CVIEW, /loadAmTexts\(rpc\)/);
 });
 
 test('tekstit: ui.admin.annual_manage.* FI+EN, pending-import-52 täsmää sanakirjaan, ei < eikä emojeja, ei päällekkäin muiden tuontien kanssa', () => {
-  const rows = JSON.parse(rd(P52));
+  // booking_354: vanha 10 merkin vihje (ui.admin.annual_manage.code_hint) korvattiin avaimella code_hint_animal (pending-import-197); vanha rivi jää kantaan käyttämättä
+  const rows = JSON.parse(rd(P52)).filter((r) => r.key !== 'ui.admin.annual_manage.code_hint');
   assert.deepEqual(Object.keys(ANNUAL_MANAGE_TEXTS.fi).sort(), Object.keys(ANNUAL_MANAGE_TEXTS.en).sort());
   // booking_154 lisäsi sanakirjaan avaimia, jotka tuodaan pending-import-54:llä (testi: vuosikortti-admin-email.test.mjs)
   const p54 = new Set(JSON.parse(rd('content/site-texts.pending-import-54.json')).map((r) => r.key));
-  assert.equal(rows.length, Object.keys(ANNUAL_MANAGE_TEXTS.fi).filter((k) => !p54.has(k)).length * 2);
+  const p197 = JSON.parse(rd('content/site-texts.pending-import-197.json'));
+  for (const r of p197) assert.equal(r.text, ANNUAL_MANAGE_TEXTS[r.lang][r.key], `${r.key} [${r.lang}] 197`);
+  const p197k = new Set(p197.map((r) => r.key));
+  assert.equal(rows.length, Object.keys(ANNUAL_MANAGE_TEXTS.fi).filter((k) => !p54.has(k) && !p197k.has(k)).length * 2);
   const seen = new Set();
   for (const r of rows) {
     const w = `${r.key} [${r.lang}]`;

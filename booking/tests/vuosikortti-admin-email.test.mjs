@@ -137,6 +137,8 @@ test('tekstit: pending-import-54 FI+EN, ei < eikä emojeja, email-rivit = texts.
   assert.deepEqual(keys.filter((k) => k.startsWith('email.')).sort(), ['email.annual_card_granted.how_3', 'email.annual_card_granted.intro']);
   assert.ok(ui.every((k) => k.startsWith('ui.admin.annual_manage.')));
   const p52 = new Set(JSON.parse(rd('content/site-texts.pending-import-52.json')).map((r) => r.key));
+  // booking_354: code_hint_animal tuodaan pending-import-197:llä (testi: vuosikortti-elainkoodi-354.test.mjs)
+  for (const r of JSON.parse(rd('content/site-texts.pending-import-197.json'))) p52.add(r.key);
   assert.deepEqual(ui.sort(), Object.keys(ANNUAL_MANAGE_TEXTS.fi).filter((k) => !p52.has(k)).sort());
   const ts = rd('booking/supabase/functions/send-emails/texts.ts');
   for (const r of rows) {

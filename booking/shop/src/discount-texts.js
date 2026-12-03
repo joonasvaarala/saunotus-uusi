@@ -2,6 +2,7 @@
 // ui.shop.annual_* (text-registry); tuotannon tekstit tulevat site_textsistä (content/site-texts.pending-import-42.json).
 // Lahjakorttivihjeet: content/site-texts.pending-import-122.json (ui.shop.code_gift_hint / ui.shop.code_gift_is_card). Ei hintoja tekstissä:
 // vuosikortin hinta tulee palvelimelta (public_annual_card_offer → kb.products).
+// Hylätyn koodin esto kassalla: content/site-texts.pending-import-198.json (ui.shop.code_blocked, code_unapplied, code_drop_continue, code_not_used, code_dropped).
 export const DISCOUNT_TEXTS = {
   fi: {
     codeToggle: 'Onko sinulla alennus- tai vuosikorttikoodi?',
@@ -20,6 +21,11 @@ export const DISCOUNT_TEXTS = {
     codeRecheck: 'Varauksen tiedot muuttuivat. Koodi tarkistetaan uudelleen.',
     codeConfirm: 'Vahvista varaus',
     codeConfirming: 'Vahvistetaan…',
+    codeBlocked: 'Koodia ei voitu käyttää. Korjaa koodi tai poista se, niin varaus tehdään normaalihinnalla.',
+    codeUnapplied: 'Paina ”Käytä koodi” tai poista koodi ennen kuin jatkat.',
+    codeDropContinue: 'Poista koodi ja jatka normaalihinnalla',
+    codeNotUsed: 'ei käytössä – normaalihinta',
+    codeDropped: 'Koodi poistettu. Varaus tehdään normaalihinnalla.',
     codeErrors: {
       invalid_code: 'Koodia ei löytynyt. Tarkista kirjoitusasu.',
       code_inactive: 'Koodi ei ole käytössä.',
@@ -29,6 +35,7 @@ export const DISCOUNT_TEXTS = {
       code_not_applicable: 'Koodi ei koske valittua palvelua.',
       annual_card_product: 'Vuosikortilla voi varata vain yleisiä saunavuoroja.',
       annual_card_expired: 'Vuosikortti ei ole voimassa valittuna päivänä.',
+      annual_card_not_started: 'Vuosikortti ei ole vielä voimassa valittuna päivänä.',
       annual_card_inactive: 'Vuosikortti ei ole voimassa.',
       annual_card_customer_mismatch: 'Koodi ei täsmää annettuihin yhteystietoihin. Käytä samaa sähköpostia tai puhelinnumeroa kuin vuosikortissa.',
       annual_card_limit: 'Vuosikortilla voi olla yksi tuleva varaus kerrallaan. Voit varata seuraavan, kun nykyinen vuoro on käytetty.',
@@ -66,6 +73,11 @@ export const DISCOUNT_TEXTS = {
     codeRecheck: 'Your booking details changed. The code is checked again.',
     codeConfirm: 'Confirm booking',
     codeConfirming: 'Confirming…',
+    codeBlocked: 'The code could not be used. Fix the code or remove it to book at the regular price.',
+    codeUnapplied: 'Press “Apply code” or remove the code before you continue.',
+    codeDropContinue: 'Remove the code and continue at the regular price',
+    codeNotUsed: 'not applied – regular price',
+    codeDropped: 'Code removed. The booking is made at the regular price.',
     codeErrors: {
       invalid_code: 'Code not found. Please check the spelling.',
       code_inactive: 'This code is not active.',
@@ -75,6 +87,7 @@ export const DISCOUNT_TEXTS = {
       code_not_applicable: 'This code does not apply to the selected service.',
       annual_card_product: 'The annual card is valid for public sauna sessions only.',
       annual_card_expired: 'The annual card is not valid on the selected date.',
+      annual_card_not_started: 'The annual card is not yet valid on the selected date.',
       annual_card_inactive: 'The annual card is not valid.',
       annual_card_customer_mismatch: 'The code does not match the contact details. Use the same email address or phone number as on the annual card.',
       annual_card_limit: 'An annual card can have one upcoming booking at a time. You can book the next one after the current session.',

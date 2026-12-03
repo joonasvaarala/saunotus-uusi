@@ -47,7 +47,7 @@ jobs:
       - run: node --test booking/tests/browser-js-syntax.test.mjs
       # Saunatietoa: markdown-, lähde-/RPC-, sivupohja- ja build-tarkistustestit (fixture, ei verkkoa)
       - run: node --test tests/articles/*.test.mjs
-      - run: node --test tests/site-target.test.mjs tests/test-env-banner.test.mjs tests/home-front.test.mjs tests/product-image.test.mjs tests/image-transforms.test.mjs tests/product-cards-image.test.mjs tests/week-programme.test.mjs tests/catalog-names.test.mjs tests/treatments-page.test.mjs
+      - run: node --test tests/site-target.test.mjs tests/test-env-banner.test.mjs tests/home-front.test.mjs tests/product-image.test.mjs tests/image-transforms.test.mjs tests/product-cards-image.test.mjs tests/week-programme.test.mjs tests/catalog-names.test.mjs tests/treatments-page.test.mjs tests/annual-promo.test.mjs
       # Tiivis viikko: Tänään-merkki ei saa peittää aikaa (Playwright + järjestelmän Chrome).
       - name: Chrome tiiviin viikon testiin
         run: |
@@ -148,6 +148,7 @@ jobs:
       - run: node --test booking/tests/talous.test.mjs
       # booking_218–219: hyvitysten seuranta, suoriteperuste, käyttöönoton nollausskripti (SQL: t218, t219, t220)
       - run: node --test booking/tests/kirjanpito-kaynnistys.test.mjs
+      - run: node --test booking/tests/hyvitys-tilakysely.test.mjs
       # .cache/articles: edellinen artikkelisnapshot (RPC-katkon varalta + siirrettyjen slugien tunnistus)
       - uses: actions/cache@v4
         with:
@@ -203,7 +204,7 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - run: deno test -A --no-lock --node-modules-dir=none booking/supabase/functions/pdf-golden.test.ts booking/supabase/functions/_tests/site_texts_test.ts booking/supabase/functions/_tests/mobilepay_test.ts booking/supabase/functions/_tests/procountor_test.ts booking/supabase/functions/_tests/vismapay_test.ts booking/supabase/functions/_tests/montonio_test.ts booking/supabase/functions/_tests/checkoutx_test.ts booking/supabase/functions/_tests/service_role_auth_test.ts booking/supabase/functions/_tests/booking_calendar_sync_test.ts booking/supabase/functions/booking-calendar-sync/core_test.ts booking/supabase/functions/_tests/johku_sync_test.ts booking/supabase/functions/calendar-sync-v2/core_test.ts booking/supabase/functions/calendar-sync-v2/core_412_test.ts booking/supabase/functions/bot-gateway/core_test.ts booking/supabase/functions/shift-offer-engine/core_test.ts booking/supabase/functions/shift-offer-engine/whatsapp_test.ts booking/supabase/functions/shift-offer-engine/inbound_test.ts booking/supabase/functions/shift-offer-engine/api_test.ts booking/supabase/functions/shift-offer-engine/booking153_test.ts booking/supabase/functions/shift-offer-engine/booking155_test.ts booking/supabase/functions/shift-offer-engine/soefix_test.ts booking/supabase/functions/shift-offer-engine/digestfix_test.ts booking/supabase/functions/shift-offer-engine/wa_account_test.ts booking/supabase/functions/shift-offer-engine/booking274_test.ts booking/supabase/functions/send-emails/staff_notice_test.ts booking/supabase/functions/privacy-storage-cleanup/core_test.ts booking/supabase/functions/receipt-pdf/cache_test.ts booking/supabase/functions/receipt-pdf/qty_test.ts booking/vuoro/vuoro_test.ts booking/vuoro/oma/oma_test.ts
+      - run: deno test -A --no-lock --node-modules-dir=none booking/supabase/functions/pdf-golden.test.ts booking/supabase/functions/_tests/site_texts_test.ts booking/supabase/functions/_tests/mobilepay_test.ts booking/supabase/functions/_tests/procountor_test.ts booking/supabase/functions/_tests/vismapay_test.ts booking/supabase/functions/_tests/montonio_test.ts booking/supabase/functions/_tests/checkoutx_test.ts booking/supabase/functions/_tests/service_role_auth_test.ts booking/supabase/functions/_tests/booking_calendar_sync_test.ts booking/supabase/functions/booking-calendar-sync/core_test.ts booking/supabase/functions/_tests/johku_sync_test.ts booking/supabase/functions/calendar-sync-v2/core_test.ts booking/supabase/functions/calendar-sync-v2/core_412_test.ts booking/supabase/functions/bot-gateway/core_test.ts booking/supabase/functions/shift-offer-engine/core_test.ts booking/supabase/functions/shift-offer-engine/whatsapp_test.ts booking/supabase/functions/shift-offer-engine/inbound_test.ts booking/supabase/functions/shift-offer-engine/api_test.ts booking/supabase/functions/shift-offer-engine/booking153_test.ts booking/supabase/functions/shift-offer-engine/booking155_test.ts booking/supabase/functions/shift-offer-engine/soefix_test.ts booking/supabase/functions/shift-offer-engine/digestfix_test.ts booking/supabase/functions/shift-offer-engine/wa_account_test.ts booking/supabase/functions/shift-offer-engine/booking274_test.ts booking/supabase/functions/send-emails/staff_notice_test.ts booking/supabase/functions/privacy-storage-cleanup/core_test.ts booking/supabase/functions/receipt-pdf/cache_test.ts booking/supabase/functions/receipt-pdf/qty_test.ts booking/vuoro/vuoro_test.ts booking/vuoro/oma/oma_test.ts booking/supabase/functions/svc-product-image/core_test.ts
       # Vuorotarjousmoottorin Deno-ydin (core_test.ts), WhatsApp-sovitin (whatsapp_test.ts),
       # saapuvien viestien itsepalvelu (inbound_test.ts),
       # JSON-rajapinta (api_test.ts) ja staattinen vastaussivu (vuoro_test.ts) ajetaan yllä.
@@ -216,6 +217,8 @@ jobs:
       # booking_286: Pikakassan kortti puhelimella (CheckoutX / Surfboard demo, vain testitila). Edge-logiikka Surfboard-mockilla yllä (checkoutx_test.ts).
       # t286 (booking/supabase/tests/pos/t286_checkoutx_pos.sql) ei ole tässä ajossa: työnkulussa ei ole Postgresia. Bottiavustus ajaa sen psql:llä migraation jälkeen.
       - run: node --test booking/tests/checkoutx-pikakassa.test.mjs
+      # booking_358: pikakassan kuitti sähköpostilla (SumUp vapaaehtoinen, maksulinkki automaattinen). SQL: t358 ajetaan paikallisessa PG:ssä.
+      - run: node --test booking/tests/pikakassa-kuitti.test.mjs
       # booking_309 (verkkokaupan maksamatta vanhentuneet tilaukset poistuvat näkyvistä = automaattinen arkistointi; #15210 Vanhentunut+Maksettu-merkkikorjaus).
       # SQL-testi booking/supabase/tests/checkout/t309_expired_web_orders_auto_archive.sql VAIN paikalliseen kertakäyttökantaan (rollback).
       - run: node --test booking/tests/vanhentuneet-poisto-309.test.mjs
@@ -326,7 +329,7 @@ jobs:
       # Paketti 10 / booking_142: alennus- ja vuosikorttikoodit kassalla, vuosikortin verkko-osto (oletuksena pois), hallinnan Alennuskoodit-näkymä.
       # t142 (booking/supabase/tests/discounts/t142_annual_cards_discount_codes.sql) ajetaan paikallisessa PG17:ssä t140:n tapaan (työnkulussa ei ole Postgresia).
       - run: node --test booking/tests/vuosikortit-alennuskoodit.test.mjs
-      # Paketti 10 jatko / booking_143: 10 merkin satunnainen vuosikorttikoodi, rate limit ilman IP:tä, vuosikorttivarauksen alennus, peruutus palauttaa koodin käytön.
+      # Paketti 10 jatko / booking_143: 10 merkin satunnainen vuosikorttikoodi (booking_354: nyt nisäkäs + 2 numeroa), rate limit ilman IP:tä, vuosikorttivarauksen alennus, peruutus palauttaa koodin käytön.
       # t143 (booking/supabase/tests/discounts/t143_annual_code_hardening.sql) ajetaan paikallisessa PG17:ssä t142:n tapaan (työnkulussa ei ole Postgresia).
       - run: node --test booking/tests/vuosikortti-koodi-kovennus.test.mjs
       # Lahjakorttilista (booking_145): haku myös tuotteella, aakkosjärjestys, 20 kerrallaan, Johku-kortit samassa listassa. SQL-testi t145 ajetaan paikallisessa PG17:ssä.
@@ -472,6 +475,14 @@ jobs:
       # booking_289: saatavuushaun nopeutus (laiska koulutuspaikkalaskenta, kauppa yhdistää ja jakaa kuukausihaut).
       # SQL: booking/supabase/tests/t289_availability_equivalence.sql ajetaan paikallisessa PG17:ssä. Työnkulussa ei ole Postgresia.
       - run: node --test booking/tests/saatavuus-nopeutus-289.test.mjs booking/tests/paiva-ja-saatavuus-nopeutus.test.mjs
+      # booking_354: vuosikortin eläinkoodi (nisäkäs + 2 numeroa, pisin 19 merkkiä) ja verkko-osto Montoniolla (tilaussivun maksulinkki → montonio-start). Tekstit pending-import-197.
+      # SQL: booking/supabase/tests/discounts/t354_annual_card_montonio.sql ajetaan paikallisessa PG17:ssä. Työnkulussa ei ole Postgresia.
+      - run: node --test booking/tests/vuosikortti-elainkoodi-354.test.mjs
+      # Kassa: hylätty tai käyttämätön alennus-/vuosikorttikoodi estää jatkamisen (Poista koodi ja jatka normaalihinnalla), yhteystiedon vaihto → uusi tarkistus. Tekstit pending-import-198.
+      - run: node --test booking/tests/kassa-koodi-hylkays.test.mjs
+      - run: node --test booking/tests/vuosikortti-monta-356-357.test.mjs
+      # booking_360/361: svc-tapahtumatoiminnot ja pimeän kuun kapasiteetti 9; edge svc-product-image.
+      - run: node --test booking/tests/booking-360-361-repo.test.mjs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

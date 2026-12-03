@@ -4,6 +4,7 @@ import { PHONE_DISPLAY_FI, PHONE_DISPLAY_EN } from './phone.js';
 import { pl } from './plural.js';   // yksikkö/monikko (1 guest / 2 guests, 1 henkilö / 2 henkilöä)
 import { WAITLIST_TEXTS } from './waitlist-texts.js';
 import { DISCOUNT_TEXTS } from './discount-texts.js';
+import { ANNUAL_MULTI_TEXTS } from './annual-multi-texts.js';
 import { QUIET_TEXTS } from './quiet-texts.js';
 import { SLOT_START_TEXTS } from './slot-start-texts.js';
 import { RITUAL_TEXTS, RITUAL_ERRORS } from './ritual-addon-texts.js';
@@ -184,6 +185,8 @@ Object.assign(T.fi, WAITLIST_TEXTS.fi);
 Object.assign(T.en, WAITLIST_TEXTS.en);
 Object.assign(T.fi, DISCOUNT_TEXTS.fi);   // paketti 10 / booking_142: alennus- ja vuosikorttikoodit (ui.shop.code_* / ui.shop.annual_*)
 Object.assign(T.en, DISCOUNT_TEXTS.en);
+Object.assign(T.fi, ANNUAL_MULTI_TEXTS.fi);   // booking_356/357: usean vuosikortin osto, haltijat, alkupäivä (ui.shop.annual_* / code_annual_*)
+Object.assign(T.en, ANNUAL_MULTI_TEXTS.en);
 Object.assign(T.fi, QUIET_TEXTS.fi);   // booking_162: hiljaisten aikojen ale (ui.shop.quiet_*)
 Object.assign(T.en, QUIET_TEXTS.en);
 Object.assign(T.fi, SLOT_START_TEXTS.fi);   // oman vuoron alku → kesto (ui.shop.slot_*)

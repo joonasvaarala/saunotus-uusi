@@ -55,14 +55,16 @@ test('migraatio 74 tunnistaa Johku 17 ja 41 sekä slugit, eikä poista rivejä',
   assert.match(rd('booking/supabase/rollbacks/20261018210000_booking_74_ROLLBACK.sql'), /drop column if exists audience/i);
 });
 
-test('navigaatio: Yrityksille on viimeinen, lahjakortti pysyy alatunnisteen indeksissä 3', () => {
+test('navigaatio: Käytännön info on viimeinen, lahjakortti pysyy alatunnisteen indeksissä 3', () => {
   const site = J('content/site.json');
-  assert.equal(site.ui.fi.nav.at(-1)[0], 'companies');
-  assert.equal(site.ui.fi.nav.at(-1)[1], 'Yrityksille');
-  assert.equal(site.ui.en.nav.at(-1)[0], 'companies');
-  assert.equal(site.ui.en.nav.at(-1)[1], 'For companies');
+  assert.equal(site.ui.fi.nav.at(-1)[0], 'info');
+  assert.equal(site.ui.fi.nav.at(-1)[1], 'Käytännön info');
+  assert.equal(site.ui.en.nav.at(-1)[0], 'info');
+  assert.equal(site.ui.en.nav.at(-1)[1], 'Practical info');
   assert.equal(site.ui.fi.nav[3][0], 'gift');
   assert.equal(site.ui.en.nav[3][0], 'gift');
+  assert.equal(site.ui.fi.nav[4][0], 'companies');
+  assert.equal(site.ui.en.nav[4][0], 'companies');
 });
 
 test('Yrityksille-sivu FI ja EN: valinta, kalenteri, lomake, ei euroja uudessa kuvauksessa', () => {

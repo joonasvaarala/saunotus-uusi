@@ -368,7 +368,7 @@ a.bk-sd:hover{filter:brightness(.97)}
 .hero.page .bk-gift-nudge{margin:8px auto 0;max-width:28em;font-size:15px;line-height:1.4}
 .hero.page .bk-gift-nudge a{color:#f3ece2;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;opacity:.78}
 .hero.page .bk-gift-nudge a:hover,.hero.page .bk-gift-nudge a:focus-visible{opacity:1;color:#fff}
-.gc-price{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font:600 26px var(--head);color:var(--gold)}.gc-price-was{font:500 18px/1 var(--head);opacity:.7;text-decoration:line-through}
+.gc-price{margin:4px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font:600 26px var(--head);color:var(--gold)}
 .gc-per{font:400 15px var(--body);color:var(--muted)}
 .gc-meta{margin:0;color:var(--muted);font-size:15px}
 .gc-tile .gc-btn{align-self:flex-start;margin-top:auto}
@@ -646,6 +646,8 @@ a.bk-sd:hover{filter:brightness(.97)}
 .bk-code-status.err{color:var(--danger);font-weight:600}
 .bk-code-remove{margin-top:6px;min-height:44px;padding:0;border:0;background:none;font:600 15px var(--body);color:var(--gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .bk-code-remove:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bk-code-row input[aria-invalid=true]{border-color:var(--danger);border-width:2px}
+.bk-form .bk-code-drop{margin-top:10px;white-space:normal;text-align:center;line-height:1.3}
 .bk-addon input:disabled{background:var(--tint)}
 /* vuosikortin myynti tuotelistan alla (vain kun palvelin sanoo available) */
 .bk-annual{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin:26px 0 0;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:var(--r);padding:18px 20px}
@@ -653,7 +655,13 @@ a.bk-sd:hover{filter:brightness(.97)}
 #booking-app .bk-annual h3{margin:0 0 4px}
 .bk-annual p{margin:0 0 4px}
 .ord-annual{border-left:5px solid var(--gold)}
-.ord-annual-code{font:700 26px/1.2 var(--body);letter-spacing:.08em;color:var(--ink);margin:4px 0 6px;word-break:break-all;user-select:all}
+.ord-annual-code{font:700 clamp(19px,6vw,26px)/1.2 var(--body);letter-spacing:.05em;color:var(--ink);margin:4px 0 6px;word-break:break-all;user-select:all}
+.ord-annual-codes{list-style:none;padding:0;margin:0}
+.ord-annual-codes li+li{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.ord-annual-seats{font-weight:600;margin:0 0 4px}
+.bk-ac-holder{border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin:0 0 12px;min-width:0}
+.bk-ac-holder legend{font-weight:700;padding:0 4px}
+.ord-annual-holder{font-weight:600;margin:0}
 /* booking_162: hiljaisten aikojen ale. Paletti #2B3A30 / #F4EFE7 / #7A5530 (kontrasti: merkki 10,5:1; yliviivattu hinta valkoisella 6,6:1, vihreällä 5,8:1). */
 .bk-quiet-badge{display:inline-block;font:700 12px/1 var(--label);letter-spacing:.02em;color:#F4EFE7;background:#2B3A30;border-radius:999px;padding:4px 8px;white-space:nowrap;vertical-align:middle}
 .bk-price.bk-quiet del{color:#7A5530;text-decoration-thickness:1px}
