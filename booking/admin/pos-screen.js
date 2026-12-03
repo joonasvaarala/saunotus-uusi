@@ -4,7 +4,8 @@ import { h, toast, money, errMsg } from './ui.js';
 import { icon } from './icons.js';
 import { loadPosTexts, posText as tx } from './pos-texts.js';
 import { getLang } from './talous-i18n.js';
-import { cartAdd, cartAddCustom, cartLineKey, cartSetQty, cartTotal, cartVatBreakdown, checkoutItems, parseEuroInput, validateCustomLine, bookVatWarning, applyBookPreset, BOOK_VAT, posSheetTenders, tenderAvailable, joinUrl, posCandidates, filterProducts, tillEditorOpen, moveSort, validEmail, posCustomerHits } from './pos-logic.js';
+import { confirmAsk } from './confirm.js';
+import { cartAdd, cartAddCustom, cartLineKey, cartSetQty, cartTotal, cartVatBreakdown, checkoutItems, parseEuroInput, validateCustomLine, bookVatWarning, applyBookPreset, BOOK_VAT, posSheetTenders, tenderAvailable, joinUrl, posCandidates, filterProducts, tillEditorOpen, moveSort, validEmail, posCustomerHits, counterTenders, defaultTender, externalErrorKey } from './pos-logic.js';
 import { searchCustomers } from './customer-hits.js';
 import { qrSvgElement } from './qrsvg.js';
 import { suEnabled, defaultReader, savePending as suSavePending, readPending as suReadPending, clearPending as suClearPending, suStateOf, suErrorKey } from './sumup-pos.js';
@@ -12,6 +13,7 @@ import { cxEnabled, readTerminal, saveTerminal, pickTerminal, savePending, readP
 
 // booking_295: CheckoutX on piilotettu Pikakassasta (koodi ja data jäävät, ei tilakyselyjä). Palautus: true + migraatio, joka palauttaa checkoutx-rivin admin_pos_tenders-listaan.
 const CX_VISIBLE = false;
+const EXT_CODE = 'terminal_external';
 const MOCK = () => new URLSearchParams(location.search).get('mock') === '1';
 
 export async function renderPos({ ctx, rpc, fn }) {
@@ -35,6 +37,9 @@ export async function renderPos({ ctx, rpc, fn }) {
   let customError = '';
   let vatRates = [];
   let tender = null;
+  let tenderChosenByUser = false;
+  let extRef = '';
+  let counterOpts = { external_terminal_enabled: false, can_mark_external: false };
   let email = '';
   const suggest = { items: [], hi: -1, gen: 0, req: 0, timer: null };
   let mail = null;
@@ -235,7 +240,10 @@ export async function renderPos({ ctx, rpc, fn }) {
       const st = await rpc('admin_get_montonio_status');
       if (st && st.mode) modes = { ...modes, montonio_mode: st.mode };
     } catch { /* pos.use ilman settings.edit: maksulinkki käyttää vismapay_mode-varaa */ }
-    tenders = posSheetTenders(ten?.tenders || []).filter((x) => x.handler !== 'sumup' || suEnabled(modes));
+    // booking_370: pelkkä QR-linkki ja (kytkimen takana) erillisen päätteen kirjaus. Virhe → ei lisävaihtoehtoja.
+    try { counterOpts = await rpc('admin_pos_counter_options') || counterOpts; } catch { counterOpts = { external_terminal_enabled: false, can_mark_external: false }; }
+    modes = { ...modes, pos_external_terminal: counterOpts.can_mark_external === true && counterOpts.external_terminal_enabled === true };
+    tenders = counterTenders(posSheetTenders(ten?.tenders || []).filter((x) => x.handler !== 'sumup' || suEnabled(modes)), counterOpts);
     if (suEnabled(modes)) {
       try {
         const st = await rpc('admin_get_sumup_status');
@@ -254,6 +262,12 @@ export async function renderPos({ ctx, rpc, fn }) {
     }
     allProducts = Array.isArray(products) ? products : [];
     editing = tillEditorOpen(catalog.length, editing);
+    // booking_370: esivalinta (viimeksi käytetty tai ainoa käytettävissä oleva). Ei esivalitse erillisen päätteen kirjausta; veloitus alkaa vasta vahvistuspainikkeesta.
+    if (!tenderChosenByUser && (!tender || !tenders.some((x) => x.code === tender && tenderAvailable(x, modes)))) {
+      let remembered = null;
+      try { remembered = store?.getItem('pos.lastTender') || null; } catch { remembered = null; }
+      tender = defaultTender(tenders, modes, remembered);
+    }
   }
 
   async function voidOpen() {
@@ -343,7 +357,7 @@ export async function renderPos({ ctx, rpc, fn }) {
           draw();
         }
       } catch { /* seuraava kysely */ }
-      if (payInfo?.kind === 'link' && phase === 'paying') {
+      if (payInfo?.kind === 'link' && !payInfo.qrOnly && phase === 'paying') {
         try {
           const em = await rpc('admin_pos_email_status', { p_order_id: orderId });
           const changed = ['status', 'attempts', 'sent_at', 'last_error', 'masked_to'].some((k) => (mail?.[k] ?? null) !== (em?.[k] ?? null));
@@ -374,7 +388,9 @@ export async function renderPos({ ctx, rpc, fn }) {
       if (!cart.length) { toast(t('empty')); return; }
       if (!tender || !tenderAvailable(tenders.find((x) => x.code === tender), modes)) { payOpen = true; toast(t('choose_method')); return; }
       const chosen = tenders.find((x) => x.code === tender);
-      if (!chosen || (chosen.handler !== 'payment_link' && chosen.handler !== 'checkoutx' && chosen.handler !== 'sumup')) { payOpen = true; toast(t('choose_method')); return; }
+      if (!chosen || (chosen.handler !== 'payment_link' && chosen.handler !== 'checkoutx' && chosen.handler !== 'sumup' && chosen.handler !== 'payment_link_qr' && chosen.handler !== 'terminal_external')) { payOpen = true; toast(t('choose_method')); return; }
+      try { if (chosen.handler !== 'terminal_external') store?.setItem('pos.lastTender', chosen.code); } catch { /* ei tallennusta */ }
+      if (chosen.handler === 'terminal_external') { await payExternal(); return; }
       if (chosen.handler === 'sumup') {
         await reloadReaders();
         su.noDefault = !su.reader;
@@ -410,6 +426,14 @@ export async function renderPos({ ctx, rpc, fn }) {
           mailError = '';
           if (MOCK() && new URLSearchParams(location.search).get('mocklink') !== 'wait') await rpc('admin_pos_mock_tender', { p_order_id: res.order_id });   // ?mocklink=wait: linkki jää maksamatta (demo)
           watch(res.order_id);
+        } else if (chosen.handler === 'payment_link_qr') {
+          // booking_370: pelkkä QR-koodi. Ei asiakasta, ei sähköpostia, ei outbox-riviä.
+          const link = await rpc('admin_pos_link_qr', { p_order_id: res.order_id });
+          const url = joinUrl(modes.site_base_url, link.link_path);
+          payInfo = { kind: 'link', qrOnly: true, url, amount: link.amount };
+          mail = null; mailError = '';
+          if (MOCK() && new URLSearchParams(location.search).get('mocklink') !== 'wait') await rpc('admin_pos_mock_tender', { p_order_id: res.order_id });
+          watch(res.order_id);
         } else if (chosen.handler === 'checkoutx') {
           await startCheckoutx(res.order_id);
         } else if (chosen.handler === 'sumup') {
@@ -433,6 +457,44 @@ export async function renderPos({ ctx, rpc, fn }) {
       busy = false;
       draw();
     }
+  }
+
+  // booking_370: "Maksettu erillisellä päätteellä". Ei veloita korttia eikä lähetä viestiä. Vahvistus ensin; tilaus luodaan ja kirjataan maksetuksi vasta vahvistuksen jälkeen.
+  async function payExternal() {
+    const total = cartTotal(cart);
+    const ok = await confirmAsk([t('ext_confirm_body'), `${t('ext_confirm_amount')}: ${money(total)}`], { title: t('ext_confirm_title'), yes: t('ext_confirm_yes'), no: t('ext_confirm_no'), testid: 'pos-ext-confirm' });
+    if (!ok) return;
+    payError = '';
+    let created = null;
+    try {
+      created = await rpc('admin_pos_checkout', { p_items: checkoutItems(cart), p_locale: 'fi', p_email: null });
+      const done = await rpc('admin_pos_mark_paid_terminal', { p_order_id: created.order_id, p_amount: created.total, p_reference: String(extRef || '').trim() || null });
+      order = created;
+      phase = 'paid';
+      payInfo = { kind: 'external', receipt: done?.receipt_no ? { receipt_no: done.receipt_no, token: done.receipt_token } : null, order_no: created.order_no };
+      cart = [];
+      extRef = '';
+      payOpen = true;
+      try { receiptMail = await rpc('admin_pos_receipt_status', { p_order_id: created.order_id }); } catch { receiptMail = null; }
+      toast(t('ext_done'));
+    } catch (e) {
+      // Kirjaus ei onnistunut: avoin kassatilaus perutaan, jotta mitään ei jää puolittain maksetuksi.
+      if (created?.order_id) { try { await rpc('admin_pos_void', { p_order_id: created.order_id }); } catch { /* tila näytetään alla */ } }
+      order = null; phase = 'cart'; payInfo = null;
+      const key = externalErrorKey(e);
+      payError = key ? t(key) : errMsg(e);
+      payOpen = true;
+      toast(created?.order_id ? t('ext_failed') : payError, 'err');
+    }
+  }
+
+  function externalBox() {
+    if (!(tender === EXT_CODE && phase === 'cart')) return null;
+    return h('div', { class: 'fld pos-external', 'data-testid': 'pos-external' },
+      h('p', { class: 'muted', 'data-testid': 'pos-ext-help', text: t('ext_help') }),
+      h('label', { for: 'pos-ext-ref', text: t('ext_reference') }),
+      h('input', { id: 'pos-ext-ref', type: 'text', maxlength: '120', autocomplete: 'off', 'data-testid': 'pos-ext-ref', value: extRef, 'aria-describedby': 'pos-ext-ref-help', oninput: (e) => { extRef = e.target.value; } }),
+      h('small', { id: 'pos-ext-ref-help', class: 'muted', text: t('ext_reference_help') }));
   }
 
   async function startCheckoutx(orderId) {
@@ -582,7 +644,7 @@ export async function renderPos({ ctx, rpc, fn }) {
   function nextCustomer() {
     cx.state = null; cx.failure = null; clearPending(store); su.state = null; suClearPending(store);
     order = null; phase = 'cart'; payInfo = null; cart = [];
-    email = ''; mail = null; mailError = ''; receiptMail = null; receiptMailError = '';
+    email = ''; extRef = ''; mail = null; mailError = ''; receiptMail = null; receiptMailError = '';
     stopSuggest();
     payOpen = false; returnFocus = null; modalWasOpen = false;
     stopPoll();
@@ -670,9 +732,9 @@ export async function renderPos({ ctx, rpc, fn }) {
     for (const m of tenders) {
       const available = tenderAvailable(m, modes);
       const on = available && phase === 'cart';
-      const label = m.handler === 'payment_link' ? t('method_link') : m.handler === 'checkoutx' ? t('method_checkoutx') : m.handler === 'sumup' ? t('method_sumup') : m.code;
+      const label = m.handler === 'payment_link' ? t('method_link') : m.handler === 'checkoutx' ? t('method_checkoutx') : m.handler === 'sumup' ? t('method_sumup') : m.handler === 'payment_link_qr' ? t('method_link_qr') : m.handler === 'terminal_external' ? t('method_external') : m.code;
       box.append(h('label', { class: 'pos-method' + (available ? '' : ' is-off') },
-        h('input', { type: 'radio', name: 'tender', value: m.code, disabled: !on || null, checked: tender === m.code || null, onchange: () => { tender = m.code; payError = ''; su.noDefault = false; draw(); } }),
+        h('input', { type: 'radio', name: 'tender', value: m.code, disabled: !on || null, checked: tender === m.code || null, onchange: () => { tender = m.code; tenderChosenByUser = true; payError = ''; su.noDefault = false; draw(); } }),
         h('span', { text: label }),
         !available && m.handler === 'payment_link' ? h('small', { text: t('vismapay_off'), 'data-testid': 'pos-vismapay-off' }) : null));
     }
@@ -797,16 +859,17 @@ export async function renderPos({ ctx, rpc, fn }) {
   function statusBlock() {
     const box = h('div', { class: 'pos-status', 'data-testid': 'pos-status' });
     if (phase === 'paying' && payInfo?.kind === 'link') {
-      box.append(h('p', { 'data-testid': 'pos-mail', text: mailLabel(mail?.status) }));
-      if (mail?.masked_to) box.append(h('p', { 'data-testid': 'pos-mail-to', text: `${t('link_sent_to')} ${mail.masked_to}` }));
-      if (mailError) box.append(h('p', { role: 'alert', class: 'err', 'data-testid': 'pos-mail-error', text: mailError }));
-      if (['failed', 'dead', 'skipped'].includes(mail?.status)) {
+      if (payInfo.qrOnly) box.append(h('p', { class: 'muted', 'data-testid': 'pos-link-qr-help', text: t('link_qr_help') }));
+      if (!payInfo.qrOnly) box.append(h('p', { 'data-testid': 'pos-mail', text: mailLabel(mail?.status) }));
+      if (!payInfo.qrOnly && mail?.masked_to) box.append(h('p', { 'data-testid': 'pos-mail-to', text: `${t('link_sent_to')} ${mail.masked_to}` }));
+      if (!payInfo.qrOnly && mailError) box.append(h('p', { role: 'alert', class: 'err', 'data-testid': 'pos-mail-error', text: mailError }));
+      if (!payInfo.qrOnly && ['failed', 'dead', 'skipped'].includes(mail?.status)) {
         box.append(h('button', {
           type: 'button', class: 'btn', 'data-testid': 'pos-mail-resend',
           text: t('mail_resend'), disabled: busy || null, onclick: () => resend(),
         }));
       }
-      if (payInfo.url) box.append(h('p', { class: 'muted', text: t('link_help') }), h('p', { class: 'pos-url', text: payInfo.url }), qrSvgElement(payInfo.url, { size: 220, label: t('method_link') }));
+      if (payInfo.url) box.append(h('p', { class: 'muted', text: t('link_help') }), h('p', { class: 'pos-url', text: payInfo.url }), qrSvgElement(payInfo.url, { size: payInfo.qrOnly ? 260 : 220, label: payInfo.qrOnly ? t('method_link_qr') : t('method_link') }));
       box.append(h('p', { class: 'muted', 'data-testid': 'pos-link-valid', text: t('link_valid_help') }),
         h('div', { class: 'pos-link-actions' },
           h('button', { type: 'button', class: 'btn primary', 'data-testid': 'pos-link-new', text: t('link_new_sale'), disabled: busy || null, onclick: () => { releaseLink(); payOpen = false; draw(); } }),
@@ -881,6 +944,8 @@ export async function renderPos({ ctx, rpc, fn }) {
       if (mailField) dialog.append(mailField);
       const cxField = checkoutxBox();
       if (cxField) dialog.append(cxField);
+      const extField = externalBox();
+      if (extField) dialog.append(extField);
     }
     if (phase === 'cart') {
       dialog.append(h('p', { class: 'muted pos-legal', text: t('pay_legal') }));
@@ -889,7 +954,7 @@ export async function renderPos({ ctx, rpc, fn }) {
       if (suHint) dialog.append(suHint);
       dialog.append(h('button', {
         type: 'button', class: 'btn primary pos-pay', 'data-testid': 'pos-confirm',
-        text: busy ? t('wait') : t('confirm'),
+        text: busy ? t('wait') : (tender === EXT_CODE ? t('ext_button') : t('confirm')),
         disabled: busy || null,
         onclick: () => pay().catch((e) => toast(errMsg(e), 'err')),
       }));
@@ -929,7 +994,7 @@ export async function renderPos({ ctx, rpc, fn }) {
     if (showLines || wide) {
       if (!cart.length) lines.append(h('p', { class: 'muted', text: t('empty') }));
       const locked = linkPending();   // t1818u: lähetetyn linkin rivit eivät ole muokattavissa (muutos ei peru tilausta)
-      if (locked) lines.append(h('p', { class: 'muted', 'data-testid': 'pos-link-locked', text: t('link_locked') }));
+      if (locked) lines.append(h('p', { class: 'muted', 'data-testid': 'pos-link-locked', text: t(payInfo?.qrOnly ? 'link_qr_locked' : 'link_locked') }));
       for (const r of cart) {
         const key = cartLineKey(r);
         if (locked) {

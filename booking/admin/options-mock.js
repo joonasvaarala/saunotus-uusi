@@ -121,7 +121,7 @@ export const MOCK_SALES_CHANNELS = [
   { code: 'gift_shop', name: 'Lahjakorttikauppa', name_en: 'Gift card shop', sort_order: 60, active: true, public_booking: false },
 ];
 
-export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, role = 'manager', latePaymentScenario = false, checkoutx = false, sumup = false } = {}) {
+export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, role = 'manager', latePaymentScenario = false, checkoutx = false, sumup = false, posExternal = false } = {}) {
   const today = todayHel(now);
   const st = {
     variantRules: { 901: { active: 1, all: 1 } },   // booking_366: hintavariantti 901 on liitetty aktiiviseen vuorosääntöön (muoto lukittu, voimassaolon muutos vaatii vahvistuksen)
@@ -218,7 +218,7 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
     posOrders: [],
     posMail: [],
     posCustomers: [],
-    posModes: { mobilepay_mode: 'test', vismapay_mode: 'dry_run', checkoutx_mode: checkoutx ? 'test' : 'off', sumup_mode: sumup ? 'test' : 'off' },
+    posModes: { mobilepay_mode: 'test', vismapay_mode: 'dry_run', checkoutx_mode: checkoutx ? 'test' : 'off', sumup_mode: sumup ? 'test' : 'off', pos_external: posExternal === true },
     // booking_295: SumUp Solo simuloituna (?mock=1): ei SumUpia, ei lukijaa, ei rahaa. ?su=decline → ensimmäinen yritys hylätään.
     su: { readers: [{ reader_id: 'sim_reader_1', name: 'Kokeilulukija (simuloitu)', is_default: true, active: true }], payments: [], seq: 0 },
     // booking_286: Kortti puhelimella simuloituna (?mock=1): ei Surfboardia, ei CheckoutX-sovellusta, ei rahaa. ?cx=decline → ensimmäinen yritys hylätään.
@@ -913,6 +913,32 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
       need('payments.manage');
       const o = st.posOrders.find((x) => x.order_id === a.p_order_id);
       return { ok: true, payment_id: 1, link_path: '/maksa/?p=11111111-2222-4333-8444-555555555555', amount: o?.total ?? 0, expires_at: a.p_expires_days == null ? null : new Date(Date.now() + a.p_expires_days * 864e5).toISOString(), online_payment_enabled: false };
+    },
+    // booking_370: kokeilutilan vastineet (ei verkkoa, ei rahaa, ei viestejä). Päätekirjaus näkyy vain ?pos_ext=1.
+    admin_pos_counter_options: () => {
+      needAny('pos.use', 'settings.edit');
+      return { ok: true, link_qr: true, external_terminal_enabled: st.posModes.pos_external === true, can_mark_external: st.posModes.pos_external === true && st.perms.includes('pos.use') };
+    },
+    admin_pos_link_qr: (a) => {
+      needAny('pos.use', 'settings.edit');
+      const o = st.posOrders.find((x) => x.order_id === a.p_order_id && x.source_channel === 'pikakassa');
+      if (!o) throw err('not_found', 'Kassatilausta ei löydy');
+      if (o.status !== 'pending' || !['unpaid', 'pending'].includes(o.payment_status)) throw err('order_not_editable', 'Tilaukselle ei voi luoda maksulinkkiä');
+      if (!o.payment_id) o.payment_id = ++st.seq.pay;
+      o.payment_status = 'pending';
+      return { ok: true, payment_id: o.payment_id, link_path: '/maksa/?p=11111111-2222-4333-8444-555555555555', amount: o.total, qr_only: true, email_queued: false };
+    },
+    admin_pos_mark_paid_terminal: (a) => {
+      need('pos.use');
+      if (st.posModes.pos_external !== true) throw err('external_terminal_disabled', 'Maksu erillisellä päätteellä ei ole käytössä');
+      const o = st.posOrders.find((x) => x.order_id === a.p_order_id && x.source_channel === 'pikakassa');
+      if (!o) throw err('not_found', 'Kassatilausta ei löydy');
+      if (o.status !== 'pending' || !['unpaid', 'pending'].includes(o.payment_status)) throw err('order_not_editable', 'Tilausta ei voi merkitä maksetuksi (tila ei salli)');
+      if (a.p_amount == null || Number(a.p_amount) !== Number(o.total)) throw err('amount_mismatch', 'Summa ei täsmää tilauksen summaan');
+      o.status = 'confirmed'; o.payment_status = 'paid'; o.payment_id = o.payment_id || ++st.seq.pay;
+      o.receipts = [{ id: o.order_id, receipt_no: 'R-' + o.order_no, token: o.public_token, total: o.total }];
+      o.terminal_ref = a.p_reference || null;
+      return { ok: true, order_id: o.order_id, order_no: o.order_no, status: 'confirmed', payment_status: 'paid', payment_id: o.payment_id, receipt_no: o.receipts[0].receipt_no, receipt_token: o.public_token, needs_manual_review: false };
     },
     admin_pos_send_link: (a) => {
       needAny('pos.use', 'settings.edit');
