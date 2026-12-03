@@ -356,8 +356,10 @@ test('mobiili 390 (tänään su): tänään merkitty valitsemattomanakin, kolme 
 });
 
 for (const [path, label] of [['/', 'Varaa'], ['/en/', 'Book']]) {
-  test(`ylätunniste ${path}: Varaa-painike näkyy mobiilissa (360/390/430), mahtuu ja kosketuspinta ≥ 44 px; desktop ehjä`, async () => {
-    for (const width of [360, 390, 430, 768]) {
+  test(`ylätunniste ${path}: Varaa-painike näkyy mobiilissa (360/390/430/768/1024/1100), mahtuu ja kosketuspinta ≥ 44 px; desktop ehjä`, async () => {
+    const infoHref = path.startsWith('/en') ? '/en/info/' : '/info/';
+    const infoLabel = path.startsWith('/en') ? 'Practical info' : 'Käytännön info';
+    for (const width of [360, 390, 430, 768, 1024, 1100]) {
       const page = await site.open(width, path, weekMock(), { live: false });
       await page.addStyleTag({ content: '.test-env-banner{display:none}' });
       const btn = await boxes(page, '.hdr > a.btn.sm');
@@ -373,15 +375,34 @@ for (const [path, label] of [['/', 'Varaa'], ['/en/', 'Book']]) {
       }
       assert.ok((await overflow(page)) <= 1, `${width} sivuttainen ylivuoto`);
       assert.equal((await boxes(page, '.hdr > .nav-desk')).length, 0, `${width} desktop-valikko piilossa`);
+      await page.locator('.hdr > .nav-mob > summary').click();
+      const mobInfo = page.locator(`.hdr > .nav-mob a[href="${infoHref}"]`);
+      assert.equal(await mobInfo.count(), 1, `${width} mobiilivalikon ${infoLabel} puuttuu`);
+      assert.equal((await mobInfo.innerText()).replace(/\s+/g, ' ').trim().toLowerCase(), infoLabel.toLowerCase());
       await page.close();
     }
-    const d = await site.open(1280, path, weekMock(), { live: false });
-    assert.equal((await boxes(d, '.hdr > .nav-desk')).length, 1, '1280 desktop-valikko näkyy');
-    assert.equal((await boxes(d, '.hdr > .btn.sm')).length, 1, '1280 Varaa näkyy');
-    assert.equal((await boxes(d, '.hdr > .nav-mob')).length, 0, '1280 mobiilivalikko piilossa');
-    const h = await boxes(d, '.hdr > .brand, .hdr > .nav-desk, .hdr > .lang, .hdr > .btn.sm');
-    for (let i = 0; i < h.length; i++) for (let j = i + 1; j < h.length; j++) assert.ok(!hit(h[i], h[j]), `1280 ylätunniste ${i}/${j} päällekkäin`);
-    assert.ok((await overflow(d)) <= 1);
-    await d.close();
+    for (const width of [1200, 1280, 1440]) {
+      const d = await site.open(width, path, weekMock(), { live: false });
+      await d.addStyleTag({ content: '.test-env-banner{display:none}' });
+      assert.equal((await boxes(d, '.hdr > .nav-desk')).length, 1, `${width} desktop-valikko näkyy`);
+      assert.equal((await boxes(d, '.hdr > .btn.sm')).length, 1, `${width} Varaa näkyy`);
+      assert.equal((await boxes(d, '.hdr > .nav-mob')).length, 0, `${width} mobiilivalikko piilossa`);
+      const h = await boxes(d, '.hdr > .brand, .hdr > .nav-desk, .hdr > .lang, .hdr > .btn.sm');
+      for (let i = 0; i < h.length; i++) {
+        assert.ok(h[i].left >= 0 && h[i].right <= width + 0.5, `${width} ylätunniste ${i} reunan yli`);
+        for (let j = i + 1; j < h.length; j++) assert.ok(!hit(h[i], h[j]), `${width} ylätunniste ${i}/${j} päällekkäin`);
+      }
+      const links = await boxes(d, '.hdr > .nav-desk a');
+      assert.ok(links.length >= 6, `${width} valikkokohtia ${links.length}`);
+      for (let i = 0; i < links.length; i++) {
+        assert.ok(links[i].left >= 0 && links[i].right <= width + 0.5, `${width} valikko ${i} reunan yli`);
+        for (let j = i + 1; j < links.length; j++) assert.ok(!hit(links[i], links[j]), `${width} valikkokohdat ${i}/${j} päällekkäin`);
+      }
+      const info = d.locator(`.hdr > .nav-desk a[href="${infoHref}"]`);
+      assert.equal(await info.count(), 1, `${width} ${infoLabel} puuttuu`);
+      assert.equal((await info.innerText()).replace(/\s+/g, ' ').trim().toLowerCase(), infoLabel.toLowerCase());
+      assert.ok((await overflow(d)) <= 1, `${width} sivuttainen ylivuoto`);
+      await d.close();
+    }
   });
 }

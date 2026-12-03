@@ -395,17 +395,18 @@ address{font-style:normal;background:var(--card);border:1px solid var(--line);bo
 .fbottom ul{display:flex;gap:18px}
 @media (max-width:1100px){.cards.five{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr 1fr}.cards.three{grid-template-columns:repeat(2,1fr)}}
 /* Kun yhdellä rivillä ei ole tilaa: jokainen monisanainen kohta katkeaa kahdeksi tasapainoiseksi riviksi (max-width ≈ pidempi rivi). Yksisanaiset jäävät yhdelle. Alle tämän desktop-valikko ei enää mahdu → mobiilivalikko. */
-@container sitehdr (max-width:1220px){
+@container sitehdr (max-width:1500px){
   .hdr{gap:clamp(8px,1vw,14px)}
-  .nav-desk{gap:clamp(10px,1.1vw,16px)}
+  .nav-desk{gap:clamp(8px,1vw,16px)}
   .nav-desk a[href*="hoidot-rituaalit"]{max-width:7.1em}
   .nav-desk a[href*="treatments-rituals"]{max-width:8.3em}
   .nav-desk a[href*="/sauna/"]{max-width:6.4em}
   .nav-desk a[href*="companies"]{max-width:7.7em}
   .nav-desk a[href*="knowledge"]{max-width:8.3em}
   .nav-desk a[href*="gift-card"]{max-width:4.6em}
+  .nav-desk a[href*="/info/"]{max-width:7.8em}
 }
-@media (max-width:1099px){.nav-desk{display:none}.nav-mob{display:block}.brand{flex-shrink:1}.hdr>.btn.sm{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;white-space:nowrap}}
+@media (max-width:1199px){.nav-desk{display:none}.nav-mob{display:block}.brand{flex-shrink:1}.hdr>.btn.sm{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;white-space:nowrap}}
 @media (max-width:900px){.about,.company{grid-template-columns:1fr}.info-sec{grid-template-columns:1fr;gap:12px}.quick{grid-template-columns:1fr;margin-top:-20px}.facts{grid-template-columns:repeat(2,1fr)}.ritual .in{padding:44px 26px}.ritual::after{background:rgba(8,6,4,.78)}.elements{grid-template-columns:repeat(2,1fr)}.elements li:nth-child(2){border-right:0}.elements li:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media (max-width:640px){body{font-size:16px}.site-header .wrap{width:min(100% - 16px,1360px)}.hdr>.btn.sm{padding:0 11px;font-size:11px;letter-spacing:.06em}.hdr>.lang a,.hdr>.lang span{min-width:36px;padding:0 6px}.nav-mob summary{letter-spacing:.06em}.brand b{font-size:clamp(15px,4.5vw,19px);letter-spacing:.14em}.brand small{font-size:8px;letter-spacing:.1em;margin-top:4px;line-height:1.3;white-space:normal;width:0;min-width:100%}.brand{gap:8px}.lang a,.lang span{padding:10px}.nav-mob summary{padding:11px 9px}.tiles{grid-template-columns:1fr;margin-top:-60px}.cards.five,.cards.two,.cards.three{grid-template-columns:1fr}.hero .in{min-height:440px;padding:60px 0 110px}.section{padding:52px 0}.fgrid{grid-template-columns:1fr}.hdr{gap:6px}}
 @media (max-width:420px){.brand img{width:24px}.brand{gap:6px}.brand b{font-size:16px;letter-spacing:.12em}}
@@ -420,8 +421,8 @@ address{font-style:normal;background:var(--card);border:1px solid var(--line);bo
 /* etusivun hero (kuvat: leveä desktop ≥720 px, 4:5 mobiili ≤719 px; breakpoint = HERO.bp src/lib.mjs). Tummennus kulkee tekstin (--tx = tekstin vasen reuna) mukana */
 .hero.home{--tx:max(20px,calc((100vw - var(--w))/2))}
 .hero.home::after{background:linear-gradient(90deg,rgba(8,6,4,.82) 0,rgba(8,6,4,.78) calc(var(--tx) + 300px),rgba(8,6,4,.56) calc(var(--tx) + 560px),rgba(8,6,4,.16) calc(var(--tx) + 880px),rgba(8,6,4,0) calc(var(--tx) + 1100px))}
-@media (min-width:1100px){.hero.home picture img{object-position:50% 40%}}
-@media (min-width:720px) and (max-width:1099px){.hero.home picture img{object-position:20% 40%}.hero.home p{max-width:24em}.hero.home::after{background:linear-gradient(90deg,rgba(8,6,4,.82) 0,rgba(8,6,4,.76) calc(var(--tx) + 260px),rgba(8,6,4,.5) calc(var(--tx) + 480px),rgba(8,6,4,.14) calc(var(--tx) + 700px),rgba(8,6,4,0) calc(var(--tx) + 880px))}}
+@media (min-width:1200px){.hero.home picture img{object-position:50% 40%}}
+@media (min-width:720px) and (max-width:1199px){.hero.home picture img{object-position:20% 40%}.hero.home p{max-width:24em}.hero.home::after{background:linear-gradient(90deg,rgba(8,6,4,.82) 0,rgba(8,6,4,.76) calc(var(--tx) + 260px),rgba(8,6,4,.5) calc(var(--tx) + 480px),rgba(8,6,4,.14) calc(var(--tx) + 700px),rgba(8,6,4,0) calc(var(--tx) + 880px))}}
 /* mobiili: kuva 4:5 koko leveydeltä ylhäällä (ovi ja veistos näkyvät), teksti kuvan alaosan päällä ja alla tummenevalla pohjalla */
 @media (max-width:719px){
   .hero.home{--ih:min(125vw,640px)}
