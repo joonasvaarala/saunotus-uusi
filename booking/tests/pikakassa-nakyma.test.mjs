@@ -350,7 +350,7 @@ test('Maksa avaa popupin; Escape, tausta ja sulku palauttavat fokuksen ja scroll
   assert.equal(document.body.classList.contains('pos-modal-open'), true);
   assert.equal(document.activeElement, dlg);
   const radios = all(dlg).filter((n) => n.getAttribute('name') === 'tender');
-  assert.deepEqual(radios.map((n) => n.value), ['payment_link']);   // t1865u: harmaa Korttipääte – Tulossa -rivi poistettu
+  assert.deepEqual(radios.map((n) => n.value), ['payment_link', 'payment_link_qr']);   // t1865u: harmaa Korttipääte – Tulossa -rivi poistettu; booking_370: + pelkkä QR-linkki
   assert.equal(radios.find((n) => n.value === 'payment_link').hasAttribute('disabled'), false);
   assert.equal(dlg.textContent.includes('MobilePay'), false);
   assert.equal(all(root).some((n) => n.getAttribute('name') === 'tender'), false);

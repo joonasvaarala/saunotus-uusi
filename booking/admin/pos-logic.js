@@ -5,7 +5,34 @@ export const TENDER_HANDLERS = {
   visma_pay: { kind: 'visma' },
   terminal: { kind: 'terminal', later: true },
   sumup: { kind: 'sumup' },
+  // booking_370 (HALL-KASSA-02): maksulinkki pelkkänä QR-koodina (ei sähköpostia) ja erillisellä päätteellä veloitetun maksun kirjaus.
+  payment_link_qr: { kind: 'link_qr' },
+  terminal_external: { kind: 'external' },
 };
+
+// booking_370: virtuaaliset maksutavat. QR-linkki seuraa maksulinkin saatavuutta; "Maksettu erillisellä päätteellä" näkyy vain, kun palvelin sallii (kytkin pos_external_terminal_enabled).
+export const LINK_QR_CODE = 'payment_link_qr';
+export const EXTERNAL_TERMINAL_CODE = 'terminal_external';
+export function counterTenders(list, options) {
+  const base = (list || []).filter((t) => t.handler !== 'payment_link_qr' && t.handler !== 'terminal_external');
+  const out = base.slice();
+  const link = base.find((t) => t.handler === 'payment_link' || t.code === 'payment_link');
+  if (link) out.push({ code: LINK_QR_CODE, handler: 'payment_link_qr', channels: ['pos'], active: true, sort_order: (link.sort_order ?? 10) + 1, unavailable_reason: null });
+  if (options && options.can_mark_external === true && options.external_terminal_enabled === true) {
+    out.push({ code: EXTERNAL_TERMINAL_CODE, handler: 'terminal_external', channels: ['pos'], active: true, sort_order: 90, unavailable_reason: null });
+  }
+  return out.sort((a, b) => (a.sort_order ?? 100) - (b.sort_order ?? 100));
+}
+
+/** Esivalittu maksutapa, jotta myynti onnistuu napautuksilla: tuote → Maksa → vahvista. Viimeksi käytetty (jos yhä käytettävissä) tai ainoa käytettävissä oleva.
+ *  Erillisen päätteen kirjausta ei koskaan esivalita. Valinta ei liikuta rahaa: veloitus alkaa vasta vahvistuspainikkeesta. */
+export function defaultTender(tenders, modes, remembered) {
+  const ok = (t) => t && t.code !== EXTERNAL_TERMINAL_CODE && t.handler !== 'terminal_external' && tenderAvailable(t, modes);
+  const avail = (tenders || []).filter(ok);
+  const hit = remembered ? avail.find((t) => t.code === remembered) : null;
+  if (hit) return hit.code;
+  return avail.length === 1 ? avail[0].code : null;
+}
 
 const ALCOHOL = /(^|[^\p{L}])(olut|oluet|viini|viinit|siideri|lonkero|alkoholi|viina|beer|beers|wine|wines|cider|ciders|whiskey|whisky|vodka|gin|rum|champagne|prosecco|spirits)([^\p{L}]|$)/iu;
 
@@ -170,7 +197,8 @@ export function tenderAvailable(tender, modes) {
   if (tender.handler === 'sumup' || tender.code === 'sumup') return !!modes && (modes.sumup_mode === 'test' || modes.sumup_mode === 'live');
   if (tender.handler === 'mobilepay' || tender.code === 'mobilepay') return false;
   if (tender.handler === 'visma_pay' || tender.code === 'visma_pay') return false;
-  if (tender.handler === 'payment_link' || tender.code === 'payment_link') {
+  if (tender.handler === 'terminal_external' || tender.code === EXTERNAL_TERMINAL_CODE) return !!modes && modes.pos_external_terminal === true;
+  if (tender.handler === 'payment_link' || tender.code === 'payment_link' || tender.handler === 'payment_link_qr' || tender.code === LINK_QR_CODE) {
     if (modes && Object.prototype.hasOwnProperty.call(modes, 'montonio_mode')) return !!(modes.montonio_mode && modes.montonio_mode !== 'off');
     return !!(modes?.vismapay_mode && modes.vismapay_mode !== 'off');
   }
@@ -230,4 +258,14 @@ export function qrEligible(product) {
   if (product.config.age_restricted) return false;
   if (looksLikeAlcohol(productBlob(product))) return false;
   return true;
+}
+
+// booking_370: palvelimen virhekoodit erillisen päätteen kirjaukselle → tekstiavain. Tuntematon koodi → null (näytetään palvelimen viesti).
+export const EXTERNAL_ERROR_CODES = ['external_terminal_disabled', 'amount_mismatch', 'payment_in_progress', 'order_not_editable', 'forbidden', 'nothing_to_pay', 'not_found'];
+export function externalErrorKey(err) {
+  const code = String(err?.details?.details || err?.details || err?.code || '').trim();
+  const direct = EXTERNAL_ERROR_CODES.includes(code) ? code : null;
+  if (direct) return `ext_err_${direct}`;
+  if (/ei oikeutta|forbidden/i.test(String(err?.message || ''))) return 'ext_err_forbidden';
+  return null;
 }

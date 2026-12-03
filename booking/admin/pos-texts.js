@@ -484,9 +484,38 @@ export const POS_RECEIPT_TEXTS = {
   },
 };
 
+// booking_370 (HALL-KASSA-02): maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (pending-import-211).
+export const POS_COUNTER_TEXTS = {
+  fi: {
+    method_link_qr: 'Maksulinkki QR-koodina',
+    method_external: 'Maksettu erillisellä päätteellä',
+    link_qr_help: 'Näytä koodi asiakkaalle. Asiakas skannaa sen puhelimellaan ja maksaa. Sähköpostia ei lähetetä.',
+    link_qr_locked: 'Maksulinkki on luotu, joten rivejä ei voi muuttaa. Lisää tuote tai valitse Uusi myynti aloittaaksesi uuden myynnin.',
+    link_qr_no_email: 'Maksulinkki ei lähde sähköpostiin.',
+    ext_help: 'Veloita summa erillisellä korttipäätteellä. Kirjaa maksu tähän vasta, kun pääte on hyväksynyt maksun. Tämä toiminto ei veloita korttia eikä lähetä asiakkaalle viestiä.',
+    ext_reference: 'Viite (vapaaehtoinen)',
+    ext_reference_help: 'Esimerkiksi päätteen kuitin numero. Tallentuu tilauksen sisäiseen merkintään.',
+    ext_button: 'Maksettu päätteellä',
+    ext_confirm_title: 'Vahvista maksu',
+    ext_confirm_body: 'Kirjaat, että koko summa on jo veloitettu erillisellä päätteellä. Järjestelmä ei veloita korttia eikä lähetä asiakkaalle viestiä.',
+    ext_confirm_amount: 'Summa',
+    ext_confirm_yes: 'Kyllä, maksu on hyväksytty',
+    ext_confirm_no: 'Takaisin',
+    ext_done: 'Maksu kirjattu: erillinen pääte',
+    ext_failed: 'Maksua ei kirjattu. Tilaus peruttiin.',
+    ext_err_external_terminal_disabled: 'Maksun kirjaus erillisellä päätteellä ei ole käytössä.',
+    ext_err_amount_mismatch: 'Summa ei täsmää tilauksen summaan. Päivitä kassa ja yritä uudelleen.',
+    ext_err_payment_in_progress: 'Tilauksella on avoin maksu. Peruuta se ensin.',
+    ext_err_order_not_editable: 'Tilausta ei voi merkitä maksetuksi.',
+    ext_err_forbidden: 'Ei oikeutta tähän toimintoon.',
+    ext_err_nothing_to_pay: 'Tilauksessa ei ole maksettavaa.',
+    ext_err_not_found: 'Kassatilausta ei löydy.',
+  },
+};
+
 export function posText(key, lang = getLang()) {
   const live = db.get(`${PREFIX}${key}|${lang}`);
   if (live) return live;
   return POS_TEXTS[lang]?.[key] || POS_EDIT_TEXTS[lang]?.[key] || POS_PAY_TEXTS[lang]?.[key] || POS_LINK_TEXTS[lang]?.[key] || POS_CUSTOMER_TEXTS[lang]?.[key] || POS_CUSTOM_TEXTS[lang]?.[key] || POS_CHECKOUTX_TEXTS[lang]?.[key] || POS_CART_TEXTS[lang]?.[key] || POS_LINK_HOLD_TEXTS[lang]?.[key] || POS_SUMUP_TEXTS[lang]?.[key] || POS_SUMUP_SETTINGS_TEXTS[lang]?.[key] || POS_RECEIPT_TEXTS[lang]?.[key]
-    || POS_TEXTS.fi[key] || POS_EDIT_TEXTS.fi[key] || POS_PAY_TEXTS.fi[key] || POS_LINK_TEXTS.fi[key] || POS_CUSTOMER_TEXTS.fi[key] || POS_CUSTOM_TEXTS.fi[key] || POS_CHECKOUTX_TEXTS.fi[key] || POS_CART_TEXTS.fi[key] || POS_LINK_HOLD_TEXTS.fi[key] || POS_SUMUP_TEXTS.fi[key] || POS_SUMUP_SETTINGS_TEXTS.fi[key] || POS_RECEIPT_TEXTS.fi[key] || key;
+    || POS_COUNTER_TEXTS[lang]?.[key] || POS_TEXTS.fi[key] || POS_EDIT_TEXTS.fi[key] || POS_PAY_TEXTS.fi[key] || POS_LINK_TEXTS.fi[key] || POS_CUSTOMER_TEXTS.fi[key] || POS_CUSTOM_TEXTS.fi[key] || POS_COUNTER_TEXTS.fi[key] || POS_CHECKOUTX_TEXTS.fi[key] || POS_CART_TEXTS.fi[key] || POS_LINK_HOLD_TEXTS.fi[key] || POS_SUMUP_TEXTS.fi[key] || POS_SUMUP_SETTINGS_TEXTS.fi[key] || POS_RECEIPT_TEXTS.fi[key] || key;
 }

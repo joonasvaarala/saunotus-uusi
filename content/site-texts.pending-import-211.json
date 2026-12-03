@@ -1,0 +1,232 @@
+[
+ {
+  "key": "ui.pos.method_link_qr",
+  "lang": "fi",
+  "text": "Maksulinkki QR-koodina",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.method_external",
+  "lang": "fi",
+  "text": "Maksettu erillisellä päätteellä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.link_qr_help",
+  "lang": "fi",
+  "text": "Näytä koodi asiakkaalle. Asiakas skannaa sen puhelimellaan ja maksaa. Sähköpostia ei lähetetä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.link_qr_locked",
+  "lang": "fi",
+  "text": "Maksulinkki on luotu, joten rivejä ei voi muuttaa. Lisää tuote tai valitse Uusi myynti aloittaaksesi uuden myynnin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.link_qr_no_email",
+  "lang": "fi",
+  "text": "Maksulinkki ei lähde sähköpostiin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_help",
+  "lang": "fi",
+  "text": "Veloita summa erillisellä korttipäätteellä. Kirjaa maksu tähän vasta, kun pääte on hyväksynyt maksun. Tämä toiminto ei veloita korttia eikä lähetä asiakkaalle viestiä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_reference",
+  "lang": "fi",
+  "text": "Viite (vapaaehtoinen)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_reference_help",
+  "lang": "fi",
+  "text": "Esimerkiksi päätteen kuitin numero. Tallentuu tilauksen sisäiseen merkintään.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_button",
+  "lang": "fi",
+  "text": "Maksettu päätteellä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_confirm_title",
+  "lang": "fi",
+  "text": "Vahvista maksu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_confirm_body",
+  "lang": "fi",
+  "text": "Kirjaat, että koko summa on jo veloitettu erillisellä päätteellä. Järjestelmä ei veloita korttia eikä lähetä asiakkaalle viestiä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_confirm_amount",
+  "lang": "fi",
+  "text": "Summa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_confirm_yes",
+  "lang": "fi",
+  "text": "Kyllä, maksu on hyväksytty",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_confirm_no",
+  "lang": "fi",
+  "text": "Takaisin",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_done",
+  "lang": "fi",
+  "text": "Maksu kirjattu: erillinen pääte",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_failed",
+  "lang": "fi",
+  "text": "Maksua ei kirjattu. Tilaus peruttiin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_err_external_terminal_disabled",
+  "lang": "fi",
+  "text": "Maksun kirjaus erillisellä päätteellä ei ole käytössä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_err_amount_mismatch",
+  "lang": "fi",
+  "text": "Summa ei täsmää tilauksen summaan. Päivitä kassa ja yritä uudelleen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_err_payment_in_progress",
+  "lang": "fi",
+  "text": "Tilauksella on avoin maksu. Peruuta se ensin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_err_order_not_editable",
+  "lang": "fi",
+  "text": "Tilausta ei voi merkitä maksetuksi.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_err_forbidden",
+  "lang": "fi",
+  "text": "Ei oikeutta tähän toimintoon.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_err_nothing_to_pay",
+  "lang": "fi",
+  "text": "Tilauksessa ei ole maksettavaa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ },
+ {
+  "key": "ui.pos.ext_err_not_found",
+  "lang": "fi",
+  "text": "Kassatilausta ei löydy.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 8: Pikakassan tiskimyynti, maksulinkki QR-koodina ja erillisellä päätteellä veloitetun maksun kirjaus (booking_370). FI, luokka normal. Tuo admin_texts_importilla."
+ }
+]
