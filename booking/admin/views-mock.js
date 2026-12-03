@@ -49,6 +49,45 @@ export function viewsMockHandlers({ st, need, err, now = new Date(), resources =
       st.spaceBlocks.push(b); return { ok: true, id: b.id };
     },
     admin_delete_block: (a) => { need('blocks.manage'); const b = byId(st.spaceBlocks, a.p_id, 'Sulkua'); b.active = false; return { ok: true }; },
+    // UX-vaihe 3 / osa 6: Kalenterin täyttöaste ja sulkujen muokkaus (muisti; muodot kuten booking_368:n RPC:t)
+    admin_capacity_range: (a) => {
+      const day = (d) => new Date(`${d}T12:00:00Z`);
+      const days = []; for (let d = a.p_from; d <= a.p_to; d = new Date(day(d).getTime() + 864e5).toISOString().slice(0, 10)) {
+        const dow = ((day(d).getUTCDay() + 6) % 7) + 1;
+        const rules = st.scheduleRules.filter((r) => r.active && (r.kind || 'regular') === 'regular' && (r.weekdays || []).includes(dow) && (!r.valid_from || r.valid_from <= d) && (!r.valid_to || r.valid_to >= d));
+        const persons = (st.reservations || []).filter((r) => String(r.starts_at).slice(0, 10) === d && ['confirmed', 'pending'].includes(r.status)).reduce((x, r) => x + (r.persons || 0), 0);
+        const capacity = rules.reduce((x, r) => x + (r.max_persons || 0), 0), booked = Math.min(persons, capacity);
+        days.push({ date: d, sessions: rules.length, available: rules.length, full: 0, closed: 0, unavailable: 0, capacity, booked, persons, fill_pct: capacity > 0 ? Math.min(100, Math.round(100 * booked / capacity)) : null });
+      }
+      const blocks = st.spaceBlocks.filter((b) => b.active && b.starts_at < `${a.p_to}T23:59:59Z` && b.ends_at > `${a.p_from}T00:00:00Z`)
+        .map((b) => ({ id: b.id, space_id: b.space_id, space_name: spaces.find((x) => x.id === b.space_id)?.name || '', resource_code: b.resource_code, starts_at: b.starts_at, ends_at: b.ends_at, reason: b.reason, kind: b.closure_event_id != null ? 'calendar' : b.event_block_id != null ? 'event' : 'manual' }));
+      return { from: a.p_from, to: a.p_to, can_edit: st.perms.includes('blocks.manage'), days, blocks };
+    },
+    admin_preview_block: (a) => {
+      need('blocks.manage');
+      const sp = spaces.find((s) => s.id === Number(a.p_space_id)); if (!sp) throw err('not_found', 'Kohdetta ei löydy');
+      if (!(a.p_ends_at > a.p_starts_at)) throw err('bad_range', 'Sulun loppuajan on oltava alkuajan jälkeen');
+      const old = a.p_block_id != null ? byId(st.spaceBlocks, a.p_block_id, 'Sulkua') : null;
+      if (old && old.closure_event_id != null) throw err('closure_managed', 'Tämä sulku tulee sulkukalenterista');
+      const reservations = (st.reservations || []).filter((r) => ['confirmed', 'pending'].includes(r.status) && r.starts_at < a.p_ends_at && r.ends_at > a.p_starts_at && (!r.space_code || r.space_code === sp.code))
+        .map((r) => ({ reservation_id: r.reservation_id, order_no: r.order_no, status: r.status, persons: r.persons, starts_at: r.starts_at, ends_at: r.ends_at, customer_name: r.customer_name, product_name: r.product_name, role: 'space' }));
+      const overlapping = st.spaceBlocks.filter((b) => b.active && b.space_id === sp.id && b.id !== a.p_block_id && b.starts_at < a.p_ends_at && b.ends_at > a.p_starts_at)
+        .map((b) => ({ id: b.id, starts_at: b.starts_at, ends_at: b.ends_at, reason: b.reason, kind: b.closure_event_id != null ? 'calendar' : 'manual' }));
+      return { ok: true, space: { id: sp.id, code: sp.code, name: sp.name }, starts_at: a.p_starts_at, ends_at: a.p_ends_at, block_id: a.p_block_id ?? null, can_save: reservations.length === 0,
+        reservations, sessions: [], sessions_truncated: false, sessions_released: [], overlapping_blocks: overlapping };
+    },
+    admin_update_block: (a) => {
+      need('blocks.manage');
+      const b = byId(st.spaceBlocks, a.p_id, 'Sulkua'); if (!b.active) throw err('not_found', 'Sulkua ei löydy');
+      if (b.closure_event_id != null) throw err('closure_managed', 'Tämä sulku tulee sulkukalenterista – muuta tai poista tapahtuma kalenterissa');
+      if (!(a.p_ends_at > a.p_starts_at)) throw err('bad_range', 'Sulun loppuajan on oltava alkuajan jälkeen');
+      const clash = (st.reservations || []).some((r) => ['confirmed', 'pending'].includes(r.status) && r.starts_at < a.p_ends_at && r.ends_at > a.p_starts_at && (!r.space_code || r.space_code === b.resource_code));
+      if (clash) throw err('has_reservations', 'Ajalla on varauksia – peru ne ensin');
+      const reason = String(a.p_reason ?? '').trim() || null;
+      if (b.starts_at === a.p_starts_at && b.ends_at === a.p_ends_at && (b.reason || null) === reason) return { ok: true, id: b.id, unchanged: true };
+      Object.assign(b, { starts_at: a.p_starts_at, ends_at: a.p_ends_at, reason });
+      return { ok: true, id: b.id };
+    },
     admin_update_resource: (a) => { need('resources.edit'); const r = byId(resources, a.p_id, 'Resurssia'); Object.assign(r, a.p_patch || {}); return { ok: true }; },
     admin_update_schedule_rule: (a) => {
       need('rules.edit');

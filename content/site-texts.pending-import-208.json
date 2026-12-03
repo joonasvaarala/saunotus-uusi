@@ -1,0 +1,656 @@
+[
+ {
+  "key": "ui.admin.cal.fill_title",
+  "lang": "fi",
+  "text": "Täyttöaste",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.fill_pct",
+  "lang": "fi",
+  "text": "{{var:pct}} %",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:pct}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.fill_aria",
+  "lang": "fi",
+  "text": "Täyttöaste {{var:pct}} %, {{var:booked}} / {{var:capacity}} paikkaa. Avaa päivänäkymä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:pct}}",
+   "{{var:booked}}",
+   "{{var:capacity}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.fill_legend",
+  "lang": "fi",
+  "text": "Täyttöaste = varatut paikat / vuorojen paikat. Yksityinen vuoro lasketaan täyteen, kun siihen on varaus. Hoidot eivät ole mukana. Luku avaa päivän.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.fill_none",
+  "lang": "fi",
+  "text": "Ei vuoroja",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.fill_detail",
+  "lang": "fi",
+  "text": "{{var:booked}} / {{var:capacity}} paikkaa varattu ({{var:pct}} %), {{var:sessions}} vuoroa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:booked}}",
+   "{{var:capacity}}",
+   "{{var:pct}}",
+   "{{var:sessions}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.fill_detail_none",
+  "lang": "fi",
+  "text": "Ei myytäviä vuoroja tänä päivänä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.fill_failed",
+  "lang": "fi",
+  "text": "Täyttöastetta ei saatu haettua. Muu kalenteri näytetään.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.open_day",
+  "lang": "fi",
+  "text": "Avaa päivänäkymä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.blocks_title",
+  "lang": "fi",
+  "text": "Sulut",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.blocks_none",
+  "lang": "fi",
+  "text": "Ei sulkuja tänä päivänä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.blk_add",
+  "lang": "fi",
+  "text": "+ Lisää sulku",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.blk_edit",
+  "lang": "fi",
+  "text": "Muokkaa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.blk_delete",
+  "lang": "fi",
+  "text": "Poista",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.blk_deleted",
+  "lang": "fi",
+  "text": "Sulku poistettu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.kind_calendar",
+  "lang": "fi",
+  "text": "Kalenterisulku",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.kind_calendar_note",
+  "lang": "fi",
+  "text": "Tulee sulkukalenterista, vain luettava.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.kind_event",
+  "lang": "fi",
+  "text": "Tapahtumasulku",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.kind_event_note",
+  "lang": "fi",
+  "text": "Tulee tapahtumasta, muuta tapahtuman resurssivarauksia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.link_closures",
+  "lang": "fi",
+  "text": "Kalenterisulut",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.dlg_add",
+  "lang": "fi",
+  "text": "Lisää sulku",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.dlg_edit",
+  "lang": "fi",
+  "text": "Muokkaa sulkua",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.f_target",
+  "lang": "fi",
+  "text": "Kohde",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.f_target_laura",
+  "lang": "fi",
+  "text": "Laura (koulutus, poissaolo)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.f_laura_hint",
+  "lang": "fi",
+  "text": "Estää Lauran taitoa vaativat tuotteet (esim. hoidot, joissa saunottajaksi vaaditaan Laura). Koulutus-kalenteritapahtumat eivät sulje mitään, joten koulutus kirjataan tähän käsin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.f_start",
+  "lang": "fi",
+  "text": "Alkaa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.f_end",
+  "lang": "fi",
+  "text": "Päättyy",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.f_reason",
+  "lang": "fi",
+  "text": "Syy",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.f_reason_ph",
+  "lang": "fi",
+  "text": "esim. huolto, koulutus, yksityistilaisuus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.preset_title",
+  "lang": "fi",
+  "text": "Pikavalinta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.preset_date",
+  "lang": "fi",
+  "text": "Päivä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.preset_last",
+  "lang": "fi",
+  "text": "Viimeinen päivä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.preset_whole",
+  "lang": "fi",
+  "text": "Koko päivä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.preset_service",
+  "lang": "fi",
+  "text": "Huolto (8–16)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.preset_holiday",
+  "lang": "fi",
+  "text": "Loma (useita päiviä)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.reason_service",
+  "lang": "fi",
+  "text": "Huolto",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.reason_holiday",
+  "lang": "fi",
+  "text": "Loma",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_title",
+  "lang": "fi",
+  "text": "Mihin sulku osuu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_loading",
+  "lang": "fi",
+  "text": "Tarkistetaan…",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_failed",
+  "lang": "fi",
+  "text": "Esikatselua ei saatu haettua. Sulku tarkistetaan vielä tallennettaessa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_res_none",
+  "lang": "fi",
+  "text": "Ajalla ei ole varauksia, joten sulun voi tallentaa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_res_blocked",
+  "lang": "fi",
+  "text": "Sulkua ei voi tallentaa: ajalla on {{var:n}} varausta. Siirrä tai peru ne ensin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_res_line",
+  "lang": "fi",
+  "text": "#{{var:no}} · {{var:name}} · {{var:when}} · {{var:persons}} hlö · {{var:product}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:no}}",
+   "{{var:name}}",
+   "{{var:when}}",
+   "{{var:persons}}",
+   "{{var:product}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_res_day",
+  "lang": "fi",
+  "text": "Avaa {{var:date}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:date}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_ses_title",
+  "lang": "fi",
+  "text": "Vuorot, joihin sulku vaikuttaa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_ses_none",
+  "lang": "fi",
+  "text": "Ei yhtään vuoroa tällä ajalla.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_ses_full",
+  "lang": "fi",
+  "text": "näkyy täytenä (jonoon)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_ses_closed",
+  "lang": "fi",
+  "text": "suljetaan",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_ses_same",
+  "lang": "fi",
+  "text": "ennallaan",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_ses_trunc",
+  "lang": "fi",
+  "text": "Vuorot näytetään 90 päivältä alkaen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_rel_title",
+  "lang": "fi",
+  "text": "Vuorot, jotka avautuvat uudelleen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_rel_note",
+  "lang": "fi",
+  "text": "Jonossa olevat saavat ilmoituksen kuten sulkua poistettaessa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_ovl_title",
+  "lang": "fi",
+  "text": "Päällekkäiset sulut",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_ovl_line",
+  "lang": "fi",
+  "text": "{{var:when}} · {{var:reason}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:when}}",
+   "{{var:reason}}"
+  ],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.pv_ovl_none",
+  "lang": "fi",
+  "text": "ei syytä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.save_add",
+  "lang": "fi",
+  "text": "Lisää sulku",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.save_edit",
+  "lang": "fi",
+  "text": "Tallenna muutokset",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.saved_add",
+  "lang": "fi",
+  "text": "Sulku lisätty",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.saved_edit",
+  "lang": "fi",
+  "text": "Sulku päivitetty",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.saved_same",
+  "lang": "fi",
+  "text": "Ei muutoksia",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.cancel",
+  "lang": "fi",
+  "text": "Peruuta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.err_dates",
+  "lang": "fi",
+  "text": "Valitse alkamis- ja päättymisaika.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ },
+ {
+  "key": "ui.admin.cal.err_range",
+  "lang": "fi",
+  "text": "Päättymisajan on oltava alkamisajan jälkeen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "UX-vaihe 3 / osa 6: Kalenterin täyttöaste, sulkujen lisäys ja muokkaus, pikavalinnat ja esikatselu (booking_368)"
+ }
+]
