@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
-import { generatedAnnualCardCode, ANNUAL_ALPHABET, ANNUAL_CODE_LENGTH, validCodeFormat } from '../shop/src/discount-code-logic.js';
+import { generatedAnnualCardCode, ANNUAL_CODE_RE, ANNUAL_CODE_WORDS, ANNUAL_CODE_MAX_LENGTH, validCodeFormat } from '../shop/src/discount-code-logic.js';
 import { DISCOUNT_TEXTS } from '../shop/src/discount-texts.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -32,7 +32,7 @@ test('migraatio tulee booking_142:n jälkeen ja kirjoittaa vain booking-skeemaan
   assert.match(SQL, /^set local lock_timeout/m);
 });
 
-test('vuosikorttikoodi: 10 merkkiä, ei 0/O/1/I/L, kryptografinen satunnaisuus, yksilöllinen', () => {
+test('booking_143: palvelimen 10 merkin koodi (ei 0/O/1/I/L, kryptografinen satunnaisuus); booking_354 korvasi muodon eläinkoodilla', () => {
   const g = fn(SQL, '_generate_annual_card_code');
   assert.match(g, /'ABCDEFGHJKMNPQRSTUVWXYZ23456789'/);
   assert.match(g, /len constant int := 10/);
@@ -41,16 +41,15 @@ test('vuosikorttikoodi: 10 merkkiä, ei 0/O/1/I/L, kryptografinen satunnaisuus, 
   assert.match(g, /v >= 248/, 'hylkäysotanta tasajakaumaan');
   assert.match(g, /pg_advisory_xact_lock/);
   assert.match(g, /annual_cards where code = c\) and not exists \(select 1 from booking\.discount_codes where code = c\)/);
-  assert.equal(ANNUAL_ALPHABET, 'ABCDEFGHJKMNPQRSTUVWXYZ23456789');
-  assert.equal(ANNUAL_ALPHABET.length, 31);
-  for (const ch of '0O1IL') assert.ok(!ANNUAL_ALPHABET.includes(ch), ch);
+  // hallinnan Arvo koodi -nappi (booking_354): sana + 2 numeroa, yksilöllisiä riittävästi (80 × 100 = 8000 yhdistelmää)
   const seen = new Set();
   for (let i = 0; i < 500; i++) {
     const c = generatedAnnualCardCode();
-    assert.equal(c.length, ANNUAL_CODE_LENGTH); assert.ok(validCodeFormat(c)); assert.ok([...c].every((x) => ANNUAL_ALPHABET.includes(x)));
+    assert.match(c, ANNUAL_CODE_RE); assert.ok(c.length <= ANNUAL_CODE_MAX_LENGTH); assert.ok(validCodeFormat(c));
+    assert.ok(ANNUAL_CODE_WORDS.includes(c.slice(0, -2)), c);
     seen.add(c);
   }
-  assert.equal(seen.size, 500);
+  assert.ok(seen.size > 450, `arvonta hajautuu (${seen.size}/500)`);
   assert.doesNotMatch(SQL, /update\s+booking\.annual_cards\s+set\s+code/i, 'olemassa olevia koodeja ei muuteta');
 });
 

@@ -644,8 +644,12 @@ const PREPAID_ON = '2026-10-15';
     const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', cr = rng(o.order_id); let code = '';   // sama aakkosto kuin booking._generate_annual_card_code
     for (let i = 0; i < 10; i++) code += A[Math.floor(cr() * A.length)];
     const status = annualPaid.has(o.order_id) ? 'dry_run' : MOCK_MAIL[Math.floor(o.order_id / 25) % MOCK_MAIL.length];
-    return { ok: true, mock: true, has_season_card: true, payment_status: 'paid', has_customer: true,
-      card: { id: 400000 + o.order_id, code, valid_from: from, valid_to: to, active: true, revoked: false },
+    // booking_356/357: joka 50. = kaksi erillistä koodia haltijoineen (cards[].holder), joka 75. = yhteinen koodi 3 hengelle (seats 3)
+    const card = { id: 400000 + o.order_id, code, valid_from: from, valid_to: to, active: true, revoked: false, seats: o.order_id % 75 === 0 ? 3 : 1, max_persons: o.order_id % 75 === 0 ? 3 : 1,
+      holder: { customer_id: 1, name: o.customer || 'Ostaja', email: o.email, phone: null, is_buyer: true } };
+    const cards = o.order_id % 50 === 0 ? [card, { ...card, id: card.id + 1, code: `${code.slice(0, 6)}KETTU`, seats: 1, max_persons: 1,
+      holder: { customer_id: 2, name: 'Kalle Kortinhaltija', email: 'kalle.haltija@example.com', phone: '+358401234567', is_buyer: false }, holder_email_status: status === 'no_email' ? 'sent' : status }] : [card];
+    return { ok: true, mock: true, has_season_card: true, payment_status: 'paid', has_customer: true, card, cards, code_mode: cards.length > 1 ? 'separate' : 'shared',
       email: { status, to: status === 'no_email' ? null : o.email, queued_at: status === 'no_email' ? null : `${from}T10:00:00Z`, sent_at: status === 'sent' ? `${from}T10:01:00Z` : null } };
   }
   const ADDON_LIST = [{ id: 1, code: 'saunavihta', name: 'Saunavihta', name_en: 'Sauna whisk (vihta)', price: 5, vat_rate: 25.5, max_per_person: 1, active: true }, { id: 2, code: 'pyyhe', name: 'Pyyhe', name_en: 'Towel', price: 5, vat_rate: 25.5, max_per_person: 1, active: true },

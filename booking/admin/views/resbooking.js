@@ -13,6 +13,7 @@ import { h, field, toast, run, fmtDay, fmtTime, timeValue, money, todayHel, hels
 import { loadBookingTexts, bookingText, noticeText } from '../booking-texts.js';
 import { confirmDialog } from '../confirm.js';
 import { capacityNotice, scheduleNotice, bookingAction } from '../nb-logic.js';
+import { normalizeCode } from '../../shop/src/discount-code-logic.js';
 
 export const BOOKING_TYPES = [
   ['', 'Saunavuoro', 'Yleinen tai yksityinen vuoro'],
@@ -183,7 +184,7 @@ export async function render({ ctx, refs, query, kind }) {
       p_end: endIso, p_space_id: spaceSel.value ? +spaceSel.value : null, p_payment_method: method.value, p_paid: paid.checked, p_note: note.value || null,
       p_price: price.value ? +price.value : null, p_override: useOvr, p_override_reason: useOvr ? ovrReason.value.trim() : null,
       p_addons: addonsSel.length ? addonsSel : null, p_parent_reservation_id: parentSel.value ? +parentSel.value : null, p_invoice_reference: invRef.value.trim() || null,
-      p_discount_code: discountIn.value.trim() || null, p_gift_card_code: method.value === 'gift_card' ? giftIn.value.trim() : null,
+      p_discount_code: normalizeCode(discountIn.value) || null, p_gift_card_code: method.value === 'gift_card' ? giftIn.value.trim() : null,
       p_remainder_method: method.value === 'gift_card' ? (restSel.value || null) : null,
       p_allow_overbook: overN, p_allow_off_schedule: offN };
     if (ocfg?.options.length) args.p_option_code = optPick?.value || null;   // vain tuotteille joilla vaihtoehtoja (ei parametria muille)

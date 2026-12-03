@@ -1,0 +1,102 @@
+[
+ {
+  "key": "ui.shop.code_blocked",
+  "lang": "fi",
+  "text": "Koodia ei voitu käyttää. Korjaa koodi tai poista se, niin varaus tehdään normaalihinnalla.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 150,
+  "placeholders": [],
+  "reason": "Kassa: kun alennus- tai vuosikorttikoodi on kentässä mutta hylätty tai käyttämättä, jatkaminen estetään, kunnes koodi korjataan tai poistetaan (Poista koodi ja jatka normaalihinnalla). Yhteenvedossa näkyy koodi ei käytössä – normaalihinta. FI+EN, luokka normal."
+ },
+ {
+  "key": "ui.shop.code_blocked",
+  "lang": "en",
+  "text": "The code could not be used. Fix the code or remove it to book at the regular price.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 140,
+  "placeholders": [],
+  "reason": "Kassa: kun alennus- tai vuosikorttikoodi on kentässä mutta hylätty tai käyttämättä, jatkaminen estetään, kunnes koodi korjataan tai poistetaan (Poista koodi ja jatka normaalihinnalla). Yhteenvedossa näkyy koodi ei käytössä – normaalihinta. FI+EN, luokka normal."
+ },
+ {
+  "key": "ui.shop.code_unapplied",
+  "lang": "fi",
+  "text": "Paina ”Käytä koodi” tai poista koodi ennen kuin jatkat.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Kassa: kun alennus- tai vuosikorttikoodi on kentässä mutta hylätty tai käyttämättä, jatkaminen estetään, kunnes koodi korjataan tai poistetaan (Poista koodi ja jatka normaalihinnalla). Yhteenvedossa näkyy koodi ei käytössä – normaalihinta. FI+EN, luokka normal."
+ },
+ {
+  "key": "ui.shop.code_unapplied",
+  "lang": "en",
+  "text": "Press “Apply code” or remove the code before you continue.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Kassa: kun alennus- tai vuosikorttikoodi on kentässä mutta hylätty tai käyttämättä, jatkaminen estetään, kunnes koodi korjataan tai poistetaan (Poista koodi ja jatka normaalihinnalla). Yhteenvedossa näkyy koodi ei käytössä – normaalihinta. FI+EN, luokka normal."
+ },
+ {
+  "key": "ui.shop.code_drop_continue",
+  "lang": "fi",
+  "text": "Poista koodi ja jatka normaalihinnalla",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Kassa: kun alennus- tai vuosikorttikoodi on kentässä mutta hylätty tai käyttämättä, jatkaminen estetään, kunnes koodi korjataan tai poistetaan (Poista koodi ja jatka normaalihinnalla). Yhteenvedossa näkyy koodi ei käytössä – normaalihinta. FI+EN, luokka normal."
+ },
+ {
+  "key": "ui.shop.code_drop_continue",
+  "lang": "en",
+  "text": "Remove the code and continue at the regular price",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Kassa: kun alennus- tai vuosikorttikoodi on kentässä mutta hylätty tai käyttämättä, jatkaminen estetään, kunnes koodi korjataan tai poistetaan (Poista koodi ja jatka normaalihinnalla). Yhteenvedossa näkyy koodi ei käytössä – normaalihinta. FI+EN, luokka normal."
+ },
+ {
+  "key": "ui.shop.code_not_used",
+  "lang": "fi",
+  "text": "ei käytössä – normaalihinta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Kassa: kun alennus- tai vuosikorttikoodi on kentässä mutta hylätty tai käyttämättä, jatkaminen estetään, kunnes koodi korjataan tai poistetaan (Poista koodi ja jatka normaalihinnalla). Yhteenvedossa näkyy koodi ei käytössä – normaalihinta. FI+EN, luokka normal."
+ },
+ {
+  "key": "ui.shop.code_not_used",
+  "lang": "en",
+  "text": "not applied – regular price",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Kassa: kun alennus- tai vuosikorttikoodi on kentässä mutta hylätty tai käyttämättä, jatkaminen estetään, kunnes koodi korjataan tai poistetaan (Poista koodi ja jatka normaalihinnalla). Yhteenvedossa näkyy koodi ei käytössä – normaalihinta. FI+EN, luokka normal."
+ },
+ {
+  "key": "ui.shop.code_dropped",
+  "lang": "fi",
+  "text": "Koodi poistettu. Varaus tehdään normaalihinnalla.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Kassa: kun alennus- tai vuosikorttikoodi on kentässä mutta hylätty tai käyttämättä, jatkaminen estetään, kunnes koodi korjataan tai poistetaan (Poista koodi ja jatka normaalihinnalla). Yhteenvedossa näkyy koodi ei käytössä – normaalihinta. FI+EN, luokka normal."
+ },
+ {
+  "key": "ui.shop.code_dropped",
+  "lang": "en",
+  "text": "Code removed. The booking is made at the regular price.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 120,
+  "placeholders": [],
+  "reason": "Kassa: kun alennus- tai vuosikorttikoodi on kentässä mutta hylätty tai käyttämättä, jatkaminen estetään, kunnes koodi korjataan tai poistetaan (Poista koodi ja jatka normaalihinnalla). Yhteenvedossa näkyy koodi ei käytössä – normaalihinta. FI+EN, luokka normal."
+ }
+]
