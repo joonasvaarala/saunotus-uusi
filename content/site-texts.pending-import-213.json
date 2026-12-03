@@ -1,0 +1,253 @@
+[
+  {
+    "key": "ui.admin.trnx.ov_title",
+    "lang": "fi",
+    "text": "Yhteenveto",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.ov_sessions",
+    "lang": "fi",
+    "text": "Jaksoja",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.ov_fill",
+    "lang": "fi",
+    "text": "Täyttöaste",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.ov_participants",
+    "lang": "fi",
+    "text": "Osallistujia",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.ov_receivable",
+    "lang": "fi",
+    "text": "Avoin saatava",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.ov_no_email",
+    "lang": "fi",
+    "text": "Ilman sähköpostia",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.ov_unavailable",
+    "lang": "fi",
+    "text": "Yhteenvetoa ei voitu hakea. Jaksot näkyvät silti alla.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.ov_unique_note",
+    "lang": "fi",
+    "text": "Sama tilaus lasketaan yhteenvedossa vain kerran, vaikka se näkyisi usealla jaksolla.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.fill_value",
+    "lang": "fi",
+    "text": "{{var:percent}} % ({{var:sold}} / {{var:max}})",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:percent}}",
+      "{{var:sold}}",
+      "{{var:max}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.fill_label",
+    "lang": "fi",
+    "text": "Täyttöaste {{var:percent}} % ({{var:sold}} / {{var:max}})",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:percent}}",
+      "{{var:sold}}",
+      "{{var:max}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.fill_nolimit",
+    "lang": "fi",
+    "text": "Myyty {{var:sold}}, ei paikkarajaa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:sold}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.fill_full",
+    "lang": "fi",
+    "text": "Täynnä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.due_label",
+    "lang": "fi",
+    "text": "Avoin saatava",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.due_none",
+    "lang": "fi",
+    "text": "Ei avoimia maksuja",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.due_orders",
+    "lang": "fi",
+    "text": "{{var:amount}} ({{var:n}} tilausta)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:amount}}",
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.due_external",
+    "lang": "fi",
+    "text": "Tästä Johku-tilauksia {{var:amount}}. Johku-tilauksilla ei ole kaupan maksukirjauksia, joten niiden summa on arvio.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:amount}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.paid_label",
+    "lang": "fi",
+    "text": "Maksettu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.recipients_info",
+    "lang": "fi",
+    "text": "Viesti menee {{var:n}} vastaanottajalle.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.recipients_no_email",
+    "lang": "fi",
+    "text": "{{var:n}} osallistujalta puuttuu kelvollinen sähköposti, joten heille viesti ei mene.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.recipients_external",
+    "lang": "fi",
+    "text": "Johku-tuotujen tilausten osallistujille ({{var:n}}) viestiä ei lähetetä tästä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.space_ok",
+    "lang": "fi",
+    "text": "Varattu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.space_missing",
+    "lang": "fi",
+    "text": "Puuttuvat",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  },
+  {
+    "key": "ui.admin.trnx.edit_sessions",
+    "lang": "fi",
+    "text": "Muokkaa kertoja ja tekstejä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 10: Koulutukset-yhteenveto (täyttöaste, avoin saatava, viestin vastaanottajat), booking_372"
+  }
+]

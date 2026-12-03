@@ -9,6 +9,8 @@ import { trainingCards, enrichTrainingProducts, trainingSessionRules, trainingGr
 import { clearDayBundles } from '../day-bundle-cache.js';
 import { downloadCsv } from '../csv.js';
 import { customerMessageText } from '../events-logic.js';
+import { loadTrnxTexts, trnxText as X } from '../training-overview-texts.js';
+import { readOverview, fillInfo, receivableInfo, recipientInfo, totalsConsistent } from '../training-overview-logic.js';
 
 const PANELS = ['osallistujat', 'viestit', 'maksut', 'tilat'];
 const KEYS = ['people', 'messages', 'payments', 'spaces'];
@@ -24,7 +26,7 @@ export async function render(args) {
   const { ctx, refs, reload, query = new URLSearchParams() } = args;
   // Vanhat linkit Tekstit/Kerrat/Asetukset: ne poistamatta aiempaa editoria.
   if (['tekstit','kerrat','asetukset'].includes(query.get('valilehti'))) return renderEvents({ ...args, section: 'training' });
-  await loadTrainingTexts(rpc);
+  await Promise.all([loadTrainingTexts(rpc), loadTrnxTexts(rpc)]);
   const canSpace = ctx.can('blocks.manage'), canEdit = ctx.can('catalog.edit'), canBook = ctx.can('bookings.manage'), canSend = ctx.can('messages.edit'), canPay = ctx.can('payments.manage');
   let products = await rpc('admin_event_list', { p_category: 'training', p_include_past: true });
   let statuses = null;
@@ -34,6 +36,10 @@ export async function render(args) {
   const p = (products || []).find(x => x.product_id === productId && x.category === 'training');
   const group = p ? trainingGroup(p, statuses || []) : query.get('ryhma') === 'matkat' ? 'trip' : 'training';
   const qbase = group === 'trip' ? { ryhma: 'matkat' } : {};
+  // Osa 10 (booking_372): yhteenveto vain luku; ilman funktiota (vanha kanta) kaikki toimii kuten ennen.
+  let overview = null, overviewFailed = false;
+  try { overview = readOverview(await rpc('admin_training_overview', p && Number(query.get('kerta')) ? { p_rule_id: Number(query.get('kerta')) } : { p_include_past: !p && query.get('menneet') === '1', p_group: group })); }
+  catch { overviewFailed = true; }
   const href = extras => '#/koulutukset' + (Object.keys({ ...qbase, ...extras }).length ? '?' + new URLSearchParams({ ...qbase, ...extras }) : '');
   const refresh = () => { clearDayBundles(); ctx.refs = null; reload(); };
   const go = (panel, ruleId = rule?.id) => { location.hash = href({ tapahtuma: p.product_id, kerta: ruleId, valilehti: panel }); };
@@ -42,7 +48,7 @@ export async function render(args) {
   const title = h('h1', { text: group === 'trip' ? T('trips') : T('title') });
   if (!p) {
     const rows = trainingCards(products || [], { group, includePast: query.get('menneet') === '1', today: todayHel(), statuses: statuses || [] });
-    return [h('div', { class: 'training-work' }, title, nav, h('p', { class: 'muted', text: T('lead') }),
+    return [h('div', { class: 'training-work' }, title, nav, h('p', { class: 'muted', text: T('lead') }), overviewSection(),
       h('h2', { text: T('now') }), h('div', { class: 'training-cards', 'data-testid': 'training-cards' }, rows.length ? rows.map(card) : h('p', { class: 'empty', text: T('empty') })),
       h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: query.get('menneet') === '1' || null, onchange: e => { location.hash = href(e.target.checked ? { menneet: '1' } : {}); } }), T('past')))];
   }
@@ -54,6 +60,7 @@ export async function render(args) {
   try { data = await rpc('admin_training_work_get', { p_rule_id: rule.id }); }
   catch { return [title, nav, link(T('back'), href({})), h('p', { class: 'err', role: 'alert', text: T('unavailable') }), more()]; }
   rule = data.rule || rule;
+  const ovRow = overview?.byRule.get(rule.id) || null;
   const people = data.people || [], work = data.work || {}, messages = data.messages || [], blocks = spaceBlocks(rule, refs);
   const panel = PANELS.includes(query.get('valilehti')) ? query.get('valilehti') : 'osallistujat';
   const next = nextTrainingStep({ blocks, people, messages, work });
@@ -65,25 +72,63 @@ export async function render(args) {
   const summary = h('section', { class: 'card training-summary', 'data-testid': 'training-summary' },
     h('h1', { text: nameOf(p) }), p.active === false ? badge('warn',T('hidden')) : null,
     rules.length > 1 ? field(T('date'), h('select', { 'aria-label': T('date'), onchange: e => go('osallistujat', Number(e.target.value)) }, rules.map(r => h('option', { value: r.id, selected: r.id === rule.id || null, text: dates(r) })))) : h('p', { class: 'training-dates', text: dates(rule) }),
-    h('div', { class: 'training-facts' }, fact(T('places_free'), String(rule.seats_remaining ?? '–')), fact(T('people'), `${rule.sold_persons || 0} / ${rule.max_persons ?? '–'}`), fact(T('spaces'), blocks.length ? T('spaces_ok') : T('spaces_missing')), fact(T('open_payments'), String(people.filter(x => Number(x.due_actual)>0.004).length))),
+    h('div', { class: 'training-facts' }, fact(T('places_free'), String(rule.seats_remaining ?? '–')), fact(T('people'), `${rule.sold_persons || 0} / ${rule.max_persons ?? '–'}`), fact(T('spaces'), blocks.length ? X('space_ok') : X('space_missing')), ovRow ? null : fact(T('open_payments'), String(people.filter(x => Number(x.due_actual)>0.004).length))),
+    detailMetrics(),
     h('div', { class: 'row wrap' }, h('strong', { text: `${T('next')}:` }), btn(next === 'materials' ? T('materials') : next === 'spaces' ? T('reserve') : T(next), () => go(nextPanel), 'training-next')));
   const tabs = tabList({ label: nameOf(p), cls: 'training-tabs', idPrefix: 'training-tab', selected: panel,
     items: PANELS.map((id, i) => ({ id, text: T(KEYS[i]), href: href({ tapahtuma: p.product_id, kerta: rule.id, valilehti: id }), controls: `training-panel-${id}` })) });
   const content = panel === 'osallistujat' ? peoplePanel() : panel === 'viestit' ? messagesPanel() : panel === 'maksut' ? paymentsPanel() : spacesPanel();
   return [h('div', { class: 'training-work' }, link(`‹ ${T('back')}`, href({}), 'link'), nav, summary, checklist, tabs, h('section', { class: 'training-panel', role: 'tabpanel', id: `training-panel-${panel}`, 'aria-labelledby': `training-tab-${panel}`, 'data-testid': `training-panel-${panel}` }, content), more())];
 
+  function fillMeter(row) {
+    const f = fillInfo(row);
+    if (!row) return null;
+    const text = f.max == null ? X('fill_nolimit', { sold: f.sold }) : f.level === 'full' ? `${X('fill_full')} (${f.sold} / ${f.max})` : X('fill_label', { percent: f.percent, sold: f.sold, max: f.max });
+    return h('div', { class: `training-fill is-${f.level}`, 'data-testid': 'training-fill' },
+      h('p', { class: 'training-fill-text', text }),
+      f.max == null ? null : h('div', { class: 'training-meter', 'aria-hidden': 'true' }, h('span', { style: `width:${Math.min(100, f.percent ?? 0)}%` })));
+  }
+  function dueLine(row) {
+    const d = receivableInfo(row);
+    if (!d) return null;
+    return h('div', { class: 'training-due', 'data-testid': 'training-due' },
+      h('p', {}, h('span', { class: 'muted', text: `${X('due_label')} ` }), h('strong', { text: d.due > 0.004 ? X('due_orders', { amount: money(d.due), n: d.orders }) : X('due_none') })),
+      d.estimate ? h('p', { class: 'muted training-estimate', text: X('due_external', { amount: money(d.external) }) }) : null);
+  }
+  function detailMetrics() {
+    if (!ovRow) return null;
+    return h('div', { class: 'training-metrics', 'data-testid': 'training-metrics' }, fillMeter(ovRow), dueLine(ovRow),
+      h('p', {}, h('span', { class: 'muted', text: `${X('paid_label')} ` }), h('strong', { text: money(ovRow.paid_total) })));
+  }
+  function overviewSection() {
+    if (!overview) return overviewFailed ? h('p', { class: 'muted', 'data-testid': 'training-overview-unavailable', text: X('ov_unavailable') }) : null;
+    const t = overview.totals, ok = totalsConsistent(overview);
+    if (!ok || !overview.rows.length) return null;
+    const cap = t.capped_max > 0 ? X('fill_value', { percent: t.fill_percent ?? 0, sold: t.capped_sold, max: t.capped_max }) : '–';
+    const due = receivableInfo({ due_total: t.due_total, due_external: t.due_external, open_orders: t.open_orders, external_orders: t.external_orders });
+    return h('section', { class: 'card training-overview', 'data-testid': 'training-overview', 'aria-label': X('ov_title') },
+      h('h2', { text: X('ov_title') }),
+      h('div', { class: 'training-facts' },
+        fact(X('ov_sessions'), String(t.rules)), fact(X('ov_fill'), cap), fact(X('ov_participants'), String(t.participants)),
+        fact(X('ov_receivable'), t.due_total > 0.004 ? X('due_orders', { amount: money(t.due_total), n: t.open_orders }) : X('due_none')),
+        t.no_email_orders > 0 ? fact(X('ov_no_email'), String(t.no_email_orders)) : null),
+      due?.estimate ? h('p', { class: 'muted training-estimate', text: X('due_external', { amount: money(t.due_external) }) }) : null,
+      h('p', { class: 'muted', text: X('ov_unique_note') }));
+  }
+
   function card({ p: item, r, status }) {
     const reserved = spaceBlocks(r, refs).length > 0;
+    const ovr = overview?.byRule.get(r.id) || null;
     const args = { tapahtuma: item.product_id, kerta: r.id };
     return h('article', { class: 'card training-card', 'data-testid': 'training-card' }, h('h3', { text: nameOf(item) }), h('p', { class: 'training-dates', text: dates(r) }),
       fact(T('places'), `${r.sold_persons || 0} / ${r.max_persons ?? '–'}`), fact(T('places_free'), String(r.seats_remaining ?? '–')), h('p', {}, badge(reserved?'ok':'warn',T(reserved?'spaces_ok':'spaces_missing'))),
-      fact(T('open_payments'), status ? String(status.open_payments) : T('unknown')),
+      fillMeter(ovr), ovr ? dueLine(ovr) : fact(T('open_payments'), status ? String(status.open_payments) : T('unknown')),
       h('div', { class: 'row wrap' }, link(T('open'), href(args), 'btn primary'), !reserved && canSpace ? link(T('reserve'), href({ ...args,valilehti:'tilat' }), 'btn ghost') : null));
   }
   function more() {
     return h('details', { class: 'training-more' }, h('summary', { text: T('more') }), h('div', { class: 'row wrap' },
       link(T('texts'), href({ tapahtuma: p.product_id, valilehti:'tekstit' })),
-      link(T('more'), href({ tapahtuma: p.product_id, valilehti:'kerrat' })),
+      link(X('edit_sessions'), href({ tapahtuma: p.product_id, valilehti:'kerrat' })),
       canEdit && rule && !rule.training_segment_only && rule.product_id === p.product_id ? btn(T('copy'), () => copySession(), 'training-copy') : null));
   }
   function check(label, done) { return h('p', { class: done?'training-done':'training-todo' }, h('span', { 'aria-hidden':'true', text:done?'✓ ':'— ' }), label); }
@@ -159,7 +204,9 @@ export async function render(args) {
     function content() {return Object.fromEntries(['fi','en'].map(lang=>[lang,{subject:fields[lang].subject.value.trim(),body:fields[lang].body.value.trim()}]));}
     function apply(kind) {invalidate();const saved=work.templates?.[kind];for(const lang of ['fi','en']){fields[lang].subject.value=saved?.[lang]?.subject||(kind==='free'?'':T(kind+'_subject',lang));fields[lang].body.value=saved?.[lang]?.body||(kind==='free'?'':T(kind+'_body',lang));}}
     apply('arrival');
-    return [h('h2',{text:T('messages')}),h('p',{text:T('manual_hint')}), canSend ? h('div',{class:'stack'},field(T('template'),template),editor,
+    const ri = recipientInfo(ovRow);
+    const recipientNotes = ri ? h('div',{class:'training-recipients','data-testid':'training-recipients'},h('p',{text:X('recipients_info',{n:ri.recipients})}),ri.noEmail>0?h('p',{class:'muted',text:X('recipients_no_email',{n:ri.noEmail})}):null,ri.external>0?h('p',{class:'muted',text:X('recipients_external',{n:ri.external})}):null) : null;
+    return [h('h2',{text:T('messages')}),h('p',{text:T('manual_hint')}), recipientNotes, canSend ? h('div',{class:'stack'},field(T('template'),template),editor,
       h('div',{class:'row wrap'},btn(T('preview'),e=>act(e.target,async()=>{
         const draft=content();if(['fi','en'].some(lang=>draft[lang].body===T('arrival_body',lang)))throw new Error(T('complete_template'));
         const revision=gate.revision();const pv=await rpc('admin_training_message_preview',{p_rule_id:rule.id,p_content:draft});if(!gate.accept(pv,revision))return;
