@@ -12,7 +12,7 @@
 --                                                                    Luetaan auth.users-aikaleimat (invited_at, last_sign_in_at, banned_until); ei tokeneita eikä salasanatietoa.
 --   * booking.admin_update_staff(user_id, name)                      vaihtaa vain näyttönimen (staff.manage). Audit: olemassa oleva audit_trg-trigger.
 -- Kutsun uudelleenlähetystä EI toteuteta tässä (se lähettäisi oikean sähköpostin; odottaa päätöstä).
--- Rollback: rollbacks/20261203213000_booking_371_ROLLBACK.sql
+-- Rollback: rollbacks/20261203202044_booking_371_ROLLBACK.sql
 
 create table booking.message_archive (
   message_id bigint primary key references booking.messages(id) on delete cascade,

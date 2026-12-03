@@ -13,8 +13,8 @@ const MX = await import(href('../admin/viestit-texts.js'));
 const UX = await import(href('../admin/kayttajat-texts.js'));
 const { createAdminMock } = await import(href('../admin/options-mock.js'));
 
-const MIG = '../supabase/migrations/20261203213000_booking_371_messages_users.sql';
-const ROLL = '../supabase/rollbacks/20261203213000_booking_371_ROLLBACK.sql';
+const MIG = '../supabase/migrations/20261203202044_booking_371_messages_users.sql';
+const ROLL = '../supabase/rollbacks/20261203202044_booking_371_ROLLBACK.sql';
 
 test('usedPlaceholders: samat tapaukset kuin SQL-testissä C7–C22 (C-järjestys, ei toistoja, sisäkkäiset sulut)', () => {
   assert.deepEqual(C.usedPlaceholders('Hei {asiakas_nimi} {tuote} {asiakas_nimi}', 'Teksti {päivämäärä} {Asiakas_nimi}'), ['Asiakas_nimi', 'asiakas_nimi', 'päivämäärä', 'tuote']);
@@ -154,7 +154,7 @@ test('migraatio 371: uudet kohteet vain lisäyksinä, ei lähetystä, ei tunnust
   assert.match(code, /alter table booking\.message_archive enable row level security/);
   assert.match(code, /_require_permission\('staff\.manage'\)[\s\S]*_require_permission\('staff\.manage'\)/);
   assert.equal([...code.matchAll(/_require_permission\('messages\.edit'\)/g)].length, 3);
-  assert.match(m, /Rollback: rollbacks\/20261203213000_booking_371_ROLLBACK\.sql/);
+  assert.match(m, /Rollback: rollbacks\/20261203202044_booking_371_ROLLBACK\.sql/);
   const r = read(ROLL);
   assert.equal([...r.matchAll(/^drop function /gm)].length, 6); assert.match(r, /drop trigger if exists messages_archived_guard on booking\.messages/); assert.match(r, /drop table if exists booking\.message_archive/);
   assert.ok(existsSync(href('../supabase/tests/t371_messages_users.sql')));
