@@ -312,8 +312,8 @@ test('booking_346 K3: kirjan ALV – tunnistus, varoitus, pikavalinta, tekstit (
 });
 
 test('booking_346 K4: migraatio + rollback rakenteena (ulkoinen maksu → payments-rivi + kuitti, 0 € estetty)', () => {
-  const m = readFileSync(new URL('../supabase/migrations/20261125000200_booking_346_external_payment_records_payment.sql', import.meta.url), 'utf8');
-  const r = readFileSync(new URL('../supabase/rollbacks/20261125000200_booking_346_ROLLBACK.sql', import.meta.url), 'utf8');
+  const m = readFileSync(new URL('../supabase/migrations/20261203103437_booking_346_external_payment_records_payment.sql', import.meta.url), 'utf8');
+  const r = readFileSync(new URL('../supabase/rollbacks/20261203103437_booking_346_ROLLBACK.sql', import.meta.url), 'utf8');
   for (const x of ["external_payment_details_required", 'p_amount numeric, p_paid_on date, p_method text', "'nothing_to_pay'", "'invalid_paid_on'", "p_method not in ('bank_transfer', 'card_terminal', 'mobilepay', 'other')",
     "insert into booking.payments(order_id, method, provider, status, amount", 'perform booking._alloc_payment_lines(v_id)', "set status = 'skipped'",
     'grant execute on function booking.svc_mark_order_paid_external(bigint, text, numeric, date, text, text) to service_role']) assert.ok(m.includes(x), x);
