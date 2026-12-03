@@ -15,7 +15,7 @@
 --       vertailu edellisen vuoden samaan jaksoon. Johku-myynti omana rivinään (ei kirjanpitoon), kuten raporteissa.
 --   * booking.svc_weekly_report_digest(week_start) (vain service_role): viikkoraportin sisältö. Kytkin reports.weekly_email_enabled on false → palauttaa vain {enabled:false}.
 --       Tämä funktio EI lähetä sähköpostia eikä kirjoita mihinkään; lähettäjää (Edge Function / ajastus) ei ole rakennettu.
--- Rollback: rollbacks/20261204011500_booking_373_ROLLBACK.sql
+-- Rollback: rollbacks/20261203234500_booking_373_ROLLBACK.sql
 
 -- 0) Asetukset (pois päältä). Vastaanottajia ei ole annettu.
 insert into booking.settings(key, value, description) values

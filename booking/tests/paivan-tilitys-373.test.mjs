@@ -57,8 +57,8 @@ const { createClosingApi } = await import(pathToFileURL(join(tmp, 'closing-api.j
 const { createClosingTab } = await import(pathToFileURL(join(tmp, 'views/talous-closing.js')).href);
 const { createManagementTab } = await import(pathToFileURL(join(tmp, 'views/talous-management.js')).href);
 const { createClosingMock } = await import(pathToFileURL(join(tmp, 'closing-mock.js')).href);
-const MIG = 'booking/supabase/migrations/20261204011500_booking_373_day_closing_management_report.sql';
-const ROLL = 'booking/supabase/rollbacks/20261204011500_booking_373_ROLLBACK.sql';
+const MIG = 'booking/supabase/migrations/20261203234500_booking_373_day_closing_management_report.sql';
+const ROLL = 'booking/supabase/rollbacks/20261203234500_booking_373_ROLLBACK.sql';
 const text = (el) => el.textContent.replace(/\s+/g, ' ');
 const tick = (ms = 120) => new Promise((r) => setTimeout(r, ms));
 const q = (el, id) => el.querySelector(`[data-testid="${id}"]`);
@@ -188,8 +188,8 @@ test('rollback 373: poistaa kaiken mitä migraatio loi (taulu, 11 funktiota, 2 a
 
 test('migraation, rollbackin ja SQL-testin nimet: numero 373, ei törmäystä aiempiin', () => {
   const migs = readdirSync(join(root, 'supabase/migrations')).filter((f) => /booking_373_/.test(f));
-  assert.deepEqual(migs, ['20261204011500_booking_373_day_closing_management_report.sql']);
-  assert.ok(readdirSync(join(root, 'supabase/rollbacks')).includes('20261204011500_booking_373_ROLLBACK.sql'));
+  assert.deepEqual(migs, ['20261203234500_booking_373_day_closing_management_report.sql']);
+  assert.ok(readdirSync(join(root, 'supabase/rollbacks')).includes('20261203234500_booking_373_ROLLBACK.sql'));
   assert.ok(readdirSync(join(root, 'supabase/tests')).includes('t373_day_closing_management_report.sql'));
   const all = readdirSync(join(root, 'supabase/migrations')).filter((f) => f > '20261203212137').filter((f) => /booking_\d+_/.test(f));
   assert.deepEqual(all, migs);
