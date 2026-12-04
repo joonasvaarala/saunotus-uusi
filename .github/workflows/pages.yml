@@ -326,6 +326,7 @@ jobs:
       - run: node --test booking/tests/paivan-tilitys-373.test.mjs
       # UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (booking_374, HALL-ASIAKKAAT-02/03). Ei verkkoa; SQL-testi t374 ajetaan paikallisessa PG17:ssä.
       - run: node --test booking/tests/asiakkaat-tagit-374.test.mjs
+      - run: node --test booking/tests/aikajana-375.test.mjs
       # Hallinta PWA: manifesti ja kuvakkeet vain /hallinta/-polussa, service worker ei välimuistita Supabasea eikä koske kauppaan.
       # Julkaisun version.json: avoin hallinta latautuu uudelleen, kun ASSET_VER vaihtuu (ei sekoita vanhaa muistia ja uusia moduuleja).
       - run: node --test booking/tests/hallinta-pwa.test.mjs booking/tests/hallinta-version.test.mjs
