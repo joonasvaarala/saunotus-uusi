@@ -1,6 +1,6 @@
 // Yksi sisäänkäynti tilaukseen (Joonas 11.11.2026): päivänäkymä, kalenteri, varauslista, asiakas ja uusi varaus avaavat saman
-// tilausnäkymän v3 (#/tilaukset/<nro>, views/order-view.js) eikä vanhaa tilauskorttimodaalia (views/order-card.js).
-// Vanha kortti jää vain varalle, jos rivillä ei ole tilausnumeroa. "← Takaisin" palaa näkymään, josta tilaus avattiin.
+// tilausnäkymän v3 (#/tilaukset/<nro>, views/order-view.js) eikä vanhaa tilauskorttimodaalia (entinen views/order-card.js poistettu, HALL-TILAUS-09).
+// Ilman tilausnumeroa ei avata mitään (PROD:ssa jokaisella varauksella on tilaus); kutsuja näyttää virheilmoituksen. "← Takaisin" palaa näkymään, josta tilaus avattiin.
 const NO = /^[1-9][0-9]{0,11}$/;
 let ret = null;
 

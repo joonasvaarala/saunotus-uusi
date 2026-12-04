@@ -144,7 +144,7 @@ jobs:
       - run: node --test booking/tests/yritys-verkkomaksu-187.test.mjs
       # booking_182: tilauksesta varaukseen + lisäostot hallinnassa (ominaisuuskytkin, oletuksena pois)
       - run: node --test booking/tests/order-reservation-flow.test.mjs
-      - run: node --test booking/tests/order-detail-layout.test.mjs
+      - run: node --test booking/tests/siivous-09.test.mjs
       # Varausdialogi 04: oikeudet, järjestys, saapumispäivä ja maksulinkin takaraja
       - run: node --test booking/tests/varausdialogi-04.test.mjs
       - run: node --test booking/tests/talous.test.mjs

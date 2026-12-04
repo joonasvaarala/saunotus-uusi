@@ -174,13 +174,9 @@ test('hallinta: normOrder.billing_method ja tekstit kolmelle arvolle, null ei n�
   setLang('en');
   assert.equal(billingMethodText('online'), 'Online payment (no invoice)');
   setLang('fi');
-  const orders = rd('booking/admin/views/talous-orders.js');
-  const shared = rd('booking/admin/views/order-card.js');
-  assert.match(orders, /data-testid': 'order-billing-method'/);
-  assert.match(orders, /o\.customer_kind === 'company' \? o\.billing_method : null/);
-  assert.match(shared, /data-testid': 'res-billing-method'/);
-  assert.match(shared, /online \? billingMethodText\('company_details'\) : 'Yritysasiakas – laskutustiedot'/);
-  assert.match(shared, /online \? \[\] : dd\('Verkkolasku'/);
+  const view = rd('booking/admin/views/order-view.js');   // HALL-TILAUS-09: vanha kortti ja Talous-rivin laajennus poistettu
+  assert.match(view, /method \? \[billingMethodText\('label'\), billingMethodText\(method\)\] : null/);
+  assert.match(view, /online \? billingMethodText\('company_details'\) : 'Yritysasiakas – laskutustiedot'/);
   assert.equal(BILLING_METHOD_TEXTS.fi.online, 'Verkkomaksu (ei laskua)');
   assert.equal(BILLING_METHOD_TEXTS.en.label, 'Billing method');
 });

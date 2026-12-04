@@ -157,10 +157,10 @@ test('tekstit: kannan rivi peittää oletuksen, puuttuva paikkamerkki → oletus
   clearMemoTextCache();
 });
 
-test('näkymät eivät kovakoodaa uusia lauseita, kytkennät day.js/shared.js/dayparts.js', () => {
+test('näkymät eivät kovakoodaa uusia lauseita, kytkennät day.js/order-view.js/dayparts.js', () => {
   const view = read('booking/admin/views/day-memos.js');
   assert.doesNotMatch(view, /text: '[A-ZÄÖ][^']*'/, 'day-memos.js käyttää t()-avaimia');
-  const day = read('booking/admin/views/day.js'), shared = read('booking/admin/views/order-card.js'), parts = read('booking/admin/views/dayparts.js');
+  const day = read('booking/admin/views/day.js'), shared = read('booking/admin/views/order-view.js'), parts = read('booking/admin/views/dayparts.js');
   assert.match(day, /export const DAY_VIEW_SHOW_ANNOUNCEMENTS = false/);
   assert.match(day, /export const DAY_VIEW_SHOW_DAY_NOTES = true/);
   assert.match(day, /DAY_VIEW_SHOW_ANNOUNCEMENTS \? bulletinCard\(/);
@@ -170,9 +170,9 @@ test('näkymät eivät kovakoodaa uusia lauseita, kytkennät day.js/shared.js/da
   assert.match(day, /'data-testid': 'next-own-shift'/);
   assert.match(day, /admin_next_own_shift_date', \{ p_from_date: todayHel\(\) \}/);
   assert.match(day, /'data-testid': 'res-note'/);
-  assert.match(shared, /can\('bookings\.manage'\) \?/);
-  assert.match(shared, /admin_set_reservation_note', \{ p_reservation_id: r\.reservation_id, p_notes: notes\.value \}/);
-  assert.match(shared, /maxlength: 1000/);
+  assert.match(shared, /collectNotes\(m, \{ can: env\.ctx\.can \}\)/);   // HALL-TILAUS-09: vanha kortti poistettu, varauksen muistiinpano on tilausnäkymässä
+  assert.match(shared, /admin_set_reservation_note', \{ p_reservation_id: x\.reservation_id, p_notes: ta\.value \}/);
+  assert.match(shared, /maxlength: 2000/);
   assert.match(parts, /memoText\('ui\.admin\.day_memos\.shifts_none'\)/);
   assert.match(read('scripts/build-pages.mjs'), /'day-memos-texts\.js', 'day-memos-logic\.js', 'views\/day-memos\.js'/);
   const mock = read('booking/admin/options-mock.js');

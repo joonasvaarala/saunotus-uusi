@@ -1,38 +1,28 @@
-// Talous › Tilaukset: uusin ensin, haku, lajittelu, suodattimet ja PALVELINPUOLEN sivutus (12 000+ tilausta) – rivi aukeaa maksuiksi sekä varauksiksi ja ostoksiksi (./order-contents.js).
-// Datan muoto: ../talous-api.js (admin_list_orders / admin_get_order). Napit (lisää, maksulinkki, maksun kirjaus, hyvitys) kutsuvat api:a; kuitit (lataus, näyttö, uudelleenlähetys): ./talous-receipts.js.
+// Talous › Tilaukset: uusin ensin, haku, lajittelu, suodattimet ja PALVELINPUOLEN sivutus (12 000+ tilausta). Rivi avaa tilausnäkymän v3: leveällä yhteenvedon listan viereen (./order-summary.js), kapealla koko tilauksen (#/tilaukset/<nro>, ./order-view.js).
+// Datan muoto: ../talous-api.js (admin_list_orders / admin_get_order). Dialogit (lisäosto, maksulinkki, maksun kirjaus) ovat tässä, hyvitys ja peruutus: ./refunds.js.
 import { h, dialog, toast } from '../ui.js';
 import { icon } from '../icons.js';
-import { receiptsList } from './talous-receipts.js';
 import { t, fmt, getLang } from '../talous-i18n.js';
 import { formatWhenRange, spansDays } from '../when-range.js';
 import { RPC, absLink } from '../talous-api.js';
 import { redeemFields, redeemSubmit } from './talous-giftcards.js';
-import { johkuBadge, SOURCES, sourceLabel, payBadge, sourceBadge, loading, emptyBox, errorBox, pager, pageSizeSelect, selectFld, dateFld, searchFld, expandRow, actionBtn, doneToast, formDialog, methodLabel, pstatBadge, linkEmailControl } from './talous-ui.js';
+import { SOURCES, sourceLabel, payBadge, sourceBadge, loading, emptyBox, errorBox, pager, pageSizeSelect, selectFld, dateFld, searchFld, doneToast, formDialog, methodLabel, linkEmailControl } from './talous-ui.js';
 import { countActive, filterDrawer } from '../filter-drawer.js';
 import { effectivePaymentFilters, isDefaultPaymentFilters, isUnpaidRow, normalizePaymentFilters, togglePaymentFilter, DEFAULT_PAYMENT_FILTERS, PAYMENT_FILTERS } from '../orders-filter.js';
 import { orderText } from '../orders-texts.js';
-import { rcText } from '../refund-cancel-texts.js';
-import { yesNo, CX_KINDS, SU_KINDS } from './refund-cancel.js';
-import { annualCardPanel, showAnnualCardDialog } from './annual-card-panel.js';
-import { acText } from '../annual-card-texts.js';
-import { orderVoucherBox } from './voucher-redeem.js';
-import { visibleOrderActions } from '../order-actions-logic.js';
-import { orderContentsSection } from './order-contents.js';
-import { invoiceLockReason, linkStaleNote, orderInvoiceLocked } from '../addon-lock-logic.js';
+import { openRefundDialog } from './refunds.js';
+import { showAnnualCardDialog } from './annual-card-panel.js';
+import { invoiceLockReason, orderInvoiceLocked } from '../addon-lock-logic.js';
 import { alt } from '../addon-lock-texts.js';
 import { linkDeadlineControl } from './link-deadline.js';
 import { linkValidityText, linkSubmitOnce } from '../payment-link-logic.js';
-import { billingMethodText } from '../billing-method-texts.js';
 import { orderInvoiceCaption } from '../order-invoice-label.js';
 import { isWide, stepIndex } from '../order-view-logic.js';
-import { paymentRefundLeft } from '../refund-pending.js';
 import { archivedBadge } from '../order-delete-logic.js';
 import { deleteText } from '../order-delete-texts.js';
 
 export const ORDER_SORTS = ['created', 'order_no', 'total', 'payment_status', 'first_reservation'];
 const VAT_CHOICES = [25.5, 13.5, 0];
-
-const annualSec = (info, sec) => { const panel = annualCardPanel(info); return panel ? h('div', { 'data-testid': 'order-annual-card' }, sec(acText('ui.admin.annual_card.title'), panel)) : null; };
 
 // Tilausnäkymä v3 (PR 1): listan tila talteen, kun mobiilissa / "Avaa koko tilaus" siirrytään #/tilaukset/<nro>; paluussa palautetaan.
 let resumeState = null;
@@ -147,34 +137,9 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
     return row;
   }
   function openCard(o) {
-    // v3: leveällä näytöllä yhteenveto listan viereen, kapealla koko tilaus suoraan (Joonas t38u/t41u). Vanha kortti varalla.
-    if (viewOn && o?.order_no != null) { if (isWide(globalThis.innerWidth || 0)) { openSummary(o).catch(() => legacyCard(o)); } else gotoFull(o); return; }
-    legacyCard(o);
-  }
-  function legacyCard(o) {
-    const canRefund = api.isMock('refund') || ctx.can('payments.refund');
-    const canAdd = api.isMock('addToOrder') || ctx.can('bookings.manage');
-    const flow = {
-      addPurchase: (ord) => addDialog(ord || o),
-      createLink: (ord) => linkDialog(ord || o),
-      recordPayment: (ord) => recordDialog(ord || o),
-      refund: (ord) => {
-        const cur = ord || o;
-        const refundable = (cur.payments || []).filter((p) => ['paid', 'partially_refunded'].includes(p.status) && paymentRefundLeft(p) > 0.004);   // keskeneräiset hyvitykset vähennetty
-        if (refundable.length && canRefund) refundDialog(cur, refundable);
-      },
-    };
-    void canAdd;
-    import('./order-card.js').then(({ openOrderCard }) => openOrderCard({
-      reservation: null,
-      orderId: o.order_id,
-      methods: ctx.refs?.methods || [],
-      refs: ctx.refs,
-      can: ctx.can,
-      role: ctx.role,
-      flow,
-      onChange: () => afterChange(null, o.order_id),
-    }));
+    // v3: leveällä näytöllä yhteenveto listan viereen, kapealla koko tilaus suoraan (Joonas t38u/t41u). Ei tilausnumeroa → ei avata.
+    if (o?.order_no == null) { toast(orderText('ui.admin.orders.reservation_open_failed'), 'warn'); return; }
+    if (viewOn && isWide(globalThis.innerWidth || 0)) openSummary(o).catch(() => gotoFull(o)); else gotoFull(o);
   }
   // booking_279: poistettu (arkistoitu) maksamaton tilaus; myöhäinen maksu → varoitusmerkintä
   function archivedRowBadge(o) {
@@ -183,62 +148,6 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
     return h('span', { class: `badge ${kind === 'late_paid' ? 'st-cancelled' : 'st-pending'}`, 'data-testid': 'order-archived-badge', 'data-kind': kind,
       text: kind === 'late_paid' ? deleteText('archived_late_paid') : deleteText('archived', { date: fmt.date(o.archived_at) }) });
   }
-  // Keskeneräiset / epäonnistuneet hyvitykset (requested, processing, failed) maksun alla; MobilePay-hyvityksen voi käsitellä uudelleen (§14.4: retry_later → kutsu uudelleen, Idempotency-Key estää tuplahyvityksen)
-  function openRefunds(o, p) {
-    const rows = (p.refunds || []).filter((r) => ['requested', 'processing', 'failed'].includes(r.status));
-    if (!rows.length) return null;
-    const canRetry = (p.provider === 'mobilepay' || p.provider === 'visma_pay' || p.provider === 'montonio' || p.provider === 'checkoutx' || p.provider === 'sumup') && !api.isMock('refund') && ctx.can('payments.refund');
-    return h('ul', { class: 'tl-refunds', 'data-testid': 'order-open-refunds' }, rows.map((r) => h('li', { 'data-testid': 'open-refund', 'data-status': r.status },
-      h('span', { class: `badge ${r.status === 'failed' ? 'st-cancelled' : 'st-pending'}`, text: t(r.status === 'failed' ? 'refund.failed' : 'refund.pending') }), ' ', h('span', { text: `${fmt.money(r.amount)}${r.reason ? ' · ' + r.reason : ''}` }),
-      canRetry && r.status !== 'failed' ? actionBtn({ key: 'refund-retry', label: t('refund.retry'), testid: 'btn-refund-retry', onClick: async () => { if (p.provider === 'visma_pay') await processVismaRefund(r.id); else if (p.provider === 'montonio') await processMontonioRefund(r.id); else if (p.provider === 'checkoutx') await processCheckoutxRefund(r.id); else if (p.provider === 'sumup') await processSumupRefund(r.id); else await processMobilepayRefund(r.id); afterChange(null, o.order_id); } }) : null)));
-  }
-  async function orderDetail(id) {
-    // booking_146: vuosikorttitilauksen koodi, voimassaolo ja sähköpostin tila (virhe tai puuttuva RPC → osio jää pois)
-    // booking_173: kumppanin lahjakortti (koodi, arvaus vs. valinta, myyjän vaihto, Lunasta, Merkitse lunastetuksi); virhe tai puuttuva RPC → osio jää pois
-    const [o, annual, vboxRaw] = await Promise.all([api.getOrder(id), api.annualCardForOrder ? api.annualCardForOrder(id).catch(() => null) : null,
-      !rpc || api.isMock() ? null : orderVoucherBox({ rpc, orderId: id, onChanged: () => afterChange({}, id) }).catch(() => null)]);
-    const vbox = orderInvoiceLocked(o) ? null : vboxRaw;
-    const b = o.balance, unpaid = b.unpaid;
-    const sec = (title, ...kids) => h('section', { class: 'tl-sec' }, h('h3', { text: title }), ...kids);
-    const payments = o.payments.length
-      ? h('ul', { class: 'tl-sub', 'data-testid': 'order-payments' }, o.payments.map((p) => h('li', {},
-        h('span', { class: 'tl-sub-main' }, h('strong', { text: methodLabel(p.method, p.method_label) }), ' ', pstatBadge(p.status), !o.is_native ? johkuBadge() : null),   // Johku-tilauksen maksu: ei kirjanpitoon (booking_41)
-        h('span', { class: 'tl-sub-meta', text: [fmt.dt(p.paid_at || p.created_at), p.receipt_no ? `${t('receipt')} ${p.receipt_no}` : null, p.link_token && p.status === 'pending' ? t('payment.linkOpen') : null].filter(Boolean).join(' · ') }),
-        linkStaleNote(p, o, alt) ? h('p', { class: 'muted', 'data-testid': 'link-stale-note', text: linkStaleNote(p, o, alt) }) : null,
-        h('span', { class: 'tl-sub-sum' }, h('strong', { text: fmt.money(p.amount) }), p.refunded_amount ? h('small', { text: ` ${t('refunded')} ${fmt.money(p.refunded_amount)}` }) : null),
-        openRefunds(o, p))))
-      : emptyBox(t(o.is_native ? 'order.noPayments' : 'order.noPaymentsJohku'));
-    const sum = (label, value, cls = '', tid) => h('div', { class: cls }, h('dt', { text: label }), h('dd', { 'data-testid': tid, text: value }));
-    const sums = h('dl', { class: 'tl-sums' }, sum(t('order.total'), fmt.money(b.total), '', 'order-total'), sum(t('order.paid'), fmt.money(b.paid)), b.refunded ? sum(t('order.refunded'), fmt.money(b.refunded)) : null,
-      b.pending_link ? sum(t('order.pendingLink'), fmt.money(b.pending_link)) : null, sum(t('order.unpaid'), fmt.money(unpaid), unpaid > 0 ? 'due' : '', 'order-unpaid'));
-    const metaBits = [o.customer.email, o.customer.phone, o.customer.business_id ? `${t('order.bid')} ${o.customer.business_id}` : null, sourceLabel(o.source_channel)].filter(Boolean).join(' · ');
-    const billMethod = o.customer_kind === 'company' ? o.billing_method : null;
-    const meta = h('p', { class: 'muted tl-meta', text: metaBits }, billMethod ? h('span', { 'data-testid': 'order-billing-method', text: `${metaBits ? ' · ' : ''}${billingMethodText('label')}: ${billingMethodText(billMethod)}` }) : null);
-    const notes = [o.internal_note ? h('p', { class: 'tl-note', 'data-testid': 'order-note', text: `${t('order.note')}: ${o.internal_note}` }) : null,
-      o.requests.some((x) => x.status === 'open') ? h('p', { class: 'tl-note', 'data-testid': 'order-cancel-request', text: t('order.cancelRequest') }) : null,
-      orderInvoiceLocked(o) ? h('p', { class: 'tl-note', role: 'status', 'data-testid': 'order-invoice-lock', text: invoiceLockReason(o, alt) }) : null];
-
-    const canRefund = api.isMock('refund') || ctx.can('payments.refund');
-    const canAdd = api.isMock('addToOrder') || ctx.can('bookings.manage');
-    const refundable = o.payments.filter((p) => ['paid', 'partially_refunded'].includes(p.status) && paymentRefundLeft(p) > 0.004);   // keskeneräiset hyvitykset vähennetty
-    const visible = visibleOrderActions(o, { canRefund, canAdd });
-    const actionFactories = {
-      addToOrder: () => actionBtn({ key: 'addToOrder', label: t('btn.addToOrder'), ico: 'plus', testid: 'btn-add', onClick: () => addDialog(o) }),
-      createPaymentLink: () => actionBtn({ key: 'createPaymentLink', label: t('btn.link', { sum: fmt.money(unpaid) }), ico: 'link', testid: 'btn-link', onClick: () => linkDialog(o) }),
-      recordPayment: () => actionBtn({ key: 'recordPayment', label: t('btn.record'), ico: 'plus', testid: 'btn-record', onClick: () => recordDialog(o) }),
-      refund: () => actionBtn({ key: 'refund', label: t('btn.refund'), ico: 'undo', testid: 'btn-refund', onClick: () => refundDialog(o, refundable) }),
-    };
-    const actions = visible.length
-      ? h('div', { class: 'tl-actions', 'data-testid': 'order-actions' }, ...visible.map((key) => actionFactories[key]()))
-      : null;
-    const receipts = sec(`${t('receipts.title')} (${o.receipts.length})`, receiptsList({ api, ctx, receipts: o.receipts }));
-    return h('div', { class: 'tl-detail' }, meta, ...notes, sums, annualSec(annual, sec),
-      orderContentsSection(o, sec), actions, sec(t('order.payments'), payments), vbox,
-      !o.is_native && !o.receipts.length ? null : receipts);   // Johku-tilaukselle ei synny kuittia (booking_41)
-  }
-
-  // booking_279: maksamattoman tilauksen poisto on yhteisessä kortissa (views/order-card-delete.js).
-
   // ---- dialogit ----
   const fld = (label, ...kids) => h('label', { class: 'fld' }, h('span', { text: label }), ...kids);
   async function addDialog(o) {
@@ -335,79 +244,6 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
       if (api.annualCardForOrder) api.annualCardForOrder(o.order_id).then((ac) => showAnnualCardDialog(ac)).catch(() => {});
     });
   }
-  function refundDialog(o, refundable, { suggest = null } = {}) {
-    const left = (p) => paymentRefundLeft(p);   // maksettu − hyvitetty − keskeneräiset (requested/processing); sama raja kuin admin_refund
-    const initial = (p) => { const v = suggest ? suggest(p) : left(p); return v == null ? '' : v; };   // tilausnäkymä: ylisuorituksessa esitäytetään vain liikaa maksettu osuus
-    const sel = h('select', { name: 'payment', onchange: () => { const p = refundable.find((x) => String(x.payment_id) === sel.value); amount.max = left(p); amount.value = initial(p); } },
-      refundable.map((p) => h('option', { value: p.payment_id, text: `${methodLabel(p.method, p.method_label)} · ${fmt.money(left(p))}` })));
-    const amount = h('input', { name: 'amount', type: 'number', step: '0.01', min: '0.01', max: left(refundable[0]), value: initial(refundable[0]), inputmode: 'decimal', required: true });
-    // MobilePay-verkkomaksu (provider 'mobilepay'): hyvitys lähtee MobilePayhin heti (§14.4); vihje näkyy vain sille maksulle
-    const mpHint = h('p', { class: 'muted tl-hint', 'data-testid': 'refund-mp-hint', text: t('refund.mobilepay') });
-    const vpHint = h('p', { class: 'muted tl-hint', 'data-testid': 'refund-vp-hint', text: t('refund.visma') });
-    const moHint = h('p', { class: 'muted tl-hint', 'data-testid': 'refund-mo-hint', text: t('refund.montonio') });
-    const syncHint = () => {
-      const prov = refundable.find((p) => String(p.payment_id) === sel.value)?.provider;
-      mpHint.hidden = prov !== 'mobilepay';
-      vpHint.hidden = prov !== 'visma_pay';
-      moHint.hidden = prov !== 'montonio';
-    };
-    sel.addEventListener('change', syncHint); syncHint();
-    // booking_136: perutaanko myös tilauksen varaukset? Näkyy vain, kun voimassa olevia varauksia on ja käyttäjällä on bookings.manage (palvelin tarkistaa saman). Oletus Ei.
-    const active = o.reservations.filter((r) => ['pending', 'confirmed'].includes(r.status)).length;
-    const cancelQ = o.is_native && active > 0 && (api.isMock('refundOrder') || ctx.can('bookings.manage'))
-      ? yesNo({ name: 'cancel_reservations', testid: 'refund-cancel-res', legend: rcText('ui.admin.refund_cancel.order_question'), hint: rcText('ui.admin.refund_cancel.order_count', { count: active }),
-        no: rcText('ui.admin.refund_cancel.order_no'), yes: rcText('ui.admin.refund_cancel.order_yes') }) : null;
-    formDialog(t('btn.refund'), [h('p', { class: 'muted', text: api.isMock('refund') ? t('mock.note') : t('live.note') }), fld(t('refund.payment'), sel), fld(t('refund.amount'), amount),
-      fld(t('refund.reason'), h('input', { name: 'reason', required: true, maxlength: 200 })), vpHint, mpHint, moHint, cancelQ ? cancelQ.node : null], t('refund.submit'),
-    async (fd) => {
-      const amt = +fd.get('amount'), p = refundable.find((x) => String(x.payment_id) === fd.get('payment'));
-      if (!(amt > 0) || amt > left(p)) throw new Error(t('refund.badAmount'));
-      if (String(fd.get('reason') || '').trim().length < 3) throw new Error(t('refund.noReason'));
-      const cancelRes = fd.get('cancel_reservations') === 'yes';
-      const args = { paymentId: p.payment_id, amount: amt, reason: String(fd.get('reason')).trim() };
-      const res = cancelRes ? await api.refundOrder({ ...args, cancelReservations: true }) : await api.refund(args);
-      doneToast(res, cancelRes ? RPC.refundOrder : RPC.refund);
-      if (cancelRes && +res?.cancelled_reservations > 0) toast(rcText('ui.admin.refund_cancel.order_cancelled', { count: res.cancelled_reservations }));
-      // Verkkomaksu: rivi on 'requested' → käsittely heti (käyttäjän JWT, payments.refund), tulos näkyviin
-      if (res?.status === 'requested' && !res.mock && p.provider === 'mobilepay') await processMobilepayRefund(res.refund_id);
-      if (res?.status === 'requested' && !res.mock && p.provider === 'visma_pay') await processVismaRefund(res.refund_id);
-      if (res?.status === 'requested' && !res.mock && p.provider === 'montonio') await processMontonioRefund(res.refund_id);
-      if (res?.status === 'requested' && !res.mock && p.provider === 'checkoutx') await processCheckoutxRefund(res.refund_id);
-      if (res?.status === 'requested' && !res.mock && p.provider === 'sumup') await processSumupRefund(res.refund_id);
-      afterChange(res, o.order_id);
-    });
-  }
-  const MP_KINDS = { done: 'ok', failed: 'err', retry_later: 'warn', unverified: 'warn', db_error: 'warn', none: 'warn', off: 'warn', forbidden: 'err', error: 'warn' };
-  const VP_KINDS = { done: 'ok', failed: 'err', retry_later: 'warn', awaiting_customer: 'warn', unverified: 'warn', db_error: 'warn', none: 'warn', off: 'warn', forbidden: 'err', error: 'warn', not_settled: 'err', not_configured: 'warn' };
-  const MO_KINDS = { done: 'ok', pending: 'warn', awaiting_settlement: 'warn', failed: 'err', retry_later: 'warn', db_error: 'warn', not_configured: 'warn', none: 'warn', off: 'warn', forbidden: 'err', error: 'warn' };
-  async function processMobilepayRefund(refundId) {
-    const m = await api.mobilepayRefund(refundId);
-    const key = `refund.mp.${m.result}`;
-    toast(t(MP_KINDS[m.result] ? key : 'refund.mp.error'), MP_KINDS[m.result] || 'warn');
-    return m;
-  }
-  async function processVismaRefund(refundId) {
-    const m = await api.vismapayRefund(refundId);
-    const key = VP_KINDS[m.result] ? `refund.vp.${m.result}` : 'refund.vp.error';
-    toast(t(key), VP_KINDS[m.result] || 'warn');
-    return m;
-  }
-  async function processCheckoutxRefund(refundId) {
-    const m = api.checkoutxRefund ? await api.checkoutxRefund(refundId) : { result: 'none' };
-    toast(t(CX_KINDS[m.result] ? `refund.cx.${m.result}` : 'refund.cx.error'), CX_KINDS[m.result] || 'warn');
-    return m;
-  }
-  async function processSumupRefund(refundId) {
-    const m = api.sumupRefund ? await api.sumupRefund(refundId) : { result: 'none' };
-    toast(t(SU_KINDS[m.result] ? `refund.su.${m.result}` : 'refund.su.error'), SU_KINDS[m.result] || 'warn');
-    return m;
-  }
-  async function processMontonioRefund(refundId) {
-    const m = await api.montonioRefund(refundId);
-    const key = MO_KINDS[m.result] ? `refund.mo.${m.result}` : 'refund.mo.error';
-    toast(t(key), MO_KINDS[m.result] || 'warn');
-    return m;
-  }
   // ---- työkalupalkki ----
   const sortSel = h('select', { 'data-testid': 'orders-sort', onchange: (e) => { st.sortBy = e.target.value; if (st.sortBy === 'payment_status') st.sortDir = 'desc'; syncDir(); change({}); } }, ORDER_SORTS.map((k) => h('option', { value: k, text: t(`sort.${k}`) })));
   const dirBtn = h('button', { type: 'button', class: 'btn ghost tl-dir', 'data-testid': 'orders-dir', onclick: () => { st.sortDir = st.sortDir === 'desc' ? 'asc' : 'desc'; syncDir(); change({}); } });
@@ -443,7 +279,7 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
   // v3: koko tilausnäkymä käyttää samoja dialogeja (lisäosto, maksulinkki, maksun kirjaus lahjakortteineen, hyvitys).
   const dialogs = {
     add: (o) => addDialog(o), link: (o) => linkDialog(o), record: (o) => recordDialog(o),
-    refund: (o, refundable, opts) => { if (refundable?.length && (api.isMock('refund') || ctx.can('payments.refund'))) refundDialog(o, refundable, opts); },
+    refund: (o, refundable, opts) => { if (refundable?.length && (api.isMock('refund') || ctx.can('payments.refund'))) openRefundDialog({ api, ctx, o, refundable, suggest: opts?.suggest ?? null, afterChange }); },
   };
   return { node, load, dialogs, setSearch(q, { open = false } = {}) { st.search = q; st.offset = 0; autoOpen = open; buildToolbar(); load(); } };
 }

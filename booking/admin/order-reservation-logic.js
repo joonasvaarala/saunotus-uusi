@@ -1,6 +1,4 @@
-// booking_182: puhdas oikeus-, tila- ja syvälinkkilogiikka. Ei DOM-riippuvuuksia.
-export const reservationDeepLink = (id) => `#/tilaukset?tab=reservations&id=${encodeURIComponent(id)}&period=all`;
-export const orderDeepLink = (no) => `#/tilaukset?order=${encodeURIComponent(no)}`;
+// booking_182: puhdas oikeus- ja lisäostologiikka (HALL-TILAUS-09: syvälinkit ja ominaisuuskytkin pois). Ei DOM-riippuvuuksia.
 
 export function canAddPurchase(order, ctx = {}, enabled = true) {
   if (!enabled) return { allowed: false, reason: 'flag_off' };
@@ -46,4 +44,3 @@ export function newPurchaseItem(type, data) {
   throw new Error('invalid_type');
 }
 
-export const isFlowEnabledValue = (rows) => rows?.[0]?.value === true;

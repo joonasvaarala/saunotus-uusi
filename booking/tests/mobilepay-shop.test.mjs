@@ -199,9 +199,10 @@ test('admin: hyvitystekstit FI/EN-pariteetti ja kaikki tulokset katettu', () => 
   assert.deepEqual(Object.keys(TEXTS.fi).sort(), Object.keys(TEXTS.en).sort());
   for (const k of ['done', 'failed', 'retry_later', 'unverified', 'db_error', 'none', 'off', 'forbidden', 'error']) for (const l of ['fi', 'en']) assert.ok(TEXTS[l][`refund.mp.${k}`], `${l} refund.mp.${k}`);
 });
-test('admin: hyvitysvirta on kytketty (talous-orders.js kutsuu mobilepayRefund kun status=requested ja provider=mobilepay)', () => {
-  const src = readFileSync(new URL('../admin/views/talous-orders.js', import.meta.url), 'utf8');
-  assert.ok(/res\?\.status === 'requested'[^\n]*provider === 'mobilepay'[^\n]*processMobilepayRefund/.test(src));
+test('admin: hyvitysvirta on kytketty (refunds.js kutsuu mobilepayRefund kun status=requested ja provider=mobilepay)', () => {
+  const src = readFileSync(new URL('../admin/views/refunds.js', import.meta.url), 'utf8');
+  assert.ok(/res\?\.status === 'requested' && !res\.mock\) await processOnlineRefunds\(api, \[\{ status: 'requested', provider: p\.provider, refund_id: res\.refund_id \}\]\)/.test(src));
+  assert.ok(/x\.provider === 'mobilepay'\) \{ const m = await api\.mobilepayRefund\(x\.refund_id\)/.test(src));
   const tl = readFileSync(new URL('../admin/views/talous.js', import.meta.url), 'utf8');
   assert.ok(/import \{[^}]*\bfn\b[^}]*\} from '\.\.\/sb\.js'/.test(tl) && /io: \{[^}]*\bfn\b/.test(tl), 'sb.js:n fn annettu talous-api:lle');
 });

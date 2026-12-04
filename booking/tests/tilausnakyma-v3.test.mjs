@@ -246,7 +246,7 @@ test('tekstit: FI = EN, pending-import-137 täsmää, paikkamerkit, ei HTML:ää
 });
 
 test('näkymät: ei kovakoodattuja värejä, ei emojeja; poistolle paikka; logiikka palvelimella (ei suoria taulukirjoituksia)', () => {
-  const files = ['views/order-view.js', 'views/order-summary.js', 'views/order-cancel-flow.js', 'views/customer-view.js', 'order-view-logic.js', 'order-view-texts.js'];
+  const files = ['views/order-view.js', 'views/order-summary.js', 'views/refunds.js', 'views/change-dialog.js', 'views/customer-view.js', 'order-view-logic.js', 'order-view-texts.js'];
   for (const f of files) {
     const s = read(`booking/admin/${f}`);
     assert.doesNotMatch(s, /#[0-9a-f]{6}\b|style:/i, f);
@@ -257,10 +257,11 @@ test('näkymät: ei kovakoodattuja värejä, ei emojeja; poistolle paikka; logii
   assert.match(view, /'data-slot': 'order-delete'/, 'PR #334:n poistolle jätetty paikka');
   assert.match(view, /from '\.\/order-card-delete\.js'/, 'HALL-TILAUS-01: poisto kytketty paikkaan');
   for (const rpcName of ['admin_set_reservation_status', 'admin_set_reservation_option', 'admin_set_reservation_addons', 'admin_move_reservation_space', 'admin_set_reservation_note', 'admin_order_history', 'admin_order_lookup']) assert.match(view, new RegExp(`'${rpcName}'`), rpcName);
-  assert.match(read('booking/admin/views/order-card.js'), /export function changeDialog/);
-  const flow = read('booking/admin/views/order-cancel-flow.js');
+  assert.match(read('booking/admin/views/change-dialog.js'), /export function changeDialog/);
+  const flow = read('booking/admin/views/refunds.js');
+  const cancelPart = flow.slice(flow.indexOf('export async function openCancelFlow'));   // peruutusdialogi (Hyvitä-dialogin summakenttä on eri asia)
   assert.match(flow, /admin_reservation_refund_preview/); assert.match(flow, /admin_cancel_reservation/); assert.match(flow, /refundOrder\(/);
-  assert.doesNotMatch(flow, /type: 'number'/, 'osasumman kenttä piilossa PR 1:ssä');
+  assert.doesNotMatch(cancelPart, /type: 'number'/, 'osasumman kenttä piilossa PR 1:ssä');
   const css = read('booking/admin/admin.css'); const v3 = css.slice(css.indexOf('/* ---- Tilausnäkymä v3 (PR 1)'));
   assert.ok(v3.length > 100);
   assert.doesNotMatch(v3, /#[0-9a-f]{3,8}\b|rgba?\(|hsl\(|blue|width:\s*\d{3,}px|white-space:\s*nowrap/i);
@@ -289,7 +290,7 @@ test('migraatio booking_278: vain lukufunktiot, SECURITY DEFINER, search_path, o
 });
 
 test('peruutus: koko tilauksen ei-atominen keskeytys jää näkyviin dialogiin; hyvitysvalinta vain hyvitettävistä maksuista; poistopaikka ilman poistomoduulia', () => {
-  const flow = read('booking/admin/views/order-cancel-flow.js');
+  const flow = read('booking/admin/views/refunds.js');
   assert.match(flow, /order_cancel\.partial_fail[\s\S]{0,200}err\.hidden = false[\s\S]{0,120}submit\.hidden = true/, 'keskeytys näkyy dialogissa ja uusi yritys estetään');
   const view = read('booking/admin/views/order-view.js');
   assert.match(view, /refundTargets\(m, o\.payments, \{ can: ctx\.can \}\)/, 'Hyvitä maksu -dialogi saa vain refundable_by_payment-maksut (refundTargets → paymentBox.refundable, ks. tilausnakyma-hyvitys-15149)');

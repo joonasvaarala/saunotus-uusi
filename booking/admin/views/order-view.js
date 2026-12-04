@@ -1,7 +1,7 @@
 // Tilausnäkymä v3 (PR 1): koko tilausnäkymä reitillä #/tilaukset/<tilausnro> (työpöytä 2 saraketta, mobiili koko näyttö + alapalkki).
 // Data: admin_get_order (booking_278: invoice, overpaid, refundable_by_payment, voucher_claims, reservation_meta) ja laiskasti
 // admin_order_history (muutoshistoria). Kaikki kirjoitukset nykyisillä RPC:illä; palvelin päättää oikeudet ja lukot, tämä vain näyttää.
-// Logiikka: ../order-view-logic.js. Tekstit: ../order-view-texts.js (ui.admin.order_view.*). Peruutus: ./order-cancel-flow.js.
+// Logiikka: ../order-view-logic.js. Tekstit: ../order-view-texts.js (ui.admin.order_view.*). Peruutus ja hyvitykset: ./refunds.js.
 // HALL-TILAUS-01: poisto (order-card-delete.js) täyttää paikan [data-slot=order-delete]; Ei saapunut, peruutuspyyntö, yrityksen laskutustiedot,
 // vuosikortti ja keskeneräisen hyvityksen uudelleenyritys kuten vanhassa kortissa, samoilla RPC:illä ja oikeuksilla.
 import { rpc as sbRpc, fn as sbFn, select as dbSelect, functionUrl, fnBlob } from '../sb.js';
@@ -20,8 +20,7 @@ import { addonPicker } from './addons.js';
 import { showReceipt, resendDialog } from './talous-receipts.js';
 import { openResendConfirmation } from './order-resend-confirmation.js';
 import { openOrderPaymentLink, openOrderRecordPayment, openAddToOrder } from './order-add.js';
-import { openCancelFlow } from './order-cancel-flow.js';
-import { loadRefundInfo, openOverpaymentFlow, overpaymentButton } from './partial-refund-flow.js';
+import { openCancelFlow, loadRefundInfo, openOverpaymentFlow, overpaymentButton, processOnlineRefunds } from './refunds.js';
 import { overpaymentView } from '../partial-refund-logic.js';
 import { ov, loadOvTexts } from '../order-view-texts.js';
 import { loadOrderTexts, orderText } from '../orders-texts.js';
@@ -34,7 +33,6 @@ import { loadDeleteTexts } from '../order-delete-texts.js';
 import { annualCardPanel } from './annual-card-panel.js';
 import { acText, loadAcTexts } from '../annual-card-texts.js';
 import { billingMethodText } from '../billing-method-texts.js';
-import { processOnlineRefunds } from './refund-cancel.js';
 import { confirmAsk } from '../confirm.js';
 import { overflowMenu } from './overflow-menu.js';
 import { methodLabel } from './talous-ui.js';
@@ -194,7 +192,7 @@ export { overflowMenu };
 
 // ---- rivitoiminnot nykyisillä RPC:illä ----
 function openChange(r, m, env) {
-  import('./order-card.js').then(({ changeDialog }) => changeDialog({ ...r, reservation_id: r.id, order_no: m.order_no }, () => env.reload?.(), normOrder(m.raw), env.ctx.can));
+  import('./change-dialog.js').then(({ changeDialog }) => changeDialog({ ...r, reservation_id: r.id, order_no: m.order_no }, () => env.reload?.(), normOrder(m.raw), env.ctx.can));
 }
 function openOption(r, env) {
   const choices = r.option_choices || [];

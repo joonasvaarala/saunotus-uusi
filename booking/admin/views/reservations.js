@@ -7,10 +7,10 @@
 export const PERIODS = [['all', 'Kaikki ajat'], ['upcoming', 'Tulevat'], ['past', 'Menneet'], ['month', 'Tämä kuukausi'], ['custom', 'Oma ajanjakso']];
 export const SOURCE_FILTERS = [['', 'Kaikki'], ['native', 'Uudet'], ['johku', 'Johku']];
 import { rpc } from '../sb.js';
-import { h, fmtDate, fmtTime, todayHel, addDays, dayStartIso, statusBadge, payBadge, sourceBadge, money, field, empty, errMsg, STATUS, countText } from '../ui.js';
+import { h, toast, fmtDate, fmtTime, todayHel, addDays, dayStartIso, statusBadge, payBadge, sourceBadge, money, field, empty, errMsg, STATUS, countText } from '../ui.js';
+import { orderText } from '../orders-texts.js';
 import { formatWhenRange, spansDays } from '../when-range.js';
 import { filterDrawer } from '../filter-drawer.js';
-import { reservationDialog } from './shared.js';
 import { openOrderView } from '../order-open.js';
 import { resourceBadges, spaceBadge } from './legs.js';
 import { optionBadge } from '../options.js';
@@ -87,7 +87,7 @@ export async function render({ ctx, refs, reload, query, routePath = 'varaukset'
     }
     if (reset && !rows.length) list.append(empty('Ei varauksia hakuehdoilla.'));
     // kortti: ylärivillä aika (vasen) + tilausnumero (oikea yläkulma), keskellä nimi + tuote, alarivillä merkit (vasen alakulma) + hinta (oikea alakulma)
-    for (const r of rows) list.append(h('button', { type: 'button', class: 'listrow rescard', 'data-testid': 'reservation-row', 'data-reservation-id': r.reservation_id, 'data-option-missing': r.option_missing ? '1' : '0', onclick: () => openOrderView(r.order_no) || reservationDialog(r, { methods: refs.methods, onChange: () => load(true), refs, can: ctx.can, role: ctx.role }) },
+    for (const r of rows) list.append(h('button', { type: 'button', class: 'listrow rescard', 'data-testid': 'reservation-row', 'data-reservation-id': r.reservation_id, 'data-option-missing': r.option_missing ? '1' : '0', onclick: () => openOrderView(r.order_no) || toast(orderText('ui.admin.orders.reservation_open_failed'), 'warn') },
       h('span', { class: 'rc-when' }, spansDays(r.starts_at, r.ends_at)
         ? h('strong', { text: formatWhenRange(r.starts_at, r.ends_at, 'fi') })
         : [h('strong', { text: fmtDate(r.starts_at) }), ` ${fmtTime(r.starts_at)}`]),
@@ -97,7 +97,7 @@ export async function render({ ctx, refs, reload, query, routePath = 'varaukset'
       h('span', { class: 'rc-price', text: money(r.total_gross) })));
     if (f.id && !openedDeepLink) {
       const target = rows.find((row) => String(row.reservation_id) === String(f.id));
-      if (target) { openedDeepLink = true; if (!openOrderView(target.order_no, { replace: true })) reservationDialog(target, { methods: refs.methods, onChange: () => load(true), refs, can: ctx.can, role: ctx.role }); }
+      if (target) { openedDeepLink = true; if (!openOrderView(target.order_no, { replace: true })) toast(orderText('ui.admin.orders.reservation_open_failed'), 'warn'); }
     }
     offset += rows.length; count.textContent = `${Math.min(offset, total)} / ${countText(total, 'varaus', 'varausta')} · ${periodLabel()}${f.treatment === TREATMENT_UNASSIGNED ? ` · ${optionText('ui.admin.options.filter_unassigned')}` : ''}`;
     more.replaceChildren(offset < total ? h('button', { type: 'button', class: 'btn ghost', onclick: () => load(false) }, 'Näytä lisää') : '');

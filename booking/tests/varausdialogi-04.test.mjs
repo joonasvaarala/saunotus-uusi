@@ -145,30 +145,6 @@ const admin = join(dirname(fileURLToPath(import.meta.url)), '..', 'admin');
 const root = join(admin, '..', '..');
 const readAdmin = (rel) => readFileSync(join(admin, rel), 'utf8');
 
-test('UI04: järjestys, testidit, suljetut harvinaiset osiot ja null-turvallisuus', () => {
-  const src = readAdmin('views/order-card.js');
-  const anchors = ['res-summary', 'res-customer', 'res-primary-actions', 'res-contents', 'res-payment',
-    'res-note-editor', 'res-secondary-actions', 'res-more', 'res-move'];
-  const positions = anchors.map((value) => { const direct = src.indexOf(`'data-testid': '${value}'`); return direct >= 0 ? direct : src.indexOf(`'${value}'`); });
-  assert.ok(positions.every((n) => n >= 0), JSON.stringify(anchors.map((value, i) => [value, positions[i]])));
-  assert.ok(positions.every((n, i) => i === 0 || n > positions[i - 1]));
-  assert.match(src, /body\.append\(hero, alerts, primary, sections, secondary, more, move, footer, delBox\)/);   // booking_279: poisto viimeisenä
-  assert.doesNotMatch(src, /Verkkomaksulinkki \(Visma Pay\)|admin_create_payment_link|innerHTML/);
-  assert.match(src, /h\('details', \{ class: 'rd-more/ );
-  assert.match(src, /h\('details', \{ class: 'rd-more rd-move/ );
-  assert.match(src, /data-testid': 'res-no-show'/);
-  assert.match(src, /formDialog\(tx\('ui\.admin\.res\.no_show_title'/);
-});
-
-test('UI04: silta ei tee DOM-jälkikäsittelyä, vaan antaa flow-parametrin', () => {
-  const src = readAdmin('views/order-reservation-bridge.js');
-  assert.match(src, /flow:\s*\{/);
-  assert.match(src, /order-open-reservation/);
-  assert.match(src, /data-action=/);
-  assert.match(src, /MutationObserver/);
-  assert.doesNotMatch(src, /Verkkomaksulinkki|body\.append\(extra\)|innerHTML/);
-});
-
 test('UI04: takarajaohjaimen alkuvalinta on pois ja kentän päiväraja 60', () => {
   const orderAdd = readAdmin('views/order-add.js');
   const orders = readAdmin('views/talous-orders.js');
@@ -182,7 +158,7 @@ test('UI04: takarajaohjaimen alkuvalinta on pois ja kentän päiväraja 60', () 
   assert.match(orders, /deadline\.read\(fd\)/);
   assert.match(orders, /linkSubmitOnce/);
   assert.doesNotMatch(src, /max:\s*90|value:\s*14,\s*required:\s*true|\|\| 14\)/);
-  assert.doesNotMatch(readAdmin('views/order-card.js'), /payment-link-04|reservation-texts-04/);
+  assert.doesNotMatch(readAdmin('views/order-view.js'), /payment-link-04|reservation-texts-04/);
   assert.doesNotMatch(src, /p_expires_days:\s*null|expiresDays:\s*null/);
 });
 

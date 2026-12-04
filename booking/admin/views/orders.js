@@ -9,7 +9,6 @@ import { initialOrdersTab } from '../admin-navigation.js';
 import { navText } from '../nav-texts.js';
 import { op } from '../open-payments-texts.js';
 import { canSeeOpenPayments, loadOpenPaymentCounts, OPEN_PAYMENTS_EVENT, OPEN_PAYMENTS_TAB } from '../open-payments-logic.js';
-import { isFlowEnabledValue } from '../order-reservation-logic.js';
 
 // v3 (PR 1): #/tilaukset/<tilausnro> = koko tilausnäkymä (views/order-view.js). Dialogit (lisäosto, maksulinkki, maksun kirjaus,
 // hyvitys) tulevat samasta createOrdersTab-tehtaasta ilman listaa; onnistunut kirjoitus päivittää näkymän.
@@ -86,17 +85,10 @@ export async function render({ ctx, refs, reload, query, rest = '', legacyReserv
         if (seq !== sequence) return;
         const api = createTalousApi({ rpc, io: { select: dbSelect, functionUrl, fnBlob, fn } });
         const gift = createGiftApi({ rpc, io: { functionUrl } });
-        // booking_182: ominaisuuskytkin; kun pois päältä, uutta koodia ei ladata lainkaan
-        const flowEnabled = isFlowEnabledValue(await dbSelect('settings', { select: 'value', key: 'eq.admin_order_reservation_flow_enabled', limit: 1 }).catch(() => []));
-        if (seq !== sequence) return;
         const view = createOrdersTab({ api, ctx, gift, rpc });   // rpc: lahjakorttilaatikko (booking_173)
         panel.replaceChildren(view.node);
         panel.dataset.ready = '1';
         await view.load();
-        if (flowEnabled) {
-          try { (await import('./order-reservation-bridge.js')).installOrderReservationBridge({ node: view.node, api, ctx, rpc, view }); }
-          catch (e) { console.warn('booking_182 bridge', e); }   // vanha näkymä toimii ilman lisäpolkua
-        }
         const orderNo = (query.get('order') || '').replace(/^#/, '').trim();
         if (orderNo && !sync) view.setSearch(orderNo, { open: true });
       } else if (key === OPEN_PAYMENTS_TAB) {

@@ -15,7 +15,6 @@ const M280 = read('booking/supabase/migrations/20261111190220_booking_280_gift_c
 const R280 = read('booking/supabase/rollbacks/20261111190220_booking_280_ROLLBACK.sql');
 const M281 = read('booking/supabase/migrations/20261111190225_booking_281_reservation_cancelled_mail.sql');
 const R281 = read('booking/supabase/rollbacks/20261111190225_booking_281_ROLLBACK.sql');
-const RC = await import(pathToFileURL(join(root, 'admin/views/refund-cancel.js')));
 const T = await import(pathToFileURL(join(root, 'admin/refund-cancel-texts.js')));
 const { createMock } = await import(pathToFileURL(join(root, 'admin/talous-mock.js')));
 const { createAdminMock } = await import(pathToFileURL(join(root, 'admin/options-mock.js')));
@@ -55,30 +54,17 @@ test('281 (Joonas 11.11.2026 18.12–18.15): viesti heti, ei pankkipäiväodotus
   assert.match(read('booking/supabase/functions/send-emails/index.ts'), /r\.kind === "reservation_cancelled"[\s\S]{0,600}receipt-pdf/);
 });
 
-test('UI: peruutusdialogi hakee valinnat, lahjakortti- ja viestikysymys pakollisia ilman oletusta', () => {
-  const src = read('booking/admin/views/refund-cancel.js');
+test('UI: peruutuksen valinnat ovat pakollisia ilman oletusta (refunds.js, HALL-TILAUS-09: vanha cancelReservationDialog poistettu)', () => {
+  const src = read('booking/admin/views/refunds.js');
+  assert.doesNotMatch(src, /cancelReservationDialog|export function doneText/, 'vanha peruutusdialogi ja sen onnistumisteksti on poistettu');
   // ei hyvitystä (ei rahaa eikä lahjakorttipalautusta) → vihje ilman hyvitysmainintaa; teksti tuonnissa 138 FI+EN
-  assert.match(src, /total > 0 \|\| \+opts\.gift_card_total > 0 \? 'ui\.admin\.refund_cancel\.notify_hint' : 'ui\.admin\.refund_cancel\.notify_hint_no_refund'/);
   { const rows = JSON.parse(read('content/site-texts.pending-import-138.json')).filter((r) => r.key === 'ui.admin.refund_cancel.notify_hint_no_refund');
     assert.deepEqual(rows.map((r) => r.lang).sort(), ['en', 'fi']);
     for (const r of rows) assert.doesNotMatch(r.text.replace(/ei mainita hyvitystä|does not mention a refund|ei tehdä hyvitystä|No refund is made/g, ''), /hyvit|käsittelyssä|kuitti|refund|receipt/i); }
-  // Node.append(null) kirjoittaisi tekstin "null": puuttuvat kysymykset suodatetaan pois
-  assert.match(src, /choice\?\.node, reasonFld, gcChoice\?\.node, notifyChoice\?\.node, missingMsg,[\s\S]{0,80}\]\.filter\(Boolean\)\)/);
   assert.match(src, /admin_reservation_cancel_options/);
-  assert.match(src, /p_gift_card_keep/); assert.match(src, /p_notify/);
-  assert.match(src, /requiredYesNo\(\{ name: 'gift_card_keep'/);
-  assert.match(src, /requiredYesNo\(\{ name: 'notify'/);
   // pakollinen valinta: ei checked-oletusta
   const fn = src.slice(src.indexOf('export function requiredYesNo'), src.indexOf('const MP_KINDS'));
   assert.doesNotMatch(fn, /checked:/, 'ei oletusvalintaa');
-  // vanha kanta (ei valinnat-RPC:tä): uusia parametreja ei lähetetä
-  assert.match(src, /if \(opts\) \{ args\.p_gift_card_keep/);
-});
-
-test('UI: onnistumisteksti kertoo hyvityksen, lahjakortin, tilauksen ja viestin', () => {
-  assert.equal(RC.doneText({ refunded_total: 0 }), T.rcText('ui.admin.refund_cancel.done_cancelled', null, 'fi'));
-  const s = RC.doneText({ refunded_total: 10, gift_card: [{ action: 'returned', amount: 5 }, { action: 'forfeited', amount: 3 }], order_kept: true, notified: true });
-  assert.match(s, /hyvitetty 10,00/); assert.match(s, /palautettiin 5,00/); assert.match(s, /arvo 3,00\s€ menetettiin/); assert.match(s, /Tilaus jää voimaan/); assert.match(s, /Peruutusviesti/);
 });
 
 test('tekstit: uudet refund_cancel-avaimet FI+EN pending-import-138:ssa, sama teksti kuin sanakirjassa', () => {
@@ -175,7 +161,7 @@ test('PR 1 -tilausnäkymän peruutusdialogi (order-cancel-flow) käyttää 280/2
   assert.equal(all.notify.show, false); assert.equal(all.notify.reason, 'notify_all_unavailable'); assert.deepEqual(all.missing, []);
   assert.deepEqual(all.argsFor(1), { p_gift_card_keep: false, p_notify: false }); assert.deepEqual(all.argsFor(2), { p_gift_card_keep: null, p_notify: false });
   // näkymä: valinnat-RPC, parametrit kutsuihin, pakollisuusviesti, tekstiavaimet tuonnissa 138
-  const flow = read('booking/admin/views/order-cancel-flow.js');
+  const flow = read('booking/admin/views/refunds.js');
   assert.match(flow, /rpc\('admin_reservation_cancel_options', \{ p_reservation_id: id \}\)/);
   assert.equal((flow.match(/\.\.\.ex\.argsFor\(/g) || []).length, 2, 'molemmat admin_cancel_reservation-kutsut');
   assert.match(flow, /plan\.scope === 'all' && ex\.gift\.show && plan\.refund\.show\) plan\.refund = \{ show: false/, 'koko tilaus + lahjakortti: ei admin_refund_order-hyvitystä');

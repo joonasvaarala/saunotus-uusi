@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { visibleOrderActions } from '../admin/order-actions-logic.js';
 import {
   orderInvoiceLocked, staffInvoiceChange, staffInvoiceCancel, customerInvoiceLock,
   invoiceLockReason, linkStaleNote, linkStaleKind,
@@ -25,10 +24,8 @@ const base = {
 };
 const enabled = { canAdd: true, canRefund: true };
 
-test('laskutettu tilaus piilottaa lisäyksen, linkin ja kirjauksen, hyvitys jää', () => {
+test('laskutettu tilaus on lukittu, laskuton ei', () => {
   const locked = { ...base, invoice_locked: true, invoice_no: 'L000185', staff_can_add: true };
-  assert.deepEqual(visibleOrderActions(locked, enabled), ['refund']);
-  assert.deepEqual(visibleOrderActions(base, enabled), ['addToOrder', 'createPaymentLink', 'recordPayment', 'refund']);
   assert.equal(orderInvoiceLocked(locked), true);
   assert.equal(orderInvoiceLocked(base), false);
 });

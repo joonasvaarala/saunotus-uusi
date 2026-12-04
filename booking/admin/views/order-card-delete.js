@@ -4,7 +4,7 @@
 import { h, toast, run, fmtDT } from '../ui.js';
 import { formDialog } from './talous-ui.js';
 import { deletePanelMode, canVerifySession, blockerKey, effectLines, verifyOutcome, submitUnpaidDelete, primaryBlocker, canNotify, hasFutureReservations } from '../order-delete-logic.js';
-import { requiredYesNo } from './refund-cancel.js';
+import { requiredYesNo } from './refunds.js';
 import { deleteText } from '../order-delete-texts.js';
 
 export function blockersText(blockers) {

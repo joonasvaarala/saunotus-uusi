@@ -58,7 +58,9 @@ test('tilausnäkymän runner käyttää refundTargetsia, välittää esitäytön
   assert.doesNotMatch(body, /String\(p\.id\)/);
   assert.match(body, /suggest:/);
   assert.match(body, /toast\(/);
+  const ref = read('booking/admin/views/refunds.js');
+  assert.match(ref, /export function openRefundDialog\(\{ api, ctx, o, refundable, suggest = null, afterChange \}\)/);
   const tal = read('booking/admin/views/talous-orders.js');
-  assert.match(tal, /function refundDialog\(o, refundable, \{ suggest = null \} = \{\}\)/);
   assert.match(tal, /refund: \(o, refundable, opts\) =>/);
+  assert.match(tal, /openRefundDialog\(\{ api, ctx, o, refundable, suggest: opts\?\.suggest \?\? null, afterChange \}\)/);
 });

@@ -7,7 +7,6 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as L from '../admin/order-view-logic.js';
-import { cardPaymentStatus } from '../admin/order-card-logic.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -31,16 +30,6 @@ test('#15210: vanhentunut maksamaton tilaus ei saa "Maksettu"-merkkiä', () => {
   assert.equal(L.amountSummary(m).state, 'none', 'summalaatikko Ei maksettavaa');
 });
 
-test('#15210: kortin maksutila = Ei maksettavaa (ei Maksettu, ei vanhentunut Maksu kesken)', () => {
-  const order = { status: 'expired', payment_status: 'pending', total: 192, balance: { total: 192, paid: 0, unpaid: 0, refunded: 0, pending_link: 0 } };
-  const p = cardPaymentStatus(order, null);
-  assert.equal(p.kind, 'free'); assert.equal(p.label, 'free'); assert.equal(p.badgeClass, 'muted');
-  const p2 = cardPaymentStatus({ status: 'expired', payment_status: 'pending', total: 192 }, null);
-  assert.equal(p2.kind, 'free', 'ilman saldoa: payment_status pending ei näy Maksu kesken');
-  const p3 = cardPaymentStatus({ status: 'cancelled', payment_status: 'unpaid', total: 58, balance: { total: 58, paid: 0, unpaid: 0 } }, null);
-  assert.equal(p3.kind, 'free');
-});
-
 test('ennallaan: maksettu, peruttu-mutta-maksettu, hyvitetty ja voimassa oleva tilaus', () => {
   const paid = L.orderModel({ ...raw15210, status: 'confirmed', payment_status: 'paid', balance: { total: 192, paid: 192, refunded: 0, unpaid: 0, net_paid: 192 } });
   assert.equal(L.paymentState(paid), 'paid');
@@ -50,9 +39,6 @@ test('ennallaan: maksettu, peruttu-mutta-maksettu, hyvitetty ja voimassa oleva t
   assert.equal(L.paymentState(refunded), 'refunded');
   const open = L.orderModel({ ...raw15210, status: 'pending', balance: { total: 192, paid: 0, refunded: 0, unpaid: 192, net_paid: 0 } });
   assert.equal(L.paymentState(open), 'unpaid');
-  assert.equal(cardPaymentStatus({ status: 'confirmed', total: 50, balance: { total: 50, paid: 50, unpaid: 0 } }).kind, 'paid');
-  assert.equal(cardPaymentStatus({ status: 'cancelled', total: 50, balance: { total: 50, paid: 50, unpaid: 0 } }).kind, 'paid');
-  assert.equal(cardPaymentStatus({ status: 'confirmed', payment_status: 'pending', total: 50 }).kind, 'pending');
 });
 
 const migDir = 'booking/supabase/migrations';

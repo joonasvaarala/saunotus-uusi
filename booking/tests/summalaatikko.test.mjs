@@ -125,25 +125,21 @@ test('order-open: openOrderView vie tilausnäkymään v3, syvälinkki korvaa his
   O.clearOrderReturn();
 });
 
-test('päivänäkymä, kalenteri, varauslista, asiakas ja uusi varaus avaavat tilausnäkymän v3 (vanha kortti vain varalla)', () => {
+test('päivänäkymä, kalenteri, varauslista, asiakas ja uusi varaus avaavat tilausnäkymän v3 (vanha kortti poistettu, HALL-TILAUS-09)', () => {
   const V = (f) => read(`booking/admin/views/${f}`);
-  assert.match(V('day.js'), /const open = \(r\) => openOrderView\(r\.order_no\) \|\| reservationDialog\(/);
-  assert.match(V('calendar.js'), /onclick: \(\) => openOrderView\(r\.order_no\) \|\| reservationDialog\(r,/);
-  assert.match(V('reservations.js'), /onclick: \(\) => openOrderView\(r\.order_no\) \|\| reservationDialog\(r,/);
+  assert.match(V('day.js'), /const open = \(r\) => openOrderView\(r\.order_no\) \|\| toast\(orderText\('ui\.admin\.orders\.reservation_open_failed'\), 'warn'\)/);
+  assert.match(V('calendar.js'), /onclick: \(\) => openOrderView\(r\.order_no\) \|\| toast\(orderText\('ui\.admin\.orders\.reservation_open_failed'\), 'warn'\)/);
+  assert.match(V('reservations.js'), /onclick: \(\) => openOrderView\(r\.order_no\) \|\| toast\(orderText\('ui\.admin\.orders\.reservation_open_failed'\), 'warn'\)/);
   assert.match(V('reservations.js'), /openOrderView\(target\.order_no, \{ replace: true \}\)/);
   assert.match(V('customer-view.js'), /href: `#\/tilaukset\/\$\{o\.order_no\}`/, 'asiakasnäkymän tilausrivi avaa tilausnäkymän (vanha asiakasmodaali poistettu, HALL-ASIAKKAAT-01)');
-  assert.match(V('newbooking.js'), /if \(openOrderView\(r\.order_no\)\) return;/);
+  assert.match(V('newbooking.js'), /if \(!openOrderView\(r\.order_no\)\) toast\(orderText\('ui\.admin\.orders\.reservation_open_failed'\), 'warn'\);/);
+  for (const f of ['day.js', 'calendar.js', 'reservations.js', 'newbooking.js']) assert.doesNotMatch(V(f), /reservationDialog|\.\/shared\.js/, `${f}: vanha kortti poistettu`);
   const orders = V('orders.js');
   assert.match(orders, /orderReturn\(orderNo\)/); assert.match(orders, /back: ret \? \{ href: ret\.from, prev: true \} : null/);
   assert.match(V('order-view.js'), /ov\(back\?\.prev \? 'order_view\.back_prev' : 'order_view\.back_list'\)/);
 });
 
-test('vanha kortti (varalla): 0 €:n tilaus ei näytä "Maksettu 0,00 €"', async () => {
-  const { cardPaymentStatus } = await import('../admin/order-card-logic.js');
-  assert.equal(cardPaymentStatus({ balance: { total: 0, paid: 0, refunded: 0, unpaid: 0 } }).label, 'free');
-  assert.equal(cardPaymentStatus(null, { payment_status: 'paid', total_gross: 0 }).label, 'free');
-  assert.equal(cardPaymentStatus({ balance: { total: 270, paid: 270, refunded: 0, unpaid: 0 } }).label, 'paid');
-  assert.match(read('booking/admin/views/order-card.js'), /if \(pay\.label === 'free'\) return ov\('order_view\.amt\.none'\);/);
+test('0 €:n tilaus ei näytä "Maksettu 0,00 €" (tilausnäkymä v3)', async () => {
   const m = L.orderModel({ order_id: 1, order_no: 15186, status: 'confirmed', reservations: [res({ status: 'completed' })], payments: [], balance: { total: 0, paid: 0, refunded: 0, unpaid: 0, net_paid: 0 } });
   assert.ok(!L.orderBadges(m).some((b) => String(b.key).startsWith('pay.')), 'v3: ei maksumerkkiä 0 €:n tilaukselle');
   assert.equal(L.amountSummary(m).state, 'none');
