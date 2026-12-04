@@ -24,11 +24,14 @@ test('tapahtumakortti: tuotekuvan alt on sivun kielen nimi, ei FI image_alt', ()
   const now = Date.now();
   const events = kb.events_shop.filter((ev) => ev.occurrences?.some((o) => Date.parse(o.starts_at) > now));
   if (!events.length) return;   // ei tulevia kertoja kb-snapshotissa: kortteja ei ole
-  const ev = events[0];
-  const restore = setProductImages([{ product_id: ev.product_id, slug: ev.slug, path: 'products/10-ifj3bf.webp', alt: 'Suomenkielinen kuvaus kuvasta', width: 1600, height: 1067 }]);
+  const restore = setProductImages(events.map((ev) => ({ product_id: ev.product_id, slug: ev.slug, path: 'products/10-ifj3bf.webp', alt: 'Suomenkielinen kuvaus kuvasta', width: 1600, height: 1067 })));
   try {
     const en = R.eventsHtml('en', '');
     const fi = R.eventsHtml('fi', '');
+    // Ensimmäinen tuleva voi olla listasta piilossa (data-hide-events); testi käyttää näkyvää korttia.
+    const hidden = new Set((en.match(/data-hide-events="([^"]*)"/)?.[1] || '').split(',').map((s) => s.trim()).filter(Boolean));
+    const ev = events.find((e) => !hidden.has(e.slug));
+    if (!ev) return;
     const enAlts = imgAlts(en).filter(Boolean), fiAlts = imgAlts(fi).filter(Boolean);
     assert.ok(!enAlts.some((a) => /Suomenkielinen/.test(a)), 'EN-sivun kuvalla ei saa olla suomenkielinen alt: ' + enAlts.join(' | '));
     const card = Object.entries(cards.events).find(([id, c]) => (c.kb || id) === ev.slug)?.[1];
