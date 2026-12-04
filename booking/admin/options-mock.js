@@ -299,6 +299,16 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
   }
   addRes({ pid: 10, date: today, at: '18:00', persons: 1, cust: 2, optId: null, pay: 'unpaid' });   // vanha varaus: valintaa ei ole → "valitsematta"
   addRes({ pid: 8, date: today, at: '17:00', persons: 3, cust: 3, optId: null });
+  // Osa 15 (aikajana): Lovi-hoito, saunottajan osuus ja kaksi vuoromallin varausta (sääntö 9001, vuoro 18–20, tila savusauna).
+  {
+    const lovi = addRes({ pid: 10, date: today, at: '14:30', persons: 1, cust: 4, optId: 2, min: 60 });
+    lovi.space_code = 'lovi'; lovi.legs = [{ leg_id: lovi.reservation_id, role: 'space', resource_code: 'lovi', starts_at: lovi.starts_at, ends_at: lovi.ends_at, persons: 1, skill: null },
+      { leg_id: lovi.reservation_id * 10, role: 'therapist', resource_code: 'saunottaja_aino', starts_at: lovi.starts_at, ends_at: lovi.ends_at, persons: 1, skill: 'saunotus' }];
+    for (const [cust, persons] of [[2, 3], [3, 2]]) {
+      const sh = addRes({ pid: 3, date: today, at: '18:00', persons, cust, optId: null, min: 120 });
+      sh.space_code = 'savusauna'; sh.legs = []; sh.rule_id = 9001; sh.mode = 'shared'; sh.total_gross = 18 * persons;
+    }
+  }
   addRes({ pid: 10, date: addDays(today, 1), at: '16:30', persons: 1, cust: 4, optId: 3 });
   addRes({ pid: 10, date: addDays(today, 2), at: '17:30', persons: 2, cust: 1, optId: null, status: 'pending', pay: 'unpaid' });
 
@@ -686,10 +696,49 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
       const rs = st.reservations.filter((r) => r.starts_at >= helIso(a.p_date, '00:00') && r.starts_at < helIso(addDays(a.p_date, 1), '00:00'));
       // HALL-PAIVA-01: yksi yleinen (10 hlö) ja yksi yksityinen vuoro, jotta tyyppimerkki ja täyttöaste näkyvät kokeilutilassa.
       const sess = (rule_id, product_id, label, mode, from, to, remaining, max_persons) => ({ rule_id, product_id, label, mode, session_date: a.p_date, starts_at: helIso(a.p_date, from), ends_at: helIso(a.p_date, to), status: remaining > 0 ? 'available' : 'full', remaining, min_persons: 1, max_persons });
-      return { date: a.p_date, sessions: [sess(9001, 3, 'Yleinen saunavuoro', 'shared', '18:00', '20:00', 6, 10), sess(9002, 8, 'Yksityisvuoro', 'exclusive', '20:30', '22:30', 6, 6)], blocks: [], prep: [], addon_totals: [],
-        reservations: rs.map((r) => ({ reservation_id: r.reservation_id, order_id: r.order_id, order_no: r.order_no, status: r.status, payment_status: r.payment_status, product_name: r.product_name, mode: r.mode, starts_at: r.starts_at, ends_at: r.ends_at, persons: r.persons,
+      return { date: a.p_date, sessions: [sess(9003, 3, 'Yleinen saunavuoro (iltapäivä)', 'shared', '15:00', '17:00', 8, 10), sess(9001, 3, 'Yleinen saunavuoro', 'shared', '18:00', '20:00', 6, 10), sess(9002, 8, 'Yksityisvuoro', 'exclusive', '20:30', '22:30', 6, 6)], blocks: [], prep: [], addon_totals: [],
+        reservations: rs.map((r) => ({ rule_id: r.rule_id ?? null, customer_id: r.customer_id, reservation_id: r.reservation_id, order_id: r.order_id, order_no: r.order_no, status: r.status, payment_status: r.payment_status, product_name: r.product_name, mode: r.mode, starts_at: r.starts_at, ends_at: r.ends_at, persons: r.persons,
           customer_name: r.customer_name, customer_phone: r.customer_phone, source: 'native', external_id: null, customer_kind: 'private', company: null, space_code: r.space_code, lifecycle: r.lifecycle, quota_exempt: false, override_reason: null,
           therapist_missing: false, therapist_missing_open: false, notes: r.notes, legs: r.legs, addons: (r.mock_addons || []).map((x) => ({ ...x })), option: optJson(r.option_id), option_missing: missing(r) })) };
+    },
+    // Osa 15 (HALL-KALENTERI-02): aikajanan siirtojen esikatselu ja toteutus kokeilutilassa (vuoromalli: sääntö 9001/9003; tilan vaihto Rauni ↔ Lovi).
+    admin_preview_booking_limits: (a) => {
+      need('bookings.manage');
+      const me = st.reservations.find((x) => x.reservation_id === a.p_exclude_reservation);
+      const mins = { 9001: ['18:00', '20:00'], 9002: ['20:30', '22:30'], 9003: ['15:00', '17:00'] }[a.p_rule_id];
+      if (!mins) return { ok: false, code: 'rule_not_found' };
+      const start = a.p_start || helIso(a.p_date, mins[0]), end = a.p_end || helIso(a.p_date, mins[1]);
+      const over = [], off = [], conflict = [];
+      if (a.p_start) off.push({ code: 'outside_hours' });
+      const others = st.reservations.filter((x) => x.reservation_id !== a.p_exclude_reservation && ['pending', 'confirmed'].includes(x.status) && x.space_code === (me?.space_code || 'savusauna') && x.starts_at < end && x.ends_at > start);
+      if (others.some((x) => x.mode === 'exclusive' || me?.mode === 'exclusive')) conflict.push({ code: 'space_busy' });
+      const used = others.filter((x) => x.rule_id === a.p_rule_id).reduce((n, x) => n + x.persons, 0) + (a.p_persons || 0);
+      if (used > 10) over.push({ code: 'capacity_exceeded', used, capacity: 10 });
+      return { ok: true, overbook: over, off_schedule: off, conflict, overbooked: over.length > 0, off: off.length > 0, blocked: conflict.length > 0 };
+    },
+    admin_change_booking_preview: (a) => {
+      need('bookings.manage');
+      const r = st.reservations.find((x) => x.reservation_id === a.p_reservation_id); if (!r) throw err('not_found', 'Varausta ei löydy');
+      const diff = a.p_rule_id === 9003 && r.rule_id !== 9003 ? 2 : 0;   // iltapäivävuoro on 2 € kalliimpi: näyttää hinnanmuutoksen eston
+      return { ok: true, old_total: r.total_gross, new_total: Number(r.total_gross) + diff, diff, partial_refunds_enabled: false, can_refund: false, refundable_max: 0, overpaid_after: 0, invoice_locked: false, refund_plan: [], non_refundable_amount: 0 };
+    },
+    admin_change_booking: (a) => {
+      need('bookings.manage');
+      const r = st.reservations.find((x) => x.reservation_id === a.p_reservation_id); if (!r) throw err('not_found', 'Varausta ei löydy');
+      if (r.status !== 'confirmed') throw err('not_changeable', 'Vain vahvistettua varausta voi muuttaa');
+      const mins = { 9001: ['18:00', '20:00'], 9002: ['20:30', '22:30'], 9003: ['15:00', '17:00'] }[a.p_rule_id || r.rule_id];
+      if (a.p_rule_id != null) { r.rule_id = a.p_rule_id; r.starts_at = a.p_start || helIso(a.p_date, mins[0]); r.ends_at = a.p_end || helIso(a.p_date, mins[1]); }
+      if (a.p_persons != null) r.persons = a.p_persons;
+      return { ok: true, reservation_id: r.reservation_id, order_id: r.order_id, order_no: r.order_no, starts_at: r.starts_at, ends_at: r.ends_at, persons: r.persons, total: r.total_gross, rule_id: r.rule_id, product_id: r.product_id, refunds: [], refunded_total: 0, notified: false };
+    },
+    admin_move_reservation_space: (a) => {
+      need('bookings.manage');
+      const r = st.reservations.find((x) => x.reservation_id === a.p_reservation_id); if (!r) throw err('not_found', 'Varausta ei löydy');
+      if (!['rauni', 'lovi'].includes(a.p_space_code) || r.space_code === a.p_space_code || (a.p_space_code === 'lovi' && r.persons > 1)) throw err('space_not_allowed', 'Tuote/henkilömäärä ei sovi valittuun tilaan');
+      if (st.reservations.some((x) => x !== r && ['pending', 'confirmed'].includes(x.status) && x.space_code === a.p_space_code && x.starts_at < r.ends_at && x.ends_at > r.starts_at)) throw err('space_busy', 'Tila on varattu samaan aikaan');
+      r.space_code = a.p_space_code; r.legs = (r.legs || []).map((l) => (l.role === 'space' ? { ...l, resource_code: a.p_space_code } : l));
+      r.notes = `${r.notes ? `${r.notes}\n` : ''}Siirretty tilaan ${a.p_space_code}${a.p_reason ? `: ${a.p_reason}` : ''}`;
+      return { ok: true, reservation_id: r.reservation_id, space: a.p_space_code };
     },
     admin_order_lookup: (a) => {   // booking_278: tilausnumero → order_id
       const r = st.reservations.find((x) => x.order_no === Number(a.p_order_no)); if (!r) throw err('not_found', 'Tilausta ei löydy');

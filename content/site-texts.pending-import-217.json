@@ -1,0 +1,606 @@
+[
+  {
+    "key": "ui.admin.dtl.view_group",
+    "lang": "fi",
+    "text": "Päivänäkymän tapa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.view_list",
+    "lang": "fi",
+    "text": "Lista",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.view_timeline",
+    "lang": "fi",
+    "text": "Aikajana",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.title",
+    "lang": "fi",
+    "text": "Päivän aikajana",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.hint",
+    "lang": "fi",
+    "text": "Siirrä varaus vetämällä sen kahvasta. Näppäimistöllä: valitse kahva, siirrä nuolinäppäimillä ja vahvista Enterillä. Jokainen siirto kysyy vahvistuksen eikä lähetä asiakkaalle viestiä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.empty",
+    "lang": "fi",
+    "text": "Ei varauksia tälle päivälle.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.col_time",
+    "lang": "fi",
+    "text": "Aika",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.col_person",
+    "lang": "fi",
+    "text": "Saunottaja",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.tile_label",
+    "lang": "fi",
+    "text": "{{var:name}}, {{var:persons}} hlö, {{var:time}}, tila {{var:space}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:name}}",
+      "{{var:persons}}",
+      "{{var:time}}",
+      "{{var:space}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.tile_persons",
+    "lang": "fi",
+    "text": "{{var:n}} hlö",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.tile_open",
+    "lang": "fi",
+    "text": "Avaa tilaus #{{var:order}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:order}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.tile_therapist",
+    "lang": "fi",
+    "text": "Saunottaja",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.grip_label",
+    "lang": "fi",
+    "text": "Siirrä varaus: {{var:name}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:name}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.grip_locked",
+    "lang": "fi",
+    "text": "Ei siirrettävissä vetämällä: {{var:why}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:why}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.session_fill",
+    "lang": "fi",
+    "text": "{{var:booked}}/{{var:max}} hlö",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:booked}}",
+      "{{var:max}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.session_free",
+    "lang": "fi",
+    "text": "vapaana {{var:n}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.session_full",
+    "lang": "fi",
+    "text": "täynnä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.block_label",
+    "lang": "fi",
+    "text": "Suljettu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.conflict_badge",
+    "lang": "fi",
+    "text": "Päällekkäinen",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.now_label",
+    "lang": "fi",
+    "text": "Nyt",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.events_title",
+    "lang": "fi",
+    "text": "Tapahtumat",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.moving",
+    "lang": "fi",
+    "text": "Uusi paikka: {{var:space}} · {{var:time}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:space}}",
+      "{{var:time}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.moving_no",
+    "lang": "fi",
+    "text": "Ei sallittu tähän",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.rs_locked_status",
+    "lang": "fi",
+    "text": "vain vahvistettua varausta voi siirtää",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.rs_locked_permission",
+    "lang": "fi",
+    "text": "ei oikeutta siirtää varauksia",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.rs_locked_multi",
+    "lang": "fi",
+    "text": "usean tilan varausta ei voi siirtää vetämällä, avaa tilaus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.rs_locked_therapist",
+    "lang": "fi",
+    "text": "saunottajan osuus siirtyy varauksen mukana",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.rs_locked_unknown",
+    "lang": "fi",
+    "text": "siirto ei ole käytettävissä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.rs_shift_space_fixed",
+    "lang": "fi",
+    "text": "Vuoron tila määräytyy vuorosta, joten sitä ei voi vaihtaa vetämällä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.rs_resource_time_fixed",
+    "lang": "fi",
+    "text": "Hoito- ja tilavarauksen aikaa ei voi vaihtaa vetämällä. Tilan voi vaihtaa sarakkeesta toiseen.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.rs_space_not_allowed",
+    "lang": "fi",
+    "text": "Varausta ei voi siirtää tähän tilaan.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.rs_not_a_space",
+    "lang": "fi",
+    "text": "Varausta ei voi siirtää saunottajan sarakkeeseen.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.rs_no_change",
+    "lang": "fi",
+    "text": "Ei muutosta.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.rs_no_target",
+    "lang": "fi",
+    "text": "Pudota varaus sarakkeen sisälle.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_title",
+    "lang": "fi",
+    "text": "Siirrä varaus #{{var:order}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:order}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_who",
+    "lang": "fi",
+    "text": "{{var:name}} · {{var:persons}} hlö",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:name}}",
+      "{{var:persons}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_from",
+    "lang": "fi",
+    "text": "Nyt: {{var:what}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:what}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_to",
+    "lang": "fi",
+    "text": "Uusi: {{var:what}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:what}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_what",
+    "lang": "fi",
+    "text": "{{var:space}} · {{var:time}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:space}}",
+      "{{var:time}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_session",
+    "lang": "fi",
+    "text": "Siirto toiseen vuoroon: {{var:label}}.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:label}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_time",
+    "lang": "fi",
+    "text": "Oma kellonaika: aika ei ole vuoron säännön mukainen.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_loading",
+    "lang": "fi",
+    "text": "Tarkistetaan siirtoa…",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_reason",
+    "lang": "fi",
+    "text": "Syy (valinnainen, tallentuu varauksen muistiinpanoon)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_no_message",
+    "lang": "fi",
+    "text": "Asiakkaalle ei lähetetä viestiä. Kerro muutoksesta asiakkaalle tarvittaessa itse.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_yes",
+    "lang": "fi",
+    "text": "Vahvista siirto",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_no",
+    "lang": "fi",
+    "text": "Peruuta",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_close",
+    "lang": "fi",
+    "text": "Sulje",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_blocked",
+    "lang": "fi",
+    "text": "Siirtoa ei voi tehdä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_space_clash",
+    "lang": "fi",
+    "text": "Kohdetilassa on jo varaus samaan aikaan, joten siirtoa ei tehdä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_price_changes",
+    "lang": "fi",
+    "text": "Siirto muuttaisi tilauksen hintaa ({{var:old}} → {{var:new}}). Käytä Muuta varausta -toimintoa, jossa hinta, hyvitys ja viesti käsitellään erikseen.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:old}}",
+      "{{var:new}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_price_unknown",
+    "lang": "fi",
+    "text": "Hintaa ei voitu tarkistaa, joten siirtoa ei tehdä vetämällä. Käytä Muuta varausta -toimintoa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.confirm_open_change",
+    "lang": "fi",
+    "text": "Avaa Muuta varausta",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.toast_done",
+    "lang": "fi",
+    "text": "Varaus siirretty",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.toast_done_space",
+    "lang": "fi",
+    "text": "Varaus siirretty tilaan {{var:space}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:space}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.err_generic",
+    "lang": "fi",
+    "text": "Siirto epäonnistui: {{var:error}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:error}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  },
+  {
+    "key": "ui.admin.dtl.err_preview",
+    "lang": "fi",
+    "text": "Siirron tarkistus epäonnistui: {{var:error}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:error}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 15: Päivän resurssiaikajana ja siirto vetämällä (HALL-KALENTERI-02), ei migraatiota"
+  }
+]

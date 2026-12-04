@@ -22,6 +22,10 @@ import { fetchCustomerFlags } from '../customer-extras-api.js';
 import { flagFor } from '../customer-extras-logic.js';
 import { flagChips } from './customer-extras.js';
 import { cachedDayBundle, seedDayBundle, clearDayBundles } from '../day-bundle-cache.js';
+import { timelineView } from './day-timeline.js';
+import { changeDialog } from './order-card.js';
+import { loadDtlTexts, dtlText } from '../day-timeline-texts.js';
+import { chooseViewMode, VIEW_MODE_KEY, TIMELINE_MIN_WIDTH } from '../day-timeline-logic.js';
 
 // Tiedotteet ja päivän muistiinpanot (liput erikseen). HALL-PAIVA-05: päivän muistiinpanot ovat päällä kaikille
 // henkilökunnan rooleille (vuoronvaihdon viestit); tiedotteet ovat edelleen pois. Kortteja ei piirretä eikä
@@ -93,6 +97,11 @@ async function loadRowActions(date) {
   catch (e) { if (rpcMissing(e)) rowActionsMissing = Date.now(); return rowInfoMap(null); }
 }
 
+// Osa 15 (HALL-KALENTERI-02): resurssiaikajana tabletilla ja työpöydällä; valinta muistetaan laitteessa. Puhelimessa aina lista.
+const wideScreen = () => !!globalThis.matchMedia?.(`(min-width:${TIMELINE_MIN_WIDTH}px)`)?.matches;
+const storedMode = () => { try { return globalThis.localStorage?.getItem(VIEW_MODE_KEY) || null; } catch { return null; } };
+const storeMode = (m) => { try { globalThis.localStorage?.setItem(VIEW_MODE_KEY, m); } catch { /* yksityinen selaus: valinta ei säily */ } };
+
 export async function render({ ctx, refs, reload, query }) {
   const date = /^\d{4}-\d\d-\d\d$/.test(query.get('d') || '') ? query.get('d') : todayHel();
   const seeMoney = canSeeDayRevenue(ctx.role);
@@ -129,7 +138,7 @@ export async function render({ ctx, refs, reload, query }) {
     : null;
   // Osa 14 (HALL-ASIAKKAAT-03, booking_374): tagit ja no-show varausriville. Yksi haku päivän asiakkaille rivitietojen kanssa; puuttuva funktio tai virhe → ei merkkejä, päivänäkymä ennallaan.
   const [rowInfo, custFlags] = await Promise.all([loadRowActions(date), fetchCustomerFlags((resv || []).map((r) => r.customer_id), rpc)]);
-  await Promise.all([loadDayActTexts(rpc).catch(() => {}), loadCustxTexts(rpc).catch(() => false)]);
+  await Promise.all([loadDayActTexts(rpc).catch(() => {}), loadCustxTexts(rpc).catch(() => false), loadDtlTexts(rpc).catch(() => false)]);
   const codes = new Map((addonList || []).map((a) => [a.id, a.code]));
   const go = (d) => { location.hash = `#/?d=${d}`; };
   const intent = (d) => { let done = false; const f = () => { if (!done) { done = true; prefetchDay(d); } }; return { onpointerenter: f, onfocus: f, ontouchstart: f }; };
@@ -141,6 +150,7 @@ export async function render({ ctx, refs, reload, query }) {
       h('button', { type: 'button', class: 'btn ghost sm', onclick: () => { dlg?.close(); blockDialog(date, refs, reload); } }, '+ Lisää sulku'));
     dlg = dialog(dayText('ui.admin.day.blocks_title'), content);
   } });
+  const viewMode = chooseViewMode(storedMode(), wideScreen());
   const toolbar = h('div', { class: 'toolbar daytools', 'data-testid': 'day-tools' },
     h('button', { class: 'btn ghost', type: 'button', 'aria-label': 'Edellinen päivä', onclick: () => go(addDays(date, -1)), ...intent(addDays(date, -1)) }, '‹'),
     h('input', { type: 'date', value: date, 'aria-label': 'Päivä', onchange: (e) => e.target.value && go(e.target.value) }),
@@ -154,6 +164,8 @@ export async function render({ ctx, refs, reload, query }) {
     } }),
     blocksBtn,
     h('button', { class: 'btn ghost sm', type: 'button', 'data-testid': 'print-day', text: dayText('ui.admin.day.print_list'), onclick: () => window.print() }),
+    h('span', { class: 'dtl-toggle', role: 'group', 'aria-label': dtlText('view_group'), 'data-testid': 'dtl-toggle' },
+      ...['list', 'timeline'].map((m) => h('button', { class: 'btn ghost sm', type: 'button', 'data-testid': `dtl-mode-${m}`, 'aria-pressed': String(viewMode === m), text: dtlText(`view_${m}`), onclick: () => { if (viewMode !== m) { storeMode(m); reload(); } } }))),
     h('span', { class: 'day-updated muted', 'data-testid': 'day-updated', role: 'status', text: dayText('ui.admin.day.updated_at', { time: clockLabel() }) }));
   const rows = resv || [];
   // Lisäpalvelut: varauskohtaiset (view.reservations), vuorokohtainen "valmistele" (view.prep) ja päivän summat (view.addon_totals)
@@ -255,7 +267,11 @@ export async function render({ ctx, refs, reload, query }) {
       DAY_VIEW_SHOW_ANNOUNCEMENTS ? bulletinCard({ date, bulletins: memos?.bulletins || [], can: ctx.can, reload }) : null,
       revenue, shifts, optNote,
       DAY_VIEW_SHOW_DAY_NOTES ? dayNotesCard({ date, dayNotes: memos?.day_notes || [], can: ctx.can, reload }) : null, prepBox,
-      h('div', { class: 'daygrid day-view' }, timelineNodes.length ? timelineNodes : empty('Ei vuoroja tälle päivälle.')),
+      viewMode === 'timeline' ? [
+        timelineView({ date, view, rows: active.map((r) => ({ ...merged(r), rule_id: r.rule_id ?? dv.get(r.reservation_id)?.rule_id ?? null })), refs, ctx, custFlags, reload, rpc,
+          openOrder: (r) => open(r), openChange: (r) => changeDialog(merged(r), () => { clearDayBundleCache(); reload(); }, null, ctx.can), clearCache: clearDayBundleCache, todayDate: todayHel() }),
+        plan.events.length ? h('div', { class: 'daygrid day-view dtl-events', 'data-testid': 'dtl-events' }, h('h2', { text: dtlText('events_title') }), plan.events.map((x) => eventCard(x.event, x.participants))) : null,
+      ] : h('div', { class: 'daygrid day-view' }, timelineNodes.length ? timelineNodes : empty('Ei vuoroja tälle päivälle.')),
       inactive.length ? h('details', { class: 'card inactive-res', 'data-testid': 'inactive-res' }, h('summary', { text: `Peruutetut ja päättyneet varaukset (${inactive.length})` }), h('ul', { class: 'reslist' }, inactive.map(resRow))) : null),
     h('section', { class: 'day-print', 'data-testid': 'day-print', 'aria-hidden': 'true' },
       h('h2', { text: `${dayText('ui.admin.day.print_title')} · ${fmtDay(`${date}T12:00:00Z`)}` }),
