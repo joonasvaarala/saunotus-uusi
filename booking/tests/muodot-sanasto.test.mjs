@@ -37,6 +37,6 @@ test('tilasanasto: hyvitys on Hyvitetty kaikkialla; näkymät käyttävät apure
   assert.doesNotMatch(read('ui.js'), /Palautettu/);
   assert.match(read('views/products.js'), /ALV \$\{vatText\(p\.vat_rate\)\}/);
   assert.match(read('views/addons.js'), /ALV \$\{vatText\(a\.vat_rate\)\}/);
-  for (const f of ['views/order-card.js', 'views/resbooking.js']) assert.doesNotMatch(read(f), /value: fmtTime|\.value = fmtTime|fmtTime\([^)]*\) !== (time|timeIn)\.value|(time|timeIn)\.value !== fmtTime/, f);
+  for (const f of ['views/change-dialog.js', 'views/resbooking.js']) assert.doesNotMatch(read(f), /value: fmtTime|\.value = fmtTime|fmtTime\([^)]*\) !== (time|timeIn)\.value|(time|timeIn)\.value !== fmtTime/, f);
   for (const f of ['views/day.js', 'views/customers.js', 'views/reservations.js', 'views/calendar.js', 'views/products.js']) assert.match(read(f), /countText\(/, f);
 });

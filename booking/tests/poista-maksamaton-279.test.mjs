@@ -18,7 +18,7 @@ const RB = readFileSync(join(root, 'supabase/rollbacks/20261111190214_booking_27
 const VIEW = readFileSync(join(root, 'admin/views/talous-orders.js'), 'utf8');
 // booking_279 R4: poisto yhteisessä varaus-/tilauskortissa (PR #331 korvasi Tilaukset-rivin laajennuksen kortilla)
 const CARD = readFileSync(join(root, 'admin/views/order-card-delete.js'), 'utf8');
-const CARDMAIN = readFileSync(join(root, 'admin/views/order-card.js'), 'utf8');
+const CARDMAIN = readFileSync(join(root, 'admin/views/order-view.js'), 'utf8');   // HALL-TILAUS-09: vanha kortti poistettu, poisto on tilausnäkymässä
 
 const TOKEN = '11111111-2222-4333-8444-555555555555';
 const sess = (extra = {}) => ({ code: 'provider_session_unresolved', sessions: [{ provider: 'montonio', checkable: true }], ...extra });
@@ -160,10 +160,8 @@ test('mock: esto, poisto, idempotenssi ja listat', async () => {
 
 test('kortti: nappi vain palvelimen tarkistuksesta, vahvistusdialogi, ei poistoa ilman vahvistusta', () => {
   assert.match(CARDMAIN, /import \{ orderDeleteBlock \} from '\.\/order-card-delete\.js'/);
-  assert.match(CARDMAIN, /\[check\] = await Promise\.all\(\[api\.orderDeleteCheck\(Number\(id\) \|\| id\), loadDeleteTexts\(rpc\)\]\); \} catch \{ check = null; \}/);
-  assert.match(CARDMAIN, /orderDeleteBlock\(\{ api, order, check, onDeleted: \(\) => after\(\), onRecheck: \(\) => fetchOrder\(\) \}\)/);
-  assert.match(CARDMAIN, /body\.append\(hero, alerts, primary, sections, secondary, more, move, footer, delBox\)/, 'poisto viimeisenä, erillään muista toiminnoista');
-  assert.match(CARDMAIN, /drawOrder\(token\);\n      drawDelete\(token\);/);
+  assert.match(CARDMAIN, /\[check\] = await Promise\.all\(\[talousApi\.orderDeleteCheck\(m\.order_id\), loadDeleteTexts\(rpc\)\]\); \} catch \{ check = null; \}/);
+  assert.match(CARDMAIN, /orderDeleteBlock\(\{ api: talousApi, order: normOrder\(m\.raw\), check, onDeleted: /);
   assert.match(CARD, /const mode = deletePanelMode\(check\);/);
   assert.match(CARD, /'data-testid': 'btn-delete-order', text: deleteText\('button'\),\n      onclick: \(\) => openDeleteDialog\(\{ api, order, check, onDone: onDeleted \}\)/);
   assert.match(CARD, /class: 'btn danger oc-delete-btn'/, 'vaarallisen näköinen');

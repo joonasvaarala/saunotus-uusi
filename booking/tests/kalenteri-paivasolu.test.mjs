@@ -331,7 +331,10 @@ test('viikko: otsikko ja tyhjä kohta avaavat päivän, varauslinkki ei', async 
   try { book.click(); } catch (e) { dialogError = e; }
   assert.equal(heading(root), fmtLong(today));
   assert.equal(/Ladataan/.test(root.textContent), false);
-  if (!dialogError) assert.ok(document.body.querySelector('dialog'), 'varauslinkki avaa varausdialogin');
+  // HALL-TILAUS-09: vanha varausdialogi poistettu; varauslinkki avaa tilausnäkymän (hash) tai, ilman tilausnumeroa, näyttää ilmoituksen
+  assert.equal(dialogError, null);
+  assert.ok(/^#\/tilaukset\/\d+/.test(globalThis.location.hash) || /Varauksen avaaminen ei onnistunut/.test(document.getElementById('toast')?.textContent || ''), 'varauslinkki avaa tilausnäkymän tai näyttää virheilmoituksen');
+  globalThis.location.hash = '#/kalenteri';
 
   cell.querySelector('.cal-item.shift').click();
   await flush();

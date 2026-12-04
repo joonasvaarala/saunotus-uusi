@@ -49,8 +49,8 @@ test('admin: vismapayRefund kutsuu vismapay-refund ja tulkitsee tuloksen', async
   assert.equal((await off.vismapayRefund(9)).result, 'off');
   const dry = createTalousApi({ rpc: async () => ({}), mock: false, io: { fn: async () => ({ ok: true, mode: 'dry_run', processed: [] }) } });
   assert.equal((await dry.vismapayRefund(9)).result, 'off');
-  const src = readFileSync(new URL('../admin/views/talous-orders.js', import.meta.url), 'utf8');
-  assert.match(src, /provider === 'visma_pay'\) await processVismaRefund/);
+  const src = readFileSync(new URL('../admin/views/refunds.js', import.meta.url), 'utf8');
+  assert.match(src, /x\.provider === 'visma_pay'\) \{ const m = await api\.vismapayRefund\(x\.refund_id\)/);
 });
 
 test('hyvitystekstit kattavat Visma Payn tulokset', () => {

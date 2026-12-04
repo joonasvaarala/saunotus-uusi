@@ -163,8 +163,8 @@ test('tekstit: FI = EN avaimet, pending-import-68 (+ 69, booking_174; + 134 tila
 
 test('kytkennät: Tarkista-osio, tilauksen ikkuna, Talous-tilaus, Procountor-tilit myyjittäin, Lunastussivut-asetus, build-lista', () => {
   assert.match(rd('admin/views/review.js'), /unredeemedSection\(\{ rpc, hideEmpty: true \}\)/);
-  assert.match(rd('admin/views/order-card.js'), /orderVoucherBox\(\{ rpc, orderId: order\.order_id \|\| r\?\.order_id/);
-  assert.match(rd('admin/views/talous-orders.js'), /orderVoucherBox\(\{ rpc, orderId: id/);
+  // HALL-TILAUS-09: vanha kortti ja Talous-rivin laajennus poistettu; orderVoucherBox-laatikko on yhä moduulissa (tilausnäkymä v3 ei vielä käytä sitä, ks. PLAN.md osa 17)
+  assert.match(rd('admin/views/voucher-redeem.js'), /export async function orderVoucherBox\(\{ rpc, orderId, onChanged = \(\) => \{\} \}\)/);
   assert.match(rd('admin/views/orders.js'), /createOrdersTab\(\{ api, ctx, gift, rpc \}\)/, 'Tilaukset-näkymä antaa rpc:n');
   const s = rd('admin/views/settings.js');
   for (const k of ['partner_voucher_kokemuskauppa', 'partner_voucher_offerilla', 'partner_voucher_elamyslahjat']) assert.match(s, new RegExp(`\\['${k}', 'method_${k}'\\]`));

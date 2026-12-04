@@ -8,7 +8,6 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as L from '../admin/order-view-logic.js';
 import { normOrder } from '../admin/talous-api.js';
-import { visibleOrderActions } from '../admin/order-actions-logic.js';
 import { paymentRefundLeft, pendingRefundTotal, PENDING_REFUND_STATUSES } from '../admin/refund-pending.js';
 import { ORDER_VIEW_TEXTS } from '../admin/order-view-texts.js';
 
@@ -74,11 +73,8 @@ test('valmis tai epäonnistunut hyvitys ei ole keskeneräinen', () => {
   assert.equal(L.nextStep(done, { now: new Date('2026-11-12T20:00:00Z') }), null);
 });
 
-test('Talous-lista: hyvitysnappi ja dialogi vähentävät keskeneräiset hyvitykset', () => {
-  const full = normOrder(raw([{ ...R64, amount: 87 }], 0));
-  assert.deepEqual(visibleOrderActions(full, { canRefund: true, canAdd: false }).includes('refund'), false, 'kaikki jo hyvityksessä');
-  assert.equal(visibleOrderActions(normOrder(raw([R64])), { canRefund: true }).includes('refund'), true);
-  const tal = read('booking/admin/views/talous-orders.js');
+test('Hyvitysdialogi vähentää keskeneräiset hyvitykset (refunds.js)', () => {
+  const tal = read('booking/admin/views/refunds.js');
   assert.match(tal, /const left = \(p\) => paymentRefundLeft\(p\);/);
   assert.doesNotMatch(tal, /p\.amount > \(?p\.refunded_amount/);
 });

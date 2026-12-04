@@ -113,23 +113,23 @@ test('tekstit: FI = EN, paikkamerkit, ei HTML:ää, pending-import-139 täsmää
 });
 
 test('käyttöliittymä: ominaisuus piiloon kun lippu pois; oikeudet; ei suoria taulukirjoituksia; ei kovakoodattuja värejä', () => {
-  const files = ['views/partial-refund-flow.js', 'views/order-cancel-flow.js', 'partial-refund-logic.js', 'partial-refund-texts.js'];
+  const files = ['views/refunds.js', 'partial-refund-logic.js', 'partial-refund-texts.js'];
   for (const f of files) {
     const s = read(`booking/admin/${f}`);
     assert.doesNotMatch(s, /#[0-9a-f]{6}\b|style:/i, f);
     assert.doesNotMatch(s, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u, f);
     assert.doesNotMatch(s, /dbSelect\('(orders|reservations|payments|refunds)'|\.from\(|insert\(|upsert\(/, f);
   }
-  const flow = read('booking/admin/views/partial-refund-flow.js');
+  const flow = read('booking/admin/views/refunds.js');
   assert.match(flow, /overpaymentView\(info\)/); assert.match(flow, /if \(!view\.show\) return null/, 'nappi puuttuu kokonaan, kun palvelin ei salli');
   assert.match(flow, /ctx\.can\('payments\.refund'\)/);
   assert.match(flow, /if \(!view\.show\) return \{ skip: true/, 'muutoksen hyvitysvaihe ohitetaan, kun lippu pois / ei oikeutta / ei hyvitettävää');
-  const cancel = read('booking/admin/views/order-cancel-flow.js');
+  const cancel = read('booking/admin/views/refunds.js');
   assert.match(cancel, /partialEnabled\(st\.info\)/, 'atominen peruutus ja Hyvitä osa vain lipun ollessa päällä');
   assert.match(cancel, /admin_cancel_order/); assert.match(cancel, /p_refund_amount/);
   const view = read('booking/admin/views/order-view.js');
   assert.match(view, /data-slot': 'ov-over'/); assert.match(view, /overpaymentView\(info\)\.show/);
-  assert.match(read('booking/admin/views/order-card.js'), /changeRefundStep\(/);
+  assert.match(read('booking/admin/views/change-dialog.js'), /changeRefundStep\(/);
   // PR 1:n turvallinen oletus säilyy: ilman infoa (null) peruutusdialogi toimii kuten ennen
   assert.match(cancel, /st\.info = await loadRefundInfo/);
 });

@@ -11,11 +11,11 @@ Määrittely: `tilausnakyma-luonnos/v3/toteutusmaarittely.md` §8 kohta 1 (lukuf
 
 ## Tilauslista (`views/talous-orders.js`)
 - `createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChange = null, orderView = true })`
-  - `orderView:false` → vanha käytös (rivi avaa `openOrderCard`-dialogin). Fake-DOM-testit (ei `matchMedia`) käyttävät vanhaa polkua automaattisesti.
+  - `orderView:false` (tai ei `matchMedia`a, esim. fake-DOM-testit) → ei yhteenvetopaneelia; rivi avaa koko tilausnäkymän hashilla. (HALL-TILAUS-09: vanha `openOrderCard`-dialogi poistettu.)
   - Leveä näyttö (≥ 1200 px, `isWide`, CSS 75em): rivi avaa yhteenvetopaneelin (`views/order-summary.js`), ↑/↓ vaihtaa, Esc sulkee, suodattimen/sivun vaihto sulkee.
   - Kapea: rivi tallentaa listan tilan (`takeOrdersResume`/`hasOrdersResume`) ja asettaa hashin `#/tilaukset/<nro>`; takaisin palatessa tila palautuu.
   - Palauttaa `dialogs {add, link, record, refund}` – koko tilausnäkymä käyttää samoja dialogeja (headless-tab `renderOrderRoute`:ssa).
-- `views/order-card.js`: vain `changeDialog` exportattu. Vanha kortti jää päivänäkymän ja fallbackin käyttöön.
+- `views/order-card.js` poistettu (HALL-TILAUS-09, osa 17): `changeDialog` on `views/change-dialog.js`:ssä, hyvitys- ja peruutusdialogit `views/refunds.js`:ssä.
 
 ## Poisto-paikka (PR #334)
 `order-view.js` vaarakortissa on `h('div', { 'data-slot': 'order-delete' })` – PR #334 liittää poistonapin tähän (admin+manager, menneet maksamattomat).

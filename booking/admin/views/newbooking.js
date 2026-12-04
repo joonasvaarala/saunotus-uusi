@@ -5,15 +5,15 @@ import { rpc, select } from '../sb.js';
 import { customerForm, customerSearch } from './customerform.js';
 import { warningBox, hasWarning } from './therapist.js';
 import { addonPicker } from './addons.js';
-import { reservationDialog } from './shared.js';
 import { openOrderView } from '../order-open.js';
 import { h, toast, errMsg, fmtTime, fmtDay, money, todayHel, addDays, empty, revealSection, revealIfHidden, helsinkiIso } from '../ui.js';
+import { orderText } from '../orders-texts.js';
 import { formatWhenRange, spansDays } from '../when-range.js';
 import { icon } from '../icons.js';
 import { stepper } from '../stepper.js';
-import { nbt as T, nbLang } from '../nb-texts.js';
+import { nbt as T } from '../nb-texts.js';
 import { setLang, LANGS, getLang } from '../talous-i18n.js';
-import { priceFor, personsRange, staffPersonsMax, effectiveKind, invoiceRefFor, paidDefault, paidDefaultFor, parsePrice, summary, bookingNotices, applyDiscount, bookingAction, isPrivateConflict, slotBookable, isPaymentLinkMethod, validatePaymentLink, createdMessageKind } from '../nb-logic.js';
+import { priceFor, personsRange, staffPersonsMax, effectiveKind, invoiceRefFor, paidDefaultFor, parsePrice, summary, bookingNotices, applyDiscount, bookingAction, isPrivateConflict, slotBookable, isPaymentLinkMethod, validatePaymentLink, createdMessageKind } from '../nb-logic.js';
 import { loadBookingTexts, bookingText, noticeText } from '../booking-texts.js';
 import { confirmDialog } from '../confirm.js';
 import { typeSwitch, render as renderResource } from './resbooking.js';
@@ -387,13 +387,7 @@ export async function render({ ctx, refs, query, reload }) {
     const canPay = ctx.can('payments.manage');
     const title = h('h3', { tabindex: '-1', text: T(createdMessageKind(r) === 'link' ? 'nb.createdLink' : 'nb.created', { no: r.order_no }) });
     const openBooking = h('button', { type: 'button', class: `btn ${canPay ? 'ghost' : 'primary'}`, text: T('nb.openBooking'), onclick: async () => {
-      if (openOrderView(r.order_no)) return;   // tilausnäkymä v3; vanha kortti vain ilman tilausnumeroa
-      openBooking.disabled = true;
-      try {
-        const rows = await rpc('admin_list_reservations', { p_search: String(r.order_no), p_limit: 10, p_offset: 0 });
-        const row = rows.find((x) => x.reservation_id === r.reservation_id) || rows.find((x) => x.order_no === r.order_no) || rows[0];
-        if (row) reservationDialog(row, { methods: refs.methods, onChange: () => {}, refs, can: ctx.can, role: ctx.role });
-      } catch (e) { toast(errMsg(e), 'err'); } finally { openBooking.disabled = false; }
+      if (!openOrderView(r.order_no)) toast(orderText('ui.admin.orders.reservation_open_failed'), 'warn');   // tilausnäkymä v3; ilman tilausnumeroa ei avata
     } });
     result.replaceChildren(...[warningBox(r, { ctx, onDone: () => { result.replaceChildren(); } }), h('div', { class: 'card ok-box nb-done', 'data-testid': 'booking-created' },
       h('div', { class: 'nb-done-head' }, h('span', { class: 'nb-done-ico' }, icon('check', 28)), title),

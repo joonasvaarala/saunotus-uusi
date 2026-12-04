@@ -148,24 +148,23 @@ test('hallinnan kokeilutila: staff ei saa hyvitysesikatselua eikä perua+hyvitt�
 });
 
 test('käyttöliittymä: kysymykset oletuksena Ei, oikeudet tarkistetaan, peruutus kulkee uuden RPC:n kautta', () => {
-  const rc = read('booking/admin/views/refund-cancel.js');
+  const rc = read('booking/admin/views/refunds.js');   // HALL-TILAUS-09: hyvitys- ja peruutusdialogit yhdessä moduulissa
   assert.match(rc, /opt\('no', no, true\), opt\('yes', yes, false\)/, 'Ei on valmiiksi valittu');
-  assert.match(rc, /if \(canRefund\) \{\s*try \{ plan = await rpc\('admin_reservation_refund_preview'/, 'esikatselu vain payments.refund-oikeudella');
+  assert.match(rc, /if \(!can\('payments\.refund'\) \|\| m\.locked\) return;|!can\('payments\.refund'\) \|\| m\.locked/, 'esikatselu vain payments.refund-oikeudella');
   assert.match(rc, /rpc\('admin_cancel_reservation'/);
-  assert.match(rc, /processOnlineRefunds\(online, res\?\.refunds\)/, 'verkkohyvitys käsitellään Edge-funktiolla');
-  const sh = read('booking/admin/views/order-card.js');
-  assert.match(sh, /canRefund: !!can\('payments\.refund'\)/);
-  assert.doesNotMatch(sh, /confirm\('Perutaanko varaus\?'\)/, 'vanha confirm korvattu dialogilla');
+  assert.match(rc, /processOnlineRefunds\(api, res\?\.refunds\)/, 'verkkohyvitys käsitellään Edge-funktiolla');
+  assert.match(rc, /export function openRefundDialog\(/);
+  assert.match(rc, /ctx\.can\('bookings\.manage'\)\)\s*\n?\s*\? yesNo\(/, 'varausten peruutus vain bookings.manage-oikeudella');
+  assert.match(rc, /fd\.get\('cancel_reservations'\) === 'yes'/);
+  assert.match(rc, /cancelRes \? await api\.refundOrder\(\{ \.\.\.args, cancelReservations: true \}\) : await api\.refund\(args\)/, 'Ei → admin_refund ennallaan');
   const to = read('booking/admin/views/talous-orders.js');
-  assert.match(to, /const canRefund = api\.isMock\('refund'\) \|\| ctx\.can\('payments\.refund'\);/, 'hyvitysnappi ennallaan: payments.refund');
-  assert.match(to, /ctx\.can\('bookings\.manage'\)\)\s*\n?\s*\? yesNo\(/, 'varausten peruutus vain bookings.manage-oikeudella');
-  assert.match(to, /fd\.get\('cancel_reservations'\) === 'yes'/);
-  assert.match(to, /cancelRes \? await api\.refundOrder\(\{ \.\.\.args, cancelReservations: true \}\) : await api\.refund\(args\)/, 'Ei → admin_refund ennallaan');
+  assert.match(to, /api\.isMock\('refund'\) \|\| ctx\.can\('payments\.refund'\)/, 'hyvitysnappi ennallaan: payments.refund');
+  for (const old of ['order-card.js', 'refund-cancel.js', 'cancelReservationDialog']) assert.ok(!read('booking/admin/views/order-view.js').includes(old) && !to.includes(old), old);
   const css = read('booking/admin/admin.css');
   assert.match(css, /\.rc-opt input\[type=radio\]\{width:22px/, 'radio ei veny 100 %:iin');
   assert.match(css, /\.rc-actions\{display:flex;flex-wrap:wrap/);
   assert.doesNotMatch(css.slice(css.indexOf('booking_136')), /#[0-9a-f]{3,6}\b/i, 'uudet säännöt käyttävät teeman muuttujia');
-  assert.ok(read('scripts/build-pages.mjs').includes("'refund-cancel-texts.js', 'views/refund-cancel.js'"));
+  assert.ok(read('scripts/build-pages.mjs').includes("'refund-cancel-texts.js', 'views/refunds.js', 'views/change-dialog.js'"));
 });
 
 test('mobiili 390 px: myyntikäyrän ruudunlukijataulukko ei levennä Talous-sivua (dialogi ei vaakavieritä)', () => {
