@@ -7,8 +7,8 @@
 --   * Yhdistäminen: tagit yhdistyvät (unioni) säilytettävälle asiakkaalle, esikatselu näyttää lisättävät tagit (tags_added); hautakiven tagit tyhjennetään.
 --     Anonymisointi tyhjentää tagit. Muutokset: _customer_merge_plan, admin_merge_customers, admin_anonymize_customer (vain nämä rivit, muu sama kuin booking_285).
 --   * Hygienia: REVOKE ALL ... FROM PUBLIC triggerifunktioilta, joilla on oletus-ACL (EXECUTE tarkistetaan vain CREATE TRIGGERissä, ei laukaisussa).
---   * Ei muutoksia hintoihin, maksuihin, kytkimiin eikä viestien lähetykseen. Rollback: rollbacks/20261204032000_booking_374_ROLLBACK.sql (tagit-sarake poistuu tietoineen).
--- Numero 374 varattu PR:ää tehdessä (repo + schema_migrations DEV/PROD tarkistettu).
+--   * Ei muutoksia hintoihin, maksuihin, kytkimiin eikä viestien lähetykseen. Rollback: rollbacks/20261204013312_booking_374_ROLLBACK.sql (tagit-sarake poistuu tietoineen).
+-- Numero 374 varattu PR:ää tehdessä; ajettu: DEV 20261204013248, PROD 20261204013312.
 
 -- 1) Sarake ja rajoite
 alter table booking.customers add column tags text[] not null default '{}'::text[];

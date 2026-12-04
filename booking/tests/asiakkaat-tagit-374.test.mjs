@@ -63,8 +63,8 @@ const X = await imp('admin/views/customer-extras.js');
 const API = await imp('admin/customer-extras-api.js');
 const MOCK = await imp('admin/options-mock.js');
 const SB = await imp('admin/sb.js');
-const MIG = 'booking/supabase/migrations/20261204032000_booking_374_customer_tags_flags_emails.sql';
-const ROLL = 'booking/supabase/rollbacks/20261204032000_booking_374_ROLLBACK.sql';
+const MIG = 'booking/supabase/migrations/20261204013312_booking_374_customer_tags_flags_emails.sql';
+const ROLL = 'booking/supabase/rollbacks/20261204013312_booking_374_ROLLBACK.sql';
 const text = (el) => el.textContent.replace(/\s+/g, ' ');
 const tick = (ms = 80) => new Promise((r) => setTimeout(r, ms));
 const q = (el, id) => el.querySelector(`[data-testid="${id}"]`);
@@ -206,8 +206,8 @@ test('migraatio 374: tagit rajattu lista, ei triggeriä asiakkaisiin, ei viestej
 
 test('migraation nimi: numero 374, ei törmäystä aiempiin (373 ja alle)', () => {
   const migs = readdirSync(join(root, 'supabase/migrations')).filter((f) => /booking_374_/.test(f));
-  assert.deepEqual(migs, ['20261204032000_booking_374_customer_tags_flags_emails.sql']);
-  assert.ok(readdirSync(join(root, 'supabase/rollbacks')).includes('20261204032000_booking_374_ROLLBACK.sql'));
+  assert.deepEqual(migs, ['20261204013312_booking_374_customer_tags_flags_emails.sql']);
+  assert.ok(readdirSync(join(root, 'supabase/rollbacks')).includes('20261204013312_booking_374_ROLLBACK.sql'));
   const after373 = readdirSync(join(root, 'supabase/migrations')).filter((f) => f.slice(0, 14) > '20261203234500' && /booking_\d+_/.test(f));
   assert.deepEqual(after373, migs);
 });
