@@ -151,7 +151,7 @@ test('kb-en: tapahtuman aikateksti – EN suosii time_text_en:ää, muuten enTim
 test('sivut: listat suomenkielisillä id:illä, ei vanhoja EN-rivejä (ei tuplia); privacy.json ennallaan', () => {
   const info = json('content/pages/info.json'), terms = json('content/pages/terms.json'), priv = json('content/pages/privacy.json');
   assert.deepEqual(info.en.faq, [1, 9, 11, 10]);
-  assert.deepEqual(terms.en.policies, [1, 2, 3, 5, 6, 8, 25]);
+  assert.deepEqual(terms.en.policies, [1, 2, 3, 5, 6, 8, 25, 9]); // osa 16: sama lista kuin FI (vuosikortin ehdot)
   for (const id of [...info.fi.faq, ...info.en.faq]) assert.equal(kb.faq.find((x) => x.id === id)?.language, 'fi', `faq ${id}`);
   for (const id of [...terms.fi.policies, ...terms.en.policies]) assert.equal(kb.policies.find((x) => x.id === id)?.language, 'fi', `policy ${id}`);
   for (const l of [info.en.faq, terms.en.policies]) assert.equal(new Set(l).size, l.length);

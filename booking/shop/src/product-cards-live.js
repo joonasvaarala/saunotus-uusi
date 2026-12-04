@@ -60,7 +60,9 @@ function paint(host, row, base) {
   const img = box.querySelector('img');
   if (img && img.getAttribute('src') === url) { box.dataset.piVer = ver; return; }
   // Esirenderöity data-alt on sivun kielen mukainen; row.alt on vain suomeksi.
-  const alt = (box.dataset.alt || host.dataset.alt || (row.alt && String(row.alt).trim()) || img?.alt || '').trim();
+  // SIVU-EN-01: EN-sivulla row.alt (vain suomeksi) ei kelpaa; silloin jää esirenderöity alt (img.alt).
+  const en = host.ownerDocument?.documentElement?.lang === 'en';
+  const alt = (box.dataset.alt || host.dataset.alt || (!en && row.alt && String(row.alt).trim()) || img?.alt || '').trim();
   const w = Number(img?.getAttribute('width')) || 900;
   const hgt = Number(img?.getAttribute('height')) || 600;
   const sizes = box.dataset.sizes || host.dataset.sizes || SIZES.shop;

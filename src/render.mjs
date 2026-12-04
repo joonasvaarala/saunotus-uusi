@@ -162,7 +162,9 @@ function shopEventsSection(lang, limit, empty) {
       const sizes = '(min-width:1100px) 280px, 90vw';
       const id = cardOf(ev)?.img || fallbackImg;
       const fallback = id ? pic(id, lang, { sizes, alt: '' }) : '';
-      return productCardInner({ slug: ev.slug, alt: '', fallbackHtml: fallback, sizes }).html;
+      // SIVU-EN-01: kuvan alt on sivun kielen mukainen nimi (kortin otsikko tai name_en). Tyhjä alt jätti tuotekuvalle product_config.image_alt:n, joka on vain suomeksi.
+      const alt = cardOf(ev)?.[lang]?.title || (lang === 'en' && ev.name_en) || ev.name || '';
+      return productCardInner({ slug: ev.slug, alt, fallbackHtml: fallback, sizes }).html;
     },
   });
 }
@@ -519,7 +521,14 @@ export function policyPage(name, key, lang) {
 export function notFound() {
   const f = ui('fi'), n = ui('en');
   const meta = { title: `${f.notFoundTitle} | ${f.siteName}`, description: f.notFoundText, og: 'ovi-kaiverrus' };
-  const body = sec('', `<div class="narrow center" style="padding:60px 0"><h1 class="sec-title">${e(f.notFoundTitle)}</h1><p>${e(f.notFoundText)}</p><p><a class="btn" href="${pageHref('home', 'fi')}">${e(f.toHome)}</a></p><h2 class="sec-title" style="font-size:26px;margin-top:40px">${e(n.notFoundTitle)}</h2><p>${e(n.notFoundText)}</p><p><a class="btn light" href="${pageHref('home', 'en')}">${e(n.toHome)}</a></p></div>`);
+  // SIVU-EN-01: kaksikielinen 404. Oletus suomi ensin; /en/-polulla (myös testisivuston etuliitteen kanssa) pieni skripti vaihtaa englannin ensimmäiseksi (html lang, title, otsikkotaso).
+  // Molemmat järjestykset ovat valmiina HTML:ssä (englanti ensin <template>issa), joten skripti ei kirjoita tekstiä itse.
+  const block = (u, lang, primary) => `<section lang="${lang}"${primary ? '' : ' class="nf-alt"'}>${primary
+    ? `<h1 class="sec-title">${e(u.notFoundTitle)}</h1>`
+    : `<h2 class="sec-title" style="font-size:26px;margin-top:40px">${e(u.notFoundTitle)}</h2>`}<p>${e(u.notFoundText)}</p><p><a class="btn${primary ? '' : ' light'}" href="${pageHref('home', lang)}">${e(u.toHome)}</a></p></section>`;
+  const enTitle = `${n.notFoundTitle} | ${n.siteName}`;
+  const swap = `(function(){if(!/\\/en(\\/|$)/.test(location.pathname))return;var d=document,t=d.getElementById('nf-en-first'),b=d.getElementById('nf-body');if(!t||!b)return;b.replaceChildren(t.content.cloneNode(true));d.documentElement.lang='en';d.title=${JSON.stringify(enTitle).replace(/</g, '\\u003c')};})();`;
+  const body = sec('', `<div class="narrow center" style="padding:60px 0" id="nf-body">${block(f, 'fi', true)}${block(n, 'en', false)}</div><template id="nf-en-first">${block(n, 'en', true)}${block(f, 'fi', false)}</template><script>${swap}</script>`);
   let html = layout({ lang: 'fi', key: 'home', meta, body });
   html = html.replace(/<link rel="canonical"[^>]*>(<link rel="alternate"[^>]*>)*/, '').replace('<meta name="robots" content="noindex,nofollow">', '').replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"');
   return html;

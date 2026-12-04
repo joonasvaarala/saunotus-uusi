@@ -58,7 +58,7 @@ export function applyEventCards(list, events, { lang = 'fi', shopHref = '', now 
     if (url) {
       const img = doc.createElement('img');
       img.src = url;
-      img.alt = ev.image_alt || '';
+      img.alt = lang === 'en' ? name : (ev.image_alt || '');   // SIVU-EN-01: image_alt on vain suomeksi, EN-sivulla kuvan alt on EN-nimi
       img.loading = 'lazy';
       img.decoding = 'async';
       img.width = 900; img.height = 600;
