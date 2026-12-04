@@ -3,6 +3,9 @@
 // Jokainen toiminto: esikatselu (p_confirm=false) → vahvistus valintaruudulla (+ syy) → toteutus. Palvelin tarkistaa oikeudet ja kytkimet joka kutsussa.
 import { h, errMsg, toast } from '../ui.js';
 import { ov } from '../order-view-texts.js';
+import { custxText } from '../customer-extras-texts.js';
+import { normalizeTags } from '../customer-extras-logic.js';
+import { tagLabel } from './customer-extras.js';
 import {
   panelAccess, mergeCountRows, anonCountRows, mergeDirection, warningRows, blockerRows, canConfirmMerge, canConfirmAnonymize,
 } from '../customer-admin-logic.js';
@@ -41,6 +44,8 @@ function planView(plan, group) {
   if (group === 'merge') {
     if (plan.consent?.action) box.append(h('p', { class: 'ov-small', text: c(`merge.consent.${plan.consent.action}`) }));
     if (plan.johku && plan.johku !== 'none') box.append(h('p', { class: 'ov-small', text: c(`merge.johku.${plan.johku}`) }));
+    const added = normalizeTags(plan.tags_added);   // booking_374: vain säilytettävältä puuttuvat tagit; allergia ei katoa hiljaa
+    if (added.length) box.append(h('p', { class: 'ov-small', 'data-testid': 'cv-merge-tags', text: custxText('merge_tags_added', { tags: added.map(tagLabel).join(', ') }) }));
   } else {
     box.append(h('p', { class: 'ov-small', text: c('anonymize.keeps') }), h('p', { class: 'ov-small', text: c('anonymize.removes') }));
     if (plan.suppression) box.append(h('p', { class: 'ov-small', text: c('anonymize.suppression') }));

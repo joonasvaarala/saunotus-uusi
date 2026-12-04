@@ -191,7 +191,7 @@ test('migraation, rollbackin ja SQL-testin nimet: numero 373, ei törmäystä ai
   assert.deepEqual(migs, ['20261203234500_booking_373_day_closing_management_report.sql']);
   assert.ok(readdirSync(join(root, 'supabase/rollbacks')).includes('20261203234500_booking_373_ROLLBACK.sql'));
   assert.ok(readdirSync(join(root, 'supabase/tests')).includes('t373_day_closing_management_report.sql'));
-  const all = readdirSync(join(root, 'supabase/migrations')).filter((f) => f > '20261203212137').filter((f) => /booking_\d+_/.test(f));
+  const all = readdirSync(join(root, 'supabase/migrations')).filter((f) => f > '20261203212137' && f.slice(0, 14) <= '20261203234500').filter((f) => /booking_\d+_/.test(f));
   assert.deepEqual(all, migs);
 });
 

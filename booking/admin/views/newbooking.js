@@ -19,6 +19,10 @@ import { confirmDialog } from '../confirm.js';
 import { typeSwitch, render as renderResource } from './resbooking.js';
 import { invoiceHref, openInvoiceAfterBooking } from '../invoice-link.js';
 import { normalizeCode } from '../../shop/src/discount-code-logic.js';
+import { loadCustxTexts } from '../customer-extras-texts.js';
+import { fetchCustomerFlags } from '../customer-extras-api.js';
+import { flagFor } from '../customer-extras-logic.js';
+import { newBookingWarning } from './customer-extras.js';
 const clockSpan = (start, end) => (spansDays(start, end) ? formatWhenRange(start, end, getLang() === 'en' ? 'en' : 'fi') : `${fmtTime(start)}–${fmtTime(end)}`);
 
 export async function render({ ctx, refs, query, reload }) {
@@ -29,6 +33,7 @@ export async function render({ ctx, refs, query, reload }) {
     rpc('admin_list_addons').catch(() => []),
     select('schedule_rules', { select: 'id,product_id,label,mode,start_time,duration_minutes,min_persons,max_persons,weekdays,space_id', active: 'eq.true', order: 'sort_order.asc,id.asc' }).catch(() => []),
     loadBookingTexts(rpc).catch(() => false),
+    loadCustxTexts(rpc).catch(() => false),
   ]);
   const st = { date: /^\d{4}-\d\d-\d\d$/.test(query.get('d') || '') ? query.get('d') : todayHel(), session: null, customer: null, pre: query.get('r') && query.get('t') ? { r: query.get('r'), t: query.get('t') } : null };
   // HALL-ASIAKKAAT-01: #/uusi?c=<asiakas-id> (Uusi varaus tälle asiakkaalle asiakasnäkymästä) esitäyttää asiakkaan; virhe → tavallinen tyhjä lomake
@@ -262,11 +267,22 @@ export async function render({ ctx, refs, query, reload }) {
       ui.syncInv?.();
     } });
     ui.syncInv = syncInv;
-    const cs = customerSearch({ cf, st, onChange: () => { syncCard(); syncInv(); } });
+    // Osa 14 (HALL-ASIAKKAAT-03): no-show-huomautus ja tagit, kun valittu asiakas on olemassa oleva. Haku epäonnistuu / ei merkintöjä → ei mitään; ei estä varaamista.
+    const cxBox = h('div', { class: 'cx-nb-slot', 'data-testid': 'cx-nb-slot', hidden: true });
+    let cxSeq = 0;
+    const syncCx = async () => {
+      const my = ++cxSeq, cid = st.customer?.id;
+      if (!cid) { cxBox.replaceChildren(); cxBox.hidden = true; return; }
+      const flags = await fetchCustomerFlags([cid], rpc);
+      if (my !== cxSeq || st.customer?.id !== cid) return;
+      const node = newBookingWarning(flagFor(flags, cid));
+      if (node) { cxBox.replaceChildren(node); cxBox.hidden = false; } else { cxBox.replaceChildren(); cxBox.hidden = true; }
+    };
+    const cs = customerSearch({ cf, st, onChange: () => { syncCard(); syncInv(); syncCx(); } });
     cf.elements.name.addEventListener('input', () => { if (st.customer) cs.reset(); });
 
     persSec = section(T('nb.s2'), h('div', { class: 'nb-persons' }, pers.node, h('div', { class: 'nb-persinfo' }, persHint, persErr)));
-    const custSec = section(T('nb.s3'), h('div', { class: 'nb-search' }, h('span', { class: 'fld-lab', text: T('cu.search') }), cs.row, cs.found), h('p', { class: 'nb-or muted', text: T('cu.or') }), cf.node, cardRow);
+    const custSec = section(T('nb.s3'), h('div', { class: 'nb-search' }, h('span', { class: 'fld-lab', text: T('cu.search') }), cs.row, cs.found), cxBox, h('p', { class: 'nb-or muted', text: T('cu.or') }), cf.node, cardRow);
     picker.node.classList.add('nb-sec', 'card');
     paySec = section(T('nb.s5'),
       h('label', { class: 'fld' }, h('span', { class: 'fld-lab', text: T('nb.method') }), method),

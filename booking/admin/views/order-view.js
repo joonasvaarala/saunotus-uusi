@@ -38,6 +38,10 @@ import { processOnlineRefunds } from './refund-cancel.js';
 import { confirmAsk } from '../confirm.js';
 import { overflowMenu } from './overflow-menu.js';
 import { methodLabel } from './talous-ui.js';
+import { loadCustxTexts } from '../customer-extras-texts.js';
+import { fetchCustomerFlags } from '../customer-extras-api.js';
+import { flagFor } from '../customer-extras-logic.js';
+import { flagChips, noShowBanner } from './customer-extras.js';
 
 const list = (...n) => n.flat(Infinity).filter((x) => x != null && x !== false);
 const money = (n) => fmt.money(n);
@@ -326,6 +330,7 @@ function customerCard(m, env) {
     c.id ? h('a', { class: 'ov-link', href: `#/asiakkaat/${c.id}`, 'data-testid': 'ov-customer-link', text: ov('order_view.customer_view') }) : null), 'ov-customer',
   h('p', { class: 'ov-cust-name' }, h('strong', { text: company ? c.company : c.name })),
   company ? h('p', { class: 'muted ov-small', text: [c.name, c.business_id ? ov('order_view.cust_business_id', { id: c.business_id }) : null].filter(Boolean).join(' · ') }) : null,
+  h('div', { class: 'cx-slot', 'data-slot': 'ov-flags', 'data-testid': 'ov-flags-slot', hidden: true }),   // osa 14 (booking_374): tagit ja no-show, täytetään asynkronisesti
   contactButtons(c));
 }
 
@@ -553,6 +558,19 @@ export async function renderOrderView({ ctx, refs, rpc = sbRpc, orderNo = null, 
     hydrateOverpayment(m);
     hydrateDelete(m);
     hydrateAnnual(m);
+    hydrateFlags(m);
+  }
+  // Osa 14 (HALL-ASIAKKAAT-03): asiakkaan tagit ja no-show-huomautus tilauksen asiakaskorttiin. Puuttuva RPC / virhe / ei merkintöjä → ei mitään.
+  async function hydrateFlags(m) {
+    const slot = root.querySelector('[data-slot=ov-flags]'), cid = m.customer?.id;
+    if (!slot || !cid) return;
+    try {
+      const [flags] = await Promise.all([fetchCustomerFlags([cid], rpc), loadCustxTexts(rpc).catch(() => false)]);
+      const f = flagFor(flags, cid);
+      if (!f || !slot.isConnected || String(root.dataset.orderId) !== String(m.order_id)) return;
+      const nodes = [flagChips(f, { noShow: false, testid: 'ov-flag-chips' }), noShowBanner(f, { testid: 'ov-noshow-banner' })].filter(Boolean);
+      if (nodes.length) { slot.replaceChildren(...nodes); slot.hidden = false; }
+    } catch { /* ei merkintöjä */ }
   }
   // HALL-TILAUS-01: maksamattoman tilauksen poisto (booking_279 admin_order_delete_check → orderDeleteBlock). Puuttuva RPC / virhe → ei mitään.
   async function hydrateDelete(m) {
