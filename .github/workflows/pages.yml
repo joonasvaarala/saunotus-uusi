@@ -322,6 +322,8 @@ jobs:
       - run: node --test booking/tests/viestit-kayttajat-371.test.mjs
       # osa 10 (#66): Koulutukset-yhteenveto, täyttöaste, avoin saatava ja viestin vastaanottajat (vain luku)
       - run: node --test booking/tests/koulutukset-yhteenveto-372.test.mjs
+      # UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (booking_373, HALL-TALOUS-02). Ei verkkoa; SQL-testi t373 ajetaan paikallisessa PG17:ssä.
+      - run: node --test booking/tests/paivan-tilitys-373.test.mjs
       # Hallinta PWA: manifesti ja kuvakkeet vain /hallinta/-polussa, service worker ei välimuistita Supabasea eikä koske kauppaan.
       # Julkaisun version.json: avoin hallinta latautuu uudelleen, kun ASSET_VER vaihtuu (ei sekoita vanhaa muistia ja uusia moduuleja).
       - run: node --test booking/tests/hallinta-pwa.test.mjs booking/tests/hallinta-version.test.mjs

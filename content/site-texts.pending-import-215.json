@@ -1,0 +1,1255 @@
+[
+  {
+    "key": "ui.admin.closing.tab_closing",
+    "lang": "fi",
+    "text": "Päivän tilitys",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.tab_management",
+    "lang": "fi",
+    "text": "Johdon raportti",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.title",
+    "lang": "fi",
+    "text": "Päivän tilitys",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.date",
+    "lang": "fi",
+    "text": "Päivä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.today",
+    "lang": "fi",
+    "text": "Tänään",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.prev_day",
+    "lang": "fi",
+    "text": "Edellinen päivä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.next_day",
+    "lang": "fi",
+    "text": "Seuraava päivä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.status_open",
+    "lang": "fi",
+    "text": "Päivää ei ole vielä suljettu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.status_closed",
+    "lang": "fi",
+    "text": "Päivä suljettu {{var:when}}, {{var:who}}.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:when}}",
+      "{{var:who}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.status_changed",
+    "lang": "fi",
+    "text": "Päivän lukuja on muutettu sulkemisen jälkeen: uusi kuitti tai hyvitys. Alla ovat nykyiset luvut. Suljettu kuva on tallessa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.sec_methods",
+    "lang": "fi",
+    "text": "Myynti maksutavoittain",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.col_method",
+    "lang": "fi",
+    "text": "Maksutapa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.col_payments",
+    "lang": "fi",
+    "text": "Maksuja",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.col_gross",
+    "lang": "fi",
+    "text": "Brutto",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.col_refunds",
+    "lang": "fi",
+    "text": "Hyvitykset",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.col_net",
+    "lang": "fi",
+    "text": "Netto",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.row_total",
+    "lang": "fi",
+    "text": "Yhteensä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.methods_none",
+    "lang": "fi",
+    "text": "Päivältä ei ole kuitteja.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.money_received",
+    "lang": "fi",
+    "text": "Rahana saatu (ilman lahjakorttia)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.methods_note",
+    "lang": "fi",
+    "text": "Luvut ovat samat kuin Raportit › Maksutavat. Lahjakortilla maksettu ei ole rahaa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.sec_sumup",
+    "lang": "fi",
+    "text": "SumUp-erä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.card_system",
+    "lang": "fi",
+    "text": "Korttimyynti järjestelmässä (SumUp ja korttipääte)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.batch_label",
+    "lang": "fi",
+    "text": "SumUp-erän summa (€)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.batch_help",
+    "lang": "fi",
+    "text": "Syötä summa SumUpin päätteeltä tai sovelluksesta. Jätä tyhjäksi, jos erää ei ole.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.batch_invalid",
+    "lang": "fi",
+    "text": "Summa ei kelpaa. Kirjoita luku, esim. 123,45.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.suggestion",
+    "lang": "fi",
+    "text": "Tuoduista tilityksistä löytyi {{var:amount}} ({{var:items}} riviä, erä {{var:batches}}).",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:amount}}",
+      "{{var:items}}",
+      "{{var:batches}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.suggestion_use",
+    "lang": "fi",
+    "text": "Käytä ehdotusta",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.suggestion_none",
+    "lang": "fi",
+    "text": "Tälle päivälle ei ole tuotuja SumUp-tilityksiä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.pending_settlement",
+    "lang": "fi",
+    "text": "{{var:n}} korttimaksua ei ole vielä tilitysrivillä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.difference",
+    "lang": "fi",
+    "text": "Erotus (SumUp-erä − järjestelmä)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.diff_ok",
+    "lang": "fi",
+    "text": "Ei erotusta",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.diff_nonzero",
+    "lang": "fi",
+    "text": "Erotus {{var:amount}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:amount}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.diff_unknown",
+    "lang": "fi",
+    "text": "Erotusta ei voi laskea ilman erän summaa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.explanation",
+    "lang": "fi",
+    "text": "Selitys",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.explanation_help",
+    "lang": "fi",
+    "text": "Kirjoita, mistä erotus johtuu (esim. yksi maksu jäi erästä pois).",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.explanation_required",
+    "lang": "fi",
+    "text": "Kirjoita selitys ennen sulkemista.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.explanation_optional",
+    "lang": "fi",
+    "text": "Selitys (vapaaehtoinen)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.close_day",
+    "lang": "fi",
+    "text": "Sulje päivä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.close_confirm_title",
+    "lang": "fi",
+    "text": "Suljetaanko {{var:date}}?",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:date}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.close_confirm_body",
+    "lang": "fi",
+    "text": "Päivän luvut tallennetaan. Sulkemista ei voi muokata, mutta esihenkilö voi avata päivän uudelleen.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.close_confirm_yes",
+    "lang": "fi",
+    "text": "Sulje päivä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.cancel",
+    "lang": "fi",
+    "text": "Peruuta",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.closed_toast",
+    "lang": "fi",
+    "text": "Päivä suljettu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.reopen",
+    "lang": "fi",
+    "text": "Avaa uudelleen",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.reopen_title",
+    "lang": "fi",
+    "text": "Avataanko {{var:date}} uudelleen?",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:date}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.reopen_reason",
+    "lang": "fi",
+    "text": "Syy",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.reopen_reason_help",
+    "lang": "fi",
+    "text": "Syy tallennetaan historiaan.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.reopen_yes",
+    "lang": "fi",
+    "text": "Avaa uudelleen",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.reopened_toast",
+    "lang": "fi",
+    "text": "Päivä avattu uudelleen.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.pdf",
+    "lang": "fi",
+    "text": "Tulosta / PDF",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.history_title",
+    "lang": "fi",
+    "text": "Aiemmat sulkemiset",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.history_row",
+    "lang": "fi",
+    "text": "{{var:when}}: {{var:who}} sulki, erotus {{var:diff}}. Avattu uudelleen {{var:rwhen}} ({{var:rwho}}): {{var:reason}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:when}}",
+      "{{var:who}}",
+      "{{var:diff}}",
+      "{{var:rwhen}}",
+      "{{var:rwho}}",
+      "{{var:reason}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.list_title",
+    "lang": "fi",
+    "text": "Avoimet ja suljetut päivät",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.open_days",
+    "lang": "fi",
+    "text": "Päivät ilman sulkemista",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.open_days_none",
+    "lang": "fi",
+    "text": "Kaikki päivät on suljettu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.open_day_row",
+    "lang": "fi",
+    "text": "{{var:date}} · {{var:n}} kuittia",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:date}}",
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.closed_days",
+    "lang": "fi",
+    "text": "Viimeksi suljetut",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.closed_days_none",
+    "lang": "fi",
+    "text": "Jaksolla ei ole suljettuja päiviä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.col_date",
+    "lang": "fi",
+    "text": "Päivä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.col_closed_by",
+    "lang": "fi",
+    "text": "Sulkija",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.col_card",
+    "lang": "fi",
+    "text": "Kortti",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.col_batch",
+    "lang": "fi",
+    "text": "SumUp-erä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.col_diff",
+    "lang": "fi",
+    "text": "Erotus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.open_btn",
+    "lang": "fi",
+    "text": "Avaa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.not_ready",
+    "lang": "fi",
+    "text": "Päivän tilitys tulee käyttöön, kun tietokannan päivitys on ajettu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.no_perm_close",
+    "lang": "fi",
+    "text": "Sulkeminen vaatii maksujen hallinnan oikeuden.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.load_failed",
+    "lang": "fi",
+    "text": "Tietoja ei voitu hakea.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.retry",
+    "lang": "fi",
+    "text": "Yritä uudelleen",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.none",
+    "lang": "fi",
+    "text": "–",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_title",
+    "lang": "fi",
+    "text": "Johdon raportti",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_period",
+    "lang": "fi",
+    "text": "Jakso",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_from",
+    "lang": "fi",
+    "text": "Alkaen",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_to",
+    "lang": "fi",
+    "text": "Päättyen",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_p7",
+    "lang": "fi",
+    "text": "Viimeiset 7 päivää",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_pmonth",
+    "lang": "fi",
+    "text": "Tämä kuukausi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_plast",
+    "lang": "fi",
+    "text": "Edellinen kuukausi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_pcustom",
+    "lang": "fi",
+    "text": "Oma jakso",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_err_order",
+    "lang": "fi",
+    "text": "Päättymispäivä ei voi olla ennen alkamispäivää.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_err_long",
+    "lang": "fi",
+    "text": "Jakso on enintään 92 päivää.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_kpi_sales",
+    "lang": "fi",
+    "text": "Myynti (kauppa, netto)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_kpi_johku",
+    "lang": "fi",
+    "text": "Johku-myynti",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_kpi_combined",
+    "lang": "fi",
+    "text": "Yhteensä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_kpi_fill",
+    "lang": "fi",
+    "text": "Täyttöaste",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_kpi_upsell",
+    "lang": "fi",
+    "text": "Lisämyynnin osuus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_kpi_customers",
+    "lang": "fi",
+    "text": "Asiakkaat",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_customers_split",
+    "lang": "fi",
+    "text": "{{var:new}} uutta, {{var:returning}} palaavaa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:new}}",
+      "{{var:returning}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_fill_detail",
+    "lang": "fi",
+    "text": "{{var:booked}} / {{var:capacity}} paikkaa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:booked}}",
+      "{{var:capacity}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_fill_none",
+    "lang": "fi",
+    "text": "Ei kapasiteettia jaksolla",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_upsell_detail",
+    "lang": "fi",
+    "text": "Lisäpalvelut {{var:addon}} / tuotemyynti {{var:product}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:addon}}",
+      "{{var:product}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_upsell_none",
+    "lang": "fi",
+    "text": "Ei tuotemyyntiä jaksolla",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_cmp_title",
+    "lang": "fi",
+    "text": "Vertailu edelliseen vuoteen ({{var:from}} – {{var:to}})",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:from}}",
+      "{{var:to}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_col_metric",
+    "lang": "fi",
+    "text": "Mittari",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_col_now",
+    "lang": "fi",
+    "text": "Nyt",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_col_prev",
+    "lang": "fi",
+    "text": "Vuotta aiemmin",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_col_delta",
+    "lang": "fi",
+    "text": "Muutos",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_m_shop_net",
+    "lang": "fi",
+    "text": "Kauppa, netto",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_m_johku_gross",
+    "lang": "fi",
+    "text": "Johku",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_m_combined_gross",
+    "lang": "fi",
+    "text": "Yhteensä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_m_receipts",
+    "lang": "fi",
+    "text": "Kuitteja",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_m_fill_pct",
+    "lang": "fi",
+    "text": "Täyttöaste",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_m_upsell_share_pct",
+    "lang": "fi",
+    "text": "Lisämyynnin osuus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_m_customers_total",
+    "lang": "fi",
+    "text": "Asiakkaita",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_m_customers_new",
+    "lang": "fi",
+    "text": "Uusia asiakkaita",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_m_customers_returning",
+    "lang": "fi",
+    "text": "Palaavia asiakkaita",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_delta_new",
+    "lang": "fi",
+    "text": "ei vertailulukua",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_pp",
+    "lang": "fi",
+    "text": "%-yks.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_products",
+    "lang": "fi",
+    "text": "Myynti tuotteittain",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_col_product",
+    "lang": "fi",
+    "text": "Tuote",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_col_qty",
+    "lang": "fi",
+    "text": "Kpl",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_col_share",
+    "lang": "fi",
+    "text": "Osuus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_products_none",
+    "lang": "fi",
+    "text": "Jaksolla ei ole tuotemyyntiä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_show_all",
+    "lang": "fi",
+    "text": "Näytä kaikki {{var:n}} tuotetta",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_show_top",
+    "lang": "fi",
+    "text": "Näytä 15 suurinta",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_note_johku",
+    "lang": "fi",
+    "text": "Johku-myynti ei kuulu kirjanpitoon. Se näytetään erikseen, jotta vuosivertailu on mahdollinen.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_note_customers",
+    "lang": "fi",
+    "text": "Uusi asiakas: ensimmäinen maksu (kauppa tai Johku) osuu jaksoon. Palaava asiakas on maksanut aiemmin.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_note_nocust",
+    "lang": "fi",
+    "text": "{{var:n}} tilausta ilman asiakastietoa ei ole mukana asiakasluvuissa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_weekly_off",
+    "lang": "fi",
+    "text": "Viikkoraportti sähköpostilla: ei käytössä (kytkin pois päältä).",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_weekly_on",
+    "lang": "fi",
+    "text": "Viikkoraportin kytkin on päällä, vastaanottajia {{var:n}}.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_print",
+    "lang": "fi",
+    "text": "Tulosta / PDF",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_not_ready",
+    "lang": "fi",
+    "text": "Johdon raportti tulee käyttöön, kun tietokannan päivitys on ajettu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  },
+  {
+    "key": "ui.admin.closing.mgmt_no_perm",
+    "lang": "fi",
+    "text": "Johdon raportti vaatii raporttien katseluoikeuden.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 13: Päivän tilitys ja Johdon raportti (HALL-TALOUS-02), booking_373"
+  }
+]
