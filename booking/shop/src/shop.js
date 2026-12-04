@@ -219,7 +219,7 @@ async function loadBase() {
   // ?mock=1&rich=1 ja window.BOOKING_RICH_SAMPLE: paikallinen kuvakaappaus. Ei tallenna, ei koske muita tuotteita.
   const richDemo = MOCK && new URLSearchParams(location.search).get('rich') === '1' && typeof window.BOOKING_RICH_SAMPLE === 'string' ? window.BOOKING_RICH_SAMPLE : '';
   if (richDemo) { const sample = [...state.catalog, ...state.treatments][0]; if (sample) { sample.description = richDemo; sample.description_en = richDemo; } }
-  for (const i of Array.isArray(imgs) ? imgs : []) if (i?.path) state.images.set(+i.product_id, { url: catalogImageUrl(storageUrl('product-images', i.path), i), alt: i.alt || '' });
+  for (const i of Array.isArray(imgs) ? imgs : []) if (i?.path) state.images.set(+i.product_id, { url: catalogImageUrl(storageUrl('product-images', i.path), i), alt: S.lang === 'en' ? '' : (i.alt || '') });   // SIVU-EN-01: image_alt on vain suomeksi; EN: tyhjä → kuvan alt on tuotteen EN-nimi (pimg) tai koriste (hero)
 }
 // Tuotekuva: kiinteä kuvasuhde (varaa tilan → ei layout-hyppyä), lazy-lataus alle taitteen, alt = ylläpidon alt-teksti tai tuotteen nimi.
 // alt=false → koriste (nimi on jo vieressä tekstinä). Rikkinäinen kuva poistetaan kokonaan (ei rikkinäistä kuvaketta).

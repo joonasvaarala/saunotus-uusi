@@ -1572,7 +1572,9 @@
    "category": "season_card",
    "title": "Vuosikortin ehdot",
    "body": "Vuosikortti (290 €) oikeuttaa rajattomiin yleisiin saunavuoroihin vuoden ajan ostopäivästä. Kortti on henkilökohtainen eikä siirrettävissä. Käytettävissä kaikilla yleisillä vuoroilla, mutta ei turvetorstaina tai muissa seremonioissa. Vuoro on varattava etukäteen, ja vain yksi varaus voi olla kerrallaan voimassa.",
-   "language": "fi"
+   "language": "fi",
+   "title_en": "Annual pass terms",
+   "body_en": "The annual pass (290 €) entitles the holder to unlimited public sauna sessions for one year from the date of purchase. The pass is personal and non-transferable. It is valid for all public sessions, but not for Peat Thursday or other ceremonies. Sessions must be booked in advance, and only one booking can be active at a time."
   },
   {
    "id": 10,
