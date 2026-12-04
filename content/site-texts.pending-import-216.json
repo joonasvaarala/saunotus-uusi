@@ -1,0 +1,650 @@
+[
+  {
+    "key": "ui.admin.custx.tag_vip",
+    "lang": "fi",
+    "text": "VIP",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tag_allergy",
+    "lang": "fi",
+    "text": "Allergia",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tag_pays_on_site",
+    "lang": "fi",
+    "text": "Maksaa paikan päällä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tag_no_show_risk",
+    "lang": "fi",
+    "text": "No-show-riski",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tags_title",
+    "lang": "fi",
+    "text": "Asiakastagit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tags_none",
+    "lang": "fi",
+    "text": "Ei tageja.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tags_hint",
+    "lang": "fi",
+    "text": "Tagit näkyvät henkilökunnalle päivänäkymässä, tilauksessa ja uutta varausta tehdessä. Tagi valitaan listasta, vapaata tekstiä ei tallenneta. Älä kirjoita terveystietoja muistiinpanoihin.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tags_group",
+    "lang": "fi",
+    "text": "Valitse tagit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tags_edit",
+    "lang": "fi",
+    "text": "Muokkaa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tags_add",
+    "lang": "fi",
+    "text": "Lisää tagi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tags_save",
+    "lang": "fi",
+    "text": "Tallenna",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tags_cancel",
+    "lang": "fi",
+    "text": "Peruuta",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tags_saved",
+    "lang": "fi",
+    "text": "Tagit tallennettu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tags_save_failed",
+    "lang": "fi",
+    "text": "Tagien tallennus epäonnistui: {{var:error}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:error}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tags_not_ready",
+    "lang": "fi",
+    "text": "Tagien tallennus tulee käyttöön, kun tietokannan päivitys on ajettu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.tags_aria",
+    "lang": "fi",
+    "text": "Asiakkaan tagit: {{var:tags}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:tags}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.merge_tags_added",
+    "lang": "fi",
+    "text": "Tagit siirtyvät säilytettävälle asiakkaalle: {{var:tags}}.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:tags}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.noshow_chip",
+    "lang": "fi",
+    "text": "No-show ×{{var:n}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.noshow_banner",
+    "lang": "fi",
+    "text": "Huomio: asiakkaalla on aiempia no-show-merkintöjä ({{var:n}}), viimeisin {{var:when}}.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}",
+      "{{var:when}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.noshow_banner_nowhen",
+    "lang": "fi",
+    "text": "Huomio: asiakkaalla on aiempia no-show-merkintöjä ({{var:n}}).",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.nb_tags_line",
+    "lang": "fi",
+    "text": "Asiakkaan tagit: {{var:tags}}.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:tags}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.messages_title",
+    "lang": "fi",
+    "text": "Lähetetyt viestit",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.messages_none",
+    "lang": "fi",
+    "text": "Asiakkaalle ei ole lähetetty viestejä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.messages_hint",
+    "lang": "fi",
+    "text": "Lista näyttää viestin tyypin, ajan ja tilan. Viestin sisältöä ei näytetä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.messages_loading",
+    "lang": "fi",
+    "text": "Haetaan viestejä…",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.messages_more",
+    "lang": "fi",
+    "text": "Näytetään {{var:shown}} / {{var:total}} viestiä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:shown}}",
+      "{{var:total}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.messages_failed",
+    "lang": "fi",
+    "text": "Viestien haku epäonnistui: {{var:error}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:error}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.messages_not_ready",
+    "lang": "fi",
+    "text": "Viestilista tulee käyttöön, kun tietokannan päivitys on ajettu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.messages_order",
+    "lang": "fi",
+    "text": "Tilaus #{{var:no}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:no}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.messages_tries",
+    "lang": "fi",
+    "text": "{{var:n}} yritystä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:n}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.messages_sent_at",
+    "lang": "fi",
+    "text": "lähetetty {{var:when}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:when}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.messages_queued_at",
+    "lang": "fi",
+    "text": "luotu {{var:when}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:when}}"
+    ],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_newsletter",
+    "lang": "fi",
+    "text": "Uutiskirje",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_payment_link_reminder",
+    "lang": "fi",
+    "text": "Maksulinkin muistutus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_event_message",
+    "lang": "fi",
+    "text": "Tapahtumaviesti",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_waitlist_joined",
+    "lang": "fi",
+    "text": "Jonoon liittyminen",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_order_confirmation",
+    "lang": "fi",
+    "text": "Tilausvahvistus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_payment_link",
+    "lang": "fi",
+    "text": "Maksulinkki",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_receipt",
+    "lang": "fi",
+    "text": "Kuitti",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_refund_receipt",
+    "lang": "fi",
+    "text": "Hyvityskuitti",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_cancel_request_ack",
+    "lang": "fi",
+    "text": "Peruutuspyynnön vastaanotto",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_order_change",
+    "lang": "fi",
+    "text": "Tilauksen muutos",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_gift_card_buyer",
+    "lang": "fi",
+    "text": "Lahjakortti (ostaja)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_gift_card_recipient",
+    "lang": "fi",
+    "text": "Lahjakortti (saaja)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_voucher_claim_received",
+    "lang": "fi",
+    "text": "Lahjakuponkipyyntö vastaanotettu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_voucher_claim_problem",
+    "lang": "fi",
+    "text": "Lahjakuponkipyynnön ongelma",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_business_quote_ack",
+    "lang": "fi",
+    "text": "Yritystarjouspyynnön vastaanotto",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_business_quote_notify",
+    "lang": "fi",
+    "text": "Yritystarjouksen ilmoitus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_invoice_pdf",
+    "lang": "fi",
+    "text": "Lasku (PDF)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_product_message",
+    "lang": "fi",
+    "text": "Tuoteviesti",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_waitlist_spot_freed",
+    "lang": "fi",
+    "text": "Jonopaikka vapautui",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_annual_card_code",
+    "lang": "fi",
+    "text": "Vuosikortin koodi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_staff_shift_notice",
+    "lang": "fi",
+    "text": "Työvuoroilmoitus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_unpaid_booking_cancelled",
+    "lang": "fi",
+    "text": "Maksamaton varaus peruttu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.kind_reservation_cancelled",
+    "lang": "fi",
+    "text": "Varauksen peruutus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.status_pending",
+    "lang": "fi",
+    "text": "Jonossa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.status_sending",
+    "lang": "fi",
+    "text": "Lähetetään",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.status_sent",
+    "lang": "fi",
+    "text": "Lähetetty",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.status_failed",
+    "lang": "fi",
+    "text": "Epäonnistui, yritetään uudelleen",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.status_dead",
+    "lang": "fi",
+    "text": "Epäonnistui",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.status_skipped",
+    "lang": "fi",
+    "text": "Ohitettu",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  },
+  {
+    "key": "ui.admin.custx.status_dry_run",
+    "lang": "fi",
+    "text": "Testitila, ei lähetetty",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "UX-vaihe 3 / osa 14: Asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03), booking_374"
+  }
+]

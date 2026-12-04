@@ -241,6 +241,12 @@ export function viewsMockHandlers({ st, need, err, now = new Date(), resources =
     admin_update_customer: (a) => {
       need('customers.manage');
       const c = byId(st.customers, a.p_id, 'Asiakasta'); const p = a.p_patch || {};
+      // booking_374: tags (rajattu lista, sama tarkistus kuin palvelimella); ei muita kenttiä samassa kutsussa estetä
+      if ('tags' in p) {
+        const TAGS = ['vip', 'allergy', 'pays_on_site', 'no_show_risk'];
+        if (!Array.isArray(p.tags) || p.tags.length > 20 || p.tags.some((x) => !TAGS.includes(x))) throw err('invalid_tags', 'Tuntematon tagi');
+        c.tags = TAGS.filter((x) => p.tags.includes(x)); delete p.tags;
+      }
       const ok = ['name', 'email', 'phone', 'company', 'address', 'zip', 'city', 'country', 'language', 'notes', 'marketing_consent', 'customer_kind', 'business_id', 'einvoice_address', 'einvoice_operator', 'invoice_reference'];
       for (const k of Object.keys(p)) if (!ok.includes(k)) throw err('unknown_field', `Kenttää ei saa muokata: ${k}`);
       if ('name' in p && !String(p.name || '').trim()) throw err('invalid_name', 'Nimi ei voi olla tyhjä');
@@ -257,6 +263,7 @@ export function viewsMockHandlers({ st, need, err, now = new Date(), resources =
         id: c.id, name: c.name, email: c.email || null, phone: c.phone || null, customer_kind: c.customer_kind || 'private', company: c.company || null, business_id: c.business_id || null,
         address: c.address || null, zip: c.zip || null, city: c.city || null, einvoice_address: c.einvoice_address || null, einvoice_operator: c.einvoice_operator || null, invoice_reference: c.invoice_reference || null,
         customer_type: c.customer_type || 'regular',
+        tags: [...(c.tags || [])], stats: { no_show: c.mock_no_show || 0, last_no_show: c.mock_no_show ? '2026-09-12T15:00:00Z' : null },
         language: c.language || 'fi', notes: c.notes || '', marketing_consent: consentOf(c), marketing_consent_at: c.marketing_consent_at ?? (consentOf(c) ? '2026-06-01T09:00:00Z' : null), marketing_consent_source: c.marketing_consent_source ?? (consentOf(c) ? 'shop' : null),
         created_at: c.created_at || '2026-05-01T09:00:00Z', anonymized_at: c.anonymized_at || null, merged_into: null,
         open_balance: open.reduce((n, o) => n + o.total, 0), open_orders: open.length,
@@ -264,6 +271,32 @@ export function viewsMockHandlers({ st, need, err, now = new Date(), resources =
         annual_cards: (st.annualCards || []).filter((x) => x.customer_id === c.id).map((x) => ({ id: x.id, notes: x.notes || null, code: x.code, valid_from: x.valid_from, valid_to: x.valid_to, active: x.active !== false })),
         orders,
       };
+    },
+    // booking_374: tagit ja no-show-määrä asiakkaille (päivänäkymä, tilaus, uusi varaus). Vain muistissa.
+    admin_customer_flags: (a) => {
+      const ids = Array.isArray(a.p_customer_ids) ? a.p_customer_ids : [];
+      if (ids.length > 500) throw err('too_many', 'Liikaa asiakkaita (enintään 500)');
+      const flags = {};
+      for (const id of ids) {
+        const c = st.customers.find((x) => x.id === Number(id)); if (!c || c.anonymized_at) continue;
+        const tags = c.tags || [], ns = c.mock_no_show || 0;
+        if (tags.length || ns > 0) flags[String(c.id)] = { tags: [...tags], no_show: ns, last_no_show: ns ? '2026-09-12T15:00:00Z' : null };
+      }
+      return { ok: true, flags };
+    },
+    // booking_374: lähetetyt viestit (tyyppi, tila, aika; ei sisältöä). Esimerkkirivit asiakkaille 1 ja 2.
+    admin_customer_emails: (a) => {
+      const c = st.customers.find((x) => x.id === Number(a.p_customer_id)); if (!c) throw err('not_found', 'Asiakasta ei löydy');
+      const lim = Math.min(100, Math.max(1, Number(a.p_limit) || 50));
+      const hr = 36e5;
+      const all = c.id === 1 ? [
+        { id: 3, kind: 'newsletter', status: 'sent', created_at: new Date(now.getTime() - 20 * 24 * hr).toISOString(), sent_at: new Date(now.getTime() - 20 * 24 * hr + 6e4).toISOString(), attempts: 1, order_no: null },
+        { id: 2, kind: 'receipt', status: 'failed', created_at: new Date(now.getTime() - 3 * 24 * hr).toISOString(), sent_at: null, attempts: 3, order_no: 1001 },
+        { id: 1, kind: 'order_confirmation', status: 'sent', created_at: new Date(now.getTime() - 5 * 24 * hr).toISOString(), sent_at: new Date(now.getTime() - 5 * 24 * hr + 6e4).toISOString(), attempts: 1, order_no: 1001 },
+      ].sort((x, y) => y.created_at.localeCompare(x.created_at)) : c.id === 2 ? [
+        { id: 4, kind: 'payment_link_reminder', status: 'pending', created_at: new Date(now.getTime() - hr).toISOString(), sent_at: null, attempts: 0, order_no: 1002 },
+      ] : [];
+      return { ok: true, customer_id: c.id, total: all.length, limit: lim, items: all.slice(0, lim) };
     },
   };
 }

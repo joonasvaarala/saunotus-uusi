@@ -13,6 +13,9 @@ import { renderCustomerAdminPanel, loadAdminStatus } from './customer-admin-pane
 import { contactCard, consentCard, notesCard, annualCard } from './customer-cards.js';
 import { loadAmTexts } from '../annual-manage-texts.js';
 import { newBookingHref } from '../customer-edit-logic.js';
+import { loadCustxTexts } from '../customer-extras-texts.js';
+import { flagFromCustomer } from '../customer-extras-logic.js';
+import { tagsCard, messagesCard, noShowBanner, flagChips } from './customer-extras.js';
 
 const c = (k, vars) => ov(`customer_view.${k}`, vars);
 const card = (title, testid, ...kids) => h('section', { class: 'ov-card', 'data-testid': testid }, title ? h('div', { class: 'ov-card-head' }, typeof title === 'string' ? h('h2', { class: 'ov-h', text: title }) : title) : null, ...kids);
@@ -33,7 +36,7 @@ function orderRow(o) {
 }
 
 export async function renderCustomerView({ ctx, rpc = sbRpc, id, now = null, pastLimit = 5 }) {
-  await loadOvTexts(rpc);
+  await Promise.all([loadOvTexts(rpc), loadCustxTexts(rpc).catch(() => false)]);
   const canEdit = !!ctx?.can?.('customers.manage'), canAnnual = !!ctx?.can?.('annual_cards.manage');
   if (canAnnual) await loadAmTexts(rpc).catch(() => false);
   const root = h('div', { class: 'ov-page ov-customer', 'data-testid': 'customer-view' });
@@ -70,15 +73,19 @@ export async function renderCustomerView({ ctx, rpc = sbRpc, id, now = null, pas
     card(h('div', { class: 'row between' }, h('h2', { class: 'ov-h', text: c('past') }), allBtn), 'cv-past', pastList));
   const kv = (rows) => h('dl', { class: 'ov-kv' }, rows.filter(Boolean).map(([k, v]) => [h('dt', { text: k }), h('dd', { text: v || '–' })]));
   const gifts = m.gift_cards;
+  const cxLive = !m.anonymized && !m.merged_into, cxFlag = flagFromCustomer(raw);
   const onSaved = () => renderCustomerView({ ctx, rpc, id, now, pastLimit }).then((n) => root.replaceWith(n));
   const side = h('aside', { class: 'ov-side' },
     contactCard({ rpc, m, raw, canEdit, onSaved }),
     consentCard({ rpc, m, canEdit, onSaved }),
+    // Osa 14 (booking_374): tagit (vain kun palvelin palauttaa tags-kentän) ja lähetetyt viestit
+    cxLive && Array.isArray(raw.tags) && (canEdit || cxFlag?.tags.length) ? tagsCard({ rpc, m, tags: raw.tags, canEdit, onSaved }) : null,
     gifts ? card(c('gift_cards'), 'cv-gift', gifts.bought_count ? kv([[c('gift_bought', { n: gifts.bought_count }), fmt.money(gifts.bought_total)], [c('gift_redeemed'), String(gifts.redeemed_count ?? 0)]])
       : h('p', { class: 'muted ov-small', text: c('gift_none') }),
       (gifts.bought || []).length ? h('ul', { class: 'ov-gifts' }, gifts.bought.slice(0, 5).map((g) => h('li', {}, h('code', { text: g.code_masked }), ` · ${fmt.money(g.balance)} / ${fmt.money(g.initial_amount)}${g.valid_to ? ` · ${fmt.date(g.valid_to)}` : ''}`))) : null) : null,
     annualCard({ rpc, m, canManage: canAnnual, onSaved }),
-    notesCard({ rpc, m, canEdit, onSaved }));
+    notesCard({ rpc, m, canEdit, onSaved }),
+    cxLive ? messagesCard({ rpc, id: m.id }) : null);
   // PR 4: Yhdistä/Anonymisoi. Osio ilmestyy vain, jos palvelin sanoo (oikeus + kytkin). Onnistumisen jälkeen avataan säilytetty asiakas tai ladataan näkymä uudelleen.
   const adminStatus = await loadAdminStatus(rpc);
   const adminPanel = renderCustomerAdminPanel({ rpc, ctx, customer: m, status: adminStatus,
@@ -86,6 +93,6 @@ export async function renderCustomerView({ ctx, rpc = sbRpc, id, now = null, pas
   if (adminPanel) side.append(adminPanel);
   root.append(...[h('nav', { class: 'ov-crumb' }, h('a', { href: '#/asiakkaat', 'data-testid': 'cv-back', text: `← ${c('crumb')}` }), ' / ', h('span', { text: m.name || '' })),
     m.anonymized ? h('p', { class: 'muted', text: c('anonymized') }) : null,
-    m.merged_into ? h('p', { class: 'muted', 'data-testid': 'cv-merged' }, c('merged_notice', { id: m.merged_into }), ' ', h('a', { href: `#/asiakkaat/${m.merged_into}`, text: c('merged_open') })) : null, head, h('div', { class: 'ov-grid' }, main, side)].filter(Boolean));
+    m.merged_into ? h('p', { class: 'muted', 'data-testid': 'cv-merged' }, c('merged_notice', { id: m.merged_into }), ' ', h('a', { href: `#/asiakkaat/${m.merged_into}`, text: c('merged_open') })) : null, head, cxLive && cxFlag?.tags.length ? h('p', { class: 'cx-headchips' }, flagChips({ tags: cxFlag.tags }, { noShow: false, testid: 'cx-head-chips' })) : null, cxLive ? noShowBanner(cxFlag) : null, h('div', { class: 'ov-grid' }, main, side)].filter(Boolean));
   return root;
 }

@@ -17,6 +17,10 @@ import { clockLabel } from '../day-refresh.js';
 import { dayRowItems } from './day-actions.js';
 import { rowInfoMap } from '../day-actions-logic.js';
 import { loadDayActTexts } from '../day-actions-texts.js';
+import { loadCustxTexts } from '../customer-extras-texts.js';
+import { fetchCustomerFlags } from '../customer-extras-api.js';
+import { flagFor } from '../customer-extras-logic.js';
+import { flagChips } from './customer-extras.js';
 import { cachedDayBundle, seedDayBundle, clearDayBundles } from '../day-bundle-cache.js';
 
 // Tiedotteet ja päivän muistiinpanot (liput erikseen). HALL-PAIVA-05: päivän muistiinpanot ovat päällä kaikille
@@ -123,8 +127,9 @@ export async function render({ ctx, refs, reload, query }) {
   const memos = (DAY_VIEW_SHOW_ANNOUNCEMENTS || DAY_VIEW_SHOW_DAY_NOTES)
     ? await loadDayMemos(date, bundle?.notes_bundle || null)
     : null;
-  const rowInfo = await loadRowActions(date);
-  await loadDayActTexts(rpc).catch(() => {});
+  // Osa 14 (HALL-ASIAKKAAT-03, booking_374): tagit ja no-show varausriville. Yksi haku päivän asiakkaille rivitietojen kanssa; puuttuva funktio tai virhe → ei merkkejä, päivänäkymä ennallaan.
+  const [rowInfo, custFlags] = await Promise.all([loadRowActions(date), fetchCustomerFlags((resv || []).map((r) => r.customer_id), rpc)]);
+  await Promise.all([loadDayActTexts(rpc).catch(() => {}), loadCustxTexts(rpc).catch(() => false)]);
   const codes = new Map((addonList || []).map((a) => [a.id, a.code]));
   const go = (d) => { location.hash = `#/?d=${d}`; };
   const intent = (d) => { let done = false; const f = () => { if (!done) { done = true; prefetchDay(d); } }; return { onpointerenter: f, onfocus: f, ontouchstart: f }; };
@@ -171,6 +176,7 @@ export async function render({ ctx, refs, reload, query }) {
     return h('li', { class: `resrow ${r.status}${ad.length ? ' has-addons' : ''}${arrive ? ' has-arrive' : ''}${unpaid ? ' unpaid-pay' : ''}`, 'data-testid': unpaid ? 'unpaid-pay' : undefined },
     h('div', { class: 'resmain' }, h('button', { type: 'button', class: 'link', onclick: () => open(r) }, h('strong', { text: r.customer_name || '–' }), ` · ${r.persons} hlö`, kind === 'company' ? [' ', badge('warn', 'Yritys'), company ? ` ${company}` : ''] : null,
       (legs.length > 1 || (space && space !== 'savusauna')) ? legsList(legs, refs) : null),
+    flagChips(flagFor(custFlags, r.customer_id), { testid: 'day-flags' }),
     (r.notes || x.notes) ? h('div', { class: 'res-note', 'data-testid': 'res-note', text: r.notes || x.notes }) : null,
     ad.length ? h('div', { class: 'addon-mark' }, addonItems(ad, codes)) : null,
     h('span', { class: 'meta' }, optionBadge(x.option !== undefined ? x : r), spaceBadge(x, refs), resourceBadges(x), sourceBadge(src), giftBadge(r, x), stBadge, payBadge(r.payment_status), r.hold_expires_at ? badge('muted', `pito ${fmtTime(r.hold_expires_at)}`) : null, ` #${r.order_no}`)),

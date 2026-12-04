@@ -1651,3 +1651,24 @@ a.listrow{text-decoration:none}
 .cl-kpi-value { font-size: 1.35rem; color: var(--ink); overflow-wrap: anywhere; }
 .cl-notes p { margin: .25rem 0; }
 @media print { .cl-kpis { grid-template-columns: repeat(3, 1fr); } .cl-kpi { break-inside: avoid; } .cl input, .cl textarea { border: 0; padding: 0; } }
+
+/* UX-vaihe 3 / osa 14: asiakastagit, no-show-huomautus ja viestilista (HALL-ASIAKKAAT-03). Vain teemamuuttujat. */
+.cx-chips{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;vertical-align:middle;margin:2px 0 2px 8px}
+.cx-chip{font-weight:700}
+.cx-tag-allergy{border:1px solid var(--err);background:var(--errbg);color:var(--err)}
+.cx-noshow{border:1px solid var(--err)}
+.cx-headchips{margin:0 0 8px}.cx-headchips .cx-chips{margin-left:0}
+.cx-slot{display:grid;gap:6px;margin:0 0 6px}.cx-slot .cx-chips{margin-left:0}
+.cx-warn{margin:0 0 12px;padding:10px 12px;border:1px solid var(--err);border-radius:8px;background:var(--errbg);color:var(--err);font-weight:600}
+.cx-slot .cx-warn{margin:0}
+.cx-nb-slot{margin:0}
+.cx-nb{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--warnbg);color:var(--ink)}
+.cx-nb .cx-warn{margin:0}.cx-nb-tags{margin:0;font-weight:600}
+.cx-form .cx-fields{border:0;margin:0;padding:0;display:grid;gap:6px;min-width:0}
+.cx-opt{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink)}
+.cx-opt input{width:20px;height:20px;flex:none}
+.cx-msgs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cx-msg{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.cx-msg:first-child{border-top:0}
+.cx-msg-kind{color:var(--ink)}
+@media print{.cx-chips,.cx-warn{display:none!important}}
