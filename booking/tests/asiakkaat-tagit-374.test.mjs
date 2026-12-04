@@ -209,7 +209,8 @@ test('migraation nimi: numero 374, ei törmäystä aiempiin (373 ja alle)', () =
   assert.deepEqual(migs, ['20261204013312_booking_374_customer_tags_flags_emails.sql']);
   assert.ok(readdirSync(join(root, 'supabase/rollbacks')).includes('20261204013312_booking_374_ROLLBACK.sql'));
   const after373 = readdirSync(join(root, 'supabase/migrations')).filter((f) => f.slice(0, 14) > '20261203234500' && /booking_\d+_/.test(f));
-  assert.deepEqual(after373, migs);
+  assert.ok(after373.includes('20261204013312_booking_374_customer_tags_flags_emails.sql'));
+  assert.ok(after373.every((f) => +f.match(/_booking_(\d+)_/)[1] >= 374), after373.join(','));
 });
 
 test('migraation SQL-testit ja def-md5-muistiinpanot ovat mukana', () => {
