@@ -195,15 +195,17 @@ begin
   v := booking.expired_web_orders_archive_sweep(200);
   perform pg_temp.ck((v ->> 'alerts_queued')::int = 0 and (select count(*) from booking.notifications_outbox where topic = 'late_paid_archived' and ref_id = v_pay) = 1,
                  'F4: hälytys vain kerran / maksu ' || v::text);
-  -- Montonio: myöhäinen maksu A:n peruttuun maksuriviin
+  -- Montonio: myöhäinen maksu A:n peruttuun maksuriviin. booking_381: A:n kassapito vanheni (hold_expired) alle 24 h sitten ja aika on vapaa
+  -- → tilaus palautetaan (arkistointi puretaan) ja vahvistetaan; booking_263-merkintää ja late_paid_archived-hälytystä ei synny.
   select id, amount into v_pay, v_amt from booking.payments where order_id = oA and provider = 'montonio';
   v := booking.montonio_payment_apply('sauna-t309-a1', 'paid', v_amt, '{"t309":"late"}'::jsonb);
   perform pg_temp.ck(coalesce((v ->> 'ok')::boolean, false) and (select status from booking.payments where id = v_pay) = 'paid'
-                 and (select status = 'cancelled' and archived_at is not null from booking.orders where id = oA),
-                 'F5: myöhäinen Montonio-maksu: ei kaadu, maksu kirjataan, tilaus pysyy poistettuna ' || v::text);
+                 and (select status = 'confirmed' and archived_at is null from booking.orders where id = oA),
+                 'F5: myöhäinen Montonio-maksu: ei kaadu, maksu kirjataan, tilaus palautuu (booking_381) ' || v::text);
   v := booking.expired_web_orders_archive_sweep(200);
-  perform pg_temp.ck(exists (select 1 from booking.notifications_outbox where topic = 'late_paid_archived' and ref_id = v_pay), 'F6: Montonio-myöhäismaksusta hälytys ' || v::text);
-  perform pg_temp.ck(exists (select 1 from booking.audit_log where action = 'LATE_PAID_CANCELLED_ORDER' and row_pk = v_pay::text), 'F7: booking_263-audit LATE_PAID_CANCELLED_ORDER');
+  perform pg_temp.ck(not exists (select 1 from booking.notifications_outbox where topic = 'late_paid_archived' and ref_id = v_pay), 'F6: palautetusta tilauksesta ei hälytystä ' || v::text);
+  perform pg_temp.ck(exists (select 1 from booking.audit_log where action = 'LATE_PAID_ORDER_RESTORED' and row_pk = oA::text)
+                 and not exists (select 1 from booking.audit_log where action = 'LATE_PAID_CANCELLED_ORDER' and row_pk = v_pay::text), 'F7: booking_381-audit LATE_PAID_ORDER_RESTORED');
 
   -- I: tauko-asetus pysäyttää arkistoinnin; expire_holds (cron) ajaa sweepin
   update booking.settings set value = 'true'::jsonb where key = 'expired_unpaid_auto_archive_paused';

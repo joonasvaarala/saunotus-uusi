@@ -530,8 +530,8 @@ test('mock-polku koko ketjuna: vedä Lovi-hoito Rauniin, vuorosiirto toiseen vuo
 // ---------- Rakenne: ei migraatiota, CI, CSS, ei kiellettyä ----------
 test('ei migraatiota eikä tietokantamuutoksia osassa 15; vain olemassa olevat RPC:t', () => {
   const migs = readdirSync(join(root, 'supabase/migrations')).filter((f) => f.slice(0, 14) > '20261204013312' && /booking_\d+_/.test(f));
-  // osa 15 ei lisännyt migraatiota; 375–377 ovat erillisiä, jo ajettuja svc-migraatioita
-  const unexpected = migs.filter((f) => !/_booking_(37[5-9]|380)_/.test(f));
+  // osa 15 ei lisännyt migraatiota; 375 alkaen ovat erillisiä, myöhempiä migraatioita (svc-toiminnot, booking_381–382 Montonio-pito)
+  const unexpected = migs.filter((f) => !/_booking_3(7[5-9]|[89]\d)_/.test(f));
   assert.deepEqual(unexpected, [], 'osa 15 ei lisää migraatioita');
   const src = ['admin/day-timeline-api.js', 'admin/views/day-timeline.js'].map((f) => readFileSync(join(root, f), 'utf8')).join('\n').replace(/\/\/[^\n]*/g, '');
   const rpcs = new Set([...src.matchAll(/rpc\(\s*'([a-z_]+)'/g)].map((m) => m[1]));
