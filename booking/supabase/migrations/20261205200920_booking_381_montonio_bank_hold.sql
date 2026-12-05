@@ -17,7 +17,8 @@
 --      automaattinen arkistointi (auto:expired_unpaid) ja piilotus puretaan, varaukset palautetaan (kapasiteettitarkistus reservations_validate)
 --      ja tilaus vahvistuu tavallista polkua. Jos jokin ehto ei täyty tai aika ei ole enää vapaa, kaikki palautus perutaan (alitransaktio)
 --      ja käytös on kuten ennen (booking_263: tilaus pysyy peruttuna, MAKSU PERUTULLE TILAUKSELLE -merkintä, ilmoitus Tapiolle).
--- Rollback: rollbacks/20261205230000_booking_381_ROLLBACK.sql
+-- Numero 381 varattu PR:ää tehdessä; ajettu: DEV 20261205194450, PROD 20261205200920.
+-- Rollback: rollbacks/20261205200920_booking_381_ROLLBACK.sql
 
 -- 0) Esitarkistus: muutettavat funktiot ovat tuotannon versiota (def-md5)
 do $pre$

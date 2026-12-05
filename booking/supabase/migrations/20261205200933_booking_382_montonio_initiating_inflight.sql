@@ -7,7 +7,8 @@
 --   jos edge kaatuu prepare-kutsun jälkeen (prepare itse estää uuden yrityksen 2 minuutiksi, kun tila on initiating).
 -- Muutos: vain _order_mp_inflight (lisätään 'initiating' tilalistaan). Muut booking_381-funktiot ennallaan.
 -- Ei tauluja, asetuksia, hintoja, ALV:ta, URL-osoitteita, kytkimiä eikä olemassa olevien tilausten dataa.
--- Rollback: rollbacks/20261205233000_booking_382_ROLLBACK.sql
+-- Numero 382 varattu PR:ää tehdessä; ajettu: DEV 20261205195305, PROD 20261205200933.
+-- Rollback: rollbacks/20261205200933_booking_382_ROLLBACK.sql
 
 do $pre$
 declare v_got text := md5(pg_get_functiondef('booking._order_mp_inflight(bigint)'::regprocedure));
