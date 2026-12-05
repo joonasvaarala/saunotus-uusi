@@ -512,6 +512,8 @@ jobs:
       - run: node --test booking/tests/booking-375-377-repo.test.mjs
       # booking_378: svc_add_person_to_booking (jo ajettu DEV+PROD) repoon.
       - run: node --test booking/tests/booking-378-repo.test.mjs
+      # booking_379–380: svc-asiakaspalvelutoiminnot ja svc_reopen_voucher_claim (jo ajettu DEV+PROD) repoon.
+      - run: node --test booking/tests/booking-379-380-repo.test.mjs
       # UX-vaihe 3 / osa 11 (#55, #80, #81): lisäpalvelut pikkukortteina, lahjakortin koodi ja PDF heti, maksunapin teksti. Ei migraatiota; tekstit pending-import-214.
       - run: node --test booking/tests/kaupan-nakymat-osa11.test.mjs
       - uses: actions/upload-pages-artifact@v3
