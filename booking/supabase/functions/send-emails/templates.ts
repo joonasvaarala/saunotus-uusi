@@ -679,7 +679,9 @@ export function render(kind: Kind, d: any, locale?: string, t: TFn = DEFAULT_T):
       const sum = (xs: any[]) => xs.reduce((s, x) => s + (Number(x?.amount) || 0), 0);
       const subject = X("email.reservation_cancelled.subject", { no });
       const title = X("email.reservation_cancelled.title");
-      const intro = X(res.length > 1 ? "email.reservation_cancelled.intro_many" : "email.reservation_cancelled.intro");
+      const intro = c.auto_cancel === true
+        ? X("email.reservation_cancelled.auto_intro")
+        : X(res.length > 1 ? "email.reservation_cancelled.intro_many" : "email.reservation_cancelled.intro");
       const lines = res.map((r) => {
         const what = String((en && r?.product_name_en) || r?.product_name || "").trim();
         const when = r?.starts_at ? whenOrStart(r.starts_at, r.ends_at, en) : "";
@@ -700,6 +702,14 @@ export function render(kind: Kind, d: any, locale?: string, t: TFn = DEFAULT_T):
       const ret = gifts.filter((g) => g?.action === "returned"), lost = gifts.filter((g) => g?.action === "forfeited");
       for (const g of ret) notes.push(X("email.reservation_cancelled.gift_returned", { amount: eur(g.amount, en), code: String(g.code_last4 || ""), date: g.valid_to ? day(g.valid_to, en) : "–" }));
       if (lost.length) notes.push(X("email.reservation_cancelled.gift_forfeited", { amount: eur(sum(lost), en) }));
+      // booking_386: kumppanikortin arvo jää saldoksi (ei maksuvälittäjän nimeä; lähde Elämyslahjat/Kokemuskauppa/Offerilla voidaan näyttää).
+      const credits: any[] = Array.isArray(c.partner_credit) ? c.partner_credit : [];
+      for (const p of credits) {
+        const code = String(p?.code_masked || p?.code_last4 || "").replace(/^…/, "").replace(/^\.\.\./, "").slice(-4);
+        const src = String(p?.source || "").trim();
+        const line = X("email.reservation_cancelled.partner_credit", { amount: eur(p?.amount, en), code, date: p?.valid_to ? day(p.valid_to, en) : "–" });
+        notes.push(src ? `${src}: ${line}` : line);
+      }
       if (c.order_kept === true) notes.push(X("email.reservation_cancelled.order_kept"));
       const orderUrl = safeUrl(d?.order?.order_url);
       const view = X("email.reservation_cancelled.view_order");

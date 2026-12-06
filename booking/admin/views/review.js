@@ -13,6 +13,7 @@ import {
 } from '../review-logic.js';
 import { op } from '../open-payments-texts.js';
 import { loadOpenPaymentCounts, canSeeOpenPayments } from '../open-payments-logic.js';
+import { autoFallbackCode, openCancelRequests, lateAttempts } from '../cancel-inbox-logic.js';
 
 const day = (iso) => new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' });
 const when = (iso) => `${fmtDay(iso)} ${fmtTime(iso)}`;
@@ -24,6 +25,17 @@ export async function render({ ctx, refs, reload }) {
     return [h('h1', { text: 'Tarkista' }), h('p', { class: 'err', role: 'alert', text: `Tarkista-listaa ei saatu haettua: ${errMsg(e)}` })];
   }
   v = v && !Array.isArray(v) ? v : {};
+  let reqList = null;
+  try { reqList = await rpc('admin_list_order_requests', { p_status: 'open' }); } catch { reqList = null; }
+  const cancelReqs = openCancelRequests(reqList);
+  const lateRows = lateAttempts(v).concat(lateAttempts(reqList));
+  const fallbackLabel = (code) => {
+    if (!code) return '';
+    const key = `ui.admin.review.auto_fallback.${code}`;
+    const named = rt(key);
+    return rt('ui.admin.review.auto_fallback', { reason: named && named !== key ? named : code });
+  };
+  const orderLink = (no, label) => h('a', { class: 'rv-link', href: `#/tilaukset/${no}`, text: label || `tilaus #${no}` });
   const link = (id, iso, label) => h('a', { class: 'rv-link', href: `#/?d=${day(iso)}` }, h('strong', { text: `varaus #${id}` }), ` · ${label || when(iso)}`);
   const days = (n) => (n === 0 ? 'tänään' : n === 1 ? 'huomenna' : n > 1 ? `${n} pv päästä` : n < 0 ? 'käynnissä/mennyt' : '');
   const resourceBit = (x) => (x.resource_id ? ` · ${resName(refs, refs?.resources?.find((r) => r.id === x.resource_id)?.code)}` : '');
@@ -139,13 +151,36 @@ export async function render({ ctx, refs, reload }) {
   // HALL-AVOIMET-01: sama määrä kuin yläpalkin merkissä; osio vie Avoimet maksut -jonoon.
   const openPay = canSeeOpenPayments(ctx?.can, ctx?.role) ? await loadOpenPaymentCounts(rpc, ctx.can, ctx.role).catch(() => null) : null;
   const openN = openPay?.total || 0;
-  const total = reviewAttentionCount(v, voucherCount + openN);
-  const sectionCount = reviewAttentionSections(v, voucherCount) + (openN > 0 ? 1 : 0);
+  const cancelN = cancelReqs.length;
+  const lateN = lateRows.length;
+  const total = reviewAttentionCount(v, voucherCount + openN + cancelN + lateN);
+  const sectionCount = reviewAttentionSections(v, voucherCount) + (openN > 0 ? 1 : 0) + (cancelN > 0 ? 1 : 0) + (lateN > 0 ? 1 : 0);
   const emptyKeys = attentionKeysEmpty(v);
   // Kunnossa-riville myös lunastamattomat, jos niitä ei ole.
   const okBits = emptyKeys.map((k) => `${ATTENTION_LABELS_FI[k]} 0`);
   if (!voucherCount) okBits.unshift(`${ATTENTION_LABELS_FI.unredeemed_vouchers} 0`);
   if (openPay && !openN) okBits.unshift(`${op('ui.admin.open_payments.review_ok')} 0`);
+  if (!cancelN) okBits.unshift(`${rt('ui.admin.review.cancel_requests_title')} 0`);
+  if (!lateN) okBits.unshift(`${rt('ui.admin.review.cancel_too_late_title')} 0`);
+  const cancelReqSec = cancelN > 0 ? h('section', { class: 'card review-sec has', 'data-testid': 'review-cancel_requests', 'data-count': String(cancelN) },
+    h('h2', {}, rt('ui.admin.review.cancel_requests_title'), ' ', badge('warn', `${cancelN} kpl`)),
+    h('p', { class: 'muted', text: rt('ui.admin.review.cancel_requests_hint') }),
+    h('ul', { class: 'reslist' }, cancelReqs.map((q) => {
+      const fb = autoFallbackCode(q);
+      return h('li', { class: 'resrow', 'data-testid': 'review-cancel-request', 'data-fallback': fb || '' },
+        orderLink(q.order_no, `tilaus #${q.order_no}`),
+        q.customer_name ? ` · ${q.customer_name}` : '',
+        q.first_start ? ` · ${when(q.first_start)}` : '',
+        fb ? h('p', { class: 'muted ov-small', 'data-testid': 'auto-fallback', text: fallbackLabel(fb) }) : null);
+    }))) : null;
+  const lateSec = lateN > 0 ? h('section', { class: 'card review-sec has', 'data-testid': 'review-cancel_too_late', 'data-count': String(lateN) },
+    h('h2', {}, rt('ui.admin.review.cancel_too_late_title'), ' ', badge('warn', `${lateN} kpl`)),
+    h('p', { class: 'muted', text: rt('ui.admin.review.cancel_too_late_hint') }),
+    h('ul', { class: 'reslist' }, lateRows.map((n) => h('li', { class: 'resrow', 'data-testid': 'review-cancel-too-late' },
+      orderLink(n.order_no, `tilaus #${n.order_no}`),
+      n.customer_name ? ` · ${n.customer_name}` : '',
+      ' ',
+      h('span', { class: 'muted', text: rt('ui.admin.review.cancel_too_late_meta', { attempts: n.attempts ?? 1, when: n.last_attempt_at ? when(n.last_attempt_at) : (n.created_at ? when(n.created_at) : '–') }) }))))) : null;
   const openPaySec = openN > 0 ? h('section', { class: 'card review-sec has', 'data-testid': 'review-open_payments', 'data-count': String(openN) },
     h('h2', {}, op('ui.admin.open_payments.review_title'), ' ', badge('warn', `${openN} kpl`)), h('p', { class: 'muted', text: op('ui.admin.open_payments.review_hint') }),
     h('ul', { class: 'reslist' },
@@ -178,6 +213,8 @@ export async function render({ ctx, refs, reload }) {
     h('button', { type: 'button', class: 'btn ghost sm', text: 'Päivitä', onclick: () => reload() }),
     vouchers,
     openPaySec,
+    cancelReqSec,
+    lateSec,
     ...SECTIONS.map(sec).filter(Boolean),
     okRow,
     ackedSec];

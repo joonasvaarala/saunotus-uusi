@@ -387,6 +387,7 @@ function cancelRequestBar(m) {
     h('span', { class: 'ov-next-ico', 'aria-hidden': 'true', text: '!' }),
     h('div', { class: 'grow' }, h('strong', { text: tt('order.cancelRequest') }),
       rq.reason ? h('p', { class: 'ov-small', text: rq.reason }) : null,
+      (rq.payload && rq.payload.auto_fallback) ? h('p', { class: 'ov-small', 'data-testid': 'ov-auto-fallback', text: `Ei automaattia: ${rq.payload.auto_fallback}` }) : null,
       rq.created_at ? h('p', { class: 'muted ov-small', text: fmt.dt(rq.created_at) }) : null));
 }
 

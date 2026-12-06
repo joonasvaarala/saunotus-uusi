@@ -99,3 +99,9 @@ verify_jwt = false
 
 [functions.svc-product-image]
 verify_jwt = false   # tunnistus x-bot-key (sha256 vs Edge-salaisuus tai botgw catalog.images); ei JWT:tä.
+
+# booking_386: asiakkaan automaattiperuutuksen jonottavat Montonio/Visma-hyvitykset.
+# Tunnistus: otsake x-sync-secret (booking._cron_secret_ok), kuten send-emails. Ei JWT:tä.
+# Cron ajastetaan erikseen Joonaksen hyväksynnällä (Bottiavustus); tässä PR:ssä ei cronia.
+[functions.refund-dispatch]
+verify_jwt = false

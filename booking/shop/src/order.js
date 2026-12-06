@@ -11,6 +11,7 @@ import { siteConfirm } from './site-confirm.js';
 import { oneKey } from './plural.js';   // yksikkö: {hours}/{minutes} = 1 → <avain>One
 import { T } from './i18n.js';
 import { createOrderApi, validToken, wantsMock } from './order-api.js';
+import { cancelViewMode, normCancelPreview, refundConfirmText, refundSuccessLines, isAutoCancelResult } from './order-cancel-logic.js';
 import { createGiftApi } from './gift-api.js';
 import { redeemSection, cardsSection, claimsSection } from './order-gift.js';
 import { giftCoverSummary, payableTotal } from './gift-logic.js';
@@ -175,6 +176,13 @@ async function main() {
   const stopHold = () => { if (holdCtl) { holdCtl.stop(); holdCtl = null; } };
   await loadHold(o);
   let notice = null;   // vahvistusteksti lunastuspyynnön jälkeen (näytetään pyyntölistan yläosassa, kerran)
+  let cancelPreview = null;   // booking_386: public_cancel_preview (puuttuva RPC → notReady → vanha lomake)
+  let autoResult = null;      // onnistunut automaattiperuutus: näytä hyvitysyhteenveto
+  const loadPreview = async () => {
+    try { cancelPreview = normCancelPreview(await api.cancelPreview()); }
+    catch { cancelPreview = null; }
+  };
+  await loadPreview();
   let cur = o;
   const payableStatus = ['unpaid', 'pending', 'partially_paid', 'paid', 'failed'].includes(o.payment_status);
   const payQ = search.get('pay');
@@ -182,7 +190,7 @@ async function main() {
   if (payQ === 'vismapay' && payableStatus) vpState.checking = true;
   if (payQ === 'mobilepay' && payableStatus) mpState.checking = true;
   draw(o);
-  const redraw = async (n) => { await Promise.all([loadMp(), loadAnnual()]); await loadHold(n); draw(n); };
+  const redraw = async (n) => { await Promise.all([loadMp(), loadAnnual(), loadPreview()]); await loadHold(n); draw(n); };
   async function reloadAfterGift(text) {
     try { if (cur.checkout?.awaiting) sessionStorage.setItem(giftKey, '1'); } catch { /* ei sessionStorage */ }
     try { const n = await api.get(); if (n?.ok) { await loadGift(); await redraw(n); } } catch { /* näkymä jää ennalleen */ }
@@ -336,7 +344,10 @@ async function main() {
     const add = closedHold || o.reservations.length === 0 ? null : h('section', { class: 'ord-card', 'aria-labelledby': 'ord-a' }, h('h3', { id: 'ord-a', text: t.addTitle }), o.can_add && o.upsell_addons.length && !inv.locked ? addForm(o) : h('p', { class: 'bk-note', text: inv.locked ? t['err.order_invoiced'] : t.addClosed }),
       h('p', { class: 'bk-note' }, `${t.addNewBooking} `, h('a', { href: S.shopHref, text: t.addNewBookingLink })));
     const extra = guides || add || upsell ? h('div', { class: 'ord-extra', 'data-testid': 'order-extra' }, guides, upsell, add) : null;
-    const cancel = closedHold || o.reservations.length === 0 ? null : h('section', { class: 'ord-card', 'aria-labelledby': 'ord-c', 'data-testid': 'cancel-section' }, h('h3', { id: 'ord-c', text: t.cancelTitle }), ...cancelBody(o, note));
+    const autoBox = autoResult ? autoSuccess(autoResult) : null;
+    const previewMode = cancelViewMode(cancelPreview, o);
+    const cancelTitle = previewMode === 'auto' ? t.cancelAutoTitle : t.cancelTitle;
+    const cancel = (!autoBox && (closedHold || o.reservations.length === 0)) ? null : h('section', { class: 'ord-card', 'aria-labelledby': 'ord-c', 'data-testid': 'cancel-section' }, h('h3', { id: 'ord-c', text: cancelTitle }), ...(autoBox ? [autoBox] : cancelBody(o, note, cancelPreview)));
     mount(api.mock ? h('p', { class: 'ord-mock', role: 'status', 'data-testid': 'mock-banner', text: t.mockBanner }) : null, h('div', { class: 'ord', 'data-testid': 'order-page' }, mpHost, head, holdEl, closedEl, resv, additions, optSec, lines, pay, giftCards, claimBox, annualEl, giftUse, receipts, extra, cancel, msg));
   }
   function receiptPdfHref(pdfUrl) {
@@ -399,10 +410,22 @@ async function main() {
   }
   // booking_149: palvelin kertoo, saako asiakas vielä pyytää peruutusta (vähintään cancel_hours_before h ennen vuoron alkua). Rajan jälkeen lomaketta ei näytetä,
   // vaan teksti + sähköposti (mailto). Vanha backend (can_request_cancel puuttuu) → kuten ennen: muutosnote + lomake.
-  function cancelBody(o, note) {
+  function cancelBody(o, note, preview) {
     if (o.cancel_request) return [note, h('p', { class: 'bk-ok', role: 'status', 'data-testid': 'cancel-pending', text: t[`cancel.${o.cancel_request.status}`] || t['cancel.open'] })];
+    const mode = cancelViewMode(preview, o);
+    const hours = String((preview && preview.hours_before) || o.cancel_hours_before || 48);
+    const deadline = (preview && preview.deadline) || o.cancel_deadline;
+    if (mode === 'too_late') return [phoneText(t[oneKey('cancelClosedPhone', L, { hours }, t)].split('{hours}').join(hours), { class: 'bk-note ord-cancel-closed', role: 'status', 'data-testid': 'cancel-closed' })];
+    if (mode === 'closed') return [emailText(t[oneKey('cancelClosed', L, { hours }, t)].split('{hours}').join(hours), { class: 'bk-note ord-cancel-closed', role: 'status', 'data-testid': 'cancel-closed' })];
+    if (mode === 'auto') {
+      const rule = deadline ? h('p', { class: 'bk-note', 'data-testid': 'cancel-rule', text: t[oneKey('cancelRule', L, { hours }, t)].split('{hours}').join(hours).replace('{date}', dt(deadline)) }) : note;
+      return [rule, h('p', { class: 'bk-note', 'data-testid': 'cancel-auto-lead', text: t.cancelAutoLead }), autoForm(preview)];
+    }
+    if (mode === 'request') {
+      const rule = deadline ? h('p', { class: 'bk-note', 'data-testid': 'cancel-rule', text: t[oneKey('cancelRule', L, { hours }, t)].split('{hours}').join(hours).replace('{date}', dt(deadline)) }) : note;
+      return [rule, cancelForm()];
+    }
     if (o.can_request_cancel == null) return [note, cancelForm()];
-    const hours = String(o.cancel_hours_before ?? 48);
     if (o.cancel_closed) return [emailText(t[oneKey('cancelClosed', L, { hours }, t)].split('{hours}').join(hours), { class: 'bk-note ord-cancel-closed', role: 'status', 'data-testid': 'cancel-closed' })];
     if (!o.can_request_cancel) return [note];
     const rule = o.cancel_deadline ? h('p', { class: 'bk-note', 'data-testid': 'cancel-rule', text: t[oneKey('cancelRule', L, { hours }, t)].split('{hours}').join(hours).replace('{date}', dt(o.cancel_deadline)) }) : note;
@@ -410,6 +433,39 @@ async function main() {
   }
   // {email} (repon oletus) tai jo täytetty osoite (sivuteksti {{var:email}} → S.email) → mailto-linkki.
   // Lause, joka päättyy "sähköpostia:" / "email us:", saa osoitteen perään (muutos- ja peruutusohje, jossa osoite ei ole tekstin sisällä).
+  function phoneText(text, attrs) {
+    const phone = String(S.phone || '');
+    const mark = text.includes('{phone}') ? '{phone}' : phone && text.includes(phone) ? phone : null;
+    if (mark && phone) {
+      const [a, ...rest] = text.split(mark);
+      return h('p', attrs, a, h('a', { href: `tel:${S.phoneTel || phone}`, 'data-testid': 'order-phone', text: phone }), rest.join(mark));
+    }
+    return h('p', attrs, text);
+  }
+  function refundFmt() {
+    return { money, date: (iso) => df({ day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(iso)) ? `${iso}T12:00:00Z` : iso)) };
+  }
+  function autoSuccess(r) {
+    const lines = refundSuccessLines(r.refunds || r, t, refundFmt());
+    return h('div', { class: 'bk-ok', role: 'status', 'data-testid': 'cancel-auto-done' }, lines.map((line) => h('p', { text: line })));
+  }
+  function autoForm(preview) {
+    const btn = h('button', { type: 'button', class: 'btn light ord-btn', 'data-testid': 'cancel-auto-submit', text: t.cancelAutoSubmit });
+    btn.addEventListener('click', async () => {
+      const body = refundConfirmText(preview?.refunds, t, refundFmt());
+      if (!await siteConfirm(body, { yes: t.cancelAutoSubmit, no: t.dialogBack, testid: 'cancel-confirm' })) return;
+      btn.disabled = true;
+      try {
+        const r = await api.requestCancel({});
+        if (r?.notReady) throw new Error('cancel');
+        if (isAutoCancelResult(r)) { autoResult = r; const fresh = await api.get(); if (fresh?.ok) await redraw(fresh); else draw(cur); return; }
+        if (r?.ok === false && r.code === 'cancel_too_late') { const fresh = await api.get(); if (fresh?.ok) await redraw(fresh); flash(false, failText(r)); return; }
+        if (r?.ok === false && r.code !== 'request_exists') { flash(false, failText(r)); btn.disabled = false; return; }
+        const fresh = await api.get(); if (!fresh?.ok) throw new Error('get'); await redraw(fresh); flash(true, t.cancelDone);
+      } catch { flash(false, t.error); btn.disabled = false; }
+    });
+    return h('div', { class: 'ord-form', 'data-testid': 'cancel-auto-form' }, btn);
+  }
   function emailText(text, attrs) {
     const email = String(S.email || '');
     const link = () => h('a', { href: `mailto:${email}`, 'data-testid': 'order-email', text: email });
@@ -429,6 +485,7 @@ async function main() {
       try {
         const r = await api.requestCancel({ reason: reason.value.trim() });
         if (r?.notReady) throw new Error('cancel');
+        if (isAutoCancelResult(r)) { autoResult = r; const fresh = await api.get(); if (fresh?.ok) await redraw(fresh); return; }
         if (r?.ok === false && r.code === 'cancel_too_late') { const fresh = await api.get(); if (fresh?.ok) await redraw(fresh); flash(false, failText(r)); return; }   // booking_149: raja ylittyi sivun ollessa auki
         if (r?.ok === false && r.code !== 'request_exists') { flash(false, failText(r)); btn.disabled = false; return; }
         const fresh = await api.get(); if (!fresh?.ok) throw new Error('get'); await redraw(fresh); flash(true, r?.ok === false ? t['cancel.open'] : t.cancelDone);

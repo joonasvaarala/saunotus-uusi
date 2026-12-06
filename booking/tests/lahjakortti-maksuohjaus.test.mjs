@@ -66,5 +66,5 @@ test('preliminary-varaus säilyttää 15 minuutin nykylogiikkansa', () => {
 test('tilaussivulla maksuosio ennen lahjakortteja, ei lisä-/peruutuskortteja ilman varausta', () => {
   assert.match(order, /lines, pay, giftCards, claimBox/);
   assert.match(order, /const add = closedHold \|\| o\.reservations\.length === 0 \? null/);
-  assert.match(order, /const cancel = closedHold \|\| o\.reservations\.length === 0 \? null/);
+  assert.match(order, /const cancel = \(!autoBox && \(closedHold \|\| o\.reservations\.length === 0\)\) \? null/);
 });

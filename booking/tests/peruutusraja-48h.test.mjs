@@ -77,7 +77,7 @@ test('mock: yli 48 h → peruutuspyyntö sallittu; alle 48 h → suljettu ja pal
 
 test('tilaussivu: lomake vain kun palvelin sallii; rajan jälkeen teksti + mailto; cancel_too_late → päivitys; korttien alle ei yhteystietoriviä', () => {
   const js = read('booking/shop/src/order.js');
-  assert.match(js, /function cancelBody\(o, note\)/);
+  assert.match(js, /function cancelBody\(o, note, preview\)/);
   assert.match(js, /if \(o\.can_request_cancel == null\) return \[note, cancelForm\(\)\];/, 'vanha backend kuten ennen');
   assert.match(js, /if \(o\.cancel_closed\) return \[emailText\(t\[oneKey\('cancelClosed', L, \{ hours \}, t\)\]/);
   assert.match(js, /if \(!o\.can_request_cancel\) return \[note\];/, 'ei lomaketta kun peruutus ei ole sallittu');
