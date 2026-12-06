@@ -13,6 +13,8 @@ import { paymentRefundLeft } from '../refund-pending.js';
 import { rcText, loadRcTexts } from '../refund-cancel-texts.js';
 import { prText, loadPrTexts } from '../partial-refund-texts.js';
 import { cancelFlowExtras, cancelPlan, cancelConfirmKey, paymentBox } from '../order-view-logic.js';
+import { partnerCreditAutoRelease } from '../partner-credit-logic.js';
+import { pcrText, loadPcrTexts } from '../partner-credit-texts.js';
 import { ov } from '../order-view-texts.js';
 import { overpaymentView, partialEnabled, checkAmount, allocateCancelRefund, cancelAllRefundView, syntheticCancelOptions, cancelOrderArgs, changeRefundView, changeArgs, round2, errorKey } from '../partial-refund-logic.js';
 
@@ -282,6 +284,7 @@ export async function openCancelFlow({ model: m, reservationId = null, ctx, rpc,
 
   // booking_280: peruutuksen valinnat varauskohtaisesti (välimuisti). Puuttuva RPC → vanha toiminta.
   async function ensureOptions(ids) {
+    if (st.pcAuto === undefined) { st.pcAuto = await partnerCreditAutoRelease(rpc); if (st.pcAuto) await loadPcrTexts(rpc).catch(() => {}); }   // booking_385
     if (st.optsMissing) return;
     for (const id of ids) {
       if (st.opts.has(String(id))) continue;
@@ -309,7 +312,7 @@ export async function openCancelFlow({ model: m, reservationId = null, ctx, rpc,
     const atomic = st.scope === 'all' && partialEnabled(st.info) && !st.info.gift_card_sale;
     const optsFor = atomic ? [syntheticCancelOptions(st.info, { firstReservationId: planIds[0], hasEmail: !!m.customer?.email })]
       : (st.optsMissing ? null : planIds.map((id) => st.opts.get(String(id)) ?? null));
-    const ex = cancelFlowExtras({ scope: atomic ? 'one' : st.scope, locked: !!m.locked, options: optsFor, gift: st.gift, notify: st.notify, refunding: st.refund !== 'none' });
+    const ex = cancelFlowExtras({ scope: atomic ? 'one' : st.scope, locked: !!m.locked, options: optsFor, gift: st.gift, notify: st.notify, refunding: st.refund !== 'none', partnerCredit: st.pcAuto === true });
     // Rahahyvitys yhdelle varaukselle = money_share (lahjakortti- ja kumppaniosuus eivät ole rahahyvitystä, booking_280)
     const preview = ex.moneyShare != null && st.preview ? { ...st.preview, total: ex.moneyShare } : st.preview;
     const plan = cancelPlan(m, { reservationId: st.target, scope: st.scope, can, preview });
@@ -367,7 +370,7 @@ export async function openCancelFlow({ model: m, reservationId = null, ctx, rpc,
         radio('gift', 'keep', st.gift === 'keep', rcText('ui.admin.refund_cancel.gift_card_keep', { amount: money(ex.gift.total) }), null, 'ov-cx-gift-keep', ex.gift.expired),
         radio('gift', 'forfeit', st.gift === 'forfeit', rcText('ui.admin.refund_cancel.gift_card_forfeit'), null, 'ov-cx-gift-forfeit')));
     }
-    for (const k of ex.partnerNotes) refundSec.append(h('p', { class: 'tl-note ov-small', 'data-testid': 'ov-cx-partner', text: rcText(`ui.admin.refund_cancel.${k.key}`, k.vars ? { amount: money(k.vars.amount) } : undefined) }));
+    for (const k of ex.partnerNotes) refundSec.append(h('p', { class: 'tl-note ov-small', 'data-testid': 'ov-cx-partner', text: k.key === 'partner_share_credit' ? pcrText('cancel_partner_share', { amount: money(k.vars.amount) }) : rcText(`ui.admin.refund_cancel.${k.key}`, k.vars ? { amount: money(k.vars.amount) } : undefined) }));   // booking_385
     parts.push(refundSec);
     // 3 Viesti (booking_281): yksi peruutusviesti heti; hyvitysteksti tilan mukaan, ei hyvitystä → ei mainintaa
     if (ex.notify.show) {

@@ -63,6 +63,7 @@ export const NAV_TEXTS = {
     'ui.admin.nav.giftcards': 'Lahjakortit',
     'ui.admin.nav.giftcards_own': 'Omat lahjakortit',
     'ui.admin.nav.giftcards_claims': 'Lunastuspyynnöt',
+    'ui.admin.nav.giftcards_partner_credits': 'Kumppanisaldot',   // booking_385, tuonti 218 (vain FI; EN Kääntäjältä)
     'ui.admin.nav.trainings': 'Koulutukset',
     // HALL-KUORI-01 (tuonti 151)
     'ui.admin.nav.gifts_codes': 'Lahjakortit ja koodit',

@@ -26,6 +26,14 @@ export function redeemSection({ L, api, token, onApplied, onClaimed, bare = fals
   const hideChoose = () => { choose.hidden = true; choose.replaceChildren(); };
   code.addEventListener('input', () => { fc.setError(''); msg.replaceChildren(); hideChoose(); });
   const showError = (text) => { msg.replaceChildren(h('p', { class: 'bk-error', role: 'alert', text })); revealIfHidden(msg); };
+  // Käytetty lahjakortti → vahvistusteksti. booking_385: kumppanikortin saldo omalla tekstillään (myyjä + voimassaolo), oma kortti kuten ennen.
+  const appliedText = (r) => {
+    const money = F.money, pc = G.partnerCreditInfo(r), left = pc ? pc.balance : (r.gift_card?.balance ?? 0);
+    const used = pc
+      ? (left > 0 ? tx('pc.done', { source: pc.label, amount: money(r.amount), balance: money(left), date: F.date(pc.validTo) }) : tx('pc.doneEmpty', { source: pc.label, amount: money(r.amount) }))
+      : (left > 0 ? tx('o.done', { amount: money(r.amount), balance: money(left) }) : tx('o.doneEmpty', { amount: money(r.amount) }));
+    return [used, r.balance && +r.balance.unpaid <= 0 ? tx('o.paidFull') : r.balance ? tx('o.restDue', { unpaid: money(r.balance.unpaid) }) : ''].filter(Boolean).join(' ');
+  };
 
   // myyjän vahvistus (tuntematon koodi, kumppanilunastus päällä): järjestelmän tunnistus esivalittuna, asiakas vahvistaa tai vaihtaa ennen lähetystä.
   // Ei koskaan tekstiä "null"/"undefined": puuttuvat osat jätetään pois (G.kids), tekstit aina FI/EN-varatekstillä (gift-texts.js).
@@ -43,6 +51,7 @@ export function redeemSection({ L, api, token, onApplied, onClaimed, bare = fals
       go.disabled = true; go.textContent = tx('vc.submitting');
       try {
         const r = await G.submitClaim({ api, token, code: code.value, source: src });
+        if (r.type === 'applied') return onApplied([tx('pc.fromClaim'), appliedText(r.result)].join(' '));   // booking_385: koodilla oli jo saldoa → käytettiin suoraan
         if (r.type === 'claimed') {
           const extra = [tx('vc.doneRef', { source: r.sourceLabel, code: r.codeMasked }), tx('vc.selected', { method: tx('vc.method', { source: r.sourceLabel }) }), r.mismatch ? tx('vc.mismatch') : ''].filter(Boolean).join(' ');
           return onClaimed({ text: tx('vc.done'), extra, claimNo: r.claimNo });
@@ -72,9 +81,13 @@ export function redeemSection({ L, api, token, onApplied, onClaimed, bare = fals
     try {
       const r = await api.check(code.value);
       if (r?.ok) {
-        const bal = +r.balance || 0, money = F.money;
-        if (!r.redeemable && r.not_redeemable_reason && has(`nr.${r.not_redeemable_reason}`)) showError(tx(`nr.${r.not_redeemable_reason}`));
-        else {
+        const bal = +r.balance || 0, money = F.money, pc = G.partnerCreditInfo(r);
+        if (!r.redeemable && r.not_redeemable_reason && pc) showError(tx(G.partnerCreditBlockedKey(r.not_redeemable_reason, has)));
+        else if (!r.redeemable && r.not_redeemable_reason && has(`nr.${r.not_redeemable_reason}`)) showError(tx(`nr.${r.not_redeemable_reason}`));
+        else if (pc) {
+          const v = { source: pc.label, balance: money(bal), usable: money(Math.min(bal, unpaid || 0)), date: F.date(pc.validTo) };
+          msg.replaceChildren(h('p', { class: 'bk-ok', role: 'status', 'data-testid': 'gc-balance', 'data-partner-credit': pc.source || '', text: unpaid > 0 ? tx('pc.balanceIs', v) : tx('pc.balanceIsFull', v) }));
+        } else {
           const note = G.restrictionNote(r, L);
           const ent = G.remainingEntries(r);
           const entries = ent ? (ent.total != null ? tx('entriesLeft', { left: ent.left, total: ent.total }) : tx('entriesLeftOnly', { left: ent.left })) : '';
@@ -94,12 +107,9 @@ export function redeemSection({ L, api, token, onApplied, onClaimed, bare = fals
     btn.disabled = true; btn.textContent = tx('o.applying');
     try {
       const out = await G.resolveCode({ api, token, code: code.value });
-      if (out.type === 'applied') {
-        const r = out.result, left = r.gift_card?.balance ?? 0, money = F.money;
-        const text = [left > 0 ? tx('o.done', { amount: money(r.amount), balance: money(left) }) : tx('o.doneEmpty', { amount: money(r.amount) }), r.balance && +r.balance.unpaid <= 0 ? tx('o.paidFull') : r.balance ? tx('o.restDue', { unpaid: money(r.balance.unpaid) }) : ''].filter(Boolean).join(' ');
-        return onApplied(text);
-      }
+      if (out.type === 'applied') return onApplied(appliedText(out.result));
       if (out.type === 'choose_source') showChoose(out);
+      else if (out.type === 'blocked' && G.isPartnerCredit(out.card)) showError(tx(G.partnerCreditBlockedKey(out.reason, has)));
       else if (out.type === 'blocked') showError(has(`nr.${out.reason}`) ? tx(`nr.${out.reason}`) : tx('err.generic'));
       else if (out.type === 'not_found') showError(tx('err.invalid_code'));
       else { showError(errText(out.code)); if (onFail) onFail(out.code); }

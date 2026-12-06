@@ -6,6 +6,7 @@ import { orderInvoiceLocked } from './addon-lock-logic.js';
 import { moveTarget, addonsEditable, arrivalActionsAllowed } from './reservation-dialog-logic.js';
 import { pendingRefundTotal, paymentRefundLeft } from './refund-pending.js';
 import { canResendConfirmation } from './order-resend-logic.js';
+import { isCreditPayment, isCreditKeepRefund, creditKeptRows } from './partner-credit-logic.js';
 
 const EPS = 0.005;
 const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
@@ -234,7 +235,9 @@ export function paymentBox(m, { can = can0 } = {}) {
   return {
     headline: m.overpaid > EPS ? 'overpaid' : (locked && m.open > EPS ? 'invoice_open' : (m.open > EPS ? 'open' : 'settled')),
     amount: m.overpaid > EPS ? m.overpaid : m.open,
-    total: m.balance.total, paid: m.balance.paid, refunded: m.balance.refunded, pending_link: m.balance.pending_link,
+    // booking_385: kumppanikortin arvon siirto saldoksi kirjataan hyvitysrivinä, mutta se ei ole rahahyvitys → oma rivi (creditKept), ei "Hyvitetty"-summaan
+    total: m.balance.total, paid: m.balance.paid, refunded: Math.max(0, round2(num(m.balance.refunded) - creditKeptRows(m.payments).total)), pending_link: m.balance.pending_link,
+    creditKept: creditKeptRows(m.payments),
     payments,
     openLink, linkSentAt: linkEmail?.sent_at || null,
     invoice: m.invoice, locked,
@@ -273,10 +276,14 @@ export function paymentMethodSplit(payments) {
   for (const p of (payments || []).filter((x) => isPaidStatus(x?.status)).sort((a, b) => num(a.id) - num(b.id))) {
     const method = p.method || (p.provider && p.provider !== 'manual' ? p.provider : 'other');
     const code = paymentCode(p);
-    const key = `${method}|${code || ''}`;
+    const credit = isCreditPayment(p);   // booking_385: kumppanikortin saldolla maksettu → oma rivi "(saldo)"
+    const key = `${method}|${code || ''}${credit ? '|pc' : ''}`;
     const row = out.get(key) || { key, method, kind: paymentKind(p), code, amount: 0, refunded: 0 };
+    if (credit) row.credit = true;
+    const kept = round2((p.refunds || []).filter((f) => isCreditKeepRefund(f)).reduce((s, f) => s + num(f.amount), 0));
     row.amount = round2(row.amount + num(p.amount));
-    row.refunded = round2(row.refunded + num(p.refunded_amount));
+    row.refunded = round2(row.refunded + Math.max(0, num(p.refunded_amount) - kept));
+    if (kept > 0.004) row.kept = round2((row.kept || 0) + kept);
     out.set(key, row);
   }
   return [...out.values()];
@@ -415,10 +422,15 @@ export function buildTimeline(m, history = null) {
   }
   for (const p of m.payments || []) {
     const k = paymentKind(p);
+    const credit = isCreditPayment(p);   // booking_385b: partner_credit_id
     if (k === 'link') add(p.created_at, 'link_created', { amount: p.amount }, 'info', 'payments');
-    else if (isPaidStatus(p.status)) add(p.paid_at || p.created_at, `paid.${k}`, { amount: p.amount, method: p.method }, 'ok', 'payments');
+    else if (isPaidStatus(p.status)) add(p.paid_at || p.created_at, credit ? 'paid.partner_credit' : `paid.${k}`, { amount: p.amount, method: p.method }, 'ok', 'payments');
     else if (p.status === 'failed') add(p.created_at, 'pay_failed', { amount: p.amount }, 'err', 'payments');
-    for (const f of p.refunds || []) add(f.done_at || f.created_at, f.status === 'done' ? 'refund_done' : (f.status === 'failed' ? 'refund_failed' : 'refund_pending'), { amount: f.amount }, f.status === 'failed' ? 'err' : 'warn', 'refunds');
+    for (const f of p.refunds || []) {
+      const keep = isCreditKeepRefund(f) || (f.provider_status === 'partner_credit_keep');   // booking_385b: siirto saldoksi, ei rahahyvitys
+      const key = keep ? 'credit_kept' : (f.status === 'done' ? 'refund_done' : (f.status === 'failed' ? 'refund_failed' : 'refund_pending'));
+      add(f.done_at || f.created_at, key, { amount: f.amount }, keep ? 'info' : (f.status === 'failed' ? 'err' : 'warn'), 'refunds');
+    }
   }
   for (const r of m.receipts || []) add(r.issued_at, r.kind === 'refund_receipt' ? 'refund_receipt' : 'receipt', { no: r.receipt_no || '' }, 'muted', 'receipts');
   if (m.invoice?.sent_at) add(m.invoice.sent_at, 'invoice_sent', { no: m.invoice.invoice_no || '' }, 'info', 'invoice');
@@ -587,7 +599,7 @@ export function customerOrderBadges(o) {
  *  - viesti: vain yhden varauksen peruutuksessa ja kun asiakkaalla on sähköposti; pakollinen kysymys. Vihje ilman hyvitysmainintaa,
  *    jos rahaa ei hyvitetä eikä lahjakortin arvoa palauteta (Joonas 11.11.2026 18.15).
  */
-export function cancelFlowExtras({ scope = 'one', locked = false, options = null, gift = null, notify = null, refunding = false } = {}) {
+export function cancelFlowExtras({ scope = 'one', locked = false, options = null, gift = null, notify = null, refunding = false, partnerCredit = false } = {}) {
   const list = Array.isArray(options) ? options : [];
   const active = list.length > 0 && list.every((o) => o && typeof o === 'object');
   const opts = active ? list : [];
@@ -596,7 +608,8 @@ export function cancelFlowExtras({ scope = 'one', locked = false, options = null
   const giftInfo = { show: giftOpts.length > 0, cards, total: round2(giftOpts.reduce((s, o) => s + num(o.gift_card_total), 0)), expired: cards.some((g) => g.keep_allowed === false) };
   const partnerNotes = [];
   const partnerSum = round2(opts.reduce((s, o) => s + num(o.partner_share), 0));
-  if (partnerSum > EPS) partnerNotes.push({ key: 'partner_share', vars: { amount: partnerSum } });
+  // booking_385: kun peruutus siirtää kumppaniosuuden saldoksi (partner_credit.auto_release_on_cancel), kerrotaan se; muuten vanha teksti
+  if (partnerSum > EPS) partnerNotes.push({ key: partnerCredit ? 'partner_share_credit' : 'partner_share', vars: { amount: partnerSum } });
   if (opts.some((o) => o.order_stays || o.voucher_redeemed)) partnerNotes.push({ key: 'partner_order_stays' });
   const one = scope === 'one' && active ? opts[0] : null;
   const moneyShare = one && one.money_share !== null && one.money_share !== undefined ? round2(num(one.money_share)) : null;

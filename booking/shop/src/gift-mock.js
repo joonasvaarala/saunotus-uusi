@@ -41,6 +41,8 @@ export function createGiftMock({ delay = 0, settings = {}, today = new Date().to
     { code: 'HHPPPPPPPPPP', pkg: 'open', initial: 30, balance: 30, status: 'pending_payment', valid_to: null, source: 'native', hidden: true },
     { code: 'HHBFJALK1234', pkg: 'bf_jalkiloylyt_mato', initial: 130, balance: 130, status: 'active', valid_to: day(180), source: 'native' },
     { code: 'HHMVYLEI1234', pkg: 'mv_yleiset_mato', initial: 50, balance: 25, status: 'active', valid_to: day(180), source: 'native' },
+    // booking_385: kumppanilahjakortin saldo (sama koodi kuin kumppanin kortti; keksitty)
+    { code: 'EL5ALD0K0D3X', pkg: null, initial: 25, balance: 25, status: 'active', valid_to: day(365), source: 'native', partner: 'elamyslahjat' },
   ];
   const fails = [];   // yksinkertainen rate limit: 10 epäonnistunutta → rate_limited
   const limited = () => fails.length >= 10;
@@ -71,6 +73,8 @@ export function createGiftMock({ delay = 0, settings = {}, today = new Date().to
       const c = find(p_code); if (!c) { fails.push(1); return bad('invalid_code', 'Koodia ei löytynyt'); }
       const st = c.status === 'active' && c.valid_to < today ? 'expired' : c.status;
       const pkg = ALL_PACKAGES().find((p) => p.code === c.pkg);
+      if (c.partner) return { ok: true, code: c.code, type: 'value', package_code: null, package_name: `${SOURCE_LABELS[c.partner]} – saldo`, status: c.balance <= 0 ? 'used' : st, initial_amount: c.initial, balance: c.balance, currency: 'EUR', valid_to: c.valid_to,
+        redeemable: notRedeemable({ ...c, status: st }) === null, not_redeemable_reason: notRedeemable({ ...c, status: st }), balance_verified: true, restrictions: null, partner_credit: true, credit_source: c.partner, credit_source_label: SOURCE_LABELS[c.partner] };
       return { ok: true, code: fmtCode(c.code), type: 'value', package_code: c.pkg, package_name: pkgName(c), status: st, initial_amount: c.initial, balance: c.balance, currency: 'EUR', valid_to: c.valid_to, redeemable: notRedeemable({ ...c, status: st }) === null, not_redeemable_reason: notRedeemable({ ...c, status: st }), balance_verified: true, restrictions: pkg?.restrictions ? { ...pkg.restrictions } : null };
     },
     public_apply_gift_card: ({ p_token, p_code, p_amount }) => {
@@ -91,6 +95,7 @@ export function createGiftMock({ delay = 0, settings = {}, today = new Date().to
       if (amt > unpaid) return bad('amount_exceeds_unpaid', 'Summa ylittää maksamattoman osan');
       c.balance = r2(c.balance - amt); if (c.balance === 0) c.status = 'used';
       const bal = order.pay(amt, c);
+      if (c.partner) return { ok: true, mock: true, amount: amt, balance: bal, partner_credit: true, gift_card: { code_last4: c.code.slice(-4), balance: c.balance, status: c.status, valid_to: c.valid_to, partner_credit: true, source: c.partner, source_label: SOURCE_LABELS[c.partner] }, payment_id: 9000 + Math.floor(Math.random() * 100) };
       return { ok: true, mock: true, amount: amt, balance: bal, gift_card: { code_last4: c.code.slice(-4), balance: c.balance, status: c.status, valid_to: c.valid_to }, payment_id: 9000 + Math.floor(Math.random() * 100) };
     },
     public_resolve_gift_code: ({ p_code }) => {
@@ -112,6 +117,7 @@ export function createGiftMock({ delay = 0, settings = {}, today = new Date().to
       if (!/^[A-Z0-9]{6,24}$/.test(n)) { fails.push(1); return bad('invalid_code', 'Tarkista koodi'); }
       if (!orderOpen()) return bad('order_not_editable', 'Tilaukselle ei voi kirjata maksua');
       if (order.hasGiftCards()) return bad('gift_card_not_allowed', 'Lahjakortilla ei voi ostaa lahjakorttia');
+      if (cards.some((c) => c.code === n && c.partner && c.status === 'active' && c.balance > 0)) return bad('partner_credit_available', 'Koodilla on käyttämätöntä saldoa: se käytetään suoraan lahjakorttina');   // booking_385
       if (cards.some((c) => c.code === n && c.status !== 'cancelled' && c.status !== 'pending_payment')) return bad('use_own_card', 'Koodi on oma lahjakortti: käytä lahjakortin lunastusta');
       if (order.unpaid() <= 0) return bad('nothing_to_pay', 'Tilauksella ei ole maksettavaa');
       const ex = claims.find((c) => c.code === n && ['open', 'processing', 'redeemed'].includes(c.status));
