@@ -101,5 +101,5 @@ test('385 lajittuu 383:n jälkeen, 385b 385:n jälkeen, numerot uniikkeja', () =
   assert.ok(all.indexOf(f385) < all.indexOf(f385b));
   assert.equal(all.filter((f) => f.includes('_booking_385_')).length, 1);
   assert.equal(all.filter((f) => f.includes('_booking_385b_')).length, 1);
-  assert.equal(all.filter((f) => f.includes('_booking_384_')).length, 0);   // 384 ei kuulu tähän PR:ään
+  assert.equal(all.filter((f) => f.includes('_booking_384_')).length, 1);
 });
