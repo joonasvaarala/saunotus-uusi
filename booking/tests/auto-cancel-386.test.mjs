@@ -103,3 +103,26 @@ test('refund-dispatch valitsee vain auto-hyvitykset (ei henkilökunnan pyytämi�
   assert.deepEqual(picked.map((r) => r.id), [1, 2]);
   assert.equal(isAutoCustomerRefund(rows[2]), false);
 });
+
+test('refund-dispatch: processing-rivit vasta odotusajan jälkeen, needs_review ja henkilökunnan rivit ei koskaan, max 10 / ajo', () => {
+  const now = Date.parse('2026-12-07T12:00:00Z');
+  const base = { provider: 'montonio', created_by: null, reason: `${AUTO_REASON_PREFIX} (tilaus #1)` };
+  const ago = (min) => new Date(now - min * 60000).toISOString();
+  assert.equal(isAutoCustomerRefund({ id: 1, ...base, status: 'processing', updated_at: ago(5) }, now), false, 'alle 10 min');
+  assert.equal(isAutoCustomerRefund({ id: 1, ...base, status: 'processing', updated_at: ago(11) }, now), true);
+  assert.equal(isAutoCustomerRefund({ id: 1, ...base, status: 'processing', provider_status: 'awaiting_settlement', updated_at: ago(60) }, now), false, 'selvitys odottaa 12 h');
+  assert.equal(isAutoCustomerRefund({ id: 1, ...base, status: 'processing', provider_status: 'awaiting_settlement', updated_at: ago(13 * 60) }, now), true);
+  assert.equal(isAutoCustomerRefund({ id: 1, ...base, status: 'requested', provider_status: 'needs_review' }, now), false);
+  assert.equal(isAutoCustomerRefund({ id: 1, ...base, status: 'processing' }, now), false, 'ei updated_at → ei');
+  const many = Array.from({ length: 25 }, (_, i) => ({ id: i + 1, ...base, status: 'requested' }));
+  assert.equal(pickAutoRefunds(many, now).length, 10);
+});
+
+test('refund-dispatch index.ts: Visma-tilan avain on vismapay, haku rajattu auto-riveihin', () => {
+  const ix = readFileSync(new URL('../supabase/functions/refund-dispatch/index.ts', import.meta.url), 'utf8');
+  assert.match(ix, /"vismapay"/);
+  assert.doesNotMatch(ix, /readMode\("visma_pay"\)/);
+  assert.match(ix, /\.is\("created_by", null\)/);
+  assert.match(ix, /\.like\("reason", "Asiakkaan peruutus verkossa%"\)/);
+  assert.doesNotMatch(ix, /cron\.schedule|customer_auto_cancel_enabled/, 'ei cronia eikä lipun käsittelyä');
+});

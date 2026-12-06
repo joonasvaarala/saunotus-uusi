@@ -15,13 +15,16 @@ function realDb(): DispatchDb {
   };
   return {
     rpc: (fn, args) => bk.rpc(fn, args ?? {}),
-    mode: (provider) => readMode(provider === "visma_pay" ? "visma_pay" : "montonio"),
+    mode: (provider) => readMode(provider === "visma_pay" ? "vismapay" : "montonio"),   // integration_config.key: vismapay (ei visma_pay)
     listRequested: async () => {
       const { data, error } = await bk.from("refunds")
-        .select("id,status,provider,created_by,reason")
-        .eq("status", "requested")
+        .select("id,status,provider,created_by,reason,provider_status,updated_at")
+        .in("status", ["requested", "processing"])
         .in("provider", ["montonio", "visma_pay"])
-        .is("created_by", null);
+        .is("created_by", null)
+        .like("reason", "Asiakkaan peruutus verkossa%")
+        .order("id", { ascending: true })
+        .limit(50);
       if (error) throw new Error(error.message);
       return (data || []) as RefundRow[];
     },

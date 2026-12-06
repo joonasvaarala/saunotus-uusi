@@ -44,6 +44,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
       processed.push({ refund_id: row.id, provider, result: "off" });
       continue;
     }
+    // claim-funktio varaa vain annetun rivin (lukitus skip locked) ja palauttaa tyhjän, jos toinen ajo on jo ottanut sen
     const claimFn = provider === "visma_pay" ? "vismapay_refund_claim" : "montonio_refund_claim";
     const { data: claim, error } = await deps.db.rpc(claimFn, { p_refund_id: row.id, p_limit: 1 });
     if (error) {
