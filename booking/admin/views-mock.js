@@ -106,7 +106,8 @@ export function viewsMockHandlers({ st, need, err, now = new Date(), resources =
     admin_day_row_actions: (a) => {
       const day = String(a.p_date);
       const rows = (st.reservations || []).filter((r) => String(r.starts_at).slice(0, 10) === day || new Date(r.starts_at).toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }) === day)
-        .map((r) => { const ok = r.status === 'confirmed' && (r.legs || []).length <= 1; return { reservation_id: r.reservation_id, order_id: r.order_id, order_no: r.order_no, change_product: ok, change_product_block: ok ? null : (r.status === 'confirmed' ? 'unsupported' : 'not_changeable') }; });
+        // booking_383: hoito-/rituaalilegit eivät enää estä tuotteen vaihtoa
+        .map((r) => { const ok = r.status === 'confirmed'; return { reservation_id: r.reservation_id, order_id: r.order_id, order_no: r.order_no, change_product: ok, change_product_block: ok ? null : (r.status === 'confirmed' ? 'unsupported' : 'not_changeable') }; });
       return { date: day, can_manage: st.perms.includes('bookings.manage'), can_refund: st.perms.includes('payments.refund'), can_link: st.perms.includes('payments.manage'), partial_refunds_enabled: true, rows };
     },
     admin_change_product_preview: (a) => changeProductQuote(a),
