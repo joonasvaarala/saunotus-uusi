@@ -260,6 +260,12 @@ export async function submitClaim({ api, token, code, source }) {
   if (!CLAIM_SOURCES.includes(source)) return { type: 'error', code: 'invalid_source' };
   const r = await api.submitClaim({ token, code, source });
   if (r?.notReady) return { type: 'error', code: 'notReady' };
+  // booking_385: koodilla on jo kumppanikortin saldoa → ei uutta lunastuspyyntöä, saldo käytetään heti (public_apply_gift_card, sama koodi).
+  if (r?.ok === false && r.code === 'partner_credit_available' && typeof api.apply === 'function') {
+    const a = await api.apply({ token, code, amount: null });
+    if (a?.notReady) return { type: 'error', code: 'notReady' };
+    return a?.ok ? { type: 'applied', result: a, viaCredit: true } : { type: 'error', code: a?.code || 'partner_credit_available', where: 'apply' };
+  }
   return r?.ok ? { type: 'claimed', claimNo: r.claim_no, already: r.already === true, sourceLabel: r.source_label || SOURCE_LABELS[source], codeMasked: r.code_masked || '', mismatch: r.source_mismatch === true,
     source: r.source || source, method: r.payment_method || claimMethod(r.source || source), methodLabel: r.payment_method_label || '' } : { type: 'error', code: r?.code || 'generic' };
 }
@@ -361,3 +367,18 @@ export function saleIsOpen(p, now = Date.now()) {
   return !Number.isFinite(t) || t > now;
 }
 
+
+// ---------- booking_385: kumppanilahjakortin saldo (sama koodi kuin kumppanin kortti) ----------
+// public_check_gift_card / public_resolve_gift_code: kind 'own' + partner_credit true, credit_source(_label), balance, valid_to.
+// public_apply_gift_card: partner_credit true + gift_card {source, source_label, balance, valid_to, partner_credit}. Palvelin on totuus.
+export const isPartnerCredit = (r) => r?.partner_credit === true || r?.gift_card?.partner_credit === true;
+export function partnerCreditInfo(r) {
+  if (!isPartnerCredit(r)) return null;
+  const g = r.gift_card && r.gift_card.partner_credit ? r.gift_card : null;
+  const source = (g ? g.source : r.credit_source) || null;
+  const label = (g ? g.source_label : r.credit_source_label) || SOURCE_LABELS[source] || '';
+  const balance = g ? g.balance : r.balance;
+  return { source, label, balance: Number.isFinite(+balance) ? +balance : 0, validTo: (g ? g.valid_to : r.valid_to) || null };
+}
+// Ei-lunastettava saldo: oma selite (pc.nr.<syy>), muuten tavallinen nr.<syy>
+export const partnerCreditBlockedKey = (reason, has) => (has(`pc.nr.${reason}`) ? `pc.nr.${reason}` : has(`nr.${reason}`) ? `nr.${reason}` : 'err.generic');

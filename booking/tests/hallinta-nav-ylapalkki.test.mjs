@@ -175,10 +175,12 @@ test('tekstit: ui.admin.nav.* FI+EN sanakirjassa ja pending-import-38/88:ssa, ei
   const rows203 = JSON.parse(readFileSync(join(root, '../content/site-texts.pending-import-203.json'), 'utf8')).filter((r) => r.key.startsWith('ui.admin.nav.'));   // UX-vaihe 3: Asetukset › Tekstit
   // UX-vaihe 3 / osa 5: tuonti 207 tuo vain FI-rivin; EN kuuluu Kääntäjälle ja navText() putoaa FI:hin siihen asti.
   const rows207 = JSON.parse(readFileSync(join(root, '../content/site-texts.pending-import-207.json'), 'utf8')).filter((r) => r.key.startsWith('ui.admin.nav.'));
-  const fiOnly = new Set(rows207.map((r) => r.key));
-  for (const r of rows207) assert.equal(r.lang, 'fi', r.key);
+  // booking_385: Lahjakortit › Kumppanisaldot, tuonti 218 (vain FI kuten 207)
+  const rows218 = JSON.parse(readFileSync(join(root, '../content/site-texts.pending-import-218.json'), 'utf8')).filter((r) => r.key.startsWith('ui.admin.nav.'));
+  const fiOnly = new Set([...rows207, ...rows218].map((r) => r.key));
+  for (const r of [...rows207, ...rows218]) assert.equal(r.lang, 'fi', r.key);
   for (const k of fiOnly) assert.equal(NAV_TEXTS.en[k], undefined, `${k}: EN Kääntäjältä, ei koodiin`);
-  const rows = [...rows38, ...rows88, ...rows102, ...rows105, ...rows118, ...rows126, ...rows151, ...rows167, ...rows203, ...rows207];
+  const rows = [...rows38, ...rows88, ...rows102, ...rows105, ...rows118, ...rows126, ...rows151, ...rows167, ...rows203, ...rows207, ...rows218];
   assert.deepEqual(Object.keys(NAV_TEXTS.fi).filter((k) => !fiOnly.has(k)).sort(), Object.keys(NAV_TEXTS.en).sort());
   assert.equal(rows.length, Object.keys(NAV_TEXTS.fi).length * 2 - fiOnly.size);
   const seen = new Set();
@@ -196,7 +198,7 @@ test('tekstit: ui.admin.nav.* FI+EN sanakirjassa ja pending-import-38/88:ssa, ei
   for (const r of rows38) assert.equal(newKeys.has(r.key), false, r.key);
   const taken = new Set();
   for (const f of readdirSync(join(root, '../content'))) {
-    if (!/^site-texts\.(pending-import-(?!38\.|88\.|102\.|105\.|118\.|126\.|151\.|167\.|203\.|207\.)|imported)/.test(f) || !f.endsWith('.json')) continue;
+    if (!/^site-texts\.(pending-import-(?!38\.|88\.|102\.|105\.|118\.|126\.|151\.|167\.|203\.|207\.|218\.)|imported)/.test(f) || !f.endsWith('.json')) continue;
     const j = JSON.parse(readFileSync(join(root, '../content', f), 'utf8'));
     for (const r of Array.isArray(j) ? j : j.texts || []) taken.add(`${r.key}|${r.lang}`);
   }

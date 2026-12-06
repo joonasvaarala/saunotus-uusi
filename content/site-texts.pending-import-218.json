@@ -1,0 +1,1104 @@
+[
+  {
+    "key": "ui.gift.pc.done",
+    "lang": "fi",
+    "text": "{{var:source}}-saldolla maksettu {{var:amount}}. Saldoa jäi {{var:balance}}, ja se on voimassa {{var:date}} asti.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:source}}",
+      "{{var:amount}}",
+      "{{var:balance}}",
+      "{{var:date}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.gift.pc.done_empty",
+    "lang": "fi",
+    "text": "{{var:source}}-saldolla maksettu {{var:amount}}. Saldo on nyt käytetty.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:source}}",
+      "{{var:amount}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.gift.pc.balance_is",
+    "lang": "fi",
+    "text": "{{var:source}}-saldo: {{var:balance}} (voimassa {{var:date}} asti). Käytettävissä tähän tilaukseen enintään {{var:usable}}.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:source}}",
+      "{{var:balance}}",
+      "{{var:date}}",
+      "{{var:usable}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.gift.pc.balance_is_full",
+    "lang": "fi",
+    "text": "{{var:source}}-saldo: {{var:balance}} (voimassa {{var:date}} asti).",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:source}}",
+      "{{var:balance}}",
+      "{{var:date}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.gift.pc.from_claim",
+    "lang": "fi",
+    "text": "Koodilla on aiemmalta varaukselta jäänyttä saldoa, joten se käytettiin suoraan.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.gift.pc.nr.empty",
+    "lang": "fi",
+    "text": "Tämän koodin saldo on käytetty.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.gift.pc.nr.expired",
+    "lang": "fi",
+    "text": "Saldon voimassaolo on päättynyt.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.gift.vc.err.partner_credit_available",
+    "lang": "fi",
+    "text": "Koodilla on käyttämätöntä saldoa. Paina ”Käytä lahjakortti”, niin saldo käytetään suoraan.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.nav.giftcards_partner_credits",
+    "lang": "fi",
+    "text": "Kumppanisaldot",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.lead",
+    "lang": "fi",
+    "text": "Kumppanilahjakorttien (Elämyslahjat, Kokemuskauppa, Offerilla) käyttämätön arvo, joka on jäänyt asiakkaalle saldoksi samalle koodille. Saldoa ei makseta rahana. Asiakas käyttää sen syöttämällä koodin lahjakorttikenttään.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.settings_line",
+    "lang": "fi",
+    "text": "Saldo on voimassa {{var:months}} kk siirrosta. Osakäyttö: {{var:partial}}. Peruutus siirtää kumppaniosuuden saldoksi: {{var:auto}}.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:months}}",
+      "{{var:partial}}",
+      "{{var:auto}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.yes",
+    "lang": "fi",
+    "text": "kyllä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.no",
+    "lang": "fi",
+    "text": "ei",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.disabled",
+    "lang": "fi",
+    "text": "Kumppanisaldot eivät ole käytössä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.search_placeholder",
+    "lang": "fi",
+    "text": "Koodin loppu (väh. 4 merkkiä), asiakas tai tilausnumero",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.status_label",
+    "lang": "fi",
+    "text": "Tila",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.st.has_balance",
+    "lang": "fi",
+    "text": "Saldoa jäljellä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.st.active",
+    "lang": "fi",
+    "text": "Voimassa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.st.used",
+    "lang": "fi",
+    "text": "Käytetty",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.st.expired",
+    "lang": "fi",
+    "text": "Vanhentunut",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.st.cancelled",
+    "lang": "fi",
+    "text": "Mitätöity",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.code",
+    "lang": "fi",
+    "text": "Koodi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.source",
+    "lang": "fi",
+    "text": "Myyjä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.customer",
+    "lang": "fi",
+    "text": "Asiakas",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.balance",
+    "lang": "fi",
+    "text": "Saldo",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.released",
+    "lang": "fi",
+    "text": "Siirretty yhteensä",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.valid_to",
+    "lang": "fi",
+    "text": "Voimassa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.status",
+    "lang": "fi",
+    "text": "Tila",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.origin",
+    "lang": "fi",
+    "text": "Alkuperäinen tilaus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.last_used",
+    "lang": "fi",
+    "text": "Viimeksi käytetty",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.count",
+    "lang": "fi",
+    "text": "Saldoja: {{var:count}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:count}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.empty",
+    "lang": "fi",
+    "text": "Ei kumppanisaldoja.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.load_failed",
+    "lang": "fi",
+    "text": "Kumppanisaldojen haku epäonnistui: {{var:error}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:error}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.show",
+    "lang": "fi",
+    "text": "Näytä tiedot",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.detail_title",
+    "lang": "fi",
+    "text": "Kumppanisaldo {{var:code}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:code}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.code_full",
+    "lang": "fi",
+    "text": "Koko koodi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.reveal_note",
+    "lang": "fi",
+    "text": "Koodin näyttäminen kirjataan lokiin.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.ledger_title",
+    "lang": "fi",
+    "text": "Tapahtumat",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.ledger_empty",
+    "lang": "fi",
+    "text": "Ei tapahtumia.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.ledger.release",
+    "lang": "fi",
+    "text": "Siirto saldoksi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.ledger.redemption",
+    "lang": "fi",
+    "text": "Käyttö",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.ledger.return",
+    "lang": "fi",
+    "text": "Palautus saldoon",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.ledger.forfeit",
+    "lang": "fi",
+    "text": "Menetetty (osakäyttö ei käytössä)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.ledger.adjust",
+    "lang": "fi",
+    "text": "Korjaus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.ledger.cancel",
+    "lang": "fi",
+    "text": "Mitätöinti",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.at",
+    "lang": "fi",
+    "text": "Aika",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.event",
+    "lang": "fi",
+    "text": "Tapahtuma",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.delta",
+    "lang": "fi",
+    "text": "Muutos",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.balance_after",
+    "lang": "fi",
+    "text": "Saldo jälkeen",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.order",
+    "lang": "fi",
+    "text": "Tilaus",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.col.note",
+    "lang": "fi",
+    "text": "Selite",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.open_order",
+    "lang": "fi",
+    "text": "Avaa tilaus {{var:order_no}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:order_no}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.cancel_partner_share",
+    "lang": "fi",
+    "text": "Varaus on maksettu kumppanikoodilla ({{var:amount}}). Kumppanin osuutta ei hyvitetä rahana: se jää asiakkaalle saldoksi samalle koodille seuraavaa varausta varten.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:amount}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.kept_label",
+    "lang": "fi",
+    "text": "Siirretty saldoksi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.kept_item",
+    "lang": "fi",
+    "text": "Siirretty saldoksi – {{var:source}} {{var:amount}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:source}}",
+      "{{var:amount}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.credit_method",
+    "lang": "fi",
+    "text": "{{var:method}} (saldo)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:method}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.act.release",
+    "lang": "fi",
+    "text": "Siirrä saldoksi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.release_title",
+    "lang": "fi",
+    "text": "Siirrä kumppanikortin arvo saldoksi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.release_lead",
+    "lang": "fi",
+    "text": "Kumppanilahjakorttia ei hyvitetä rahana. Käyttämätön arvo jää asiakkaalle saldoksi samalle koodille, ja asiakas voi käyttää sen seuraavalla varauksella syöttämällä koodin lahjakorttikenttään. Asiakkaalle ei lähde viestiä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.preview_loading",
+    "lang": "fi",
+    "text": "Lasketaan siirrettävää arvoa…",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.preview_total",
+    "lang": "fi",
+    "text": "Siirretään saldoksi: {{var:amount}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:amount}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.preview_row",
+    "lang": "fi",
+    "text": "{{var:source}} {{var:code}}: {{var:amount}} → saldo {{var:balance}}, voimassa {{var:date}} asti",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:source}}",
+      "{{var:code}}",
+      "{{var:amount}}",
+      "{{var:balance}}",
+      "{{var:date}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.warn.reservation_checked_in",
+    "lang": "fi",
+    "text": "Varaukselle on merkitty käynti.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.warn.reservation_not_cancelled",
+    "lang": "fi",
+    "text": "Varausta ei ole peruttu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.used_hint",
+    "lang": "fi",
+    "text": "Varaukselle on merkitty käynti, joten arvoa ei siirretä saldoksi. Jos asiakas ei oikeasti käyttänyt vuoroa, valitse alta \"Asiakas ei käyttänyt vuoroa\".",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.allow_checked_in",
+    "lang": "fi",
+    "text": "Asiakas ei käyttänyt vuoroa",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.used_continue",
+    "lang": "fi",
+    "text": "Jatka",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.note_label",
+    "lang": "fi",
+    "text": "Syy (pakollinen)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.note_hint",
+    "lang": "fi",
+    "text": "Näkyy tilauksen historiassa ja hyvityskuitissa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.confirm_release",
+    "lang": "fi",
+    "text": "Siirrä saldoksi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.release_done",
+    "lang": "fi",
+    "text": "Saldoksi siirretty {{var:amount}}. Kerro asiakkaalle itse, jos tarpeen.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:amount}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.act.apply",
+    "lang": "fi",
+    "text": "Käytä kumppanisaldo",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.apply_title",
+    "lang": "fi",
+    "text": "Käytä kumppanisaldo",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.apply_lead",
+    "lang": "fi",
+    "text": "Syötä asiakkaan kumppanilahjakortin koodi. Saldo kirjataan tilauksen maksuksi kortin myyjän maksutavalla.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.code_label",
+    "lang": "fi",
+    "text": "Koodi",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.amount_label",
+    "lang": "fi",
+    "text": "Summa (valinnainen)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.amount_hint",
+    "lang": "fi",
+    "text": "Tyhjä = saldo tai maksamaton osuus, kumpi on pienempi.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.apply_note_label",
+    "lang": "fi",
+    "text": "Muistiinpano (valinnainen)",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.confirm_apply",
+    "lang": "fi",
+    "text": "Käytä saldo",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.apply_done",
+    "lang": "fi",
+    "text": "{{var:source}}-saldolla maksettu {{var:amount}}. Saldoa jäi {{var:balance}}.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:source}}",
+      "{{var:amount}}",
+      "{{var:balance}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.reservation_active",
+    "lang": "fi",
+    "text": "Varaus on vielä voimassa. Peru varaus ensin, niin kumppaniosuus siirtyy saldoksi automaattisesti.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.reservation_used",
+    "lang": "fi",
+    "text": "Varaukselle on merkitty käynti, joten arvoa ei siirretä saldoksi.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.nothing_to_release",
+    "lang": "fi",
+    "text": "Tilauksella ei ole siirrettävää kumppanikortin arvoa. Se on ehkä jo siirretty saldoksi.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.order_invoiced",
+    "lang": "fi",
+    "text": "Tilaus on laskutettu. Tee korjaus hyvityslaskulla.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.order_not_editable",
+    "lang": "fi",
+    "text": "Tätä tilausta ei voi muuttaa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.amount_needs_claim",
+    "lang": "fi",
+    "text": "Tilauksella on useampi kumppanikortti. Jätä summa tyhjäksi, niin koko käyttämätön arvo siirretään.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.amount_exceeds_free",
+    "lang": "fi",
+    "text": "Summa on suurempi kuin siirrettävissä oleva arvo.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.claim_not_found",
+    "lang": "fi",
+    "text": "Lunastuspyyntöä ei löytynyt tältä tilaukselta.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.claim_not_redeemed",
+    "lang": "fi",
+    "text": "Lunastuspyyntöä ei ole vielä lunastettu.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.note_required",
+    "lang": "fi",
+    "text": "Anna syy.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.note_too_long",
+    "lang": "fi",
+    "text": "Syy saa olla enintään 500 merkkiä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.partner_credit_disabled",
+    "lang": "fi",
+    "text": "Kumppanisaldot eivät ole käytössä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.forbidden",
+    "lang": "fi",
+    "text": "Ei oikeutta. Toiminto vaatii maksujen hallinnan oikeuden.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.credit_not_found",
+    "lang": "fi",
+    "text": "Koodilla ei ole kumppanisaldoa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.gift_card_empty",
+    "lang": "fi",
+    "text": "Saldo on käytetty.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.gift_card_expired",
+    "lang": "fi",
+    "text": "Saldon voimassaolo on päättynyt.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.gift_card_inactive",
+    "lang": "fi",
+    "text": "Saldo ei ole käytettävissä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.insufficient_balance",
+    "lang": "fi",
+    "text": "Saldo ei riitä annettuun summaan.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.amount_exceeds_unpaid",
+    "lang": "fi",
+    "text": "Summa on suurempi kuin tilauksen maksamaton osuus.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.nothing_to_pay",
+    "lang": "fi",
+    "text": "Tilauksella ei ole maksettavaa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.redeem_disabled",
+    "lang": "fi",
+    "text": "Lahjakorttien käyttö ei ole päällä.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.gift_card_not_allowed",
+    "lang": "fi",
+    "text": "Lahjakortilla ei voi maksaa lahjakorttia.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.invalid_amount",
+    "lang": "fi",
+    "text": "Tarkista summa.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.invalid_code",
+    "lang": "fi",
+    "text": "Tarkista koodi.",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.err.generic",
+    "lang": "fi",
+    "text": "Toiminto epäonnistui: {{var:error}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:error}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  }
+]

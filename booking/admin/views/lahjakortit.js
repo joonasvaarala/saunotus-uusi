@@ -10,8 +10,12 @@ import { navText } from '../nav-texts.js';
 import { createGiftcardsTab } from './talous-giftcards.js';
 import { createVouchersTab } from './talous-vouchers.js';
 import { giftSettingsPanel } from '../settings-cards.js';
+import { createPartnerCreditsTab } from './partner-credits.js';
+import { createPartnerCreditApi } from '../partner-credit-logic.js';
+import { loadPcrTexts } from '../partner-credit-texts.js';
 
-const BASE_TABS = [['omat', 'ui.admin.nav.giftcards_own'], ['lunastukset', 'ui.admin.nav.giftcards_claims']];
+// booking_385: Kumppanisaldot (kumppanilahjakorttien käyttämätön arvo saldona; admin_list_partner_credits vaatii vain henkilökunnan oikeuden)
+const BASE_TABS = [['omat', 'ui.admin.nav.giftcards_own'], ['lunastukset', 'ui.admin.nav.giftcards_claims'], ['kumppanisaldot', 'ui.admin.nav.giftcards_partner_credits']];
 // HALL-ASETUKSET-01: lahjakorttien kytkimet ja rajat asuvat täällä (settings.edit), ei enää Asetuksissa.
 const SETTINGS_TAB = ['asetukset', 'ui.admin.nav.giftcards_settings'];
 
@@ -22,9 +26,9 @@ export async function render({ ctx, query }) {
   const openOrder = (no) => { location.hash = `#/tilaukset?order=${encodeURIComponent(no)}`; };
   const TABS = ctx.can('settings.edit') ? [...BASE_TABS, SETTINGS_TAB] : BASE_TABS;
   const asked = query.get('tab');
-  let tab = asked === 'vouchers' || asked === 'lunastukset' ? 'lunastukset' : asked === 'asetukset' && ctx.can('settings.edit') ? 'asetukset' : 'omat';
+  let tab = asked === 'vouchers' || asked === 'lunastukset' ? 'lunastukset' : asked === 'kumppanisaldot' ? 'kumppanisaldot' : asked === 'asetukset' && ctx.can('settings.edit') ? 'asetukset' : 'omat';
   const panels = {}, buttons = {};
-  let own = null, claims = null, gsettings = null;
+  let own = null, claims = null, gsettings = null, credits = null;
   function hrefFor(id) {
     const q = new URLSearchParams(location.hash.split('?')[1] || '');
     q.set('tab', id);
@@ -50,6 +54,14 @@ export async function render({ ctx, query }) {
       claims = createVouchersTab({ api: null, vouchers, ctx, onOpenOrder: openOrder });
       panels.lunastukset.append(claims.node);
       claims.load();
+    }
+    if (id === 'kumppanisaldot' && !credits) {
+      credits = true;
+      loadPcrTexts(rpc).catch(() => {}).then(() => {
+        credits = createPartnerCreditsTab({ api: createPartnerCreditApi(rpc), onOpenOrder: openOrder });
+        panels.kumppanisaldot.append(credits.node);
+        credits.load();
+      });
     }
     if (id === 'asetukset' && !gsettings) {
       gsettings = true;

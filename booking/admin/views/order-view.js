@@ -40,6 +40,8 @@ import { loadCustxTexts } from '../customer-extras-texts.js';
 import { fetchCustomerFlags } from '../customer-extras-api.js';
 import { flagFor } from '../customer-extras-logic.js';
 import { flagChips, noShowBanner } from './customer-extras.js';
+import { partnerCreditBlock } from './partner-credit-order.js';
+import { pcrText, loadPcrTexts } from '../partner-credit-texts.js';
 
 const list = (...n) => n.flat(Infinity).filter((x) => x != null && x !== false);
 const money = (n) => fmt.money(n);
@@ -286,8 +288,9 @@ export function amountBox(d, { meta = true, testid = 'ov-paybox', amountTestid =
 // Maksutavat omilla summillaan (sekamaksu = useampi rivi); hyvitetty osuus suluissa saman tavan perässä.
 function paymentMethodsList(methods) {
   return h('ul', { class: 'ov-methods', 'data-testid': 'ov-pay-methods' }, methods.map((x) => h('li', { class: 'ov-method', 'data-testid': 'ov-pay-method', 'data-method': x.method },
-    h('span', { class: 'ov-method-name', text: [methodLabel(x.method), x.code].filter(Boolean).join(' ') }),
+    h('span', { class: 'ov-method-name', text: [x.credit ? pcrText('credit_method', { method: methodLabel(x.method) }) : methodLabel(x.method), x.code].filter(Boolean).join(' ') }),   // booking_385: saldolla maksettu
     h('span', { class: 'ov-method-sum', text: money(x.amount) }),
+    x.kept > 0.004 ? h('span', { class: 'ov-method-ref muted', 'data-testid': 'ov-pay-method-kept', text: `(${pcrText('kept_label')} ${money(x.kept)})` }) : null,
     x.refunded > 0.004 ? h('span', { class: 'ov-method-ref muted', 'data-testid': 'ov-pay-method-refunded', text: ov('order_view.pay_method_refunded', { amount: money(x.refunded) }) }) : null)));
 }
 
@@ -314,6 +317,7 @@ function paymentCard(m, env, runner) {
     amountBox(box.display, { meta: false, testid: 'ov-pay-box', amountTestid: 'ov-pay-amount' }),
     h('dl', { class: 'ov-kv' }, rows.map(([k, v]) => [h('dt', { text: ov(k) }), typeof v === 'string' ? h('dd', { text: v }) : h('dd', {}, v)])),
     btns.length ? h('div', { class: 'ov-stack' }, btns) : null,
+    partnerCreditBlock(m, env),   // booking_385: Siirretty saldoksi -rivit, Siirrä saldoksi, Käytä kumppanisaldo
     refundRetryList(m, env, runner),
     h('div', { class: 'ov-stack', 'data-slot': 'ov-over', 'data-testid': 'ov-over-slot' }),   // PR 3: "Hyvitä ylisuoritus…" lisätään asynkronisesti, kun palvelin sallii
     box.locked ? h('p', { class: 'muted ov-small', 'data-testid': 'ov-pay-locked', text: ov('order_view.pay_locked_note') }) : null,
@@ -488,7 +492,7 @@ function headMenu(m, env, runner) {
  * opts: { ctx, refs, rpc?, orderNo?, orderId?, dialogs?, onBack?, now? }
  */
 export async function renderOrderView({ ctx, refs, rpc = sbRpc, orderNo = null, orderId = null, dialogs = null, onBack = null, now = null, api = null, back = null }) {
-  await Promise.all([loadOvTexts(rpc), loadOrderTexts(rpc).catch(() => {})]);
+  await Promise.all([loadOvTexts(rpc), loadOrderTexts(rpc).catch(() => {}), loadPcrTexts(rpc).catch(() => {})]);
   const talousApi = api || createTalousApi({ rpc, io: { select: dbSelect, functionUrl, fnBlob, fn: sbFn } });
   const root = h('div', { class: 'ov-page', 'data-testid': 'order-view' });
   const gate = createLatestGate();

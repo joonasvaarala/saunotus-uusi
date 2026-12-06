@@ -170,3 +170,25 @@ Object.assign(GT.en, {
 });
 export const gtFill = (s, v = {}) => String(s ?? '').replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? `{${k}}`));
 export const gtText = (lang, key, v) => { const k = oneKey(key, lang, v, GT[lang] || GT.fi, GT.fi); return gtFill((GT[lang] || GT.fi)[k] ?? GT.fi[k] ?? (GT[lang] || GT.fi)[key] ?? GT.fi[key] ?? key, v); };   // yksikkö: <avain>One (plural.js)
+// booking_385: kumppanilahjakortin (Elämyslahjat, Kokemuskauppa, Offerilla) käyttämätön arvo saldona samalla koodilla.
+// FI tuodaan tuonnilla 218 (ui.gift.pc.*, ui.gift.vc.err.partner_credit_available); EN-rivit tekee Kääntäjä (alla oleva EN on vain varateksti).
+Object.assign(GT.fi, {
+  'pc.done': '{source}-saldolla maksettu {amount}. Saldoa jäi {balance}, ja se on voimassa {date} asti.',
+  'pc.doneEmpty': '{source}-saldolla maksettu {amount}. Saldo on nyt käytetty.',
+  'pc.balanceIs': '{source}-saldo: {balance} (voimassa {date} asti). Käytettävissä tähän tilaukseen enintään {usable}.',
+  'pc.balanceIsFull': '{source}-saldo: {balance} (voimassa {date} asti).',
+  'pc.fromClaim': 'Koodilla on aiemmalta varaukselta jäänyttä saldoa, joten se käytettiin suoraan.',
+  'pc.nr.empty': 'Tämän koodin saldo on käytetty.',
+  'pc.nr.expired': 'Saldon voimassaolo on päättynyt.',
+  'vc.err.partner_credit_available': 'Koodilla on käyttämätöntä saldoa. Paina ”Käytä lahjakortti”, niin saldo käytetään suoraan.',
+});
+Object.assign(GT.en, {
+  'pc.done': 'Paid {amount} with your {source} balance. {balance} remains, valid until {date}.',
+  'pc.doneEmpty': 'Paid {amount} with your {source} balance. The balance has now been used.',
+  'pc.balanceIs': '{source} balance: {balance} (valid until {date}). Up to {usable} can be used for this order.',
+  'pc.balanceIsFull': '{source} balance: {balance} (valid until {date}).',
+  'pc.fromClaim': 'This code has a balance left from an earlier booking, so it was used directly.',
+  'pc.nr.empty': 'The balance of this code has been used.',
+  'pc.nr.expired': 'The balance has expired.',
+  'vc.err.partner_credit_available': 'This code has an unused balance. Press “Use gift card” and the balance is used directly.',
+});
