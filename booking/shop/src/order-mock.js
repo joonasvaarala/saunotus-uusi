@@ -229,7 +229,26 @@ export function createOrderMock({ delay = 0, scenario = '', mpResult = '', giftS
       res.option = optJson(c);
       return { ok: true, mock: true, order_no: o.order_no, starts_at: res.starts_at, ends_at: res.ends_at, persons: res.persons, total: o.total, price_diff: 0, payment: null, balance: { total: o.total, paid: o.paid, unpaid: o.unpaid }, online_payment_enabled: false, option: res.option };
     },
-    public_request_cancel: ({ p_reason }) => { if (o.cancel_request) return bad('request_exists', 'Peruutuspyyntö on jo lähetetty'); if (cancelState().cancel_closed) return bad('cancel_too_late', `Peruutus ei ole enää mahdollinen, koska vuoron alkuun on alle ${CANCEL_H} tuntia.`); o.cancel_request = { status: 'open', created_at: new Date().toISOString(), reason: p_reason || null }; return { ok: true, mock: true }; },
+    public_cancel_preview: () => {
+      const st = cancelState();
+      if (o.cancel_request) return { ok: true, mode: 'request_exists', deadline: st.cancel_deadline, hours_before: CANCEL_H };
+      if (o.status !== 'confirmed' || !o.reservations.some((r) => r.status !== 'cancelled' && Date.parse(r.ends_at) > Date.now())) return { ok: true, mode: 'closed', deadline: st.cancel_deadline, hours_before: CANCEL_H };
+      if (st.cancel_closed) return { ok: true, mode: 'too_late', deadline: st.cancel_deadline, hours_before: CANCEL_H };
+      if (scenario === 'auto-cancel') return { ok: true, mode: 'auto', deadline: st.cancel_deadline, hours_before: CANCEL_H, refunds: { money_total: 40, gift_total: 20, gift: [{ amount: 20, code_last4: '8001', valid_to: '2027-05-30' }], partner_total: 25 } };
+      return { ok: true, mode: 'request', deadline: st.cancel_deadline, hours_before: CANCEL_H, reason: 'disabled' };
+    },
+    public_request_cancel: ({ p_reason }) => {
+      if (o.cancel_request) return bad('request_exists', 'Peruutuspyyntö on jo lähetetty');
+      if (cancelState().cancel_closed) return bad('cancel_too_late', `Peruutus ei ole enää mahdollinen, koska vuoron alkuun on alle ${CANCEL_H} tuntia.`);
+      if (scenario === 'auto-cancel') {
+        o.status = 'cancelled';
+        o.reservations.forEach((r) => { if (r.status !== 'cancelled') { r.status = 'cancelled'; } });
+        o.cancel_request = { status: 'handled', created_at: new Date().toISOString(), reason: p_reason || null };
+        return { ok: true, auto: true, cancelled: true, mock: true, order_kept: false, refunds: { money_total: 40, money_pending: 40, gift_total: 20, gift: [{ amount: 20, code_last4: '8001', valid_to: '2027-05-30' }], partner_total: 25, partner: [{ amount: 25, source: 'Elämyslahjat', code_masked: '1234', valid_to: '2027-06-30', balance_after: 25 }] }, request: o.cancel_request };
+      }
+      o.cancel_request = { status: 'open', created_at: new Date().toISOString(), reason: p_reason || null };
+      return { ok: true, mock: true, auto: scenario === 'auto-fallback' ? false : undefined, request: o.cancel_request };
+    },
     public_cancel_addition: ({ p_item_id }) => {
       const before = o.pending_additions.length;
       const row = o.pending_additions.find((a) => a.item_id === p_item_id);

@@ -2,6 +2,8 @@
 // Data tulee vain julkisista RPC-funktioista (public_catalog / public_product_images / public_availability / public_create_booking / public_get_booking / public_change_booking).
 // Asiakas ei voi itse perua vahvistettua varausta (peruutukset sähköpostilla henkilökunnalle); hän voi MUUTTAA varausta (toinen vuoro / henkilömäärä) asetuksen mukaan vähintään 48 h ennen vuoroa.
 import { siteConfirm } from './site-confirm.js';
+import { OT } from './order-texts.js';
+import { isAutoCancelResult, refundSuccessLines } from './order-cancel-logic.js';
 import { rpc, storageUrl, setRpcOverride } from './sb.js';
 import { withAttribution } from './attribution.js';
 import { ensureAllMonths } from './availability-months.js';
@@ -1401,6 +1403,13 @@ async function viewConfirmation({ refresh = false, notice = null, host = null, n
     if (!await siteConfirm(t.cancelConfirm, { yes: t.cancelBooking, no: t.dialogBack, testid: 'cancel-confirm' })) return;
     btn.disabled = true;
     let r = null; try { r = await rpc('public_cancel_booking', { p_token: token }); } catch { r = null; }   // verkkovirhe → virheilmoitus + painike takaisin käyttöön (ei hiljaista epäonnistumista)
+    if (isAutoCancelResult(r)) {
+      const ot = OT[L] || OT.fi;
+      const day = (iso) => new Intl.DateTimeFormat(L === 'en' ? 'en-GB' : 'fi-FI', { timeZone: 'Europe/Helsinki', day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(iso)) ? `${iso}T12:00:00Z` : iso));
+      const lines = refundSuccessLines(r.refunds, ot, { money, date: day });
+      out.replaceChildren(h('div', { class: 'bk-ok', role: 'status', 'data-testid': 'cancel-auto-done' }, lines.map((line) => h('p', { text: line }))));
+      return;
+    }
     out.replaceChildren(r?.ok ? h('p', { class: 'bk-ok', role: 'status', text: t.cancelled }) : errorBox((r && t.errors[r.code]) || t.cancelFail));
     if (r?.ok) setTimeout(() => location.reload(), 800); else btn.disabled = false;
   } }, t.cancelBooking));

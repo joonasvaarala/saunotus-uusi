@@ -1,0 +1,982 @@
+[
+ {
+  "key": "email.reservation_cancelled.auto_intro",
+  "lang": "en",
+  "text": "You cancelled your booking online. The cancellation is confirmed.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 3: kovakoodattu asiakasnäkyvä teksti (send-emails/texts.ts); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "email.reservation_cancelled.auto_intro",
+  "lang": "fi",
+  "text": "Peruutit varauksesi verkossa. Peruutus on vahvistettu.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 3: kovakoodattu asiakasnäkyvä teksti (send-emails/texts.ts); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "email.reservation_cancelled.partner_credit",
+  "lang": "en",
+  "text": "{{var:amount}} remains as credit on your gift card …{{var:code}}. You can use it for a new booking until {{var:date}} by entering the same code.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:amount}}",
+   "{{var:code}}",
+   "{{var:date}}"
+  ],
+  "reason": "Osa 3 PR 3: kovakoodattu asiakasnäkyvä teksti (send-emails/texts.ts); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "email.reservation_cancelled.partner_credit",
+  "lang": "fi",
+  "text": "{{var:amount}} jäi lahjakorttisi …{{var:code}} saldoksi. Voit käyttää sen uuteen varaukseen {{var:date}} asti syöttämällä saman koodin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:amount}}",
+   "{{var:code}}",
+   "{{var:date}}"
+  ],
+  "reason": "Osa 3 PR 3: kovakoodattu asiakasnäkyvä teksti (send-emails/texts.ts); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_confirm",
+  "lang": "en",
+  "text": "The booking will be cancelled immediately. Refund: {{var:summary}}",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:summary}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_confirm",
+  "lang": "fi",
+  "text": "Varaus perutaan heti. Hyvitys: {{var:summary}}",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:summary}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_done",
+  "lang": "en",
+  "text": "The booking has been cancelled.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_done",
+  "lang": "fi",
+  "text": "Varaus on peruttu.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_email",
+  "lang": "en",
+  "text": "A confirmation was sent to your email.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_email",
+  "lang": "fi",
+  "text": "Vahvistus lähetettiin sähköpostiisi.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_gift",
+  "lang": "en",
+  "text": "{{var:amount}} to the gift card …{{var:code}} (valid until {{var:date}})",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:amount}}",
+   "{{var:code}}",
+   "{{var:date}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_gift",
+  "lang": "fi",
+  "text": "{{var:amount}} lahjakortille …{{var:code}} (voimassa {{var:date}})",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:amount}}",
+   "{{var:code}}",
+   "{{var:date}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_gift_plain",
+  "lang": "en",
+  "text": "{{var:amount}} to the gift card …{{var:code}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:amount}}",
+   "{{var:code}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_gift_plain",
+  "lang": "fi",
+  "text": "{{var:amount}} lahjakortille …{{var:code}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:amount}}",
+   "{{var:code}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_lead",
+  "lang": "en",
+  "text": "The booking will be cancelled immediately. The refund goes to the original payment method.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_lead",
+  "lang": "fi",
+  "text": "Varaus perutaan heti. Hyvitys tehdään alkuperäiselle maksutavalle.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_money",
+  "lang": "en",
+  "text": "{{var:amount}} to the original payment method",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_money",
+  "lang": "fi",
+  "text": "{{var:amount}} alkuperäiseen maksutapaan",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_money_pending",
+  "lang": "en",
+  "text": "The refund will appear on your account within a few banking days.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_money_pending",
+  "lang": "fi",
+  "text": "Rahahyvitys näkyy tililläsi muutaman pankkipäivän kuluessa.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_partner",
+  "lang": "en",
+  "text": "{{var:amount}} remains as credit on the partner gift card (valid until {{var:date}})",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [
+   "{{var:amount}}",
+   "{{var:date}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_partner",
+  "lang": "fi",
+  "text": "{{var:amount}} jää kumppanikortin saldoksi (voimassa {{var:date}})",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:amount}}",
+   "{{var:date}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_partner_plain",
+  "lang": "en",
+  "text": "{{var:amount}} remains as credit on the partner gift card",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_partner_plain",
+  "lang": "fi",
+  "text": "{{var:amount}} jää kumppanikortin saldoksi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:amount}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_partner_source",
+  "lang": "en",
+  "text": "{{var:amount}} remains as credit on your {{var:source}} gift card …{{var:code}} (valid until {{var:date}})",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [
+   "{{var:amount}}",
+   "{{var:source}}",
+   "{{var:code}}",
+   "{{var:date}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_partner_source",
+  "lang": "fi",
+  "text": "{{var:amount}} jäi {{var:source}}-lahjakorttisi …{{var:code}} saldoksi (voimassa {{var:date}} asti)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [
+   "{{var:amount}}",
+   "{{var:source}}",
+   "{{var:code}}",
+   "{{var:date}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_partner_source_plain",
+  "lang": "en",
+  "text": "{{var:amount}} remains as credit on your {{var:source}} gift card …{{var:code}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:amount}}",
+   "{{var:source}}",
+   "{{var:code}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_partner_source_plain",
+  "lang": "fi",
+  "text": "{{var:amount}} jäi {{var:source}}-lahjakorttisi …{{var:code}} saldoksi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:amount}}",
+   "{{var:source}}",
+   "{{var:code}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_submit",
+  "lang": "en",
+  "text": "Cancel booking",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_submit",
+  "lang": "fi",
+  "text": "Peru varaus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_title",
+  "lang": "en",
+  "text": "Cancellation",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_auto_title",
+  "lang": "fi",
+  "text": "Peruutus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_closed_phone",
+  "lang": "en",
+  "text": "Cancellation is no longer possible because your session starts in less than {{var:hours}} hours. Please call us: {{var:phone}}.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [
+   "{{var:hours}}",
+   "{{var:phone}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_closed_phone",
+  "lang": "fi",
+  "text": "Peruutus ei ole enää mahdollinen, koska vuoron alkuun on alle {{var:hours}} tuntia. Ota yhteyttä puhelimitse: {{var:phone}}.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [
+   "{{var:hours}}",
+   "{{var:phone}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_closed_phone_one",
+  "lang": "en",
+  "text": "Cancellation is no longer possible because your session starts in less than {{var:hours}} hour. Please call us: {{var:phone}}.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [
+   "{{var:hours}}",
+   "{{var:phone}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.order.cancel_closed_phone_one",
+  "lang": "fi",
+  "text": "Peruutus ei ole enää mahdollinen, koska vuoron alkuun on alle {{var:hours}} tunti. Ota yhteyttä puhelimitse: {{var:phone}}.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [
+   "{{var:hours}}",
+   "{{var:phone}}"
+  ],
+  "reason": "Osa 3 PR 1: kovakoodattu asiakasnäkyvä teksti (booking/shop/src/order-texts.js); sisältö ennallaan, ei uusia sanamuotoja"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback",
+  "lang": "en",
+  "text": "Not automatic: {{var:reason}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:reason}}"
+  ],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback",
+  "lang": "fi",
+  "text": "Ei automaattia: {{var:reason}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:reason}}"
+  ],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.auto_failed",
+  "lang": "en",
+  "text": "Technical error (nothing was changed)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.auto_failed",
+  "lang": "fi",
+  "text": "Tekninen virhe (mitään ei muutettu)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.disabled",
+  "lang": "en",
+  "text": "Automatic cancellation is not enabled",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.disabled",
+  "lang": "fi",
+  "text": "Automaattinen peruutus ei ole käytössä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.gift_card_expired",
+  "lang": "en",
+  "text": "Gift card has expired",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.gift_card_expired",
+  "lang": "fi",
+  "text": "Lahjakortti vanhentunut",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.gift_card_sale_order",
+  "lang": "en",
+  "text": "Gift card sale order",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.gift_card_sale_order",
+  "lang": "fi",
+  "text": "Lahjakortin myyntitilaus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.moved_reservation",
+  "lang": "en",
+  "text": "Moved booking (handle manually)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.moved_reservation",
+  "lang": "fi",
+  "text": "Siirretty varaus (käsin)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.not_classified",
+  "lang": "en",
+  "text": "Product has no cancellation class",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.not_classified",
+  "lang": "fi",
+  "text": "Tuotteella ei peruutusehtoluokkaa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.not_supported",
+  "lang": "en",
+  "text": "Order type is not eligible for automatic cancellation",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.not_supported",
+  "lang": "fi",
+  "text": "Tilaustyyppi ei sovi automaattiin",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.online_refund_off",
+  "lang": "en",
+  "text": "Payment-provider refunds are not enabled",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.online_refund_off",
+  "lang": "fi",
+  "text": "Maksupalvelun hyvitys ei ole käytössä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.open_payment",
+  "lang": "en",
+  "text": "Open payment",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.open_payment",
+  "lang": "fi",
+  "text": "Avoin maksu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.order_invoiced",
+  "lang": "en",
+  "text": "Order is invoiced",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.order_invoiced",
+  "lang": "fi",
+  "text": "Tilaus on laskutettu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.partial_refunds_disabled",
+  "lang": "en",
+  "text": "Partial refunds are disabled",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.partial_refunds_disabled",
+  "lang": "fi",
+  "text": "Osahyvitykset pois päältä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.partner_credit_failed",
+  "lang": "en",
+  "text": "Partner card credit release failed",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.partner_credit_failed",
+  "lang": "fi",
+  "text": "Kumppanikortin saldon vapautus epäonnistui",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.partner_credit_unavailable",
+  "lang": "en",
+  "text": "Partner card credit was not released automatically",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.partner_credit_unavailable",
+  "lang": "fi",
+  "text": "Kumppanikortin saldo ei vapautunut automaattisesti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.payment_in_progress",
+  "lang": "en",
+  "text": "Payment is in progress",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.payment_in_progress",
+  "lang": "fi",
+  "text": "Maksu on kesken",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.payment_unallocated",
+  "lang": "en",
+  "text": "Payment is not allocated to lines",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.payment_unallocated",
+  "lang": "fi",
+  "text": "Maksua ei ole kohdistettu riveille",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.private_late_fee",
+  "lang": "en",
+  "text": "Private session one to two weeks ahead (half fee, handle manually)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.private_late_fee",
+  "lang": "fi",
+  "text": "Yksityisvuoro viikko–kaksi ennen (puolet maksusta, käsin)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.refund_in_progress",
+  "lang": "en",
+  "text": "A refund is already in progress",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.refund_in_progress",
+  "lang": "fi",
+  "text": "Hyvitys on kesken",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.training",
+  "lang": "en",
+  "text": "Training booking",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.training",
+  "lang": "fi",
+  "text": "Kurssitilaus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.unknown",
+  "lang": "en",
+  "text": "Unknown reason",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.unknown",
+  "lang": "fi",
+  "text": "Tuntematon syy",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.unsupported_payment",
+  "lang": "en",
+  "text": "Payment method does not support automatic refund (bank transfer, MobilePay, SumUp, etc.)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.unsupported_payment",
+  "lang": "fi",
+  "text": "Maksutapa ei tue automaattihyvitystä (tilisiirto, MobilePay, SumUp tms.)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.voucher_claim_in_progress",
+  "lang": "en",
+  "text": "Partner code claim is in progress",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.auto_fallback.voucher_claim_in_progress",
+  "lang": "fi",
+  "text": "Kumppanikoodin lunastus on kesken",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.cancel_requests_hint",
+  "lang": "en",
+  "text": "A customer cancellation request that automatic refund could not handle. The reason is shown on the row (auto_fallback).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.cancel_requests_hint",
+  "lang": "fi",
+  "text": "Asiakkaan peruutuspyyntö, jota automaatti ei hoitanut. Syy näkyy rivillä (auto_fallback).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.cancel_requests_title",
+  "lang": "en",
+  "text": "Cancellation requests",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.cancel_requests_title",
+  "lang": "fi",
+  "text": "Peruutuspyynnöt",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.cancel_too_late_hint",
+  "lang": "en",
+  "text": "The customer tried to cancel after the cancellation deadline. Call them if needed. Customer service is also notified.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.cancel_too_late_hint",
+  "lang": "fi",
+  "text": "Asiakas yritti perua varausta alle muutosajan ennen vuoron alkua. Ota yhteyttä puhelimitse tarvittaessa. Tämä ilmoitus tulee myös Asiakaspalvelulle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.cancel_too_late_meta",
+  "lang": "en",
+  "text": "Attempts: {{var:attempts}}. Latest: {{var:when}}.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:attempts}}",
+   "{{var:when}}"
+  ],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.cancel_too_late_meta",
+  "lang": "fi",
+  "text": "Yrityksiä: {{var:attempts}}. Viimeisin: {{var:when}}.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [
+   "{{var:attempts}}",
+   "{{var:when}}"
+  ],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.cancel_too_late_title",
+  "lang": "en",
+  "text": "Late cancellation attempt",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ },
+ {
+  "key": "ui.admin.review.cancel_too_late_title",
+  "lang": "fi",
+  "text": "Myöhästynyt peruutusyritys",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "booking_386: asiakkaan automaattinen peruutus ja hyvitys (Tarkista-näkymä: myöhästynyt yritys ja auto_fallback)"
+ }
+]

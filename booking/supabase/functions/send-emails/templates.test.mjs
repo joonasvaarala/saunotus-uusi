@@ -669,3 +669,18 @@ test('payment_link_reminder: sama linkki, Tapio, Maksa verkossa, peruutuspäivä
   assert.equal(T.paymentReminderBlock({ kind: 'payment_link_reminder', payment: { link_url: PAY_URL }, order: { status: 'cancelled' } }), 'tilaus ei ole lähetettävissä');
   assert.equal(T.paymentReminderBlock({ kind: 'payment_link', payment: { link_url: PAY_URL } }), null);
 });
+
+test('reservation_cancelled (booking_386): auto_intro ja partner_credit, ei maksuvälittäjän nimeä', { skip }, () => {
+  const RES = [{ product_name: 'Yleinen vuoro', product_name_en: 'Public sauna', starts_at: '2026-11-20T15:00:00Z', ends_at: '2026-11-20T17:00:00Z', persons: 2 }];
+  const row = (locale, c) => ({ ...base(locale), kind: 'reservation_cancelled', cancellation: { reservations: RES, refunds: [{ amount: 40, status: 'requested', kind: 'money' }], gift_card: [], auto_cancel: true, partner_credit_total: 25, partner_credit: [{ amount: 25, source: 'Elämyslahjat', code_masked: '1234', valid_to: '2027-06-30' }], ...c } });
+  const fi = R('reservation_cancelled', row('fi', {}), 'fi');
+  const en = R('reservation_cancelled', row('en', {}), 'en');
+  assert.ok(fi.text.includes('Peruutit varauksesi verkossa. Peruutus on vahvistettu.'), fi.text);
+  assert.ok(!fi.text.includes('Varauksesi on peruttu.'), 'auto korvaa tavallisen johdannon');
+  assert.ok(fi.text.includes('Hyvitys 40,00 € on käsittelyssä'), fi.text);
+  assert.ok(fi.text.includes('25,00 € jäi lahjakorttisi …1234 saldoksi'), fi.text);
+  assert.ok(fi.text.includes('Elämyslahjat'), fi.text);
+  assert.ok(en.text.includes('You cancelled your booking online. The cancellation is confirmed.'), en.text);
+  assert.ok(en.text.includes('remains as credit on your gift card …1234'), en.text);
+  for (const m of [fi, en]) assert.doesNotMatch(m.subject + m.text + m.html, /montonio|visma|mobilepay|vipps/i, 'ei maksuvälittäjän nimeä');
+});

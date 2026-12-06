@@ -25,6 +25,15 @@ export const OT = {
     addNewBooking: 'Haluatko varata uuden käynnin? Tee uusi varaus varauskalenterissa.', addNewBookingLink: 'Avaa varauskalenteri', addClosed: 'Lisäykset eivät ole enää mahdollisia, koska varaus on päättynyt. Tee uusi varaus kalenterissa.',
     cancelTitle: 'Peruutuspyyntö', dialogBack: 'Takaisin', cancelLead: 'Henkilökunta käsittelee peruutuspyynnöt. Saat vahvistuksen sähköpostilla; hyvitys tehdään alkuperäiselle maksutavalle.', cancelReason: 'Syy (valinnainen)', cancelSubmit: 'Lähetä peruutuspyyntö',
     cancelDone: 'Peruutuspyyntö lähetetty. Henkilökunta ottaa yhteyttä.', cancelPending: 'Peruutuspyyntö on jo lähetetty ja odottaa käsittelyä.', cancelConfirm: 'Lähetetäänkö peruutuspyyntö?',
+    // booking_386: automaattinen peruutus ja hyvitys (uudet avaimet, tuonti import219). cancelClosed ennallaan (sähköposti, vanha polku).
+    cancelAutoTitle: 'Peruutus', cancelAutoLead: 'Varaus perutaan heti. Hyvitys tehdään alkuperäiselle maksutavalle.',
+    cancelAutoSubmit: 'Peru varaus', cancelAutoConfirm: 'Varaus perutaan heti. Hyvitys: {summary}',
+    cancelAutoDone: 'Varaus on peruttu.', cancelAutoEmail: 'Vahvistus lähetettiin sähköpostiisi.',
+    cancelAutoMoney: '{amount} alkuperäiseen maksutapaan', cancelAutoMoneyPending: 'Rahahyvitys näkyy tililläsi muutaman pankkipäivän kuluessa.',
+    cancelAutoGift: '{amount} lahjakortille …{code} (voimassa {date})', cancelAutoGiftPlain: '{amount} lahjakortille …{code}',
+    cancelAutoPartner: '{amount} jää kumppanikortin saldoksi (voimassa {date})', cancelAutoPartnerPlain: '{amount} jää kumppanikortin saldoksi',
+    cancelAutoPartnerSource: '{amount} jäi {source}-lahjakorttisi …{code} saldoksi (voimassa {date} asti)', cancelAutoPartnerSourcePlain: '{amount} jäi {source}-lahjakorttisi …{code} saldoksi',
+    cancelClosedPhone: 'Peruutus ei ole enää mahdollinen, koska vuoron alkuun on alle {hours} tuntia. Ota yhteyttä puhelimitse: {phone}.',
     // booking_149 (Joonaksen päätös 24.10.2026): asiakkaan itse tekemä peruutus ja hyvitys vain, jos vuoron alkuun on vähintään {hours} (48) tuntia.
     // {email} = S.email (sivutekstissä {{var:email}}), mailto-linkki tilaussivulla. Asiakas ohjataan sähköpostiin, ei puhelimeen.
     cancelRule: 'Peruutuspyynnön voi lähettää viimeistään {hours} tuntia ennen vuoron alkua, eli viimeistään {date}. Alle {hours} tuntia ennen vuoroa peruutus ei ole enää mahdollinen.',
@@ -71,6 +80,14 @@ export const OT = {
     addNewBooking: 'Want to book another visit? Make a new booking in the booking calendar.', addNewBookingLink: 'Open the booking calendar', addClosed: 'Additions are no longer possible because the booking has ended. Please make a new booking in the calendar.',
     cancelTitle: 'Cancellation request', dialogBack: 'Go back', cancelLead: 'Our staff handle cancellation requests. You will receive a confirmation by email; refunds go to the original payment method.', cancelReason: 'Reason (optional)', cancelSubmit: 'Send cancellation request',
     cancelDone: 'Cancellation request sent. Our staff will contact you.', cancelPending: 'A cancellation request has already been sent and is awaiting handling.', cancelConfirm: 'Send the cancellation request?',
+    cancelAutoTitle: 'Cancellation', cancelAutoLead: 'The booking will be cancelled immediately. The refund goes to the original payment method.',
+    cancelAutoSubmit: 'Cancel booking', cancelAutoConfirm: 'The booking will be cancelled immediately. Refund: {summary}',
+    cancelAutoDone: 'The booking has been cancelled.', cancelAutoEmail: 'A confirmation was sent to your email.',
+    cancelAutoMoney: '{amount} to the original payment method', cancelAutoMoneyPending: 'The refund will appear on your account within a few banking days.',
+    cancelAutoGift: '{amount} to the gift card …{code} (valid until {date})', cancelAutoGiftPlain: '{amount} to the gift card …{code}',
+    cancelAutoPartner: '{amount} remains as credit on the partner gift card (valid until {date})', cancelAutoPartnerPlain: '{amount} remains as credit on the partner gift card',
+    cancelAutoPartnerSource: '{amount} remains as credit on your {source} gift card …{code} (valid until {date})', cancelAutoPartnerSourcePlain: '{amount} remains as credit on your {source} gift card …{code}',
+    cancelClosedPhone: 'Cancellation is no longer possible because your session starts in less than {hours} hours. Please call us: {phone}.',
     cancelRule: 'You can send a cancellation request up to {hours} hours before your session starts, that is by {date}. Less than {hours} hours before the session, cancellation is no longer possible.',
     cancelClosed: 'Cancellation is no longer possible because your session starts in less than {hours} hours. If you have any questions, email us: {email}.',
     'err.cancel_too_late': 'The cancellation deadline has passed. Cancellation is no longer possible.',
@@ -95,12 +112,14 @@ export const OT = {
 Object.assign(OT.fi, {
   cancelRuleOne: "Peruutuspyynnön voi lähettää viimeistään {hours} tunti ennen vuoron alkua, eli viimeistään {date}. Alle {hours} tunti ennen vuoroa peruutus ei ole enää mahdollinen.",
   cancelClosedOne: "Peruutus ei ole enää mahdollinen, koska vuoron alkuun on alle {hours} tunti. Jos sinulla on kysyttävää, lähetä meille sähköpostia: {email}.",
+  cancelClosedPhoneOne: "Peruutus ei ole enää mahdollinen, koska vuoron alkuun on alle {hours} tunti. Ota yhteyttä puhelimitse: {phone}.",
   closedHoldExpiredOne: "Tämä varaus on peruttu, koska maksua ei saatu {minutes} minuutin kuluessa. Paikka on vapautettu muille. Mitään ei ole veloitettu. Voit tehdä uuden varauksen Sipoonjoen Perinnesaunaan.",
   additionHoldOne: "Lisäystä pidetään {minutes} minuutti. Jos sitä ei makseta, paikka vapautuu.",
 });
 Object.assign(OT.en, {
   cancelRuleOne: "You can send a cancellation request up to {hours} hour before your session starts, that is by {date}. Less than {hours} hour before the session, cancellation is no longer possible.",
   cancelClosedOne: "Cancellation is no longer possible because your session starts in less than {hours} hour. If you have any questions, email us: {email}.",
+  cancelClosedPhoneOne: "Cancellation is no longer possible because your session starts in less than {hours} hour. Please call us: {phone}.",
   closedHoldExpiredOne: "This booking was cancelled because payment was not received within {minutes} minute. The time has been released for others. You have not been charged. You can make a new booking at Sipoonjoen Perinnesauna.",
   additionHoldOne: "The add-on is held for {minutes} minute. If it is not paid, the place is released.",
 });
