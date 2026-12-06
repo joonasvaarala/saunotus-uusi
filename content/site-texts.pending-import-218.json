@@ -596,6 +596,30 @@
     "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
   },
   {
+    "key": "ui.admin.pcr.tl.paid",
+    "lang": "fi",
+    "text": "Kumppanikoodi (saldo) {{var:amount}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:amount}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
+    "key": "ui.admin.pcr.tl.credit_kept",
+    "lang": "fi",
+    "text": "Siirretty saldoksi {{var:amount}}",
+    "class": "normal",
+    "kind": "plain",
+    "max_len": 400,
+    "placeholders": [
+      "{{var:amount}}"
+    ],
+    "reason": "booking_385: kumppanilahjakortin käyttämätön arvo saldoksi samalle koodille (Joonas 6.12.2026); vain FI, EN Kääntäjältä"
+  },
+  {
     "key": "ui.admin.pcr.act.release",
     "lang": "fi",
     "text": "Siirrä saldoksi",

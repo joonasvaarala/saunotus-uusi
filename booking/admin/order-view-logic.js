@@ -280,7 +280,7 @@ export function paymentMethodSplit(payments) {
     const key = `${method}|${code || ''}${credit ? '|pc' : ''}`;
     const row = out.get(key) || { key, method, kind: paymentKind(p), code, amount: 0, refunded: 0 };
     if (credit) row.credit = true;
-    const kept = round2((p.refunds || []).filter((f) => isCreditKeepRefund(f, p)).reduce((s, f) => s + num(f.amount), 0));
+    const kept = round2((p.refunds || []).filter((f) => isCreditKeepRefund(f)).reduce((s, f) => s + num(f.amount), 0));
     row.amount = round2(row.amount + num(p.amount));
     row.refunded = round2(row.refunded + Math.max(0, num(p.refunded_amount) - kept));
     if (kept > 0.004) row.kept = round2((row.kept || 0) + kept);
@@ -422,10 +422,15 @@ export function buildTimeline(m, history = null) {
   }
   for (const p of m.payments || []) {
     const k = paymentKind(p);
+    const credit = isCreditPayment(p);   // booking_385b: partner_credit_id
     if (k === 'link') add(p.created_at, 'link_created', { amount: p.amount }, 'info', 'payments');
-    else if (isPaidStatus(p.status)) add(p.paid_at || p.created_at, `paid.${k}`, { amount: p.amount, method: p.method }, 'ok', 'payments');
+    else if (isPaidStatus(p.status)) add(p.paid_at || p.created_at, credit ? 'paid.partner_credit' : `paid.${k}`, { amount: p.amount, method: p.method }, 'ok', 'payments');
     else if (p.status === 'failed') add(p.created_at, 'pay_failed', { amount: p.amount }, 'err', 'payments');
-    for (const f of p.refunds || []) add(f.done_at || f.created_at, f.status === 'done' ? 'refund_done' : (f.status === 'failed' ? 'refund_failed' : 'refund_pending'), { amount: f.amount }, f.status === 'failed' ? 'err' : 'warn', 'refunds');
+    for (const f of p.refunds || []) {
+      const keep = isCreditKeepRefund(f) || (f.provider_status === 'partner_credit_keep');   // booking_385b: siirto saldoksi, ei rahahyvitys
+      const key = keep ? 'credit_kept' : (f.status === 'done' ? 'refund_done' : (f.status === 'failed' ? 'refund_failed' : 'refund_pending'));
+      add(f.done_at || f.created_at, key, { amount: f.amount }, keep ? 'info' : (f.status === 'failed' ? 'err' : 'warn'), 'refunds');
+    }
   }
   for (const r of m.receipts || []) add(r.issued_at, r.kind === 'refund_receipt' ? 'refund_receipt' : 'receipt', { no: r.receipt_no || '' }, 'muted', 'receipts');
   if (m.invoice?.sent_at) add(m.invoice.sent_at, 'invoice_sent', { no: m.invoice.invoice_no || '' }, 'info', 'invoice');

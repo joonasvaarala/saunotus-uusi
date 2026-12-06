@@ -8,7 +8,7 @@ import * as G from '../shop/src/gift-logic.js';
 import { createGiftMock } from '../shop/src/gift-mock.js';
 import * as L from '../admin/partner-credit-logic.js';
 import { PCR_TEXTS_FI, pcrText, hasPcr, clearPcrTextCache, loadPcrTexts } from '../admin/partner-credit-texts.js';
-import { paymentMethodSplit, cancelFlowExtras } from '../admin/order-view-logic.js';
+import { paymentMethodSplit, cancelFlowExtras, buildTimeline } from '../admin/order-view-logic.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const J = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
@@ -60,19 +60,21 @@ test('kauppa: mock antaa kumppanisaldon kentät ja partner_credit_available-virh
   assert.match(src, /EL5ALD0K0D3X/); assert.match(src, /partner_credit_available/);
 });
 
-test('hallinta: saldolla maksettu maksu tunnistetaan (kenttä tai muistiinpano) ja saa oman rivin', () => {
-  const pc = { id: 2, method: 'partner_voucher_elamyslahjat', status: 'paid', amount: 20, refunded_amount: 0, note: 'Lahjakortti – Elämyslahjat …CD34 (saldo #2) | Verkkokauppa' };
-  const claim = { id: 1, method: 'partner_voucher_elamyslahjat', status: 'partially_refunded', amount: 50, refunded_amount: 30, refunds: [{ status: 'done', amount: 30 }] };
+test('hallinta: saldolla maksettu maksu tunnistetaan partner_credit_id:stä (ei muistiinpanosta)', () => {
+  const pc = { id: 2, method: 'partner_voucher_elamyslahjat', status: 'paid', amount: 20, refunded_amount: 0, partner_credit_id: 2, note: 'Lahjakortti – Elämyslahjat …CD34 (saldo #2) | Verkkokauppa' };
+  const claim = { id: 1, method: 'partner_voucher_elamyslahjat', status: 'partially_refunded', amount: 50, refunded_amount: 30, partner_credit_id: null, refunds: [{ status: 'done', amount: 30, provider_status: 'partner_credit_keep' }] };
   assert.equal(L.creditIdOfPayment(pc), 2);
   assert.equal(L.creditIdOfPayment({ partner_credit_id: 7 }), 7);
   assert.equal(L.creditIdOfPayment({ raw: { partner_credit_id: '8' } }), 8);
+  assert.equal(L.creditIdOfPayment({ partner_credit_id: null, note: 'Lahjakortti …CD34 (saldo #2)' }), null);   // booking_385b: ei muistiinpanoheuristiikkaa
   assert.equal(L.isCreditPayment(pc), true);
-  assert.equal(L.isCreditPayment({ method: 'card', note: '(saldo #2)' }), false);
-  // provider_status voittaa heuristiikan
-  assert.equal(L.isCreditKeepRefund({ status: 'done', provider_status: 'refunded' }, claim), false);
-  assert.equal(L.isCreditKeepRefund({ status: 'done', provider_status: 'partner_credit_keep' }, { method: 'card' }), true);
-  assert.equal(L.isCreditKeepRefund({ status: 'pending' }, claim), false);
+  assert.equal(L.isCreditPayment({ method: 'partner_voucher_elamyslahjat', note: '(saldo #2)', partner_credit_id: null }), false);
+  assert.equal(L.isCreditKeepRefund({ status: 'done', provider_status: 'refunded' }), false);
+  assert.equal(L.isCreditKeepRefund({ status: 'done', provider_status: 'partner_credit_keep' }), true);
+  assert.equal(L.isCreditKeepRefund({ status: 'done', amount: 30 }), false);   // ei "kaikki kumppanimaksun valmiit hyvitykset"
+  assert.equal(L.isCreditKeepRefund({ status: 'requested', provider_status: 'partner_credit_keep' }), false);
   assert.deepEqual(L.creditKeptRows([claim, pc]), { rows: [{ payment_id: 1, source: 'elamyslahjat', source_label: 'Elämyslahjat', amount: 30 }], total: 30 });
+  assert.deepEqual(L.creditKeptRows([{ id: 1, method: 'partner_voucher_elamyslahjat', refunds: [{ status: 'done', amount: 30 }] }]), { rows: [], total: 0 });
   const split = paymentMethodSplit([claim, pc]);
   assert.equal(split.length, 2);
   const a = split.find((r) => !r.credit), b = split.find((r) => r.credit);
@@ -89,7 +91,7 @@ test('hallinta: Siirrä saldoksi / Käytä kumppanisaldo -napit näkyvät vain o
   assert.equal(L.canReleaseCredit({ ...base, locked: true }, can), false);
   assert.equal(L.canReleaseCredit({ ...base, voucher_claims: [] }, can), false);
   assert.equal(L.canReleaseCredit({ ...base, payments: [{ ...base.payments[0], refunded_amount: 50 }] }, can), false);
-  assert.equal(L.canReleaseCredit({ ...base, voucher_claims: [], payments: [{ id: 3, method: 'partner_voucher_elamyslahjat', status: 'paid', amount: 10, refunded_amount: 0, note: '(saldo #4)' }] }, can), true);
+  assert.equal(L.canReleaseCredit({ ...base, voucher_claims: [], payments: [{ id: 3, method: 'partner_voucher_elamyslahjat', status: 'paid', amount: 10, refunded_amount: 0, partner_credit_id: 4 }] }, can), true);
   assert.equal(L.canApplyCredit({ status: 'confirmed', open: 10 }, can), true);
   assert.equal(L.canApplyCredit({ status: 'confirmed', open: 0 }, can), false);
   assert.equal(L.canApplyCredit({ status: 'cancelled', open: 10 }, can), false);
@@ -138,6 +140,29 @@ test('hallinta: peruutusdialogi kertoo saldosta vain kun palvelin siirtää auto
   assert.ok(keyOf(true).includes('partner_share_credit'));
   assert.match(read('booking/admin/views/refunds.js'), /pcrText\('cancel_partner_share'/);
   assert.match(pcrText('cancel_partner_share', { amount: '30,00 €' }, 'fi'), /30,00 €.*saldoksi/);
+});
+
+test('hallinta: aikajana erottaa saldolla maksetun ja saldoksi siirron rahahyvityksestä', () => {
+  const ev = buildTimeline({
+    created_at: '2026-12-01T10:00:00Z',
+    reservations: [],
+    payments: [
+      { id: 1, method: 'partner_voucher_elamyslahjat', status: 'paid', amount: 25, paid_at: '2026-12-01T10:01:00Z', partner_credit_id: 9 },
+      { id: 2, method: 'partner_voucher_elamyslahjat', status: 'partially_refunded', amount: 50, paid_at: '2026-12-01T10:02:00Z', partner_credit_id: null,
+        refunds: [{ status: 'done', amount: 30, provider_status: 'partner_credit_keep', done_at: '2026-12-01T11:00:00Z' },
+                  { status: 'done', amount: 5, provider_status: null, done_at: '2026-12-01T11:05:00Z' }] },
+    ],
+  });
+  const keys = ev.map((e) => e.key);
+  assert.ok(keys.includes('paid.partner_credit'));
+  assert.ok(keys.includes('paid.partner'));
+  assert.ok(keys.includes('credit_kept'));
+  assert.ok(keys.includes('refund_done'));
+  assert.equal(ev.find((e) => e.key === 'paid.partner_credit').vars.amount, 25);
+  assert.equal(ev.find((e) => e.key === 'credit_kept').vars.amount, 30);
+  assert.equal(ev.find((e) => e.key === 'refund_done').vars.amount, 5);
+  assert.match(pcrText('tl.paid', { amount: '25,00 €' }, 'fi'), /\(saldo\).*25,00 €/);
+  assert.match(pcrText('tl.credit_kept', { amount: '30,00 €' }, 'fi'), /saldoksi.*30,00 €/);
 });
 
 test('tekstit: ui.admin.pcr.* ja ui.gift.pc.* tuonnissa 218 (vain FI), sama teksti kuin koodissa', async () => {

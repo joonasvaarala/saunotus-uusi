@@ -59,6 +59,8 @@ export const PCR_TEXTS_FI = {
   [`${P}kept_label`]: 'Siirretty saldoksi',
   [`${P}kept_item`]: 'Siirretty saldoksi – {{var:source}} {{var:amount}}',
   [`${P}credit_method`]: '{{var:method}} (saldo)',
+  [`${P}tl.paid`]: 'Kumppanikoodi (saldo) {{var:amount}}',
+  [`${P}tl.credit_kept`]: 'Siirretty saldoksi {{var:amount}}',
   // Tilausnäkymä: Siirrä saldoksi
   [`${P}act.release`]: 'Siirrä saldoksi',
   [`${P}release_title`]: 'Siirrä kumppanikortin arvo saldoksi',

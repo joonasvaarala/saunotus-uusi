@@ -361,7 +361,7 @@ function timelineCard(m, env) {
     const ev = buildTimeline(m, history);
     ul.replaceChildren(...(ev.length ? ev.map((e) => h('li', { class: `ov-tl-row k-${e.kind}`, 'data-source': e.source },
       h('time', { datetime: e.at, text: fmt.dt(e.at) }), h('span', { class: 'ov-dot', 'aria-hidden': 'true' }),
-      h('span', {}, ov(`order_view.tl.${e.key}`, { ...e.vars, amount: e.vars.amount != null ? money(e.vars.amount) : undefined }), e.vars.who ? h('small', { class: 'muted', text: ` ${ov('order_view.tl_by', { who: e.vars.who })}` }) : null)))
+      h('span', {}, e.key === 'paid.partner_credit' || e.key === 'credit_kept' ? pcrText(e.key === 'credit_kept' ? 'tl.credit_kept' : 'tl.paid', { amount: e.vars.amount != null ? money(e.vars.amount) : undefined }) : ov(`order_view.tl.${e.key}`, { ...e.vars, amount: e.vars.amount != null ? money(e.vars.amount) : undefined }), e.vars.who ? h('small', { class: 'muted', text: ` ${ov('order_view.tl_by', { who: e.vars.who })}` }) : null)))
       : [h('li', { class: 'muted', text: ov('order_view.tl_empty') })]));
   };
   paint(null);

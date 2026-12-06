@@ -40,26 +40,24 @@ export const searchArg = (s) => { const v = String(s ?? '').trim(); return v ? v
 export const statusTone = (st) => ({ active: 'pay-paid', has_balance: 'pay-paid', used: 'muted', expired: 'pay-refunded', cancelled: 'err' }[st] || 'muted');
 
 // ---------- tilausnäkymä ----------
-// Saldolla maksettu maksu: payments.partner_credit_id / raw.partner_credit_id (jos palvelin antaa), muuten muistiinpanon merkintä "(saldo #<id>)" (_pvc_redeem).
+// Saldolla maksettu maksu: admin_get_order.payments[].partner_credit_id (booking_385b; avain on aina mukana, muuten null).
+// raw.partner_credit_id hyväksytään varalta (payments.raw).
 export function creditIdOfPayment(p) {
   const v = p?.partner_credit_id ?? p?.raw?.partner_credit_id;
-  if (v != null && v !== '') return +v;
-  const m = /\(saldo #(\d+)\)/.exec(String(p?.note || ''));
-  return m ? +m[1] : null;
+  if (v == null || v === '') return null;
+  const n = +v;
+  return Number.isFinite(n) ? n : null;
 }
-export const isCreditPayment = (p) => PARTNER_METHOD.test(String(p?.method || '')) && creditIdOfPayment(p) != null;
-// Kumppanimaksun hyvitysrivi, joka on siirto saldoksi (refunds.provider_status = 'partner_credit_keep'). admin_get_order ei vielä palauta
-// provider_statusta: silloin kumppanimaksun valmis hyvitys tulkitaan siirroksi (kumppanikortteja ei hyvitetä rahana, Joonas 6.12.2026).
-export function isCreditKeepRefund(f, p) {
-  if (!f || f.status !== 'done') return false;
-  if (f.provider_status != null) return f.provider_status === 'partner_credit_keep';
-  return PARTNER_METHOD.test(String(p?.method || ''));
+export const isCreditPayment = (p) => creditIdOfPayment(p) != null;
+// Siirto saldoksi: refunds.provider_status = 'partner_credit_keep' (booking_385b, aina mukana; voi olla null).
+export function isCreditKeepRefund(f) {
+  return !!f && f.status === 'done' && f.provider_status === 'partner_credit_keep';
 }
 /** Siirrot saldoksi maksuittain: [{ payment_id, source, source_label, amount }] ja yhteissumma. payments = admin_get_order.payments (refunds sisäkkäin). */
 export function creditKeptRows(payments) {
   const rows = [];
   for (const p of payments || []) {
-    const amt = r2((p.refunds || []).filter((f) => isCreditKeepRefund(f, p)).reduce((s, f) => s + num(f.amount), 0));
+    const amt = r2((p.refunds || []).filter((f) => isCreditKeepRefund(f)).reduce((s, f) => s + num(f.amount), 0));
     if (amt > 0.004) { const src = sourceOfMethod(p.method); rows.push({ payment_id: p.id ?? p.payment_id, source: src, source_label: sourceLabel(src), amount: amt }); }
   }
   return { rows, total: r2(rows.reduce((s, x) => s + x.amount, 0)) };
