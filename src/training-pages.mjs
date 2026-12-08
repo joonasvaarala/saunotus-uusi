@@ -7,6 +7,7 @@
 // Menneet päivät jätetään pois buildissa (julkaisupäivän mukaan).
 import { kt, TRAINING_TEXTS } from './training-texts.mjs';
 import { e, href, pageHref, abs } from './lib.mjs';
+import { PHONE_DISPLAY_FI, PHONE_DISPLAY_EN, PHONE_TEL } from '../booking/shop/src/phone.js';
 
 export const KOULUTUS_PATH = '/koulutus/';
 export const TRAINING_PATH = '/training/';
@@ -28,7 +29,7 @@ export const TRAINING_FACTS = {
     apprenticeship: 500, retreatSingle: 200,
     full: { slug: 'full-training-15-days-in-one-go', price: 4200, single: 500, dates: [[['2026-11-30', '2026-12-04'], ['2026-12-07', '2026-12-13']], [['2027-02-08', '2027-02-12'], ['2027-02-15', '2027-02-21']], [['2027-06-07', '2027-06-11'], ['2027-06-14', '2027-06-20']]] },
   },
-  contact: { email: 'savusauna@saunotus.fi', phoneFi: '010 299 2866', phoneEn: '+358 10 299 2866', tel: '+358102992866', street: 'Hindsbyntie 124', postal: '04130 Sipoo', maps: 'https://maps.google.com/?q=Hindsbyntie+124,+04130+Sipoo' },
+  contact: { email: 'savusauna@saunotus.fi', phoneFi: PHONE_DISPLAY_FI, phoneEn: PHONE_DISPLAY_EN, tel: PHONE_TEL, street: 'Hindsbyntie 124', postal: '04130 Sipoo', maps: 'https://maps.google.com/?q=Hindsbyntie+124,+04130+Sipoo' },
 };
 
 const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' });   // YYYY-MM-DD Helsingin aikaa
