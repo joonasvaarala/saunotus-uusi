@@ -7,6 +7,7 @@
 // Lähde (attribuutio): analytics.js tallentaa utm-kentät välilehden ensimmäisellä latauksella (sessionStorage) ja kauppa liittää ne tilaukseen. Linkit aukeavat samassa välilehdessä;
 // lisäksi pieni skripti kopioi sivun utm_*-parametrit ostolinkkeihin (varmistus, jos linkki avataan uuteen välilehteen).
 import { layout } from './render.mjs';
+import { jt } from './joulu-texts.mjs';
 import { e, href, pageHref, abs, kb } from './lib.mjs';
 import { PUBLISHED_GIFT_PACKAGES } from '../booking/shop/src/gift-offers.js';
 
@@ -51,7 +52,7 @@ const IMG = {
 const set = (id, ext) => IMG[id].widths.map((w) => `${href(`/img/joulu-${id}-${w}.${ext}`)} ${w}w`).join(', ');
 const pic = (id, { alt, sizes, eager = false, cls = '' }) => {
   const m = IMG[id], last = m.widths[m.widths.length - 1];
-  return `<picture><source type="image/avif" srcset="${set(id, 'avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set(id, 'webp')}" sizes="${sizes}"><img${cls ? ` class="${cls}"` : ''} src="${href(`/img/joulu-${id}-${last}.webp`)}" width="${m.w}" height="${m.h}" alt="${e(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
+  return `<picture><source type="image/avif" srcset="${set(id, 'avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set(id, 'webp')}" sizes="${sizes}"><img${cls ? ` class="${cls}"` : ''} src="${href(`/img/joulu-${id}-${last}.webp`)}" width="${m.w}" height="${m.h}" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
 };
 
 const CSS = `
@@ -144,80 +145,75 @@ const CSS = `
 // UTM-varmistus: kopioi sivun utm_*-parametrit [data-utm]-linkkeihin (ennen #-osaa, jotta kaupan #/-reitti säilyy).
 const UTM_JS = `(function(){var q=new URLSearchParams(location.search),p=[];['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(n){var v=q.get(n);if(v)p.push(n+'='+encodeURIComponent(v))});if(!p.length)return;document.querySelectorAll('a[data-utm]').forEach(function(a){var h=a.getAttribute('href'),i=h.indexOf('#'),b=i<0?h:h.slice(0,i),t=i<0?'':h.slice(i);a.setAttribute('href',b+(b.indexOf('?')<0?'?':'&')+p.join('&')+t)})})();`;
 
-const buy = (url, label, cls = '') => `<a class="btn${cls ? ' ' + cls : ''}" href="${e(url)}" data-utm>${e(label)}</a>`;
+const buy = (url, label, cls = '') => `<a class="btn${cls ? ' ' + cls : ''}" href="${e(url)}" data-utm>${label}</a>`;   // label = jt(): jo HTML-suojattu
+// Sivuteksti (src/joulu-texts.mjs): HTML-suojattu; hinnat {{var:…}}-paikkamerkkeihin koodista.
+const T = (k, vars = null) => jt(`page.joulu.${k}`, e, vars);
+// Attribuutit (title, meta, og:alt): ilman merkintöjä, layout suojaa HTML:n.
+// Monirivinen teksti (rivinvaihto \n kannassa): jokainen rivi erikseen avaimella, välissä <br>.
+const TL = (k) => jt(`page.joulu.${k}`, e, null, { lines: true });
+const raw = (key) => jt(key, (x) => x).replace(/\uE000\d+\uE001|[\uE000-\uE002]/g, '');
 
 export function jouluBody() {
   assertPrices();
   const { open, entry, peat, arki } = JOULU_BUY;
   const sizesCard = '(min-width:981px) 380px, (min-width:621px) 90vw, 92vw';
-  const hero = `<section class="jl-hero">${pic('hero', { alt: 'Lyhty ja kuusenhavuja lumisella pöydällä saunan puuseinää vasten', sizes: '100vw', eager: true })}<div class="jl-snow" aria-hidden="true"></div>
-<div class="wrap"><div class="jl-hero-in"><p class="jl-eyebrow">Joululahja · Sipoonjoen perinnesauna</p><h1>Anna lahjaksi savusaunan lämpöä</h1>
-<p>Kaikkea hyvää ei voi kääriä paperiin. Valitse avoin lahjakortti tai valmis paketti kahdelle – sähköinen kortti tulee sähköpostiin maksun jälkeen, omalla tervehdykselläsi.</p>
-<div class="jl-cta"><a class="btn gold" href="#lahjakortit">Osta lahjakortti</a><a class="btn ghost" href="#joulusauna">Varaa joulusauna</a></div></div></div></section>`;
-  const deadline = `<div class="jl-deadline"><div class="wrap"><span><strong>Ehdit jouluaattoon asti.</strong> Sähköinen lahjakortti sähköpostiin maksun jälkeen – tulosta se tai lähetä suoraan saajalle.</span><span class="note">Tai tule itse: joulusauna 19.–23.12.</span></div></div>`;
-  const feat = `<section class="section" id="lahjakortit"><div class="wrap"><p class="kicker">Joululahjat</p><h2 class="sec-title">Lahjakortit, jotka lämmittävät</h2>
-<p class="lead">Kaikki lahjakortit ovat voimassa 6 kuukautta. Oman lahjakorttimme voimassaoloa jatketaan maksutta pyydettäessä.</p>
-<div class="jl-feat"><div class="jl-feat-img">${pic('kortti-avoin', { alt: 'Sähköinen avoin lahjakortti, jossa on tervehdys ”Hyvää joulua! Nauti lämpimistä löylyistä.”', sizes: '(min-width:981px) 600px, 100vw' })}<span class="jl-ribbon">Suosituin joululahja</span></div>
-<div class="jl-feat-body"><p class="jl-kick">Avoin lahjakortti</p><h3>Sinä valitset summan, saaja hetken</h3>
-<p>Avoin lahjakortti käy kaikkiin Sipoonjoen perinnesaunan palveluihin: löylyihin, rituaaliin ja saunahoitoihin. Sopii, kun et tiedä, mitä saaja toivoo.</p>
-<p class="jl-price">${money(pkg('open').min_amount)}–${money(pkg('open').max_amount)} <small>valitse arvo itse</small></p>
-<ul class="jl-ticks"><li>Sähköpostiin maksun jälkeen</li><li>Oma tervehdys korttiin</li><li>Toimituksen voi ajastaa esimerkiksi jouluaatoksi</li></ul>
-${buy(giftHref(null), 'Osta avoin lahjakortti')}</div></div></div></section>`;
-  const cardArki = `<li class="jl-card" data-gift-code="${arki.code}"><span class="jl-badge here">Vain täällä</span><div class="jl-card-img">${pic('kortti-arkivuoro', { alt: 'Lahjakortti: arkivuorojen lahjakortti kahdelle', sizes: sizesCard })}</div>
-<div class="jl-card-body"><p class="jl-kick">Kahdelle · arkisin</p><h3>Arkivuorojen lahjakortti kahdelle</h3><p class="off">Kaksi pääsyä savusaunan yleiselle vuorolle arkipäivinä. Saatavilla vain tältä joulusivulta.</p>
-<p class="jl-prow"><span class="now offer">${money(arki.price)}</span> <span class="per">/ 2 hlö</span></p>
-<ul class="jl-cond"><li>Voimassa ma–to yleisillä vuoroilla</li><li>Voi käyttää kahdessa osassa</li><li>Ei voimassa 24.–30.12.</li><li>Voimassa 6 kk ostopäivästä</li></ul>
-${buy(giftHref(arki.code), 'Osta arkivuorojen lahjakortti', 'gold')}</div></li>`;
-  const cardEntry = `<li class="jl-card" data-gift-code="${entry.code}"><div class="jl-card-img">${pic('kortti-savusaunavuoro', { alt: 'Lahjakortti: savusaunavuoro kahdelle', sizes: sizesCard })}</div>
-<div class="jl-card-body"><p class="jl-kick">Kahdelle</p><h3>Savusaunavuoro</h3><p class="off">Käy kaikille yleisille vuoroille myös viikonloppuisin.</p>
-<p class="jl-prow"><span class="now">${money(entry.price)}</span> <span class="per">/ 2 hlö</span></p>
-${buy(giftHref(entry.code), 'Osta lahjakortti')}</div></li>`;
-  const cardPeat = `<li class="jl-card" data-gift-code="${peat.code}"><span class="jl-badge">Joulutarjous</span><div class="jl-card-img">${pic('kortti-turvenaamio', { alt: 'Lahjakortti: savusaunaelämys turvenaamiolla ja jalkakylvyllä', sizes: sizesCard })}</div>
-<div class="jl-card-body"><p class="jl-kick">Kahdelle</p><h3>Savusaunaelämys turvenaamiolla ja jalkakylvyllä</h3><p class="inc">Sisältää yleisen savusaunavuoron sekä turvenaamion ja jalkakylvyn kahdelle.</p>
-<p class="jl-prow"><span class="was"><span class="sr">Normaalihinta </span>${money(peat.was)}</span> <span class="now offer"><span class="sr">Joulutarjous </span>${money(peat.price)}</span> <span class="per">/ 2 hlö</span></p>
-${buy(giftHref(peat.code), 'Osta lahjakortti')}</div></li>`;
-  const pairs = `<section class="section tint" id="kahdelle"><div class="wrap"><p class="kicker">Paketit kahdelle</p><h2 class="sec-title">Valmis lahja kahdelle – ilman arvailua</h2>
-<p class="lead">Kolme valmista lahjaa kahdelle. Lahjakortti kertoo saajalle heti, mitä lahja sisältää.</p>
-<p class="jl-valid">Joulutarjoukset voimassa ${OFFER_ENDS} asti</p>
+  const hero = `<section class="jl-hero">${pic('hero', { alt: T('hero.alt'), sizes: '100vw', eager: true })}<div class="jl-snow" aria-hidden="true"></div>
+<div class="wrap"><div class="jl-hero-in"><p class="jl-eyebrow">${T('hero.eyebrow')}</p><h1>${T('hero.title')}</h1>
+<p>${T('hero.text')}</p>
+<div class="jl-cta"><a class="btn gold" href="#lahjakortit">${T('hero.cta_gift')}</a><a class="btn ghost" href="#joulusauna">${T('hero.cta_sauna')}</a></div></div></div></section>`;
+  const deadline = `<div class="jl-deadline"><div class="wrap"><span><strong>${T('deadline.strong')}</strong> ${T('deadline.text')}</span><span class="note">${T('deadline.note')}</span></div></div>`;
+  const feat = `<section class="section" id="lahjakortit"><div class="wrap"><p class="kicker">${T('gifts.kicker')}</p><h2 class="sec-title">${T('gifts.title')}</h2>
+<p class="lead">${T('gifts.lead')}</p>
+<div class="jl-feat"><div class="jl-feat-img">${pic('kortti-avoin', { alt: T('open.alt'), sizes: '(min-width:981px) 600px, 100vw' })}<span class="jl-ribbon">${T('open.ribbon')}</span></div>
+<div class="jl-feat-body"><p class="jl-kick">${T('open.kicker')}</p><h3>${T('open.title')}</h3>
+<p>${T('open.text')}</p>
+<p class="jl-price">${money(pkg('open').min_amount)}–${money(pkg('open').max_amount)} <small>${T('open.choose')}</small></p>
+<ul class="jl-ticks"><li>${T('open.tick1')}</li><li>${T('open.tick2')}</li><li>${T('open.tick3')}</li></ul>
+${buy(giftHref(null), T('open.cta'))}</div></div></div></section>`;
+  const cardArki = `<li class="jl-card" data-gift-code="${arki.code}"><span class="jl-badge here">${T('arki.badge')}</span><div class="jl-card-img">${pic('kortti-arkivuoro', { alt: T('arki.alt'), sizes: sizesCard })}</div>
+<div class="jl-card-body"><p class="jl-kick">${T('arki.kicker')}</p><h3>${T('arki.title')}</h3><p class="off">${T('arki.text')}</p>
+<p class="jl-prow"><span class="now offer">${money(arki.price)}</span> <span class="per">${T('price.per2')}</span></p>
+<ul class="jl-cond"><li>${T('arki.cond1')}</li><li>${T('arki.cond2')}</li><li>${T('arki.cond3')}</li><li>${T('arki.cond4')}</li></ul>
+${buy(giftHref(arki.code), T('arki.cta'), 'gold')}</div></li>`;
+  const cardEntry = `<li class="jl-card" data-gift-code="${entry.code}"><div class="jl-card-img">${pic('kortti-savusaunavuoro', { alt: T('entry.alt'), sizes: sizesCard })}</div>
+<div class="jl-card-body"><p class="jl-kick">${T('entry.kicker')}</p><h3>${T('entry.title')}</h3><p class="off">${T('entry.text')}</p>
+<p class="jl-prow"><span class="now">${money(entry.price)}</span> <span class="per">${T('price.per2')}</span></p>
+${buy(giftHref(entry.code), T('entry.cta'))}</div></li>`;
+  const cardPeat = `<li class="jl-card" data-gift-code="${peat.code}"><span class="jl-badge">${T('peat.badge')}</span><div class="jl-card-img">${pic('kortti-turvenaamio', { alt: T('peat.alt'), sizes: sizesCard })}</div>
+<div class="jl-card-body"><p class="jl-kick">${T('peat.kicker')}</p><h3>${T('peat.title')}</h3><p class="inc">${T('peat.includes')}</p>
+<p class="jl-prow"><span class="was"><span class="sr">${T('price.normal')} </span>${money(peat.was)}</span> <span class="now offer"><span class="sr">${T('peat.badge')} </span>${money(peat.price)}</span> <span class="per">${T('price.per2')}</span></p>
+${buy(giftHref(peat.code), T('peat.cta'))}</div></li>`;
+  const pairs = `<section class="section tint" id="kahdelle"><div class="wrap"><p class="kicker">${T('pairs.kicker')}</p><h2 class="sec-title">${T('pairs.title')}</h2>
+<p class="lead">${T('pairs.lead')}</p>
+<p class="jl-valid">${T('pairs.valid')}</p>
 <ul class="jl-cards">${cardArki}${cardEntry}${cardPeat}</ul>
-<p class="jl-more">Lisää vaihtoehtoja kahdelle: <a href="${e(pageHref('gift', 'fi', 'paketit'))}">Savusaunaelämys ja saunahoito ${money(pkg('sauna_treatment_2').price)}</a> · <a href="${e(pageHref('gift', 'fi', 'paketit'))}">Savusaunaelämys ja saunotus ${money(pkg('saunotus_2').price)}</a></p></div></section>`;
-  const sauna = `<section class="section jl-dark" id="joulusauna"><div class="wrap jl-split"><div class="jl-split-img">${pic('havut', { alt: 'Saunoja hengittää kuusenhavujen tuoksua savusaunassa', sizes: '(min-width:981px) 540px, 92vw' })}</div>
-<div><p class="jl-eyebrow">Sipoonjoen joulusauna</p><h2 class="sec-title">Joulu alkaa savusaunasta</h2>
-<p>Jouluna on aika pysähtyä, käydä läpi menneen vuoden tapahtumia ja valmistautua uuteen alkuun. Tule saunottajan ohjaamaan joulusaunaseremoniaan, jossa pääosassa ovat oljet, havut ja olut.</p>
-<dl class="jl-facts"><div><dt>Ajat</dt><dd>la 19.12.–ke 23.12.2026<br>klo 14, 16 ja 18</dd></div><div><dt>Hinta</dt><dd>${money(JOULU_BUY.sauna.price)} / hlö</dd></div><div><dt>Kesto</dt><dd>2 h</dd></div><div><dt>Ikäraja</dt><dd>15 vuotta</dd></div></dl>
-<ul class="jl-ticks"><li>Alkumalja (havuteetä)</li><li>Ohjattu joulusaunaseremonia (n. 30 min)</li><li>Vapaata saunomista savusaunan pehmeissä löylyissä (n. 1 h)</li><li>Alkoholiton olut</li></ul>
-${buy(saunaHref(), 'Varaa joulusauna', 'gold')}</div></div></section>`;
-  const steps = `<section class="section" id="viimehetki"><div class="wrap"><p class="kicker">Viime hetken lahja</p><h2 class="sec-title">Vielä ehdit antaa lämpöä</h2>
-<ol class="jl-steps"><li class="jl-step"><span class="num">1</span><h3>Valitse lahjakortti</h3><p>Avoin kortti ${money(pkg('open').min_amount)}–${money(pkg('open').max_amount)} tai valmis paketti kahdelle.</p></li>
-<li class="jl-step"><span class="num">2</span><h3>Lisää tervehdys</h3><p>Kirjoita omat sanasi korttiin, esimerkiksi ”Hyvää joulua!”.</p></li>
-<li class="jl-step"><span class="num">3</span><h3>Toimitus sähköpostiin</h3><p>Kortti tulee sähköpostiin maksun jälkeen. Voit lähettää sen itsellesi tai suoraan saajalle ja ajastaa toimituksen.</p></li></ol></div></section>`;
-  const faq = [
-    ['Kuinka kauan lahjakortti on voimassa?', 'Lahjakortit ovat voimassa 6 kuukautta ostopäivästä. Jos korttia ei ehditä käyttää, oman lahjakorttimme voimassaoloa jatketaan maksutta pyydettäessä.'],
-    ['Miten lahjakortti toimitetaan?', 'Lahjakortti on sähköinen. Se tulee sähköpostiin maksun jälkeen, joko sinulle tai suoraan saajalle. Voit tulostaa sen tai välittää sen eteenpäin.'],
-    ['Voinko ajastaa toimituksen jouluaatoksi?', 'Kyllä. Toimituksen voi ajastaa haluamallesi päivälle ja kellonajalle, esimerkiksi jouluaatoksi.'],
-    ['Miten maksan?', 'Maksu tehdään verkossa Montonion kautta.'],
-    ['Miten saaja käyttää lahjakortin?', 'Saaja varaa ajan osoitteessa saunotus.fi, valitsee maksuvaiheessa ”Maksa lahjakortilla” ja syöttää kortin koodin.'],
-    ['Mikä on joulusaunan ikäraja?', 'Sipoonjoen joulusaunan ikäraja on 15 vuotta.'],
-  ];
-  const faqHtml = `<section class="section" id="ukk" style="padding-top:0"><div class="wrap" style="max-width:820px"><p class="kicker">Usein kysyttyä</p><h2 class="sec-title">Lyhyesti lahjakortista</h2><div class="jl-faq">${faq.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</div></div></section>`;
-  const band = `<section class="jl-cta-band"><div class="wrap jl-cta-in"><div><p class="jl-eyebrow">Hyvää joulua</p><h2 class="sec-title">Anna lahjaksi aikaa, lämpöä ja hyvää oloa</h2></div>
-<div class="jl-cta">${buy(giftHref(null), 'Osta lahjakortti', 'gold')}${buy(saunaHref(), 'Varaa joulusauna', 'ghost')}</div></div></section>`;
+<p class="jl-more">${T('more.label')} <a href="${e(pageHref('gift', 'fi', 'paketit'))}">${T('more.treatment', { price: money(pkg('sauna_treatment_2').price) })}</a> · <a href="${e(pageHref('gift', 'fi', 'paketit'))}">${T('more.saunotus', { price: money(pkg('saunotus_2').price) })}</a></p></div></section>`;
+  const sauna = `<section class="section jl-dark" id="joulusauna"><div class="wrap jl-split"><div class="jl-split-img">${pic('havut', { alt: T('sauna.alt'), sizes: '(min-width:981px) 540px, 92vw' })}</div>
+<div><p class="jl-eyebrow">${T('sauna.eyebrow')}</p><h2 class="sec-title">${T('sauna.title')}</h2>
+<p>${T('sauna.text')}</p>
+<dl class="jl-facts"><div><dt>${T('sauna.fact_when')}</dt><dd>${TL('sauna.fact_when_value')}</dd></div><div><dt>${T('sauna.fact_price')}</dt><dd>${money(JOULU_BUY.sauna.price)} ${T('sauna.fact_price_unit')}</dd></div><div><dt>${T('sauna.fact_duration')}</dt><dd>${T('sauna.fact_duration_value')}</dd></div><div><dt>${T('sauna.fact_age')}</dt><dd>${T('sauna.fact_age_value')}</dd></div></dl>
+<ul class="jl-ticks"><li>${T('sauna.tick1')}</li><li>${T('sauna.tick2')}</li><li>${T('sauna.tick3')}</li><li>${T('sauna.tick4')}</li></ul>
+${buy(saunaHref(), T('sauna.cta'), 'gold')}</div></div></section>`;
+  const steps = `<section class="section" id="viimehetki"><div class="wrap"><p class="kicker">${T('steps.kicker')}</p><h2 class="sec-title">${T('steps.title')}</h2>
+<ol class="jl-steps"><li class="jl-step"><span class="num">1</span><h3>${T('steps.s1_title')}</h3><p>${T('steps.s1_text', { min: money(pkg('open').min_amount), max: money(pkg('open').max_amount) })}</p></li>
+<li class="jl-step"><span class="num">2</span><h3>${T('steps.s2_title')}</h3><p>${T('steps.s2_text')}</p></li>
+<li class="jl-step"><span class="num">3</span><h3>${T('steps.s3_title')}</h3><p>${T('steps.s3_text')}</p></li></ol></div></section>`;
+  const faq = [1, 2, 3, 4, 5, 6].map((n) => [T(`faq.q${n}`), T(`faq.a${n}`)]);
+  const faqHtml = `<section class="section" id="ukk" style="padding-top:0"><div class="wrap" style="max-width:820px"><p class="kicker">${T('faq.kicker')}</p><h2 class="sec-title">${T('faq.title')}</h2><div class="jl-faq">${faq.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>`;
+  const band = `<section class="jl-cta-band"><div class="wrap jl-cta-in"><div><p class="jl-eyebrow">${T('band.eyebrow')}</p><h2 class="sec-title">${T('band.title')}</h2></div>
+<div class="jl-cta">${buy(giftHref(null), T('band.cta_gift'), 'gold')}${buy(saunaHref(), T('band.cta_sauna'), 'ghost')}</div></div></section>`;
   return `<div class="jl">${hero}${deadline}${feat}${pairs}${sauna}${steps}${faqHtml}${band}</div><script>${UTM_JS}</script>`;
 }
 
-const META = {
-  title: 'Joululahjaksi savusaunan lämpöä | Sipoonjoen Perinnesauna',
-  description: 'Anna joululahjaksi savusaunan lämpöä: avoin lahjakortti 29–500 €, valmiit paketit kahdelle ja joulusauna 19.–23.12. Sähköinen kortti sähköpostiin maksun jälkeen.',
-  og: 'joulu',
-};
 export function joulu() {
   const lang = 'fi';
+  const meta = { title: raw('seo.joulu.title'), description: raw('seo.joulu.description'), og: 'joulu' };
   const preload = `<link rel="preload" as="image" type="image/avif" imagesrcset="${set('hero', 'avif')}" imagesizes="100vw" fetchpriority="high">`;
   return layout({
-    lang, key: 'gift', meta: META, body: jouluBody(), preload, extraCss: CSS,
+    lang, key: 'gift', meta, body: jouluBody(), preload, extraCss: CSS,
     seo: {
       url: abs(JOULU_PATH), hreflangs: [], switchHref: pageHref('gift', 'en'), navCurrent: 'gift',
-      ogImage: { url: abs('/img/og-joulu.jpg'), width: 1200, height: 630, alt: 'Lyhty ja kuusenhavuja lumisella pöydällä' },
+      ogImage: { url: abs('/img/og-joulu.jpg'), width: 1200, height: 630, alt: raw('seo.joulu.og_alt') },
     },
   });
 }

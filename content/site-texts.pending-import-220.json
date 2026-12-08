@@ -1,0 +1,989 @@
+[
+ {
+  "key": "seo.joulu.title",
+  "lang": "fi",
+  "text": "Joululahjaksi savusaunan lämpöä | Sipoonjoen Perinnesauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "seo.joulu.description",
+  "lang": "fi",
+  "text": "Anna joululahjaksi savusaunan lämpöä: avoin lahjakortti 29–500 €, valmiit paketit kahdelle ja joulusauna 19.–23.12. Sähköinen kortti sähköpostiin maksun jälkeen.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 450,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "seo.joulu.og_alt",
+  "lang": "fi",
+  "text": "Lyhty ja kuusenhavuja lumisella pöydällä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.hero.eyebrow",
+  "lang": "fi",
+  "text": "Joululahja · Sipoonjoen perinnesauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.hero.title",
+  "lang": "fi",
+  "text": "Anna lahjaksi savusaunan lämpöä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.hero.text",
+  "lang": "fi",
+  "text": "Kaikkea hyvää ei voi kääriä paperiin. Valitse avoin lahjakortti tai valmis paketti kahdelle – sähköinen kortti tulee sähköpostiin maksun jälkeen, omalla tervehdykselläsi.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 450,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.hero.cta_gift",
+  "lang": "fi",
+  "text": "Osta lahjakortti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.hero.cta_sauna",
+  "lang": "fi",
+  "text": "Varaa joulusauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.hero.alt",
+  "lang": "fi",
+  "text": "Lyhty ja kuusenhavuja lumisella pöydällä saunan puuseinää vasten",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.deadline.strong",
+  "lang": "fi",
+  "text": "Ehdit jouluaattoon asti.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.deadline.text",
+  "lang": "fi",
+  "text": "Sähköinen lahjakortti sähköpostiin maksun jälkeen – tulosta se tai lähetä suoraan saajalle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.deadline.note",
+  "lang": "fi",
+  "text": "Tai tule itse: joulusauna 19.–23.12.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.gifts.kicker",
+  "lang": "fi",
+  "text": "Joululahjat",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.gifts.title",
+  "lang": "fi",
+  "text": "Lahjakortit, jotka lämmittävät",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.gifts.lead",
+  "lang": "fi",
+  "text": "Kaikki lahjakortit ovat voimassa 6 kuukautta. Oman lahjakorttimme voimassaoloa jatketaan maksutta pyydettäessä.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.open.ribbon",
+  "lang": "fi",
+  "text": "Suosituin joululahja",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.open.alt",
+  "lang": "fi",
+  "text": "Sähköinen avoin lahjakortti, jossa on tervehdys ”Hyvää joulua! Nauti lämpimistä löylyistä.”",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.open.kicker",
+  "lang": "fi",
+  "text": "Avoin lahjakortti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.open.title",
+  "lang": "fi",
+  "text": "Sinä valitset summan, saaja hetken",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.open.text",
+  "lang": "fi",
+  "text": "Avoin lahjakortti käy kaikkiin Sipoonjoen perinnesaunan palveluihin: löylyihin, rituaaliin ja saunahoitoihin. Sopii, kun et tiedä, mitä saaja toivoo.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.open.choose",
+  "lang": "fi",
+  "text": "valitse arvo itse",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.open.tick1",
+  "lang": "fi",
+  "text": "Sähköpostiin maksun jälkeen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.open.tick2",
+  "lang": "fi",
+  "text": "Oma tervehdys korttiin",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.open.tick3",
+  "lang": "fi",
+  "text": "Toimituksen voi ajastaa esimerkiksi jouluaatoksi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.open.cta",
+  "lang": "fi",
+  "text": "Osta avoin lahjakortti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.pairs.kicker",
+  "lang": "fi",
+  "text": "Paketit kahdelle",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.pairs.title",
+  "lang": "fi",
+  "text": "Valmis lahja kahdelle – ilman arvailua",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.pairs.lead",
+  "lang": "fi",
+  "text": "Kolme valmista lahjaa kahdelle. Lahjakortti kertoo saajalle heti, mitä lahja sisältää.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.pairs.valid",
+  "lang": "fi",
+  "text": "Joulutarjoukset voimassa 24.12. asti",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.arki.badge",
+  "lang": "fi",
+  "text": "Vain täällä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.arki.alt",
+  "lang": "fi",
+  "text": "Lahjakortti: arkivuorojen lahjakortti kahdelle",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.arki.kicker",
+  "lang": "fi",
+  "text": "Kahdelle · arkisin",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.arki.title",
+  "lang": "fi",
+  "text": "Arkivuorojen lahjakortti kahdelle",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.arki.text",
+  "lang": "fi",
+  "text": "Kaksi pääsyä savusaunan yleiselle vuorolle arkipäivinä. Saatavilla vain tältä joulusivulta.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.arki.cond1",
+  "lang": "fi",
+  "text": "Voimassa ma–to yleisillä vuoroilla",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.arki.cond2",
+  "lang": "fi",
+  "text": "Voi käyttää kahdessa osassa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.arki.cond3",
+  "lang": "fi",
+  "text": "Ei voimassa 24.–30.12.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.arki.cond4",
+  "lang": "fi",
+  "text": "Voimassa 6 kk ostopäivästä",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.arki.cta",
+  "lang": "fi",
+  "text": "Osta arkivuorojen lahjakortti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.entry.alt",
+  "lang": "fi",
+  "text": "Lahjakortti: savusaunavuoro kahdelle",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.entry.kicker",
+  "lang": "fi",
+  "text": "Kahdelle",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.entry.title",
+  "lang": "fi",
+  "text": "Savusaunavuoro",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.entry.text",
+  "lang": "fi",
+  "text": "Käy kaikille yleisille vuoroille myös viikonloppuisin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.entry.cta",
+  "lang": "fi",
+  "text": "Osta lahjakortti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.peat.badge",
+  "lang": "fi",
+  "text": "Joulutarjous",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.peat.alt",
+  "lang": "fi",
+  "text": "Lahjakortti: savusaunaelämys turvenaamiolla ja jalkakylvyllä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.peat.kicker",
+  "lang": "fi",
+  "text": "Kahdelle",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.peat.title",
+  "lang": "fi",
+  "text": "Savusaunaelämys turvenaamiolla ja jalkakylvyllä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.peat.includes",
+  "lang": "fi",
+  "text": "Sisältää yleisen savusaunavuoron sekä turvenaamion ja jalkakylvyn kahdelle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.peat.cta",
+  "lang": "fi",
+  "text": "Osta lahjakortti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.price.normal",
+  "lang": "fi",
+  "text": "Normaalihinta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.price.per2",
+  "lang": "fi",
+  "text": "/ 2 hlö",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.more.label",
+  "lang": "fi",
+  "text": "Lisää vaihtoehtoja kahdelle:",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.more.treatment",
+  "lang": "fi",
+  "text": "Savusaunaelämys ja saunahoito {{var:price}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:price}}"
+  ],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.more.saunotus",
+  "lang": "fi",
+  "text": "Savusaunaelämys ja saunotus {{var:price}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:price}}"
+  ],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.eyebrow",
+  "lang": "fi",
+  "text": "Sipoonjoen joulusauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.title",
+  "lang": "fi",
+  "text": "Joulu alkaa savusaunasta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.text",
+  "lang": "fi",
+  "text": "Jouluna on aika pysähtyä, käydä läpi menneen vuoden tapahtumia ja valmistautua uuteen alkuun. Tule saunottajan ohjaamaan joulusaunaseremoniaan, jossa pääosassa ovat oljet, havut ja olut.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 500,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.alt",
+  "lang": "fi",
+  "text": "Saunoja hengittää kuusenhavujen tuoksua savusaunassa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.fact_when",
+  "lang": "fi",
+  "text": "Ajat",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.fact_when_value",
+  "lang": "fi",
+  "text": "la 19.12.–ke 23.12.2026\nklo 14, 16 ja 18",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.fact_price",
+  "lang": "fi",
+  "text": "Hinta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.fact_price_unit",
+  "lang": "fi",
+  "text": "/ hlö",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.fact_duration",
+  "lang": "fi",
+  "text": "Kesto",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.fact_duration_value",
+  "lang": "fi",
+  "text": "2 h",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.fact_age",
+  "lang": "fi",
+  "text": "Ikäraja",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.fact_age_value",
+  "lang": "fi",
+  "text": "15 vuotta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.tick1",
+  "lang": "fi",
+  "text": "Alkumalja (havuteetä)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.tick2",
+  "lang": "fi",
+  "text": "Ohjattu joulusaunaseremonia (n. 30 min)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.tick3",
+  "lang": "fi",
+  "text": "Vapaata saunomista savusaunan pehmeissä löylyissä (n. 1 h)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.tick4",
+  "lang": "fi",
+  "text": "Alkoholiton olut",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.sauna.cta",
+  "lang": "fi",
+  "text": "Varaa joulusauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.steps.kicker",
+  "lang": "fi",
+  "text": "Viime hetken lahja",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.steps.title",
+  "lang": "fi",
+  "text": "Vielä ehdit antaa lämpöä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.steps.s1_title",
+  "lang": "fi",
+  "text": "Valitse lahjakortti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.steps.s1_text",
+  "lang": "fi",
+  "text": "Avoin kortti {{var:min}}–{{var:max}} tai valmis paketti kahdelle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:min}}",
+   "{{var:max}}"
+  ],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.steps.s2_title",
+  "lang": "fi",
+  "text": "Lisää tervehdys",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.steps.s2_text",
+  "lang": "fi",
+  "text": "Kirjoita omat sanasi korttiin, esimerkiksi ”Hyvää joulua!”.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.steps.s3_title",
+  "lang": "fi",
+  "text": "Toimitus sähköpostiin",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.steps.s3_text",
+  "lang": "fi",
+  "text": "Kortti tulee sähköpostiin maksun jälkeen. Voit lähettää sen itsellesi tai suoraan saajalle ja ajastaa toimituksen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.kicker",
+  "lang": "fi",
+  "text": "Usein kysyttyä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.title",
+  "lang": "fi",
+  "text": "Lyhyesti lahjakortista",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.q1",
+  "lang": "fi",
+  "text": "Kuinka kauan lahjakortti on voimassa?",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.a1",
+  "lang": "fi",
+  "text": "Lahjakortit ovat voimassa 6 kuukautta ostopäivästä. Jos korttia ei ehditä käyttää, oman lahjakorttimme voimassaoloa jatketaan maksutta pyydettäessä.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.q2",
+  "lang": "fi",
+  "text": "Miten lahjakortti toimitetaan?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.a2",
+  "lang": "fi",
+  "text": "Lahjakortti on sähköinen. Se tulee sähköpostiin maksun jälkeen, joko sinulle tai suoraan saajalle. Voit tulostaa sen tai välittää sen eteenpäin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.q3",
+  "lang": "fi",
+  "text": "Voinko ajastaa toimituksen jouluaatoksi?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.a3",
+  "lang": "fi",
+  "text": "Kyllä. Toimituksen voi ajastaa haluamallesi päivälle ja kellonajalle, esimerkiksi jouluaatoksi.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.q4",
+  "lang": "fi",
+  "text": "Miten maksan?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.a4",
+  "lang": "fi",
+  "text": "Maksu tehdään verkossa Montonion kautta.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.q5",
+  "lang": "fi",
+  "text": "Miten saaja käyttää lahjakortin?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.a5",
+  "lang": "fi",
+  "text": "Saaja varaa ajan osoitteessa saunotus.fi, valitsee maksuvaiheessa ”Maksa lahjakortilla” ja syöttää kortin koodin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.q6",
+  "lang": "fi",
+  "text": "Mikä on joulusaunan ikäraja?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.faq.a6",
+  "lang": "fi",
+  "text": "Sipoonjoen joulusaunan ikäraja on 15 vuotta.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.band.eyebrow",
+  "lang": "fi",
+  "text": "Hyvää joulua",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.band.title",
+  "lang": "fi",
+  "text": "Anna lahjaksi aikaa, lämpöä ja hyvää oloa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.band.cta_gift",
+  "lang": "fi",
+  "text": "Osta lahjakortti",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ },
+ {
+  "key": "page.joulu.band.cta_sauna",
+  "lang": "fi",
+  "text": "Varaa joulusauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Joulun kuluttajasivu /joulu/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa; vain FI, sivu on suomenkielinen"
+ }
+]
