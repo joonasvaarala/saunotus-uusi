@@ -13,6 +13,7 @@ import { markPage, tag, tagKeys } from '../src/live-tag.mjs';
 import { validLegacyRedirects, redirectHtml } from '../src/seo-enhance.mjs';
 import { imageTransformsOn } from '../booking/shop/src/product-image.js';
 import { assertNoRenderImageUrls } from './check-image-urls.mjs';
+import { joulu, JOULU_PATH } from '../src/joulu-landing.mjs';
 
 const OUT = process.env.DIST || 'dist';
 rmSync(OUT, { recursive: true, force: true });
@@ -72,6 +73,9 @@ for (const [key, paths] of Object.entries(site.pages)) {
 }
 pageFns.set('/404.html', () => R.notFound());
 write('/404.html', R.notFound());
+// Piilosivu /joulu/ (src/joulu-landing.mjs): ei site.pages-listassa → ei sitemapissa eikä valikoissa; mikään sivu ei linkitä sinne.
+pageFns.set(JOULU_PATH, () => joulu());
+write(JOULU_PATH, joulu());
 // Hallinnan Tekstit-näkymä lukee tästä, mitkä avaimet päivittyvät sivulle heti (muut vasta seuraavassa julkaisussa). Ei salaisuuksia: vain avainlista.
 // Paketti 11: vanhat WordPress-polut HTML-ohjauksina (aina noindex, eivät sitemap.xml:ään). Nykyiset polut ohitetaan (validLegacyRedirects).
 // Jos sisältöosio (artikkelit) on jo kirjoittanut saman polun, olemassa olevaa sivua ei koskaan korvata ohjauksella.
@@ -97,6 +101,7 @@ if (liveSince) {
       await renderForBuild(articleData, OUT, { write, log: quiet });
       for (const [key, paths] of Object.entries(site.pages)) for (const lang of ['fi', 'en']) if (paths[lang]) write(paths[lang], render[key](lang));
       write('/404.html', R.notFound());
+      write(JOULU_PATH, joulu());
       await renderHomePreview(OUT, { write, cacheDir: articleData.cacheDir, log: quiet });
     } finally { txTag.fn = null; undoContent(); taggingRound = false; }
   };
