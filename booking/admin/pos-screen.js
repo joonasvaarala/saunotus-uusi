@@ -1,11 +1,13 @@
 // Pikakassa: pikapainikkeet ensin, maksurivit ja yhteensä niiden alla, muokkaus sivun lopussa.
-// Maksutapa, summa ja vahvistus avautuvat erilliseen ikkunaan. Hintoja ei lähetetä palvelimelle.
+// Maksutapa, summa ja vahvistus avautuvat erilliseen ikkunaan. Hintoja ei lähetetä palvelimelle: kassalta lähtee tuote, määrä sekä persons / hours / price_variant_id, ja palvelin laskee hinnan (booking_392).
 import { h, toast, money, errMsg } from './ui.js';
 import { icon } from './icons.js';
 import { loadPosTexts, posText as tx } from './pos-texts.js';
 import { getLang } from './talous-i18n.js';
 import { confirmAsk } from './confirm.js';
-import { cartAdd, cartAddCustom, cartLineKey, cartSetQty, cartTotal, cartVatBreakdown, checkoutItems, parseEuroInput, validateCustomLine, bookVatWarning, applyBookPreset, BOOK_VAT, posSheetTenders, tenderAvailable, joinUrl, posCandidates, filterProducts, tillEditorOpen, moveSort, validEmail, posCustomerHits, counterTenders, defaultTender, externalErrorKey } from './pos-logic.js';
+import { searchSaleProducts, saleOptions, moveHi, enterTarget, needsSalePanel, cartAddSale, saleNote, checkUnbookedNote, saleErrorKey, saleInputs, todayHelsinki, priceCounter, cartAdd, cartAddCustom, cartLineKey, cartSetQty, cartTotal, cartVatBreakdown, checkoutItems, parseEuroInput, validateCustomLine, bookVatWarning, applyBookPreset, BOOK_VAT, posSheetTenders, tenderAvailable, joinUrl, posCandidates, filterProducts, tillEditorOpen, moveSort, validEmail, posCustomerHits, counterTenders, defaultTender, externalErrorKey } from './pos-logic.js';
+import { pricingText } from './pos-pricing.js';
+import { stepper } from './stepper.js';
 import { searchCustomers } from './customer-hits.js';
 import { qrSvgElement } from './qrsvg.js';
 import { suEnabled, defaultReader, savePending as suSavePending, readPending as suReadPending, clearPending as suClearPending, suStateOf, suErrorKey } from './sumup-pos.js';
@@ -26,6 +28,9 @@ export async function renderPos({ ctx, rpc, fn }) {
   const canEdit = ctx.can('pos.use') || ctx.can('catalog.edit') || ctx.can('settings.edit');
   let catalog = [];
   let allProducts = [];
+  // HALL-KASSA-02: myynnin hakukenttä (tila säilyy uudelleenpiirrossa) ja valintapaneeli (booking_392: henkilöt, tunnit, hintavaihtoehto).
+  const sale = { q: '', hi: -1, opts: [], focus: false };
+  let sp = null;
   let tenders = [];
   let modes = { mobilepay_mode: 'off', vismapay_mode: 'off', site_base_url: '' };
   let editing = false;
@@ -375,8 +380,12 @@ export async function renderPos({ ctx, rpc, fn }) {
     }
   }
 
+  // booking_392: palvelimen hinnoitteluvirheet (BK001-koodi) selkeällä suomella; muut virheet kuten ennen.
+  const payErrText = (e) => { const k = saleErrorKey(e); return k ? t(k) : errMsg(e); };
+  // Hakuriveillä palvelimen laskema summa on ratkaiseva. Jos se poikkeaa kassan esikatselusta, maksua ei aloiteta (asiakas ei saa maksaa summaa, jota myyjä ei nähnyt).
+  const saleMismatch = (res) => cart.some((r) => r.kind === 'sale') && Math.abs(Number(res?.total) - cartTotal(cart)) > 0.005;
   function showPayError(e) {
-    payError = errMsg(e);
+    payError = payErrText(e);
     payOpen = true;
     toast(payError, 'err');
   }
@@ -411,10 +420,18 @@ export async function renderPos({ ctx, rpc, fn }) {
       }
       payError = '';
       draw();
-      const items = checkoutItems(cart);
+      const items = checkoutItems(cart, getLang());
       // Asiakkaalle lähtevä viesti pysyy suomenkielisenä riippumatta hallinnan kielestä (maksuvirta ennallaan).
       const res = await rpc('admin_pos_checkout', { p_items: items, p_locale: 'fi', p_email: mailTo });
       order = res;
+      if (saleMismatch(res)) {
+        const serverTotal = Number(res.total);
+        await voidOpen();
+        payError = `${t('sale_mismatch')} (${money(serverTotal)} / ${money(cartTotal(cart))})`;
+        payOpen = true;
+        toast(payError, 'err');
+        return;
+      }
       phase = 'paying';
       try {
         if (chosen.handler === 'payment_link') {
@@ -467,7 +484,8 @@ export async function renderPos({ ctx, rpc, fn }) {
     payError = '';
     let created = null;
     try {
-      created = await rpc('admin_pos_checkout', { p_items: checkoutItems(cart), p_locale: 'fi', p_email: null });
+      created = await rpc('admin_pos_checkout', { p_items: checkoutItems(cart, getLang()), p_locale: 'fi', p_email: null });
+      if (saleMismatch(created)) throw Object.assign(new Error(`${t('sale_mismatch')} (${money(Number(created.total))} / ${money(total)})`), { code: 'sale_mismatch' });
       const done = await rpc('admin_pos_mark_paid_terminal', { p_order_id: created.order_id, p_amount: created.total, p_reference: String(extRef || '').trim() || null });
       order = created;
       phase = 'paid';
@@ -482,9 +500,9 @@ export async function renderPos({ ctx, rpc, fn }) {
       if (created?.order_id) { try { await rpc('admin_pos_void', { p_order_id: created.order_id }); } catch { /* tila näytetään alla */ } }
       order = null; phase = 'cart'; payInfo = null;
       const key = externalErrorKey(e);
-      payError = key ? t(key) : errMsg(e);
+      payError = key ? t(key) : payErrText(e);
       payOpen = true;
-      toast(created?.order_id ? t('ext_failed') : payError, 'err');
+      toast(created?.order_id && e?.code !== 'sale_mismatch' ? t('ext_failed') : payError, 'err');
     }
   }
 
@@ -937,6 +955,8 @@ export async function renderPos({ ctx, rpc, fn }) {
         h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('close'), 'data-testid': 'pos-pay-close', onclick: () => closePay() }, icon('close', 22))),
       h('p', { class: 'pos-total-label', text: t('amount') }),
       h('p', { class: 'pos-amount', 'data-testid': 'pos-amount', text: shown }));
+    const bd = breakdownBlock();
+    if (bd) dialog.append(bd);
     if (phase !== 'paid') {
       dialog.append(h('h2', { text: t('method') }));
       dialog.append(methodBox());
@@ -964,7 +984,285 @@ export async function renderPos({ ctx, rpc, fn }) {
     return overlay;
   }
 
+  // ---- HALL-KASSA-02 / booking_392: myynnin haku ja valintapaneeli ----
+  const saleItem = (c) => {
+    const full = allProducts.find((x) => Number(x.id) === Number(c.product_id)) || { id: c.product_id, name: c.name, name_en: c.name_en, price: c.price, price_type: 'per_unit', vat_rate: c.vat_rate, active: true, category: c.category, config: { age_restricted: c.age_restricted }, variants: [] };
+    return { product_id: Number(c.product_id), name: full.name, name_fi: full.name, name_en: full.name_en || null, price: Number(full.price), price_type: full.price_type || 'per_unit', vat_rate: full.vat_rate, age_restricted: !!full.config?.age_restricted, pos: true, sellable: true, product: full };
+  };
+
+  // Hallittu lisäys koriin: kuten pikapainikkeet (lähetetty linkki vapautetaan, avoin maksu perutaan ensin).
+  function withCartChange(go) {
+    if (releaseLink()) go();
+    else if (phase === 'paying') voidOpen().then(go);
+    else go();
+  }
+
+  // Pikapainike: yksinkertainen kappaletuote menee suoraan koriin; henkilö-, tunti- ja vaihtoehtohintainen avaa paneelin.
+  function pickCatalog(c) {
+    const it = saleItem(c);
+    if (needsSalePanel(it)) { openSalePanel(it); return; }
+    withCartChange(() => { cart = cartAdd(cart, c); draw(); });
+  }
+
+  function clearSale() { sale.q = ''; sale.hi = -1; sale.opts = []; }
+
+  function openCustom(text) {
+    clearSale();
+    sp = null;
+    customOpen = true;
+    customError = '';
+    customForm = { ...customForm, description: String(text || '') };
+    draw();
+    queueMicrotask(() => {
+      const el = document.getElementById(text ? 'pos-custom-price' : 'pos-custom-description');
+      el?.scrollIntoView?.({ block: 'center' });
+      el?.focus?.();
+    });
+  }
+
+  function chooseSale(opt, { keyboard = false } = {}) {
+    if (!opt) return;
+    if (opt.type === 'custom') { openCustom(opt.text); return; }
+    const it = opt.item;
+    clearSale();
+    sale.focus = keyboard;
+    openSalePanel(it);
+  }
+
+  function openSalePanel(it) {
+    sp = { item: it, persons: null, hours: null, variantId: null, node: null };
+    draw();
+    queueMicrotask(() => { sp?.node?.scrollIntoView?.({ block: 'nearest' }); document.getElementById(it.sellable ? 'pos-sale-focus' : 'pos-sale-variable-go')?.focus?.(); });
+  }
+
+  function closeSalePanel() { sp = null; draw(); }
+
+  function saleBox() {
+    const results = () => searchSaleProducts({ products: allProducts, catalog, lang: getLang() }, sale.q);
+    const list = h('ul', { id: 'pos-sale-list', class: 'pos-suggest pos-sale-list', role: 'listbox', 'aria-label': t('sale_results'), 'data-testid': 'pos-sale-list', hidden: true });
+    const inp = h('input', {
+      id: 'pos-sale-input', type: 'text', inputmode: 'search', class: 'pos-sale-input', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search',
+      role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': 'pos-sale-list', 'aria-label': t('sale_search'),
+      placeholder: t('sale_placeholder'), value: sale.q, 'data-testid': 'pos-sale-input',
+    });
+    const clear = h('button', { type: 'button', class: 'btn ghost pos-sale-clear', 'aria-label': t('sale_clear'), 'data-testid': 'pos-sale-clear', hidden: true,
+      onclick: () => { clearSale(); paint(); inp.value = ''; inp.focus?.(); } }, icon('close', 20));
+
+    function mark() {
+      const buttons = [...list.querySelectorAll('[role="option"]')];
+      buttons.forEach((b, i) => b.setAttribute('aria-selected', i === sale.hi ? 'true' : 'false'));
+      if (sale.hi >= 0 && buttons[sale.hi]) { inp.setAttribute('aria-activedescendant', buttons[sale.hi].id || buttons[sale.hi].getAttribute('id')); buttons[sale.hi].scrollIntoView?.({ block: 'nearest' }); }
+      else inp.removeAttribute('aria-activedescendant');
+    }
+
+    function paint() {
+      sale.opts = saleOptions(results(), sale.q);
+      clear.hidden = !sale.q;
+      if (!sale.q) clear.setAttribute('hidden', ''); else clear.removeAttribute('hidden');
+      if (!sale.opts.length) {
+        list.hidden = true; list.setAttribute('hidden', ''); list.replaceChildren();
+        inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant');
+        return;
+      }
+      list.hidden = false; list.removeAttribute('hidden');
+      inp.setAttribute('aria-expanded', 'true');
+      const nProducts = sale.opts.filter((o) => o.type === 'product').length;
+      list.replaceChildren(...sale.opts.map((o, i) => {
+        const id = `pos-sale-opt-${i}`;
+        if (o.type === 'custom') {
+          return h('li', { role: 'presentation' }, h('button', {
+            type: 'button', id, role: 'option', class: 'pos-hit pos-sale-hit pos-sale-custom', 'aria-selected': 'false', 'data-testid': 'pos-sale-custom',
+            onclick: () => chooseSale(o),
+          }, h('span', { class: 'pos-sale-name' }, h('strong', { text: t('sale_custom') }), ' ', h('span', { text: `”${o.text}”` })),
+          !nProducts ? h('small', { class: 'muted', text: t('sale_none') }) : null));
+        }
+        const it = o.item;
+        const price = !it.sellable ? t('sale_variable') : (it.price_type === 'from' ? `${money(it.price)} →` : money(it.price));
+        return h('li', { role: 'presentation' }, h('button', {
+          type: 'button', id, role: 'option', class: 'pos-hit pos-sale-hit', 'aria-selected': 'false', 'data-testid': 'pos-sale-hit', 'data-product': String(it.product_id),
+          onclick: () => chooseSale(o),
+        }, h('span', { class: 'pos-sale-name' }, h('span', { text: it.name }),
+          !it.pos && it.sellable ? h('small', { class: 'pos-sale-badge', text: t('unbooked') }) : null,
+          it.age_restricted ? h('small', { class: 'pos-age', text: t('age') }) : null),
+        h('strong', { class: 'pos-sale-price', text: price })));
+      }));
+      mark();
+    }
+
+    inp.addEventListener('input', () => { sale.q = String(inp.value || ''); sale.hi = -1; paint(); });
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!sale.opts.length) return;
+        e.preventDefault?.();
+        sale.hi = moveHi(sale.hi, e.key === 'ArrowDown' ? 1 : -1, sale.opts.length);
+        mark();
+        return;
+      }
+      if (e.key === 'Enter') {
+        const target = enterTarget(sale.opts, sale.hi);
+        if (!target) return;
+        e.preventDefault?.();
+        chooseSale(target, { keyboard: true });
+        return;
+      }
+      if (e.key === 'Escape' && sale.q) {
+        e.preventDefault?.();
+        e.stopPropagation?.();
+        clearSale(); inp.value = ''; paint();
+      }
+    });
+    paint();
+    return h('div', { class: 'fld pos-sale', 'data-testid': 'pos-sale' },
+      h('label', { for: 'pos-sale-input', text: t('sale_search') }),
+      h('div', { class: 'pos-sale-row' }, inp, clear),
+      list,
+      h('small', { class: 'muted pos-sale-help', text: t('sale_help') }));
+  }
+
+  // Rivin nimi ja hintaerittely korissa.
+  function lineName(r) {
+    if (r.kind !== 'sale') return h('span', { class: 'grow', text: r.name });
+    const detail = [pricingText(r.pricing, { lang: getLang(), fmt: money }), r.unbooked ? t('unbooked') : '', r.unbooked ? saleNote({ ...r, persons: null, hours: null, variant_label: '' }, getLang()) : ''].filter(Boolean).join(' · ');
+    return h('span', { class: 'grow' }, r.name, detail ? h('small', { class: 'muted pos-line-note', 'data-testid': 'pos-line-note', text: detail }) : null);
+  }
+
+  // Palvelimen palauttama hinnoittelu (lines[].pricing) maksuikkunassa: näytetään, mitä palvelin laski.
+  function breakdownBlock() {
+    const rows = (order && phase !== 'cart' && Array.isArray(order.lines) ? order.lines : []).filter((l) => l && l.pricing);
+    if (!rows.length) return null;
+    return h('div', { class: 'pos-bd-wrap', 'data-testid': 'pos-breakdown' },
+      h('p', { class: 'muted', text: t('sale_breakdown') }),
+      h('ul', { class: 'pos-bd' }, ...rows.map((l) => h('li', { 'data-testid': 'pos-breakdown-line' },
+        h('span', { text: l.name || l.product_name || '' }),
+        h('strong', { text: money(l.line_total) }),
+        h('small', { class: 'muted', text: pricingText(l.pricing, { lang: getLang(), fmt: money }) || `${l.quantity} × ${money(l.unit_price)}` })))));
+  }
+
+  // Valintapaneeli: luodaan kerran (ei piirretä joka näppäilyllä), jotta kenttien kohdistus säilyy.
+  function salePanel() {
+    if (!sp) return null;
+    const b = sp;
+    if (b.node) return b.node;   // sama paneeli säilyy uudelleenpiirroissa, jotta kirjoitetut kentät eivät katoa
+    const it = b.item;
+    const p = it.product;
+    const today = todayHelsinki();
+    const unbooked = !it.pos;
+    const head = h('div', { class: 'pos-book-head' },
+      h('h2', { id: 'pos-sale-title', text: `${t('sale_title')}: ${it.name}` }),
+      h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('sale_cancel'), 'data-testid': 'pos-sale-close', onclick: () => closeSalePanel() }, icon('close', 22)));
+    if (!it.sellable) {
+      // Muuttuva hinta: palvelin ei hinnoittele, käytetään vapaata riviä.
+      const node = h('section', { class: 'card pos-book', role: 'group', 'aria-labelledby': 'pos-sale-title', 'data-testid': 'pos-sale-panel' }, head,
+        h('p', { class: 'muted', 'data-testid': 'pos-sale-variable', text: t('sale_variable_help') }),
+        h('div', { class: 'pos-book-actions' },
+          h('button', { id: 'pos-sale-variable-go', type: 'button', class: 'btn primary', 'data-testid': 'pos-sale-variable-go', text: t('sale_variable_go'), onclick: () => openCustom(it.name_fi || it.name) }),
+          h('button', { type: 'button', class: 'btn ghost', text: t('sale_cancel'), onclick: () => closeSalePanel() })));
+      node.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault?.(); closeSalePanel(); } });
+      b.node = node;
+      return node;
+    }
+    const fields = h('div', { class: 'pos-book-fields' });
+    const preview = h('div', { class: 'pos-book-preview', 'aria-live': 'polite', 'data-testid': 'pos-sale-preview' });
+    const errBox = h('p', { id: 'pos-sale-error', class: 'err pos-book-error', role: 'alert', 'data-testid': 'pos-sale-error', hidden: true });
+    const addBtn = h('button', { type: 'button', class: 'btn primary', 'data-testid': 'pos-sale-add', text: unbooked ? t('sale_add_unbooked') : t('sale_add'), onclick: () => addSale() });
+    const showErr = (msg) => { errBox.textContent = msg || ''; errBox.hidden = !msg; };
+
+    const parseHours = (raw) => {
+      const v = String(raw ?? '').trim().replace(',', '.');
+      if (!/^\d{1,2}([.]\d{1,2})?$/.test(v)) return null;
+      const n = Number(v);
+      return n > 0 && n <= 24 ? n : null;
+    };
+    const currentOpts = () => {
+      const inp = saleInputs(p, today, b.variantId);
+      return {
+        inp,
+        persons: inp.persons ? (b.persons ?? inp.personsDefault) : null,
+        hours: inp.hours ? (b.hours ?? 1) : null,
+      };
+    };
+    function paintPreview() {
+      const o = currentOpts();
+      const calc = priceCounter(p, { persons: o.persons, hours: o.hours, variantId: b.variantId }, today);
+      preview.replaceChildren();
+      if (!calc.ok) {
+        const msg = calc.code === 'variant_required' ? t('sale_variant_required') : calc.message;
+        preview.append(h('p', { class: 'muted', text: msg }));
+        addBtn.disabled = true;
+        return null;
+      }
+      addBtn.disabled = false;
+      preview.append(h('p', { class: 'muted', text: t('sale_preview') }), h('strong', { 'data-testid': 'pos-sale-price', text: money(calc.pricing.package_price) }),
+        h('p', { class: 'muted', 'data-testid': 'pos-sale-breakdown', text: pricingText(calc.pricing, { lang: getLang(), fmt: money }) }),
+        h('p', { class: 'muted', text: t('sale_preview_note') }));
+      return calc;
+    }
+    function paintFields() {
+      const o = currentOpts();
+      const kids = [];
+      const act = (p.variants || []).filter((v) => v.active !== false && (!v.valid_to || String(v.valid_to) >= today));
+      if (o.inp.variant) {
+        if (o.inp.variantRequired) {
+          const dow = new Date(`${today}T12:00:00Z`).getUTCDay() || 7;
+          const sorted = [...act].sort((x, y) => Number(!(!x.weekdays || !x.weekdays.length || x.weekdays.includes(dow))) - Number(!(!y.weekdays || !y.weekdays.length || y.weekdays.includes(dow))) || Number(x.id) - Number(y.id));
+          const sel = h('select', { id: 'pos-sale-focus', 'data-testid': 'pos-sale-variant', 'aria-label': t('sale_variant'),
+            onchange: (e) => { b.variantId = e.target.value ? Number(e.target.value) : null; b.persons = null; paintFields(); paintPreview(); showErr(''); } },
+          h('option', { value: '', text: t('sale_variant_pick') }),
+          ...sorted.map((v) => h('option', { value: String(v.id), selected: Number(b.variantId) === Number(v.id) ? '' : null, text: `${v.label} – ${money(v.price)}` })));
+          kids.push(h('div', { class: 'fld' }, h('label', { class: 'fld-lab', for: 'pos-sale-focus', text: t('sale_variant') }), sel));
+        } else if (act[0]) {
+          kids.push(h('p', { class: 'muted', 'data-testid': 'pos-sale-variant-fixed', text: `${t('sale_variant')}: ${act[0].label} – ${money(act[0].price)}` }));
+        }
+      }
+      if (o.inp.persons) {
+        const st = stepper({ label: t('sale_persons'), value: o.persons, min: 1, max: 200, inputName: 'pos-sale-persons', size: 'lg', onChange: (n) => { b.persons = n; paintPreview(); showErr(''); } });
+        if (!o.inp.variant || !o.inp.variantRequired) st.input.id = 'pos-sale-focus';
+        kids.push(h('div', { class: 'fld', 'data-testid': 'pos-sale-persons' }, h('span', { class: 'fld-lab', text: t('sale_persons') }), st.node));
+      }
+      if (o.inp.hours) {
+        kids.push(h('div', { class: 'fld' }, h('label', { class: 'fld-lab', for: 'pos-sale-focus', text: t('sale_hours') }),
+          h('input', { id: 'pos-sale-focus', type: 'text', inputmode: 'decimal', autocomplete: 'off', 'data-testid': 'pos-sale-hours', value: String(b.hours ?? 1).replace('.', ','),
+            oninput: (e) => { const n = parseHours(e.target.value); b.hours = n; b.hoursBad = n == null; if (n != null) { paintPreview(); showErr(''); } else { addBtn.disabled = true; preview.replaceChildren(h('p', { class: 'err', text: t('sale_hours_invalid') })); } } })));
+      }
+      fields.replaceChildren(...kids);
+    }
+    function addSale() {
+      showErr('');
+      const o = currentOpts();
+      if (o.inp.hours && (b.hoursBad || o.hours == null)) { showErr(t('sale_hours_invalid')); return; }
+      const note = String(document.getElementById('pos-sale-note')?.value || '');
+      const date = String(document.getElementById('pos-sale-date')?.value || '');
+      const calc = priceCounter(p, { persons: o.persons, hours: o.hours, variantId: b.variantId }, today);
+      if (!calc.ok) { showErr(calc.code === 'variant_required' ? t('sale_variant_required') : calc.message); return; }
+      const draft = { persons: o.persons, hours: o.hours, price_variant_id: b.variantId, variant_label: calc.pricing.variant_label || '', date, note };
+      if (unbooked) {
+        const chk = checkUnbookedNote(note.trim());
+        const full = chk.ok ? checkUnbookedNote(saleNote(draft, getLang())) : chk;
+        if (!full.ok) { showErr(t(full.error === 'note_lt' ? 'sale_err_lt' : 'sale_err_len')); return; }
+      }
+      const res = cartAddSale(cart, { product: p, pos: it.pos, ...draft, quantity: 1 }, today);
+      if (!res.ok) { showErr(saleErrorKey({ code: res.code }) ? t(saleErrorKey({ code: res.code })) : res.message); return; }
+      sp = null;
+      withCartChange(() => { cart = res.cart; showLines = true; draw(); });
+    }
+    paintFields();
+    paintPreview();
+    const node = h('section', { class: 'card pos-book', role: 'group', 'aria-labelledby': 'pos-sale-title', 'data-testid': 'pos-sale-panel' }, head,
+      unbooked ? h('p', { class: 'muted', 'data-testid': 'pos-sale-help-unbooked', text: t('sale_unbooked_help') }) : null,
+      fields, preview,
+      unbooked ? h('div', { class: 'fld' }, h('label', { class: 'fld-lab', for: 'pos-sale-date', text: t('sale_day_opt') }), h('input', { type: 'date', id: 'pos-sale-date', 'data-testid': 'pos-sale-date', value: '' })) : null,
+      unbooked ? h('div', { class: 'fld' }, h('label', { class: 'fld-lab', for: 'pos-sale-note', text: t('sale_note') }),
+        h('input', { type: 'text', id: 'pos-sale-note', 'data-testid': 'pos-sale-note', maxlength: 200, autocomplete: 'off', placeholder: t('sale_note_ph'), value: '' })) : null,
+      errBox,
+      h('div', { class: 'pos-book-actions' }, addBtn, h('button', { type: 'button', class: 'btn ghost', 'data-testid': 'pos-sale-cancel', text: t('sale_cancel'), onclick: () => closeSalePanel() })));
+    node.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault?.(); closeSalePanel(); } });
+    b.node = node;
+    return node;
+  }
+
   function draw() {
+    const hadSaleFocus = sale.focus || document.activeElement?.id === 'pos-sale-input';
+    sale.focus = false;
     const total = cartTotal(cart);
     const grid = h('div', { class: 'pos-grid', 'data-testid': 'pos-grid' });
     if (!catalog.length) {
@@ -974,7 +1272,7 @@ export async function renderPos({ ctx, rpc, fn }) {
         canEdit ? h('button', { type: 'button', class: 'btn primary lg pos-edit', 'data-testid': 'pos-add', text: t('add'), onclick: () => { editing = true; draw(); } }) : null));
     }
     for (const p of catalog) {
-      grid.append(h('button', { type: 'button', class: 'pos-btn', 'data-testid': `pos-product-${p.product_id}`, onclick: () => { if (releaseLink()) { cart = cartAdd(cart, p); draw(); } else if (phase === 'paying') voidOpen().then(() => { cart = cartAdd(cart, p); draw(); }); else { cart = cartAdd(cart, p); draw(); } } },
+      grid.append(h('button', { type: 'button', class: 'pos-btn', 'data-testid': `pos-product-${p.product_id}`, onclick: () => pickCatalog(p) },
         h('span', { class: 'pos-name', text: p.name }),
         p.age_restricted ? h('small', { class: 'pos-age', text: t('age') }) : null,
         h('strong', { class: 'pos-price', text: money(p.price) })));
@@ -999,11 +1297,11 @@ export async function renderPos({ ctx, rpc, fn }) {
         const key = cartLineKey(r);
         if (locked) {
           lines.append(h('div', { class: 'pos-line', 'data-testid': r.kind === 'custom' ? 'pos-custom-line' : 'pos-product-line' },
-            h('span', { class: 'grow', text: r.name }), h('span', { class: 'pos-qty', text: String(r.quantity) }), h('strong', { text: money(r.unit_price * r.quantity) })));
+            lineName(r), h('span', { class: 'pos-qty', text: String(r.quantity) }), h('strong', { text: money(r.unit_price * r.quantity) })));
           continue;
         }
         lines.append(h('div', { class: 'pos-line', 'data-testid': r.kind === 'custom' ? 'pos-custom-line' : 'pos-product-line' },
-          h('span', { class: 'grow', text: r.name }),
+          lineName(r),
           h('button', { type: 'button', class: 'btn pos-step', 'aria-label': t('qty_less'), text: '−', onclick: () => { cart = cartSetQty(cart, key, r.quantity - 1); if (phase === 'paying') voidOpen(); draw(); } }),
           h('span', { class: 'pos-qty', text: String(r.quantity) }),
           h('button', { type: 'button', class: 'btn pos-step', 'aria-label': t('qty_more'), text: '+', onclick: () => { cart = cartSetQty(cart, key, r.quantity + 1); if (phase === 'paying') voidOpen(); draw(); } }),
@@ -1130,11 +1428,12 @@ export async function renderPos({ ctx, rpc, fn }) {
 
     const kids = [
       h('h1', { text: t('title') }),
-      h('div', { class: 'pos-layout', 'data-testid': 'pos-layout' }, h('div', { class: 'pos-main' }, grid, wide ? customBox : lines), side),
+      h('div', { class: 'pos-layout', 'data-testid': 'pos-layout' }, h('div', { class: 'pos-main' }, saleBox(), salePanel(), grid, wide ? customBox : lines), side),
     ];
     if (tools) kids.push(tools);
     root.replaceChildren(...kids);
     syncModal();
+    if (hadSaleFocus && !payOpen) document.getElementById('pos-sale-input')?.focus?.();
   }
 
   function editor() {

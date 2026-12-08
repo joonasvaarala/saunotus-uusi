@@ -1,0 +1,352 @@
+[
+ {
+  "key": "ui.pos.sale_search",
+  "lang": "fi",
+  "text": "Hae tuote tai kirjoita oma rivi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_placeholder",
+  "lang": "fi",
+  "text": "Tuotteen nimi, koodi tai oma rivi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_results",
+  "lang": "fi",
+  "text": "Hakutulokset",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_clear",
+  "lang": "fi",
+  "text": "Tyhjennä haku",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_none",
+  "lang": "fi",
+  "text": "Ei osumia tuotteista",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_custom",
+  "lang": "fi",
+  "text": "Lisää oma rivi:",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_help",
+  "lang": "fi",
+  "text": "Nuolet valitsevat, Enter lisää, Esc sulkee.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_variable",
+  "lang": "fi",
+  "text": "Hinta sovitaan erikseen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_variable_help",
+  "lang": "fi",
+  "text": "Tuotteen hinta sovitaan erikseen. Lisää vapaa rivi ja anna hinta ja ALV.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_variable_go",
+  "lang": "fi",
+  "text": "Lisää vapaa rivi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_title",
+  "lang": "fi",
+  "text": "Myyntirivi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_unbooked_help",
+  "lang": "fi",
+  "text": "Tuote lisätään koriin maksettavaksi. Varausta ei luoda.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_variant",
+  "lang": "fi",
+  "text": "Hintavaihtoehto",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_variant_pick",
+  "lang": "fi",
+  "text": "Valitse hintavaihtoehto",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_persons",
+  "lang": "fi",
+  "text": "Henkilömäärä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_hours",
+  "lang": "fi",
+  "text": "Tunnit",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_hours_invalid",
+  "lang": "fi",
+  "text": "Anna tunnit väliltä 0,01–24, enintään kaksi desimaalia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_variant_required",
+  "lang": "fi",
+  "text": "Valitse hintavaihtoehto.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_preview",
+  "lang": "fi",
+  "text": "Hinta (esikatselu)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_preview_note",
+  "lang": "fi",
+  "text": "Palvelin laskee lopullisen hinnan, kun maksu luodaan.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_breakdown",
+  "lang": "fi",
+  "text": "Palvelimen laskema hinnoittelu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_mismatch",
+  "lang": "fi",
+  "text": "Palvelimen laskema summa poikkeaa kassan esikatselusta. Tarkista rivit ennen maksua.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_day_opt",
+  "lang": "fi",
+  "text": "Päivä (vapaaehtoinen)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_note",
+  "lang": "fi",
+  "text": "Muistiinpano kuittia varten (vapaaehtoinen)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_note_ph",
+  "lang": "fi",
+  "text": "Esim. hoito 12.11. klo 14",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_add",
+  "lang": "fi",
+  "text": "Lisää koriin",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_add_unbooked",
+  "lang": "fi",
+  "text": "Lisää koriin (ei varausta)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_cancel",
+  "lang": "fi",
+  "text": "Peruuta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_err_len",
+  "lang": "fi",
+  "text": "Kuittiteksti on liian pitkä (enintään 200 merkkiä). Lyhennä muistiinpanoa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_err_lt",
+  "lang": "fi",
+  "text": "Muistiinpano ei saa sisältää kulmasulkumerkkiä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_err_variant_required",
+  "lang": "fi",
+  "text": "Valitse hintavaihtoehto (tuotteella on useita hintoja).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_err_invalid_variant",
+  "lang": "fi",
+  "text": "Hintavaihtoehto ei kuulu tuotteelle, se ei ole käytössä tai henkilömäärä ei sovi siihen. Poista rivi ja lisää se uudelleen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_err_not_counter_product",
+  "lang": "fi",
+  "text": "Tuotetta ei voi myydä pikakassassa. Muuttuvan hinnan tuotteelle käytä vapaata riviä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.sale_err_price_locked",
+  "lang": "fi",
+  "text": "Hintaa ei voi antaa kassalla, palvelin laskee sen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ },
+ {
+  "key": "ui.pos.unbooked",
+  "lang": "fi",
+  "text": "ilman varausta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "HALL-KASSA-02 / booking_392: pikakassan myynnin haku, hintojen valintapaneeli (henkilöt, tunnit, hintavaihtoehto) ja palvelimen hinnoitteluvirheet; yhdistää PR #395:n myyntihaun tekstit (tuonti 178 jäi ajamatta, sen avaimia ei ole tuotannossa)"
+ }
+]

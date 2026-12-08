@@ -113,6 +113,8 @@ function installDom() {
     return null;
   };
   El.prototype.scrollIntoView = function () {};
+  El.prototype.dispatchEvent = function (ev) { this.dispatch(ev.type); return true; };   // stepper-napit lähettävät 'input'-tapahtuman
+  if (typeof globalThis.Event !== 'function') globalThis.Event = class { constructor(type) { this.type = type; } };
   El.prototype.dispatch = function (type, extra = {}) {
     const ev = {
       type, target: this, defaultPrevented: false, stopped: false, ...extra,
@@ -1028,7 +1030,9 @@ test('t1818u: Peru linkkitilaus vaatii vahvistuksen; Älä peru ei peru, Kyllä 
 
 test('t1818u: korttimaksun (CheckoutX) ja linkin virhetilanteen peruminen ennallaan; tuonti 179 = sanakirja', () => {
   const src = read('../admin/pos-screen.js');
-  assert.match(src, /if \(releaseLink\(\)\) \{ cart = cartAdd\(cart, p\); draw\(\); \} else if \(phase === 'paying'\) voidOpen\(\)/);
+  // HALL-KASSA-02: pikapainike käyttää yhteistä withCartChange-polkua (sama käytös: linkki vapautetaan, avoin maksu perutaan ensin).
+  assert.match(src, /function withCartChange\(go\) \{\n\s+if \(releaseLink\(\)\) go\(\);\n\s+else if \(phase === 'paying'\) voidOpen\(\)\.then\(go\);/);
+  assert.match(src, /withCartChange\(\(\) => \{ cart = cartAdd\(cart, c\); draw\(\); \}\)/);
   assert.match(src, /if \(!releaseLink\(\) && phase === 'paying'\) voidOpen\(\);/);
   assert.match(src, /'pos-cx-cancel', text: t\('cx_cancel'\)/);
   assert.match(src, /await voidOpen\(\);\n\s+phase = 'cart';/, 'linkin luonnin virhe peruu yhä tilauksen');
@@ -1054,4 +1058,171 @@ test('t1818u: korttimaksun (CheckoutX) ja linkin virhetilanteen peruminen ennall
     assert.deepEqual(r.placeholders, r.text.match(/\{\{var:\w+\}\}/g) || []);
   }
   assert.deepEqual(Object.keys(texts.POS_LINK_HOLD_TEXTS.fi), Object.keys(texts.POS_LINK_HOLD_TEXTS.en));
+});
+
+// ---- HALL-KASSA-02 / booking_392: myynnin haku ja hintojen valintapaneeli ----
+function saleMock() {
+  const mock = createAdminMock({ delay: 0 });
+  const P = (o) => ({ active: true, vat_rate: 25.5, variants: [], config: {}, ...o });
+  mock.state.products.push(
+    P({ id: 910, name: 'Testihoito', category: 'treatment', price_type: 'base_plus_extra_person', price: 99, included_persons: 1, extra_person_price: 35 }),
+    P({ id: 911, name: 'Testivuoro', category: 'private_sauna', price_type: 'from', price: 250, variants: [{ id: 1, label: 'Arki', active: true, price: 250 }, { id: 2, label: 'Viikonloppu', active: true, price: 300 }] }),
+    P({ id: 912, name: 'Testituntihinta', category: 'ceremony', price_type: 'per_hour', price: 150 }),
+    P({ id: 913, name: 'Testiryhmä (tarjouspyyntö)', category: 'corporate', price_type: 'variable', price: null }),
+    P({ id: 914, name: 'Testilahjakortti', category: 'gift_card', price_type: 'variable', price: 58 }),
+  );
+  return mock;
+}
+async function searchSale(root, text) {
+  const inp = q(root, 'pos-sale-input');
+  inp.value = text;
+  inp.dispatch('input');
+  await flush();
+  return q(document.body, 'pos-sale-list');
+}
+
+test('myynnin haku: löytää kaikki tuotteet, kortit pois, muuttuva hinta ohjaa vapaaseen riviin', async () => {
+  const mock = saleMock();
+  const root = await mount(mock.rpc);
+  let list = await searchSale(root, 'testi');
+  const hits = all(list).filter((n) => n.getAttribute('data-testid') === 'pos-sale-hit').map((n) => n.getAttribute('data-product'));
+  assert.deepEqual(hits.sort(), ['910', '911', '912', '913']);
+  assert.ok(q(list, 'pos-sale-custom'), 'oma rivi aina viimeisenä');
+  const variable = all(list).find((n) => n.getAttribute('data-product') === '913');
+  assert.match(variable.textContent, /Hinta sovitaan erikseen/);
+  variable.click();
+  await flush();
+  assert.ok(q(document.body, 'pos-sale-variable'));
+  q(document.body, 'pos-sale-variable-go').click();
+  await flush();
+  assert.equal(q(document.body, 'pos-custom-save') != null, true, 'vapaa rivi aukeaa');
+  assert.match(q(document.body, 'pos-custom-description')?.value || document.getElementById('pos-custom-description')?.value || '', /Testiryhmä/);
+});
+
+test('myynnin haku: henkilömäärä-tuote avaa paneelin, esikatselu 134 €, payload ilman hintaa, palvelimen erittely maksuikkunassa', async () => {
+  const mock = saleMock();
+  const rpc = (name, args) => mock.rpc(name, args);
+  const root = await mount(rpc);
+  const list = await searchSale(root, 'testihoito');
+  all(list).find((n) => n.getAttribute('data-product') === '910').click();
+  await flush();
+  const panel = q(document.body, 'pos-sale-panel');
+  assert.ok(panel, 'valintapaneeli');
+  assert.ok(q(panel, 'pos-sale-help-unbooked'), 'ei pos-kanavassa → ilman varausta');
+  assert.match(q(panel, 'pos-sale-price').textContent, /99/);
+  const persons = q(panel, 'pos-sale-persons');
+  const plus = all(persons).find((n) => n.getAttribute('data-dir') === '1');
+  plus.click();
+  await flush();
+  assert.match(q(document.body, 'pos-sale-price').textContent, /134/);
+  assert.match(q(document.body, 'pos-sale-breakdown').textContent, /1 lisähenkilö × 35/);
+  q(document.body, 'pos-sale-add').click();
+  await flush();
+  assert.equal(q(document.body, 'pos-sale-panel'), null, 'paneeli sulkeutuu');
+  assert.match(q(document.body, 'pos-total').textContent, /134/);
+  q(document.body, 'pos-pay').click();
+  let dlg = document.getElementById('pos-pay-dialog');
+  all(dlg).find((n) => n.getAttribute('name') === 'tender' && n.value === 'payment_link').dispatch('change');
+  dlg = document.getElementById('pos-pay-dialog');
+  const email = q(dlg, 'pos-email');
+  email.value = 'asiakas@example.test';
+  email.dispatch('input');
+  q(dlg, 'pos-confirm').click();
+  await flush();
+  const call = mock.state.calls.find((c) => c.name === 'admin_pos_checkout');
+  assert.deepEqual(call.args.p_items, [{ product_id: 910, quantity: 1, unbooked: true, note: '2 hlö', persons: 2 }]);
+  assert.equal(mock.state.posOrders[0].total, 134);
+  const bd = q(document.getElementById('pos-pay-dialog'), 'pos-breakdown');
+  assert.ok(bd, 'palvelimen hinnoittelu näkyy maksuikkunassa');
+  assert.match(bd.textContent, /1 lisähenkilö × 35/);
+});
+
+test('myynnin haku: useita hintoja → vaihtoehto pakollinen, tunnit-kenttä, virheellinen tunti estää lisäyksen', async () => {
+  const mock = saleMock();
+  const root = await mount(mock.rpc);
+  let list = await searchSale(root, 'testivuoro');
+  all(list).find((n) => n.getAttribute('data-product') === '911').click();
+  await flush();
+  const panel = q(document.body, 'pos-sale-panel');
+  assert.ok(q(panel, 'pos-sale-variant'), 'hintavaihtoehto-valinta');
+  assert.equal(q(panel, 'pos-sale-add').disabled, true, 'ilman valintaa ei voi lisätä');
+  assert.match(q(panel, 'pos-sale-preview').textContent, /Valitse hintavaihtoehto/);
+  const sel = q(panel, 'pos-sale-variant');
+  sel.value = '2';
+  sel.dispatch('change', { target: sel });
+  await flush();
+  assert.match(q(document.body, 'pos-sale-price').textContent, /300/);
+  // tuntihintainen
+  q(document.body, 'pos-sale-cancel').click();
+  await flush();
+  list = await searchSale(root, 'testituntihinta');
+  all(list).find((n) => n.getAttribute('data-product') === '912').click();
+  await flush();
+  const hours = q(document.body, 'pos-sale-hours');
+  assert.ok(hours);
+  hours.value = '1,5';
+  hours.dispatch('input', { target: hours });
+  await flush();
+  assert.match(q(document.body, 'pos-sale-price').textContent, /225/);
+  hours.value = '30';
+  hours.dispatch('input', { target: hours });
+  await flush();
+  assert.equal(q(document.body, 'pos-sale-add').disabled, true);
+  assert.match(q(document.body, 'pos-sale-preview').textContent, /0,01–24/);
+});
+
+test('myynnin haku: palvelimen BK001-virhe näytetään suomeksi ja avoin tilaus perutaan', async () => {
+  const mock = saleMock();
+  const rpc = async (name, args) => {
+    if (name === 'admin_pos_checkout' && args.p_items.some((i) => i.persons)) {
+      const e = new Error('Valitse hintavaihtoehto (tuotteella on useita hintoja)');
+      e.code = 'variant_required';
+      throw e;
+    }
+    return mock.rpc(name, args);
+  };
+  const root = await mount(rpc);
+  const list = await searchSale(root, 'testihoito');
+  all(list).find((n) => n.getAttribute('data-product') === '910').click();
+  await flush();
+  q(document.body, 'pos-sale-add').click();
+  await flush();
+  q(document.body, 'pos-pay').click();
+  let dlg = document.getElementById('pos-pay-dialog');
+  all(dlg).find((n) => n.getAttribute('name') === 'tender' && n.value === 'payment_link').dispatch('change');
+  dlg = document.getElementById('pos-pay-dialog');
+  const email = q(dlg, 'pos-email');
+  email.value = 'asiakas@example.test';
+  email.dispatch('input');
+  q(dlg, 'pos-confirm').click();
+  await flush();
+  assert.equal(mock.state.posOrders.length, 0, 'tilausta ei synny');
+  assert.equal(q(document.getElementById('pos-pay-dialog'), 'pos-pay-error').textContent, 'Valitse hintavaihtoehto (tuotteella on useita hintoja).');
+});
+
+test('maksu ei etene, jos palvelimen summa poikkeaa kassan esikatselusta', async () => {
+  const mock = saleMock();
+  const rpc = async (name, args) => {
+    const res = await mock.rpc(name, args);
+    if (name === 'admin_pos_checkout') return { ...res, total: res.total + 5 };
+    return res;
+  };
+  const root = await mount(rpc);
+  const list = await searchSale(root, 'testihoito');
+  all(list).find((n) => n.getAttribute('data-product') === '910').click();
+  await flush();
+  q(document.body, 'pos-sale-add').click();
+  await flush();
+  q(document.body, 'pos-pay').click();
+  let dlg = document.getElementById('pos-pay-dialog');
+  all(dlg).find((n) => n.getAttribute('name') === 'tender' && n.value === 'payment_link').dispatch('change');
+  dlg = document.getElementById('pos-pay-dialog');
+  const email = q(dlg, 'pos-email');
+  email.value = 'asiakas@example.test';
+  email.dispatch('input');
+  q(dlg, 'pos-confirm').click();
+  await flush();
+  assert.equal(mock.state.calls.filter((c) => c.name === 'admin_pos_send_link').length, 0, 'linkkiä ei lähetetä');
+  assert.equal(mock.state.calls.filter((c) => c.name === 'admin_pos_void').length, 1, 'tilaus perutaan');
+  assert.match(q(document.getElementById('pos-pay-dialog'), 'pos-pay-error').textContent, /poikkeaa/);
 });

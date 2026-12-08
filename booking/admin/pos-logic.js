@@ -1,4 +1,8 @@
-// Pikakassan puhdas logiikka (ei DOM:ia). Hinta tulee katalogista; kassalle lähtee vain tuotetunnus ja määrä.
+// Pikakassan puhdas logiikka (ei DOM:ia). Hinta tulee katalogista; kassalle lähtee vain tuotetunnus ja määrä
+// (booking_392: lisäksi persons / hours / price_variant_id, joista palvelin laskee hinnan; hintaa ei koskaan lähetetä).
+import { NOT_COUNTER_CATEGORIES, PERSON_TYPES, priceCounter, counterLine, counterEligibility, saleInputs, todayHelsinki } from './pos-pricing.js';
+export { priceCounter, counterLine, counterEligibility, saleInputs, todayHelsinki, PERSON_TYPES };
+
 export const TENDER_HANDLERS = {
   payment_link: { kind: 'link' },
   mobilepay: { kind: 'mobilepay', flows: ['QR', 'PUSH_MESSAGE'] },
@@ -42,13 +46,13 @@ export function looksLikeAlcohol(text) {
 
 export function cartLineKey(row) {
   if (!row) return null;
-  if (row.kind === 'custom') return row.line_key;
+  if (row.kind === 'custom' || row.kind === 'sale') return row.line_key;
   return row.product_id;
 }
 
 export function cartAdd(cart, product) {
   const next = cart.map((r) => ({ ...r }));
-  const row = next.find((r) => r.kind !== 'custom' && r.product_id === product.product_id);
+  const row = next.find((r) => r.kind !== 'custom' && r.kind !== 'sale' && r.product_id === product.product_id);
   if (row) row.quantity += 1;
   else next.push({ product_id: product.product_id, name: product.name, unit_price: Number(product.price), vat_rate: product.vat_rate, quantity: 1, age_restricted: !!product.age_restricted });
   return next;
@@ -138,7 +142,7 @@ export function applyBookPreset(form, allowedRates = [], defaultDescription = 'K
   return { ...form, description, vat_rate: String(BOOK_VAT) };
 }
 
-export function checkoutItems(cart) {
+export function checkoutItems(cart, lang = 'fi') {
   return (cart || []).filter((r) => r.quantity > 0).map((r) => {
     if (r.kind === 'custom') {
       return {
@@ -149,8 +153,147 @@ export function checkoutItems(cart) {
         vat_rate: Number(r.vat_rate),
       };
     }
+    if (r.kind === 'sale') {
+      // booking_392: hintaa ei lähetetä. Palvelin laskee hinnan tuotteesta, valinnoista ja myyntipäivästä.
+      const note = r.unbooked ? saleNote(r, lang) : '';
+      return {
+        product_id: r.product_id,
+        quantity: r.quantity,
+        ...(r.unbooked ? { unbooked: true } : {}),
+        ...(r.unbooked && note ? { note } : {}),
+        ...(r.persons != null ? { persons: r.persons } : {}),
+        ...(r.hours != null ? { hours: r.hours } : {}),
+        ...(r.price_variant_id != null ? { price_variant_id: r.price_variant_id } : {}),
+      };
+    }
     return { product_id: r.product_id, quantity: r.quantity };
   });
+}
+
+// ---- Myynnin haku (HALL-KASSA-02, #395 + booking_392) ----
+
+export function productSearchFields(p) {
+  return {
+    names: [p?.name, p?.name_en].filter(Boolean).map((x) => String(x).toLocaleLowerCase('fi')),
+    codes: [p?.slug, p?.external_id, p?.code, p?.sku].filter(Boolean).map((x) => String(x).trim().toLocaleLowerCase('fi')),
+  };
+}
+
+/**
+ * Myynnin haku: kaikki aktiiviset tuotteet paitsi lahja- ja kausikortti. Ei tulosrajaa.
+ * pos-kanavan tuotteet (kassan katalogi) ovat tuoteriveinä, muut ilman varausta -rivinä (unbooked). Muuttuvan hinnan tuote (variable) näkyy,
+ * mutta siihen ohjataan vapaa rivi. Järjestys: koodin tarkka osuma, nimen alku, muu osuma; tasatilanteessa pos-kanava ensin, sitten nimi.
+ * Tyhjä haku → tyhjä lista (kenttä on hakukenttä, ei selauslista).
+ */
+export function searchSaleProducts({ products = [], catalog = [], lang = 'fi' } = {}, query) {
+  const q = String(query || '').trim().toLocaleLowerCase('fi');
+  if (!q) return [];
+  const posIds = new Set((catalog || []).map((c) => Number(c.product_id)));
+  const byId = new Map();
+  for (const p of products || []) if (p && p.active && !NOT_COUNTER_CATEGORIES.has(p.category) && (p.price != null || p.price_type === 'variable')) byId.set(Number(p.id), p);
+  for (const c of catalog || []) if (!byId.has(Number(c.product_id))) byId.set(Number(c.product_id), { id: c.product_id, name: c.name, name_en: c.name_en, price: c.price, price_type: 'per_unit', vat_rate: c.vat_rate, active: true, category: c.category, config: { age_restricted: c.age_restricted }, variants: [] });
+  const out = [];
+  for (const [id, p] of byId) {
+    const f = productSearchFields(p);
+    let rank = -1;
+    if (f.codes.some((c) => c === q) || String(id) === q) rank = 0;
+    else if (f.names.some((n) => n.startsWith(q)) || f.codes.some((c) => c.startsWith(q))) rank = 1;
+    else if ([...f.names, ...f.codes].some((x) => x.includes(q))) rank = 2;
+    if (rank < 0) continue;
+    const el = counterEligibility(p);
+    out.push({
+      product_id: id, name: lang === 'en' && p.name_en ? p.name_en : p.name, name_fi: p.name, name_en: p.name_en || null,
+      price: p.price == null ? null : Number(p.price), price_type: p.price_type || 'per_unit', vat_rate: p.vat_rate,
+      age_restricted: !!p.config?.age_restricted, pos: posIds.has(id), sellable: el.ok, reason: el.reason, product: p, rank,
+    });
+  }
+  out.sort((a, b) => a.rank - b.rank || Number(b.pos) - Number(a.pos) || String(a.name).localeCompare(String(b.name), 'fi'));
+  return out;
+}
+
+/** Hakutuloslista + «Lisää oma rivi» -valinta viimeisenä (aina, kun haku ei ole tyhjä). */
+export function saleOptions(results, query) {
+  const q = String(query || '').trim();
+  if (!q) return [];
+  return [...(results || []).map((r) => ({ type: 'product', item: r })), { type: 'custom', text: q.slice(0, 200) }];
+}
+
+/** Nuolinäppäin: -1 = ei valintaa. */
+export function moveHi(hi, dir, n) {
+  if (!n) return -1;
+  if (dir > 0) return hi < 0 ? 0 : (hi + 1) % n;
+  return hi <= 0 ? n - 1 : hi - 1;
+}
+
+/** Enter ilman nuolella valittua: ensimmäinen tuote, ei osumia → oma rivi. */
+export function enterTarget(opts, hi) {
+  if (!opts.length) return null;
+  if (hi >= 0 && opts[hi]) return opts[hi];
+  return opts[0];
+}
+
+/** Tuote vaatii valintapaneelin: ei kanavassa (ilman varausta), tai hinta riippuu henkilöistä, tunneista tai hintavaihtoehdosta. */
+export function needsSalePanel(item, onDate = todayHelsinki()) {
+  if (!item) return false;
+  if (!item.pos) return true;
+  const inp = saleInputs(item.product, onDate);
+  return inp.variant || inp.persons || inp.hours;
+}
+
+export function formatNoteDate(iso) {
+  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(iso || ''));
+  return m ? `${Number(m[3])}.${Number(m[2])}.${m[1]}` : '';
+}
+
+/** Kuittiin menevä note (ilman varausta -rivit): päivä, hintavaihtoehto, henkilöt, tunnit ja oma muistiinpano. */
+export function saleNote(r, lang = 'fi') {
+  const who = r.persons != null ? (lang === 'en' ? `${r.persons} ${r.persons === 1 ? 'guest' : 'guests'}` : `${r.persons} hlö`) : '';
+  const hrs = r.hours != null ? `${String(r.hours).replace('.', ',')} h` : '';
+  return [formatNoteDate(r.date), r.variant_label || '', who, hrs, String(r.note ?? '').trim()].filter(Boolean).join(', ');
+}
+
+export const UNBOOKED_NOTE_MAX = 200;
+/** Tarkistus: pituus ≤ 200 ja ei `<`. */
+export function checkUnbookedNote(note) {
+  const s = String(note ?? '');
+  if (s.includes('<')) return { ok: false, error: 'note_lt' };
+  if (s.length > UNBOOKED_NOTE_MAX) return { ok: false, error: 'note_len' };
+  return { ok: true, error: null };
+}
+
+/**
+ * Hakurivi koriin. Hinta on esikatselu (peilaa palvelinta); palvelin laskee lopullisen hinnan maksun luonnissa.
+ * item: { product (kb-rivi), pos (kassakanavassa), persons, hours, price_variant_id, note, date, quantity }.
+ * Palauttaa { ok: true, cart } tai { ok: false, code, message } jos esikatselu ei onnistu (esim. variant_required).
+ */
+export function cartAddSale(cart, item, onDate = todayHelsinki()) {
+  const p = item.product;
+  const calc = priceCounter(p, { persons: item.persons ?? null, hours: item.hours ?? null, variantId: item.price_variant_id ?? null }, onDate);
+  if (!calc.ok) return calc;
+  const q = Math.max(1, Math.min(20, Math.floor(Number(item.quantity)) || 1));
+  const n = String(item.note ?? '').trim();
+  const d = /^\d{4}-\d\d-\d\d$/.test(String(item.date || '')) ? String(item.date) : '';
+  const key = `s-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  const pr = calc.pricing;
+  return {
+    ok: true,
+    pricing: pr,
+    cart: [...(cart || []).map((r) => ({ ...r })), {
+      kind: 'sale', line_key: key, product_id: Number(p.id), name: p.name, name_en: p.name_en || null, unit_price: pr.package_price, vat_rate: p.vat_rate,
+      quantity: q, age_restricted: !!p.config?.age_restricted, unbooked: !item.pos,
+      ...(item.persons != null ? { persons: item.persons } : {}), ...(item.hours != null ? { hours: item.hours } : {}),
+      ...(item.price_variant_id != null ? { price_variant_id: Number(item.price_variant_id) } : {}),
+      ...(pr.variant_label ? { variant_label: pr.variant_label } : {}), pricing: pr,
+      ...(n ? { note: n } : {}), ...(d ? { date: d } : {}),
+    }],
+  };
+}
+
+// Palvelimen BK001-koodit (booking_392) → tekstiavain. invalid_items näyttää palvelimen oman (suomenkielisen) viestin.
+export const SALE_ERROR_CODES = ['variant_required', 'invalid_variant', 'not_counter_product', 'price_locked'];
+export function saleErrorKey(err) {
+  const code = String(err?.details?.details || err?.code || '').trim();
+  return SALE_ERROR_CODES.includes(code) ? `sale_err_${code}` : null;
 }
 
 export function tendersFor(list, channel) {
