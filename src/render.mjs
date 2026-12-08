@@ -5,6 +5,8 @@ import { cards, alts, pageDoc } from './content-texts.mjs';
 import { articlesNav, publishedArticleCount, homeSection } from './articles/runtime.mjs';
 import { openingSummary } from './opening.mjs';
 import { tx } from './site-texts.mjs';
+import { stripMarks } from './live-tag.mjs';
+import { ct } from './chrome-texts.mjs';
 import { seoSchemaForPage, jsonLdScript } from './seo-enhance.mjs';
 import { PUBLISHED_GIFT_PACKAGES, GIFT_PACKAGE_IMAGE, giftMetaDescription } from '../booking/shop/src/gift-offers.js';
 import { itemLines } from '../booking/shop/src/gift-logic.js';
@@ -44,7 +46,7 @@ export const pic = (id, lang, o = {}) => picture(id, { alt: o.alt ?? alt(id, lan
 const taglineWarned = new Set();
 const headerTagline = (lang, u) => tx('nav.brand_tagline', lang, { fallback: u.brandTitle, log: { warn: (m) => { if (!taglineWarned.has(m)) { taglineWarned.add(m); console.warn(m); } } } });
 const NEW = (lang) => `<span class="sr"> ${e(ui(lang).openNewTab)}</span>`;
-const mailto = (subject = '') => `mailto:${site.contact.email}${subject ? '?subject=' + encodeURIComponent(subject) : ''}`;
+const mailto = (subject = '') => `mailto:${site.contact.email}${subject ? '?subject=' + encodeURIComponent(stripMarks(subject)) : ''}`;   // osoitteeseen ilman merkintätunnisteita (src/live-tag.mjs)
 const other = (lang) => (lang === 'fi' ? 'en' : 'fi');
 
 // ---- linkit ----
@@ -314,7 +316,7 @@ ${seo?.skipJsonLd ? '' : `<script type="application/ld+json">${jsonLd(lang)}</sc
 </head><body>
 <a class="skip" href="#main">${e(u.skip)}</a>
 ${bannerOpen}<header class="site-header"><div class="wrap hdr">
-<a class="brand" href="${pageHref('home', lang)}"><img src="${href('/img/favicon.svg')}" width="27" height="37" alt=""><span class="brand-txt"><b>SAUNOTUS</b> <small>${e(headerTagline(lang, u))}</small></span></a>
+<a class="brand" href="${pageHref('home', lang)}"><img src="${href('/img/favicon.svg')}" width="27" height="37" alt=""><span class="brand-txt"><b>${e(ct('ui.site.brand_word', lang))}</b> <small>${e(headerTagline(lang, u))}</small></span></a>
 <nav class="nav-desk" aria-label="${e(u.menuLabel)}">${nav}</nav>
 ${langSw}
 <a class="btn sm" href="${bookHref}">${e(u.book)}</a>
@@ -325,7 +327,7 @@ ${body}
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="fgrid">
-<div class="fbrand"><img src="${href('/img/favicon.svg')}" width="34" height="47" alt="" loading="lazy"><div><b>SAUNOTUS</b><small>${e(u.brandTitle)}</small><p>${e(u.footerTag)}</p>${footerHours(lang)}</div></div>
+<div class="fbrand"><img src="${href('/img/favicon.svg')}" width="34" height="47" alt="" loading="lazy"><div><b>${e(ct('ui.site.brand_word', lang))}</b><small>${e(u.brandTitle)}</small><p>${e(u.footerTag)}</p>${footerHours(lang)}</div></div>
 <div><h2>${e(u.footerServices)}</h2><ul><li><a href="${fl('sauna', lang)}">${e(u.nav[0][1])}</a></li><li><a href="${fl('treatments', lang)}">${e(u.nav[1][1])}</a></li><li><a href="${fl('gift', lang)}">${e(u.nav[3][1])}</a></li>${annualFooterLink(lang)}${an ? `<li><a href="${e(an.href)}">${e(an.label)}</a></li>` : ''}<li><a href="${fl('companies', lang)}">${e(u.companies)}</a></li><li><a href="${e(trainingUrl(lang))}" rel="noopener">${e(u.nav[2][1])}${NEW(lang)}</a></li><li><a href="${fl('book', lang)}">${e(u.bookFull)}</a></li></ul></div>
 <div><h2>${e(u.footerInfo)}</h2><ul>${u.infoLinks.map(([id, l]) => `<li><a href="${pageHref('info', lang, id)}">${e(l)}</a></li>`).join('')}</ul></div>
 <div><h2>${e(u.footerContact)}</h2><ul><li><address style="all:unset">${e(site.contact.street)}<br>${e(site.contact.postal)} ${e(site.contact.city)}</address></li><li><a href="tel:${site.contact.phoneTel}">${e(phoneDisplay(lang))}</a></li><li><a href="mailto:${site.contact.email}">${e(site.contact.email)}</a></li><li><a href="${e(site.contact.mapsUrl)}" rel="noopener">${e(ui(lang).directions)}${NEW(lang)}</a></li>${site.social.map((s) => `<li><a href="${e(s.url)}" rel="noopener">${e(s.name)}${NEW(lang)}</a></li>`).join('')}</ul></div>

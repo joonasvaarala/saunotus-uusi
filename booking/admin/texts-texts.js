@@ -124,6 +124,9 @@ export const TEXTS_FI = {
     'ui.admin.texts.pencil_no_perm': 'Sinulla ei ole oikeutta tähän toimintoon.',
     'ui.admin.texts.pencil_open_texts': 'Avaa Tekstit-näkymässä',
     'ui.admin.texts.pencil_other_lang': 'Toisen kielen versio muokataan Tekstit-näkymässä, ja siellä näkyy myös historia.',
+    // muokkaustila koko sivustolle (8.12.2026, tuonti 224)
+    'ui.admin.texts.pencil_pick_key': 'Sama teksti on käytössä useassa kohdassa. Valitse muokattava teksti:',
+    'ui.admin.texts.pencil_saved_later': 'Julkaistu. Tämä kohta päivittyy sivulle, kun lataat sivun uudelleen (osa kohdista vasta seuraavan julkaisun jälkeen).',
     'ui.admin.texts.rollback_body': 'Versio {{var:n}} julkaistaan uudelleen nykyisen tilalle. Muutos näkyy asiakkaille samalla tavalla kuin tavallinen julkaisu.',
 };
 export const TEXTS_EN = {};

@@ -34,7 +34,10 @@ const ATTR_RE = new RegExp(`\\s(${TX_ATTRS.join('|')})="\uE000(\\d+)\uE001([^\uE
 
 const decode = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, '&');
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
-const NO_SPAN = new Set(['option', 'optgroup', 'select', 'textarea', 'title', 'head', 'svg', 'math', 'script', 'style', 'noscript', 'iframe', 'template', 'datalist', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'colgroup', 'ul', 'ol', 'dl', 'picture', 'video', 'audio']);
+// tx-t-kääre ei kelpaa minkään näiden sisällä (ei tekstisisältöä)…
+const NO_SPAN = new Set(['option', 'optgroup', 'select', 'textarea', 'title', 'head', 'svg', 'math', 'script', 'style', 'noscript', 'iframe', 'template', 'datalist']);
+// …eikä näiden suorana lapsena (sisältömalli sallii vain tietyt lapset); syvemmällä, esim. ul > li > a, kääre on sallittu.
+const NO_SPAN_CHILD = new Set(['table', 'thead', 'tbody', 'tfoot', 'tr', 'colgroup', 'ul', 'ol', 'dl', 'picture', 'video', 'audio']);
 const PART_RE = /(<!--[\s\S]*?-->)|(<(script|style|title|textarea|noscript|svg|template)\b[^>]*>[\s\S]*?<\/\3>)|(<\/?[a-zA-Z][^>]*>)|([^<]+)|(<)/g;
 
 /**
@@ -91,7 +94,7 @@ export function convertTagged(tagged, lang) {
         }
         out[i] = stripMarks(p.s); continue;
       }
-      const allowed = !stack.some((n) => NO_SPAN.has(n));
+      const allowed = !stack.some((n) => NO_SPAN.has(n)) && !NO_SPAN_CHILD.has(stack[stack.length - 1]);
       out[i] = p.s.replace(MARK_RE, (all, id, content) => {
         const r = allowed ? valid(+id, content) : null;
         if (!r) return content;

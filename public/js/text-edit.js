@@ -26,24 +26,114 @@ export function targetsOf(doc) {
 /** Klikattu kohta → kohde (teksti ensin, sitten attribuutti). */
 export function targetAt(node) {
   const textEl = node?.closest?.('[data-tx]');
-  if (textEl) return { el: textEl, kind: 'text', key: textEl.getAttribute('data-tx') };
+  if (textEl) {
+    const auto = textEl.getAttribute('data-tx-auto');
+    const cands = String(textEl.getAttribute('data-tx-cands') || '').split(' ').filter(Boolean);
+    return { el: textEl, kind: 'text', key: textEl.getAttribute('data-tx'), auto: !!auto, tpl: auto === 'tpl', cands };
+  }
   const attrEl = node?.closest?.('[data-tx-attr]');
   if (!attrEl) return null;
   const pair = String(attrEl.getAttribute('data-tx-attr') || '').split(' ').find((p) => p.indexOf(':') > 0 && TX_ATTRS.includes(p.slice(0, p.indexOf(':'))));
   if (!pair) return null;
   const i = pair.indexOf(':');
-  return { el: attrEl, kind: 'attr', key: pair.slice(i + 1), attr: pair.slice(0, i) };
+  return { el: attrEl, kind: 'attr', key: pair.slice(i + 1), attr: pair.slice(0, i), auto: String(attrEl.getAttribute('data-tx-attr-auto') || '').split(' ').includes(pair), tpl: false, cands: [] };
 }
 
 /** Julkaistu teksti sivulle: kaikki saman avaimen kohdat (teksti ja attribuutit). Palauttaa muutettujen määrän. */
 export function patchPage(doc, key, text) {
   let n = 0;
+  if (/\{\{[^{}]*\}\}/.test(String(text))) return 0;            // paikkamerkillinen teksti: sivu täyttää sen itse (näkyy uudelleenlatauksessa / julkaisussa)
   for (const t of targetsOf(doc)) {
-    if (t.key !== key) continue;
+    if (t.key !== key || (t.kind === 'text' && t.el.getAttribute('data-tx-auto') === 'tpl')) continue;
     if (t.kind === 'text') { if (!t.el.children?.length && t.el.textContent !== text) { t.el.textContent = text; n++; } }
     else if (t.el.getAttribute(t.attr) !== text) { t.el.setAttribute(t.attr, text); n++; }
   }
   return n;
+}
+
+// ---- Selaimessa piirretyt tekstit (kauppa, tilaussivu, viikko-ohjelma; Joonas 8.12.2026: "kaikki tekstit muokattaviksi koko sivustolla") ----
+// Buildin merkinnät (data-tx) kattavat staattisen HTML:n. Kaupan näkymät piirtää JavaScript sanakirjoista, joiden tekstit tulevat samoista sivuteksteistä
+// (ui.*), joten muokkaustilassa tunnistetaan elementit, joiden teksti on täsmälleen yhden sivutekstin teksti (tai paikkamerkillisen mallin mukainen), ja niille
+// lisätään data-tx (+ data-tx-auto). Tämä tehdään VAIN kynän ollessa päällä (hallinnan istunto); asiakkaan sivu ei muutu. Tuotenimet, hinnat, päivät ym. data
+// eivät ole sivutekstejä, joten ne eivät tunnistu. Sama teksti usealla avaimella → editori näyttää valinnan (data-tx-cands).
+const NORM = (s) => String(s ?? '').replace(/[\s\u00a0]+/g, ' ').trim();
+const HAS_PH = /\{\{[^{}]+\}\}/;
+const KEY_OK = /^(ui|page|seo|nav)\./;
+const KEY_SKIP = /^ui\.(admin|pos)\./;                                   // hallinta ja kassa eivät ole asiakkaan sivuilla
+const LETTERS = /[A-Za-zÅÄÖåäöÉé]/g;
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Hakemisto sivuteksteistä (public_get_site_texts-rivit): { exact: Map(teksti → [avaimet]), tpls: [{ key, re }] } sivun kielelle. */
+export function runtimeIndex(rows, lang) {
+  const exact = new Map(), tpls = [];
+  for (const r of Array.isArray(rows) ? rows : []) {
+    if (!r || r.lang !== lang || typeof r.key !== 'string' || typeof r.text !== 'string' || !KEY_OK.test(r.key) || KEY_SKIP.test(r.key)) continue;
+    const t = NORM(r.text);
+    if (!t || t.includes('**')) continue;                                  // lihavointimerkintä: sivulla eri muodossa
+    if (HAS_PH.test(t)) {
+      const parts = t.split(/\{\{[^{}]+\}\}/);
+      if ((parts.join('').match(LETTERS) || []).length < 4) continue;     // pelkkä paikkamerkki ("{{setting:business_name}}") tunnistuisi mistä tahansa
+      tpls.push({ key: r.key, re: new RegExp(`^${parts.map(reEsc).join('(.+?)')}$`) });
+      continue;
+    }
+    const a = exact.get(t);
+    if (!a) exact.set(t, [r.key]); else if (!a.includes(r.key)) a.push(r.key);
+  }
+  return { exact, tpls };
+}
+
+/** Teksti → { keys, tpl } tai null. Täsmällinen osuma ensin; malleista vain, jos täsmällistä ei ole. */
+export function matchText(index, text) {
+  const t = NORM(text);
+  if (!index || !t || !/[A-Za-zÅÄÖåäö]/.test(t)) return null;
+  const ex = index.exact.get(t);
+  if (ex) return { keys: ex.slice(0, 6), tpl: false };
+  const hits = [];
+  for (const x of index.tpls) { if (x.re.test(t) && !hits.includes(x.key)) hits.push(x.key); if (hits.length >= 6) break; }
+  return hits.length ? { keys: hits, tpl: true } : null;
+}
+
+const NO_AUTO = '#txe-host,[data-tx],script,style,noscript,template,textarea,select,option,svg,code,[contenteditable]';
+/** Merkitsee tunnistetut tekstit ja attribuutit (data-tx / data-tx-attr + -auto). Palauttaa lisättyjen kohtien määrän. Ei koske jo merkittyihin. */
+export function autoTag(doc, index) {
+  let n = 0;
+  if (!index || !doc?.body) return 0;
+  const tw = doc.createTreeWalker(doc.body, 4);
+  const nodes = [];
+  for (let x = tw.nextNode(); x; x = tw.nextNode()) nodes.push(x);
+  for (const tn of nodes) {
+    const el = tn.parentElement;
+    if (!el || !NORM(tn.nodeValue) || el.closest(NO_AUTO)) continue;
+    let target = null, m = null;
+    if (!el.children.length) { m = matchText(index, el.textContent); target = m ? el : null; }
+    else if ((m = matchText(index, tn.nodeValue))) { target = doc.createElement('tx-t'); el.insertBefore(target, tn); target.append(tn); }
+    if (!target) continue;
+    target.setAttribute('data-tx', m.keys[0]);
+    target.setAttribute('data-tx-auto', m.tpl ? 'tpl' : '1');
+    if (m.keys.length > 1) target.setAttribute('data-tx-cands', m.keys.join(' '));
+    n++;
+  }
+  for (const el of doc.body.querySelectorAll('[alt],[aria-label],[title],[placeholder]')) {
+    if (el.closest('#txe-host,svg')) continue;
+    const have = String(el.getAttribute('data-tx-attr') || '').split(' ').filter(Boolean);
+    const covered = new Set(have.map((p) => p.slice(0, p.indexOf(':'))));
+    const add = [];
+    for (const a of TX_ATTRS) {
+      const v = covered.has(a) ? '' : el.getAttribute(a);
+      const m = v ? matchText(index, v) : null;
+      if (m && !m.tpl && m.keys.length === 1) add.push(`${a}:${m.keys[0]}`);
+    }
+    if (!add.length) continue;
+    el.setAttribute('data-tx-attr', [...have, ...add].join(' '));
+    el.setAttribute('data-tx-attr-auto', [...String(el.getAttribute('data-tx-attr-auto') || '').split(' ').filter(Boolean), ...add].join(' '));
+    n += add.length;
+  }
+  return n;
+}
+
+/** Julkaisun jälkeen: sivun ja kaupan tekstivälimuistit pois, jotta uudelleenlataus hakee uuden tekstin heti (ei 60 s viivettä). */
+export function clearTextCaches(storage) {
+  for (const k of ['saunotus_live_texts', 'saunotus_shop_texts_delta']) { try { storage?.removeItem(k); } catch { /* estetty */ } }
 }
 
 /** Virheen teksti: palvelimen koodi → Tekstit-näkymän sama viesti, muuten palvelimen oma viesti. */
@@ -71,7 +161,7 @@ h2{margin:0 0 4px;font:600 20px/1.25 Lato,system-ui,sans-serif}
 code{padding:1px 6px;border-radius:6px;background:#f3ece2;font-size:12px;word-break:break-all}
 .chip{padding:2px 8px;border-radius:999px;background:#f3ece2;font-size:12px;font-weight:600}
 .chip.warn{background:#fdeccb;color:#6d4a05}.chip.muted{background:#e8e4df;color:#4d453d}
-textarea,input{width:100%;padding:10px 12px;border:1px solid #b9a98f;border-radius:8px;background:#fff;color:#2b2118;font:inherit}
+textarea,input,select{width:100%;padding:10px 12px;border:1px solid #b9a98f;border-radius:8px;background:#fff;color:#2b2118;font:inherit}
 textarea{min-height:96px;resize:vertical}
 label{display:block;margin:12px 0 4px;font-weight:600;font-size:13px}
 .counter{margin-top:4px;font-size:12px;color:#6b5a48;text-align:right}.counter.err{color:#a11d1d;font-weight:700}
@@ -110,6 +200,7 @@ export async function start({ doc = document, cfg = window.SAUNA_TEXTS_CONFIG, b
     const can = (p) => perms.includes(p);
     if (!can('texts.propose')) return { ok: false, reason: 'no_permission' };
     const lang = /^en/i.test(doc.documentElement.lang || '') ? 'en' : 'fi';
+    const win = doc.defaultView || globalThis;
     const host = h(doc, 'div', { id: 'txe-host', 'data-testid': 'pencil-host' });
     const root = host.attachShadow({ mode: 'open' });
     root.append(h(doc, 'style', { text: CSS }));
@@ -146,6 +237,11 @@ export async function start({ doc = document, cfg = window.SAUNA_TEXTS_CONFIG, b
         cls === 'locked' ? h(doc, 'span', { class: 'chip muted', text: tt('flag_locked') }) : cls === 'protected' ? h(doc, 'span', { class: 'chip warn', text: tt('flag_protected') }) : null);
       const textsLink = h(doc, 'a', { class: 'link', href: `${base}/hallinta/#/tekstit`, target: '_blank', rel: 'noopener', text: tt('pencil_open_texts') });
       const out = [h(doc, 'h2', { id: 'txe-title', text: tt('pencil_title') }), meta];
+      if (target.cands?.length > 1) {                                       // sama teksti usealla avaimella: valitse muokattava
+        const pick = h(doc, 'select', { id: 'txe-pick', 'data-testid': 'pencil-pick', onchange: (ev) => { dlg.close(); target.el.setAttribute('data-tx', ev.target.value); openEditor({ ...target, key: ev.target.value }); } },
+          ...target.cands.map((k) => h(doc, 'option', { value: k, selected: k === key, text: k })));
+        out.push(h(doc, 'label', { for: 'txe-pick', text: tt('pencil_pick_key') }), pick);
+      }
       if (cls === 'locked') {
         out.push(h(doc, 'div', { class: 'note', text: tt('locked_note') }), h(doc, 'p', { text: row?.text ?? current }), h(doc, 'div', { class: 'row' }, closeBtn(), textsLink));
         body.replaceChildren(...out); return;
@@ -190,7 +286,11 @@ export async function start({ doc = document, cfg = window.SAUNA_TEXTS_CONFIG, b
             try { const a = await rpc('admin_texts_approve', { p_version_id: r.version_id, p_note: reason.value.trim() || null, p_publish: true }); status = a?.status === 'published' ? 'published' : 'proposed'; }
             catch (e) { if (!['self_approval', 'forbidden'].includes(L.errCode(e))) throw e; }
           }
-          if (status === 'published') { patchPage(doc, key, ta.value); toast(tt('saved_live')); } else toast(tt('saved_proposed'));
+          if (status === 'published') {
+            patchPage(doc, key, ta.value);
+            clearTextCaches(win?.sessionStorage);
+            toast(target.auto || HAS_PH.test(ta.value) ? tt('pencil_saved_later') : tt('saved_live'));
+          } else toast(tt('saved_proposed'));
           dlg.close();
         } catch (e) {
           msg.replaceChildren(h(doc, 'div', { class: 'note err', text: errorText(e), 'data-testid': 'pencil-error' }));
@@ -215,13 +315,31 @@ export async function start({ doc = document, cfg = window.SAUNA_TEXTS_CONFIG, b
       ev.preventDefault(); ev.stopPropagation();
       openEditor(t);
     };
+    // Selaimessa piirretyt tekstit: hakemisto ladataan ensimmäisellä käynnistyksellä (vain luku, sama julkinen RPC kuin buildilla), sitten merkintä + uudelleenmerkintä,
+    // kun sivu piirtää näkymän uudelleen (MutationObserver vain muokkaustilan ollessa päällä).
+    let index = null, indexLoad = null, observer = null, retag = null;
+    const loadIndex = () => (indexLoad ||= rpc('public_get_site_texts', { p_lang: lang }).then((r) => { index = runtimeIndex(r?.texts, lang); }).catch(() => { index = null; }));
+    const paintHint = () => {
+      const n = new Set(targetsOf(doc).map((t) => `${t.kind}:${t.key}`)).size;
+      hint.textContent = n ? `${tt('pencil_hint')} ${tt('pencil_count', { n })}` : tt('pencil_none');
+    };
+    const tagNow = () => {
+      if (!active || !index) return;
+      observer?.disconnect();
+      try { autoTag(doc, index); } catch { /* sivu toimii ilman */ }
+      observer?.observe(doc.body, { childList: true, subtree: true, characterData: true });
+      paintHint();
+    };
     const setActive = (on) => {
       active = on;
       doc.documentElement.classList.toggle('txe-on', on);
-      if (on) { if (!doc.getElementById('txe-page-css')) doc.head.append(pageStyle); doc.addEventListener('click', onClick, true); }
-      else { doc.removeEventListener('click', onClick, true); pageStyle.remove(); }
-      const n = new Set(targetsOf(doc).map((t) => `${t.kind}:${t.key}`)).size;
-      hint.textContent = n ? `${tt('pencil_hint')} ${tt('pencil_count', { n })}` : tt('pencil_none');
+      if (on) {
+        if (!doc.getElementById('txe-page-css')) doc.head.append(pageStyle);
+        doc.addEventListener('click', onClick, true);
+        if (!observer && typeof win.MutationObserver === 'function') observer = new win.MutationObserver(() => { clearTimeout(retag); retag = setTimeout(tagNow, 200); });
+        loadIndex().then(tagNow);
+      } else { doc.removeEventListener('click', onClick, true); pageStyle.remove(); observer?.disconnect(); clearTimeout(retag); }
+      paintHint();
       hint.hidden = !on;
       paintFab();
     };

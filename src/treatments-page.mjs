@@ -4,6 +4,7 @@
 // Uudet tekstit: ui.site.treatments_* (content/site-texts.pending-import-95.json) ja yhdistelmäkortti
 // ui.site.care_pair_* (content/site-texts.pending-import-107.json); puuttuu kannasta → tämä varateksti.
 import { tx } from './site-texts.mjs';
+import { stripMarks } from './live-tag.mjs';
 import { alts, cards, pageDoc } from './content-texts.mjs';
 import { site, e, pageHref, money, picture, icon } from './lib.mjs';
 import { liveProduct } from './catalog-live.mjs';
@@ -259,7 +260,7 @@ function paths(lang) {
 }
 
 function groups(d, lang) {
-  const mail = (subject) => `<a class="btn light sm" href="${e(`mailto:${site.contact.email}${subject ? '?subject=' + encodeURIComponent(subject) : ''}`)}">${e(site.contact.email)}</a>`;
+  const mail = (subject) => `<a class="btn light sm" href="${e(`mailto:${site.contact.email}${subject ? '?subject=' + encodeURIComponent(stripMarks(subject)) : ''}`)}">${e(site.contact.email)}</a>`;
   const session = `<a href="${e(pageHref('sauna', lang))}">${e(tt('ui.site.treatments_session_link', lang))}</a>`;
   return TREATMENT_GROUPS.map((g, i) => {
     const block = d[g.key];
