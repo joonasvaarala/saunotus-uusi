@@ -520,6 +520,8 @@ jobs:
       - run: node --test booking/tests/booking-384-repo.test.mjs
       # booking_385 + 385b: kumppanilahjakortin saldo (jo ajettu DEV+PROD) repoon.
       - run: node --test booking/tests/booking-385-385b-repo.test.mjs
+      # booking_387–391: ylibuukkaus, voucher-claimin sulku, kumppaniclaim maksetulle tilaukselle, verkkomaksuun vaihto, joulupaketit (jo ajettu DEV+PROD) repoon.
+      - run: node --test booking/tests/booking-387-391-repo.test.mjs
       # UX-vaihe 3 / osa 11 (#55, #80, #81): lisäpalvelut pikkukortteina, lahjakortin koodi ja PDF heti, maksunapin teksti. Ei migraatiota; tekstit pending-import-214.
       - run: node --test booking/tests/kaupan-nakymat-osa11.test.mjs
       - uses: actions/upload-pages-artifact@v3
