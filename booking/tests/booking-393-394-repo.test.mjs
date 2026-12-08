@@ -1,4 +1,4 @@
-// booking_393 ja booking_394: Bottiavustuksen DEV+PROD-ajamat migraatiot repossa PROD-nimellä.
+// booking_393, booking_394 ja booking_395: Bottiavustuksen DEV+PROD-ajamat migraatiot repossa PROD-nimellä.
 // Tiedostot ovat tavu-identtisiä ajetun lähteen kanssa (otsikkoa ei muutettu).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,14 +34,25 @@ test('booking_394: PROD-nimellä, md5 täsmää ja tuote on opiskelijan vetämä
   assert.match(sql, /svc_set_event_published/);
 });
 
-test('393 ja 394 lajittuvat 392:n jälkeen ja numerot ovat uniikkeja', () => {
+test('booking_395: PROD-nimellä, md5 täsmää; 0 €:n tilaus vahvistetaan heti, payment_status jää unpaid', () => {
+  const file = `${MIG}/20261208172710_booking_395_student_ritual_free.sql`;
+  const b = buf(file);
+  assert.equal(md5(b), '8f23ce795993c24d31af399a1d154388');
+  const sql = b.toString('utf8');
+  assert.match(sql, /_public_create_booking_impl/);
+  assert.match(sql, /coalesce\(v_total, 0\) <= 0\.004/);
+  assert.match(sql, /payment_status jätetään unpaid/);
+});
+
+test('393, 394 ja 395 lajittuvat 392:n jälkeen ja numerot ovat uniikkeja', () => {
   const all = readdirSync(join(root, MIG)).filter((f) => f.endsWith('.sql')).sort();
   const names = [
     '20261208110446_booking_392_counter_pricing_all_products.sql',
     '20261208114650_booking_393_staff_bot_guard_otto_only.sql',
     '20261208170842_booking_394_student_ritual_1112.sql',
+    '20261208172710_booking_395_student_ritual_free.sql',
   ];
   for (const n of names) assert.ok(all.includes(n), n);
   for (let i = 1; i < names.length; i++) assert.ok(all.indexOf(names[i - 1]) < all.indexOf(names[i]), names[i]);
-  for (const n of [393, 394]) assert.equal(all.filter((f) => f.includes(`_booking_${n}_`)).length, 1, String(n));
+  for (const n of [393, 394, 395]) assert.equal(all.filter((f) => f.includes(`_booking_${n}_`)).length, 1, String(n));
 });
