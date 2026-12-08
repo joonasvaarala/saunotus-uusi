@@ -6,6 +6,7 @@
 // Ei verkkoa eikä tietokantaa.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { maxLenFor } from '../../src/content-texts.mjs';
 import { readFileSync, readdirSync, mkdtempSync, rmSync, writeFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -16,6 +17,11 @@ const root = resolve(new URL('../..', import.meta.url).pathname);
 const rd = (p) => readFileSync(join(root, p), 'utf8');
 const J = (p) => JSON.parse(rd(p));
 const imp = (p) => import(pathToFileURL(join(root, p)));
+// Saunotusrituaalin lahjakorttipaketti poistettu lahjakorttisivun metakuvauksesta (Joonas 8.12.2026). Historiallinen tuonti imported-pr64 (PENDING) sisältää sen vielä;
+// repon oletus (content/pages/gift.json) ei. Historiallista tiedostoa ei muuteta: vertailussa poistetaan rituaalimaininta PENDING-riviltä.
+const RITUAL_PHRASE = { fi: ', Saunotusrituaali ja yleinen vuoro 98 €', en: ', Sauna ritual and public session €98' };
+const dropRitual = (rows) => rows.map((r) => (r.key === 'seo.gift.description' && RITUAL_PHRASE[r.lang]
+  ? { ...r, text: r.text.replace(RITUAL_PHRASE[r.lang], ''), max_len: maxLenFor(...['fi', 'en'].map((l) => rows.find((x) => x.key === 'seo.gift.description' && x.lang === l).text.replace(RITUAL_PHRASE[l], ''))) } : r));
 const work = mkdtempSync(join(tmpdir(), 'sivutekstit-sivut-'));
 test.after(() => rmSync(work, { recursive: true, force: true }));
 
@@ -80,7 +86,7 @@ test('tuontitiedosto on generoitu koodista: vanhat avaimet = imported-pr64, Yrit
   assert.equal(r.status, 0, r.stderr);
   const rows = JSON.parse(readFileSync(out, 'utf8'));
   const oldIds = new Set(PENDING.map((x) => `${x.key}|${x.lang}`));
-  assert.deepEqual(rows.filter((x) => oldIds.has(`${x.key}|${x.lang}`)), PENDING);
+  assert.deepEqual(rows.filter((x) => oldIds.has(`${x.key}|${x.lang}`)), dropRitual(PENDING));
   const extra = rows.filter((x) => !oldIds.has(`${x.key}|${x.lang}`));
   const skipIds = new Set([...PAGE_UX, ...PAGE_NAV_INFO].map((r) => `${r.key}|${r.lang}`));
   assert.deepEqual(extra.filter((x) => !skipIds.has(`${x.key}|${x.lang}`)), PAGE_EXTRA);
@@ -143,7 +149,7 @@ test('HTML: kantaan ei mene <strong> vaan **lihavointi** (kind lite); muunnos on
   assert.equal(CT.liteToHtml(CT.htmlToLite('<strong>A</strong> b <strong>C</strong>')), '<strong>A</strong> b <strong>C</strong>');
 });
 test('peitto: kierros – tuontitiedosto peittona → kaikki oliot täsmälleen ennallaan; resetContentTexts palauttaa oletukset', async () => {
-  const { state } = await stateWith(PENDING);
+  const { state } = await stateWith(dropRitual(PENDING));
   const res = CT.applyContentTexts(state, { log: quiet });
   assert.equal(res.used, PENDING.length); assert.equal(res.fallback, PAGE_EXTRA.length + PAGE_UX.length + PAGE_NAV_INFO.length); assert.equal(res.failed, 0);
   assert.equal(snap(), BASE, 'tuonnin jälkeen oliot poikkeavat oletuksista');

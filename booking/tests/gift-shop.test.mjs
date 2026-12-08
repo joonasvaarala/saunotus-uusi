@@ -66,8 +66,9 @@ test('summat ja korttimäärä; enimmäismäärä', () => {
   assert.equal(G.cardsLeft(lines, 10), 6); assert.equal(G.cardsLeft(lines, 3), 0);
 });
 test('hinnat ja nimet vastaavat tuotantoa (kauppa-mock = hallinnan mock)', () => {
-  assert.deepEqual(MOCK_PACKAGES.map((p) => [p.code, p.price, p.min_amount]).map(([c, p, m]) => [c, p, c === 'open' ? m : null]), [['open', null, 29], ['entry_2', 58, null], ['peat_mask_2', 88, null], ['saunarituaali_2', 98, null], ['sauna_treatment_2', 192, null], ['saunotus_2', 328, null]]);
-  assert.deepEqual(MOCK_PACKAGES.map((p) => [p.code, p.name]), ADMIN_PACKAGES.map((p) => [p.code, p.name]));
+  assert.deepEqual(MOCK_PACKAGES.map((p) => [p.code, p.price, p.min_amount]).map(([c, p, m]) => [c, p, c === 'open' ? m : null]), [['open', null, 29], ['entry_2', 58, null], ['peat_mask_2', 88, null], ['sauna_treatment_2', 192, null], ['saunotus_2', 328, null]]);
+  // Saunotusrituaalin lahjakorttipaketti poistettu julkaistusta valikoimasta (8.12.2026); hallinnan mock on erillinen eikä sitä muutettu.
+  assert.deepEqual(MOCK_PACKAGES.map((p) => [p.code, p.name]), ADMIN_PACKAGES.filter((p) => p.code !== 'saunarituaali_2').map((p) => [p.code, p.name]));
 });
 test('tekstit: FI/EN-avaimet samat, paikkamerkit samat, ei tyhjiä', () => {
   const fi = Object.keys(GT.fi), en = Object.keys(GT.en);
@@ -140,15 +141,12 @@ test('Paketin sisältölista: FI = label, EN = label_en (vain rivit joilla nimi 
   const entry = pkgs.find((x) => x.code === 'entry_2');
   assert.deepEqual(G.itemLines(entry, 'fi', '/varaa/'), [{ label: 'Yleinen vuoro', href: '/varaa/#/tuote/yleinensauna' }]);
   assert.equal(G.itemLines(pkgs.find((x) => x.code === 'peat_mask_2'), 'fi', '/varaa/').find((x) => x.label.startsWith('Turve')).href, null);
-  assert.equal(G.itemLines(pkgs.find((x) => x.code === 'saunarituaali_2'), 'fi', '/en/book').find((x) => x.label.startsWith('Sauna')).href, '/en/book/#/tuote/saunarituaali-ja-savusaunavuoro');
   assert.equal(G.packageAmount(entry, 1), 29);
   assert.equal(G.packageAmount(entry, 2), 58);
   assert.equal(G.packageAmount(entry, 3), 87);
   assert.equal(G.packageAmount(entry, 7), null);
   assert.equal(G.packageAmount(pkgs.find((x) => x.code === 'peat_mask_2'), 1), 44);
   assert.equal(G.packageAmount(pkgs.find((x) => x.code === 'peat_mask_2'), 2), 88);
-  assert.equal(G.packageAmount(pkgs.find((x) => x.code === 'saunarituaali_2'), 2), 98);
-  assert.equal(G.packageAmount(pkgs.find((x) => x.code === 'saunarituaali_2'), 6), 294);
   assert.equal(G.packageAmount(pkgs.find((x) => x.code === 'sauna_treatment_2'), 1), 128);
   assert.equal(G.packageAmount(pkgs.find((x) => x.code === 'sauna_treatment_2'), 2), 192);
   assert.equal(G.packageAmount(pkgs.find((x) => x.code === 'sauna_treatment_2'), 4), 320);

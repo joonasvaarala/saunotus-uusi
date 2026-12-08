@@ -522,6 +522,10 @@ jobs:
       - run: node --test booking/tests/booking-385-385b-repo.test.mjs
       # booking_387–391: ylibuukkaus, voucher-claimin sulku, kumppaniclaim maksetulle tilaukselle, verkkomaksuun vaihto, joulupaketit (jo ajettu DEV+PROD) repoon.
       - run: node --test booking/tests/booking-387-391-repo.test.mjs
+      # Joulun kuluttajasivu /joulu/ (piilosivu, #469): paketit, ostolinkit, ei luonnosmerkintöjä.
+      - run: node --test booking/tests/joulu-landing.test.mjs
+      # Joulusivun /joulu/ sivutekstit (tuonti 220): jokainen näkyvä teksti muokattavissa hallinnassa.
+      - run: node --test booking/tests/joulu-sivutekstit.test.mjs
       # UX-vaihe 3 / osa 11 (#55, #80, #81): lisäpalvelut pikkukortteina, lahjakortin koodi ja PDF heti, maksunapin teksti. Ei migraatiota; tekstit pending-import-214.
       - run: node --test booking/tests/kaupan-nakymat-osa11.test.mjs
       - uses: actions/upload-pages-artifact@v3

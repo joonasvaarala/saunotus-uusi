@@ -81,33 +81,6 @@ export const PUBLISHED_GIFT_PACKAGES = [
     ]
   },
   {
-    code: 'saunarituaali_2',
-    name: 'Saunotusrituaali ja yleinen vuoro',
-    name_en: 'Sauna ritual and public session',
-    description: 'Saunarituaali ja yleinen savusaunavuoro yhdessä.',
-    description_en: 'The sauna ritual and the public smoke sauna session together.',
-    kind: 'product',
-    is_open: false,
-    price: 98,
-    min_amount: null,
-    max_amount: null,
-    persons: 2,
-    min_persons: 1,
-    max_persons: 6,
-    unit_price: 49,
-    vat_rate: 25.5,
-    valid_months: 6,
-    items: [
-      {
-        label: 'Saunarituaali ja savusaunavuoro',
-        label_en: 'Sauna ritual and smoke sauna session',
-        kb_product_id: 7,
-        unit_price: 49,
-        price_type: 'per_person'
-      }
-    ]
-  },
-  {
     code: 'sauna_treatment_2',
     name: 'Savusaunaelämys ja saunahoito',
     name_en: 'Smoke sauna experience and sauna treatment',
