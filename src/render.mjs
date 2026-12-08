@@ -16,7 +16,7 @@ import { experienceHtml, traditionHtml, infoStrip, companyStrip, homeText, homeB
 import { treatmentsBody } from './treatments-page.mjs';
 import { annualHomeHtml, annualRowHtml, annualGiftHtml, annualFooterLink, annualMeta, annualPageBody } from './annual-promo.mjs';
 import { faqFor, policyFor, eventTimeFor } from './kb-en.mjs';
-import { selectHomeEvents, shopEventsHtml, shopHash, eventWaitlistPath } from './event-cards.mjs';
+import { selectHomeEvents, shopEventsHtml, shopHash, eventWaitlistPath, HOME_UNFEATURED_EVENT_SLUGS } from './event-cards.mjs';
 import { EVENT_CARD_TEXTS } from './event-full-texts.mjs';
 import { productCardInner } from './product-card-image.mjs';
 import { testBannerEnabled, testBannerHtml, testBannerStyleTag } from './test-env-banner.mjs';
@@ -174,7 +174,7 @@ export function eventsHtml(lang, empty, opt = {}) {
   let ev = upcomingEvents(lang);
   if (opt.limit) ev = ev.slice(0, opt.limit);
   if (!ev.length) return `<p class="center">${e(empty)}</p>`;
-  return `<ul class="events" data-live-events data-empty="${e(empty)}">${ev.map(({ c, p, dates }) => {
+  return `<ul class="events" data-live-events data-hide-events="${e([...HOME_UNFEATURED_EVENT_SLUGS].join(','))}" data-empty="${e(empty)}">${ev.map(({ c, p, dates }) => {
     const t = c[lang];
     const times = [...new Set(dates.map((d) => eventTimeFor(d, lang, enTime)).filter(Boolean))];
     const dl = dates.slice(0, 6).map((d) => fmtDate(d.starts_on, lang)).join(' · ');

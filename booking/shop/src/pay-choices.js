@@ -101,7 +101,7 @@ export function payChoicesSection({ S, L, token, model, booking, onApplied, onCl
   }
   const claimNotice = notice && notice.kind === 'claim' && of.claims ? { ok: true, text: notice.text, extra: notice.extra } : null;   // lunastuspyynnön vahvistus näytetään pyyntölistan yläosassa (kuten tilaussivulla)
   if (notice && !claimNotice) kids.push(payNotice(L, notice));
-  if (of.online) kids.push(h('div', { class: 'pc-opt', 'data-testid': 'pc-online' }, onlinePayBlock({ L, api: model.online, method: model.onlineOpts, env: model.env, testid: 'pc-method', showTest: true, onFail: onHoldError ? (code) => { if (['order_expired', 'order_preliminary', 'payment_in_progress'].includes(code)) onHoldError(code); } : null })));
+  if (of.online) kids.push(h('div', { class: 'pc-opt', 'data-testid': 'pc-online' }, onlinePayBlock({ L, api: model.online, method: model.onlineOpts, env: model.env, testid: 'pc-method', showTest: true, onFail: onHoldError ? (code) => { if (['order_expired', 'order_preliminary', 'payment_in_progress', 'nothing_to_pay'].includes(code)) onHoldError(code); } : null })));
   if (of.gift) {
     const panel = h('div', { class: 'pc-gift-panel', id: `${id}-g`, hidden: true, 'data-testid': 'pc-gift-panel' },
       redeemSection({ L, api: model.gapi, token, bare: true, balance: true, unpaid: due, onApplied, onClaimed, onFail: onHoldError ? (code) => { if (['order_expired', 'order_preliminary', 'payment_in_progress'].includes(code)) onHoldError(code); } : null }));

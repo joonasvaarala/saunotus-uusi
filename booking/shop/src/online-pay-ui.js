@@ -141,6 +141,11 @@ export function onlinePayBlock({ L, api, method, env = {}, amount = '', navigate
       restore(btn, label);
       return;
     }
+    if (r?.code === 'nothing_to_pay') {   // 0 € (ilmainen tilaus): ei virheilmoitusta; sivu hakee tilan uudelleen ja maksuosio poistuu
+      restore(btn, label);
+      if (onFail) onFail('nothing_to_pay');
+      return;
+    }
     const key = ERR[r?.code] || 'errGeneric';
     msg.replaceChildren(h('p', { class: 'bk-error', role: 'alert', 'data-testid': 'op-error', 'data-code': r?.code || 'generic', text: tx(key) }));
     restore(btn, label);

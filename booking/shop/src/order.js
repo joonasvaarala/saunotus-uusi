@@ -15,6 +15,7 @@ import { cancelViewMode, normCancelPreview, refundConfirmText, refundSuccessLine
 import { createGiftApi } from './gift-api.js';
 import { redeemSection, cardsSection, claimsSection } from './order-gift.js';
 import { giftCoverSummary, payableTotal } from './gift-logic.js';
+import { nothingToPay } from './nothing-due.js';
 import { revealForm, revealIfHidden, revealHashOnce } from './gift-ui.js';
 import { createMobilepayApi } from './mobilepay-api.js';
 import { normOptions, shouldShowButton, testUiEnabled } from './mobilepay-logic.js';
@@ -217,9 +218,10 @@ async function main() {
     const co = o.checkout, holdV = isHoldView(co), closedHold = !!co && (co.expired || co.cancelled);   // closedHold: vanhentunutta/peruttua tilausta ei lisätä eikä peruta   // co = null → vanha näkymä muuttumattomana
     const stKey = o.cancel_request?.status === 'open' ? 'cancel_requested' : o.status;
     const unpaid = o.unpaid;
+    const free = nothingToPay(o);   // 0 €: ei Maksamatta-tilaa eikä maksuosiota (nothing-due.js)
     const head = h('section', { class: 'ord-card', 'aria-labelledby': 'ord-h' },
       h('h2', { id: 'ord-h', 'data-testid': 'order-title', text: `${t.order} #${o.order_no}` }),
-      h('div', { class: 'ord-badges' }, badge(`st-${stKey}`, holdV ? ht(L, { awaiting_payment: 'status.awaiting', processing_payment: 'status.processing', preliminary: 'status.preliminary', expired: 'status.expired' }[co.state]) : t[`st.${stKey}`] || stKey), badge(`pay-${o.payment_status}`, t[`pay.${o.payment_status}`] || o.payment_status)),
+      h('div', { class: 'ord-badges' }, badge(`st-${stKey}`, holdV ? ht(L, { awaiting_payment: 'status.awaiting', processing_payment: 'status.processing', preliminary: 'status.preliminary', expired: 'status.expired' }[co.state]) : t[`st.${stKey}`] || stKey), free ? null : badge(`pay-${o.payment_status}`, t[`pay.${o.payment_status}`] || o.payment_status)),
       o.created_at ? h('p', { class: 'bk-meta', text: `${t.created}: ${dt(o.created_at)}` }) : null);
     const dOnly = (ds) => df({ day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date(`${ds}T12:00:00Z`));
     const todayHel = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' });
@@ -290,14 +292,14 @@ async function main() {
         o.training ? h('div', {}, h('dt', { text: t.trainingTotal }), h('dd', { 'data-testid': 'order-course-total', text: o.training.total != null ? money(o.training.total) : '–' })) : null,
         o.training ? h('div', {}, h('dt', { text: t.trainingRemaining }), h('dd', { 'data-testid': 'order-remaining', text: o.training.remaining != null ? money(o.training.remaining) : '–' })) : null,
         h('div', {}, h('dt', { text: `${o.training ? t.trainingDeposit : t.total} (${t.vatIncl})` }), h('dd', { 'data-testid': 'order-total', text: money(payableTotal(o)) })), h('div', {}, h('dt', { text: t.paid }), h('dd', { text: money(o.paid) })),
-        h('div', { class: unpaid > 0 ? 'due' : '' }, h('dt', { text: t.unpaid }), h('dd', { 'data-testid': 'order-unpaid', text: money(unpaid) }))),
+        free ? null : h('div', { class: unpaid > 0 ? 'due' : '' }, h('dt', { text: t.unpaid }), h('dd', { 'data-testid': 'order-unpaid', text: money(unpaid) }))),
       o.training ? h('p', { class: 'bk-note', 'data-testid': 'order-training-balance', text: t.trainingBalance }) : null);
     // maksulinkki: avoin (pending) maksu + verkkomaksu käytössä → linkki; muuten maksu paikan päällä
     const link = o.online_payment_enabled && !onState.show ? o.payments.find((p) => p.status === 'pending' && p.link_path) : null;
     const payHidden = !!co && (co.preliminary || co.expired || co.cancelled || co.processing);   // alustavaa/vanhentunutta ei makseta; käsittelyn aikana ei toista maksua
     const checking = onState.checking || mpState.checking || vpState.checking;
     const onOn = onState.show && !checking && unpaid > 0;
-    const onBlock = onOn ? onlinePayBlock({ L, api: onlineApi, method: onState.method, env: mpEnv, testid: 'ord-method', showTest: false, onFail: (code) => { if (['order_expired', 'order_preliminary', 'payment_in_progress'].includes(code)) holdCtl?.poll(true); } }) : null;
+    const onBlock = onOn ? onlinePayBlock({ L, api: onlineApi, method: onState.method, env: mpEnv, testid: 'ord-method', showTest: false, onFail: (code) => { if (['order_expired', 'order_preliminary', 'payment_in_progress'].includes(code)) holdCtl?.poll(true); else if (code === 'nothing_to_pay') void api.get().then((n) => { if (n?.ok) redraw(n); }).catch(() => {}); } }) : null;
     const due = money(unpaid);
     const payLabel = payButtonKey(o, unpaid) === 'payRest' ? t.payRest : t.payAll;   // UX 3 / osa 11 (#81): "maksamaton osa" vain osasuorituksessa, muuten "Jatka maksamaan"
     const payLead = onOn ? t.payLeadOnline : '';
