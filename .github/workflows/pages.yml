@@ -526,6 +526,8 @@ jobs:
       - run: node --test booking/tests/joulu-landing.test.mjs
       # Joulusivun /joulu/ sivutekstit (tuonti 220): jokainen näkyvä teksti muokattavissa hallinnassa.
       - run: node --test booking/tests/joulu-sivutekstit.test.mjs
+      # Koulutussivut /koulutus/ ja /training/ (piilossa: noindex + robots.txt, ei sitemapissa, ei linkkejä muualta); ilmoittautumislinkit, hinnat ja päivät, tuonti 223.
+      - run: node --test booking/tests/koulutus-sivut.test.mjs
       # UX-vaihe 3 / osa 11 (#55, #80, #81): lisäpalvelut pikkukortteina, lahjakortin koodi ja PDF heti, maksunapin teksti. Ei migraatiota; tekstit pending-import-214.
       - run: node --test booking/tests/kaupan-nakymat-osa11.test.mjs
       - uses: actions/upload-pages-artifact@v3

@@ -1,0 +1,3104 @@
+[
+ {
+  "key": "seo.koulutus.title",
+  "lang": "fi",
+  "text": "Terve Löyly – saunottajakoulutus 2027 | Sipoonjoen perinnesauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "seo.koulutus.description",
+  "lang": "fi",
+  "text": "Saunottajakoulutus kuutena lähiviikonloppuna 2027 Sipoonjoen perinnesaunan savusaunassa: saunotuksen filosofia, vihdonta, turve ja saunaseremonia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "seo.koulutus.og_alt",
+  "lang": "fi",
+  "text": "Kaiverrettu saunan ovi, jossa aurinko- ja kuusymbolit",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.brand",
+  "lang": "fi",
+  "text": "Terve Löyly",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.brand_sub",
+  "lang": "fi",
+  "text": "Saunottajakoulutus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.nav.label",
+  "lang": "fi",
+  "text": "Koulutuksen osiot",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.nav.course",
+  "lang": "fi",
+  "text": "Koulutus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.nav.schedule",
+  "lang": "fi",
+  "text": "Aikataulu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.nav.content",
+  "lang": "fi",
+  "text": "Sisältö",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.nav.price",
+  "lang": "fi",
+  "text": "Hinta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.nav.teachers",
+  "lang": "fi",
+  "text": "Kouluttajat",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.nav.faq",
+  "lang": "fi",
+  "text": "Kysyttyä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.nav.cta",
+  "lang": "fi",
+  "text": "Ilmoittaudu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.lang_switch",
+  "lang": "fi",
+  "text": "In English",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.hero.eyebrow",
+  "lang": "fi",
+  "text": "Saunottajakoulutus 2027 · Sipoonjoen perinnesauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.hero.title",
+  "lang": "fi",
+  "text": "Terve Löyly",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.hero.subtitle",
+  "lang": "fi",
+  "text": "saunottajakoulutus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.hero.text",
+  "lang": "fi",
+  "text": "Sinulle, joka haluat ymmärtää ja kokea saunan hoitavan puolen rikasta perinnettä pintaa syvemmältä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.hero.cta",
+  "lang": "fi",
+  "text": "Ilmoittaudu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.hero.cta2",
+  "lang": "fi",
+  "text": "Tutustu koulutukseen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.hero.alt",
+  "lang": "fi",
+  "text": "Kaiverrettu saunan ovi: kasvot, aurinkoristi ja kuunsirppi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.hero.fact_weekends",
+  "lang": "fi",
+  "text": "{{var:n}} lähiviikonloppua",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:n}}"
+  ],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.hero.fact_place",
+  "lang": "fi",
+  "text": "Savusauna, Sipoo",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.intro.kicker",
+  "lang": "fi",
+  "text": "Koulutus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.intro.title",
+  "lang": "fi",
+  "text": "Matka löylyn syvimpään olemukseen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.intro.p1",
+  "lang": "fi",
+  "text": "Koulutusviikonloput koostuvat Sipoonjokilaakson luonnon kauneudessa sijaitsevalla hirsimökillä pidettävistä teoriaopinnoista sekä käytännön saunotustyön opettelusta Sipoonjoen perinnesaunan savusaunassa ja hoitosauna Raunissa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 600,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.intro.p2",
+  "lang": "fi",
+  "text": "Koulutukseen sisältyy ohjattua asiakastyöharjoittelua perinnesaunan yleisten vuorojen yhteydessä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.intro.p3",
+  "lang": "fi",
+  "text": "Tämä koulutus on tiedollisesti ja kokemuksellisesti rikas kokonaisuus, josta saat kaikki tarvittavat välineet oman saunottajapolkusi aloittamiseksi.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.intro.alt",
+  "lang": "fi",
+  "text": "Saunottaja pitelee koivuvihtoja savusaunan hämärässä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.path.kicker",
+  "lang": "fi",
+  "text": "Koulutuksen kulku",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.path.title",
+  "lang": "fi",
+  "text": "Tervetuloa kulkemaan polku saunottajaksi kanssamme",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.path.s1_title",
+  "lang": "fi",
+  "text": "Lähiviikonloput",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.path.s1_text",
+  "lang": "fi",
+  "text": "Kuusi viikonloppua tammikuusta syyskuuhun. Jokainen alkaa perjantai-illan seremonialla savusaunassa ja jatkuu teoriaopinnoilla ja saunotusharjoittelulla.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.path.s2_title",
+  "lang": "fi",
+  "text": "Asiakastyöharjoittelu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.path.s2_text",
+  "lang": "fi",
+  "text": "Ohjattua harjoittelua asiakkaiden kanssa Sipoonjoen perinnesaunan yleisten vuorojen yhteydessä kevään ja alkukesän aikana.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.path.s3_title",
+  "lang": "fi",
+  "text": "Kisällipäivät",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.path.s3_text",
+  "lang": "fi",
+  "text": "Pääset saunottajan henkilökohtaiseen käytännön oppiin. Kisällipäivämahdollisuuksia järjestetään kevään ja kesän aikana; lisätietoja koulutuksen alkaessa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.path.s4_title",
+  "lang": "fi",
+  "text": "Näyttöhoidot",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.path.s4_text",
+  "lang": "fi",
+  "text": "Koulutus huipentuu näyttöhoitoihin, joissa pääset soveltamaan oppimaasi käytännössä. Ajankohdat sovitaan jokaisen osallistujan kanssa erikseen.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.kicker",
+  "lang": "fi",
+  "text": "Aikataulu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.title",
+  "lang": "fi",
+  "text": "Vuoden 2027 koulutus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.lead",
+  "lang": "fi",
+  "text": "Koulutusviikonloput alkavat perjantai-iltana savusaunassa toteutettavalla seremonialla, jonka aikana pääset kokemaan viikonlopun teemoja käytännössä. Viikonloput jatkuvat lauantaina ja sunnuntaina teoriaopinnoilla ja päättyvät saunotusharjoitteluun.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 650,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.weekend",
+  "lang": "fi",
+  "text": "viikonloppu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.times_title",
+  "lang": "fi",
+  "text": "Viikonlopun rytmi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.fri",
+  "lang": "fi",
+  "text": "Perjantai",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.fri_time",
+  "lang": "fi",
+  "text": "klo 19–22",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.fri_note",
+  "lang": "fi",
+  "text": "Seremonia savusaunassa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.sat",
+  "lang": "fi",
+  "text": "Lauantai",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.sat_time",
+  "lang": "fi",
+  "text": "klo 11–18",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.sun",
+  "lang": "fi",
+  "text": "Sunnuntai",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.sun_time",
+  "lang": "fi",
+  "text": "klo 9–16",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.weekend_note",
+  "lang": "fi",
+  "text": "Teoriaopinnot ja saunotusharjoittelu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.schedule.swap",
+  "lang": "fi",
+  "text": "Mikäli jokin viikonlopuista ei sovi sinulle, olethan yhteydessä meihin, niin sovitaan ajankohta korvaavalle viikonlopulle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.kicker",
+  "lang": "fi",
+  "text": "Sisältö",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.title",
+  "lang": "fi",
+  "text": "Viikonloppujen sisältö",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w1_label",
+  "lang": "fi",
+  "text": "Ensimmäinen viikonloppu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w1_title",
+  "lang": "fi",
+  "text": "Saunottajatyön filosofia ja käytäntö",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w1_i1",
+  "lang": "fi",
+  "text": "Maailman- ja ihmiskuva, löylyn filosofia ja mytologia",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w1_i2",
+  "lang": "fi",
+  "text": "Saunottamisen historia ja nykyhetki",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w1_i3",
+  "lang": "fi",
+  "text": "Psykologia ja anatomia",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w1_i4",
+  "lang": "fi",
+  "text": "Koe saunaseremonia",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w2_label",
+  "lang": "fi",
+  "text": "Toinen viikonloppu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w2_title",
+  "lang": "fi",
+  "text": "Saunaperinteen juuret ja käytäntö",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w2_i1",
+  "lang": "fi",
+  "text": "Saunan historia ja ylikulttuurillisuus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w2_i2",
+  "lang": "fi",
+  "text": "Itämerensuomalainen saunaperinne",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w2_i3",
+  "lang": "fi",
+  "text": "Saunan filosofia, rakentaminen ja fysiikka",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w2_i4",
+  "lang": "fi",
+  "text": "Saunan lämmitys ja ylläpito",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w3_label",
+  "lang": "fi",
+  "text": "Kolmas viikonloppu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w3_title",
+  "lang": "fi",
+  "text": "Saunottamisesta – Vihtahoidot, turve ja hieronta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w3_i1",
+  "lang": "fi",
+  "text": "Vihdonnan teoria ja vihdan monet nimet sekä vihdottaminen käytännössä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w3_i2",
+  "lang": "fi",
+  "text": "Turpeen, yrttien ja hunajan käyttö saunottamisessa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w3_i3",
+  "lang": "fi",
+  "text": "Hieronta saunassa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w3_i4",
+  "lang": "fi",
+  "text": "Käytännön saunotustyön harjoittelu asiakkaiden kanssa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w3_i5",
+  "lang": "fi",
+  "text": "Koe saunotushoitoja vihtojen, luonnonantimien, turpeen ja hunajan kera",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w4_label",
+  "lang": "fi",
+  "text": "Neljäs viikonloppu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w4_title",
+  "lang": "fi",
+  "text": "Saunottamisesta – Vihdontarituaali",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w4_i1",
+  "lang": "fi",
+  "text": "Metsän antimien mytologia ja käyttö saunotustyössä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w4_i2",
+  "lang": "fi",
+  "text": "Vihdontarituaalin rakenne sekä elementtioppi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w4_i3",
+  "lang": "fi",
+  "text": "Vihdan valmistaminen ja valmiiden vihtojen huolto",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w4_i4",
+  "lang": "fi",
+  "text": "Käytännön harjoittelu asiakkaiden kanssa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w5_label",
+  "lang": "fi",
+  "text": "Viides viikonloppu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w5_title",
+  "lang": "fi",
+  "text": "Saunottamisesta – Saunaseremonia",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w5_i1",
+  "lang": "fi",
+  "text": "Saunaloitsut",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w5_i2",
+  "lang": "fi",
+  "text": "Saunaseremonia ja ryhmäsaunotus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w5_i3",
+  "lang": "fi",
+  "text": "Vuodenkierron ja elämänkaaren rituaalit",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w5_i4",
+  "lang": "fi",
+  "text": "Saunotustyön harjoittelu saunottajan ohjauksessa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.w5_i5",
+  "lang": "fi",
+  "text": "Käytännön harjoittelu asiakkaiden kanssa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.alt1",
+  "lang": "fi",
+  "text": "Saunottaja vihtoo hoitolauteella makaavaa asiakasta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.content.alt2",
+  "lang": "fi",
+  "text": "Saunottaja heittää löylyä savusaunassa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.price.kicker",
+  "lang": "fi",
+  "text": "Hinta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.price.title",
+  "lang": "fi",
+  "text": "Koulutuksen hinta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.price.includes_title",
+  "lang": "fi",
+  "text": "Hintaan sisältyy",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.price.inc1",
+  "lang": "fi",
+  "text": "Lähiviikonloput savusaunaelämyksineen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.price.inc2",
+  "lang": "fi",
+  "text": "Saunotusharjoittelu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.price.excludes",
+  "lang": "fi",
+  "text": "Hintaan ei sisälly ruokailuja tai majoitusta.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.price.deposit",
+  "lang": "fi",
+  "text": "Paikka koulutusryhmästä varataan maksamalla varausmaksu ({{var:deposit}}).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:deposit}}"
+  ],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.price.balance",
+  "lang": "fi",
+  "text": "Loppuosa koulutuksen hinnasta laskutetaan myöhemmin.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.price.offer",
+  "lang": "fi",
+  "text": "Mikäli haluaisit tarjouksen myös ruokailuista ja majoituksesta, voit mainita siitä varausmaksun lisätietolomakkeessa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.price.vat",
+  "lang": "fi",
+  "text": "Yrityksille arvonlisävero lisätään kurssin hintaan.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.price.cta",
+  "lang": "fi",
+  "text": "Ilmoittaudu ja maksa varausmaksu",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.terms.title",
+  "lang": "fi",
+  "text": "Peruutusehdot lyhyesti",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.terms.t1",
+  "lang": "fi",
+  "text": "Ilmoittautuminen on sitova.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.terms.t2",
+  "lang": "fi",
+  "text": "Varausmaksu palautetaan vain lääkärintodistusta vastaan, mutta sen voi siirtää myöhempään vastaavaan kurssiin ilman kuluja.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.terms.t3",
+  "lang": "fi",
+  "text": "Jos perut vähintään 30 vrk ennen kurssin alkua, maksetut kurssimaksut palautetaan 60 € toimistokuluilla vähennettynä.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.terms.t4",
+  "lang": "fi",
+  "text": "Myöhemmin perutessa kurssimaksu palautetaan jäljellä olevien kokonaisten kurssijaksojen osalta vain lääkärintodistusta vastaan (vähennettynä 60 € toimistokuluilla), tai sen voi siirtää myöhempään vastaavaan kurssiin ilman kuluja.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 600,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.terms.link",
+  "lang": "fi",
+  "text": "Lue koko ehdot",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.teachers.kicker",
+  "lang": "fi",
+  "text": "Kouluttajat",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.teachers.title",
+  "lang": "fi",
+  "text": "Opit perinteen kantajilta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.teachers.laura_role",
+  "lang": "fi",
+  "text": "Saunottaja, koulutusten pääopettaja",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.teachers.laura_p1",
+  "lang": "fi",
+  "text": "Sauna-Akka, eli Laura Foon on kokenut saunottaja, itämerensuomalaisen kulttuurin asiantuntija ja koulutettu hieroja. Laura toimii Sipoonjoen perinnesaunan saunottajana ja koulutusten pääopettajana. Hän myös emännöi Saunan Naiset-, Spirit of Sauna – ja Tietäjä-podcasteja.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 700,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.teachers.laura_p2",
+  "lang": "fi",
+  "text": "Laura ammentaa saunotuksissaan mytologian maailmasta loitsujen ja rituaalien muodossa, tuoden itämerensuomalaisen perinneviisauden tämän päivän ihmisen koettavaksi ja nautittavaksi.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 500,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.teachers.joonas_role",
+  "lang": "fi",
+  "text": "Saunottaja, sauna- ja podcast-isäntä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.teachers.joonas_p1",
+  "lang": "fi",
+  "text": "Joonas Vaarala on sauna- ja podcast-isäntä, saunottaja ja koulutettu hieroja. Joonas on jo vuosien ajan isännöinyt Havuhattu-podcastia, jossa pohditaan saunaan liittyvien teemojen lisäksi muun muassa itämerensuomalaisen mytologian, syväpsykologian ja ekologian kysymyksiä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 700,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.teachers.otto_role",
+  "lang": "fi",
+  "text": "Sauna- ja podcast-isäntä, joogaopettaja",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.teachers.otto_p1",
+  "lang": "fi",
+  "text": "Otto Kronqvist on sauna- sekä podcast-isäntä ja joogaopettaja. Otto tunnetaan Havuhattu-, Joogaradio- ja Spirit of Sauna -podcasteista. Hän työskentelee Sipoonjoen perinnesaunan isäntänä ja kouluttaa joogaopettajia Shakta Joogakoulun opettajankoulutuksessa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 650,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.teachers.otto_p2",
+  "lang": "fi",
+  "text": "Otto on koulutukseltaan filosofi ja yhteiskuntahistorioitsija ja hänellä on vankka, yli vuosikymmenen mittainen kokemus hyvinvointialan yrittäjyydestä.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.teachers.saara_role",
+  "lang": "fi",
+  "text": "Perinnesaunan emäntä, Metsämieli-ohjaaja",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.teachers.saara_p1",
+  "lang": "fi",
+  "text": "Saara on Sipoonjoen perinnesaunan emäntä, opettaja ja Metsämieli-ohjaaja. Saara järjestää naisten tapahtumia Sipoonjoen perinnesaunalla sekä emännöi yhdessä Lauran kanssa Saunan Naiset -podcastia.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 500,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.place.kicker",
+  "lang": "fi",
+  "text": "Käytännössä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.place.title",
+  "lang": "fi",
+  "text": "Paikka ja saapuminen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.place.where_title",
+  "lang": "fi",
+  "text": "Missä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.place.where",
+  "lang": "fi",
+  "text": "Sipoonjoen perinnesauna sijaitsee Sipoonjoen rannalla Sipoon Hindsbyssä, Sipoonkorven kansallispuiston kupeessa. Teoriaopinnot pidetään hirsimökillä, käytännön harjoittelu savusaunassa ja hoitosauna Raunissa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 550,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.place.arrive_title",
+  "lang": "fi",
+  "text": "Saapuminen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.place.arrive",
+  "lang": "fi",
+  "text": "Osoite on Hindsbyntie 124, 04130 Sipoo. Parhaiten pääset omalla autolla tai pyörällä; bussi 841 kulkee Itäkeskuksesta Broböleen, josta on noin kilometri kävelyä. Pysäköinti on maksuton saunan omalla alueella.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 550,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.place.stay_title",
+  "lang": "fi",
+  "text": "Ruokailu ja majoitus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.place.stay",
+  "lang": "fi",
+  "text": "Ruokailut ja majoitus eivät sisälly hintaan. Jos haluat tarjouksen niistä, mainitse siitä varausmaksun lisätietolomakkeessa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.place.bring_title",
+  "lang": "fi",
+  "text": "Mukaan",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.place.bring",
+  "lang": "fi",
+  "text": "Mukavat vaatteet, uima-asu ja avoin mieli. Lähetämme tarkemmat ohjeet ennen koulutuksen alkua.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.place.map",
+  "lang": "fi",
+  "text": "Avaa kartta",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.kicker",
+  "lang": "fi",
+  "text": "Kysyttyä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.title",
+  "lang": "fi",
+  "text": "Usein kysyttyä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.q1",
+  "lang": "fi",
+  "text": "Tarvitsenko aiempaa kokemusta saunottamisesta?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.a1",
+  "lang": "fi",
+  "text": "Et tarvitse. Koulutus sopii sekä aloittelijoille että jo saunan parissa työskenteleville, jotka haluavat syventää osaamistaan.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.q2",
+  "lang": "fi",
+  "text": "Entä jos en pääse johonkin viikonloppuun?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.a2",
+  "lang": "fi",
+  "text": "Mikäli jokin viikonlopuista ei sovi sinulle, olethan yhteydessä meihin, niin sovitaan ajankohta korvaavalle viikonlopulle.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.q3",
+  "lang": "fi",
+  "text": "Miten ilmoittaudun?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.a3",
+  "lang": "fi",
+  "text": "Ilmoittaudu verkkokaupassa ja maksa varausmaksu. Paikkasi koulutusryhmässä on varattu, kun varausmaksu on maksettu.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.q4",
+  "lang": "fi",
+  "text": "Sisältyvätkö ruokailut ja majoitus?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.a4",
+  "lang": "fi",
+  "text": "Eivät sisälly. Mikäli haluaisit tarjouksen myös ruokailuista ja majoituksesta, voit mainita siitä varausmaksun lisätietolomakkeessa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.q5",
+  "lang": "fi",
+  "text": "Onko koulutus fyysisesti raskas?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.a5",
+  "lang": "fi",
+  "text": "Koulutukseen kuuluu saunomista, lämpöä ja käytännön harjoittelua, mutta se sopii useimmille. Jos sinulla on todettu sairaus tai lämpöön liittyviä huolia, kysy lääkäriltä ennen ilmoittautumista. Sauna-alue ei ole esteetön: alueella on jonkin verran portaita.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 650,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.q6",
+  "lang": "fi",
+  "text": "Onko koulutus uskonnollinen?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.a6",
+  "lang": "fi",
+  "text": "Ei ole. Koulutus ei ole sidoksissa mihinkään uskontoon tai vakaumukseen. Se nojaa suomalaiseen saunaperinteeseen, itämerensuomalaiseen maailmankuvaan ja kulttuuriperintöön.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 450,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.q7",
+  "lang": "fi",
+  "text": "Mitä jos joudun perumaan?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.faq.a7",
+  "lang": "fi",
+  "text": "Ilmoittautuminen on sitova. Varausmaksun ja kurssimaksun voi siirtää myöhempään vastaavaan kurssiin ilman kuluja. Palautukset on kerrottu peruutusehdoissa yllä ja sivulla Ehdot.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 450,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.contact.kicker",
+  "lang": "fi",
+  "text": "Yhteys",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.contact.title",
+  "lang": "fi",
+  "text": "Lähde kanssamme matkalle löylyn syvimpään olemukseen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.contact.text",
+  "lang": "fi",
+  "text": "Ilmoittaudu koulutukseen tai kysy lisää. Vastaamme mielellämme.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.contact.cta",
+  "lang": "fi",
+  "text": "Ilmoittaudu koulutukseen",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.footer.tag",
+  "lang": "fi",
+  "text": "Sipoonjoen perinnesauna · Havuhattu Oy",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.koulutus.footer.site",
+  "lang": "fi",
+  "text": "Sipoonjoen perinnesauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "seo.training.title",
+  "lang": "en",
+  "text": "Saunotus – Sauna practitioner training in Finland | Sipoonjoen Perinnesauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "seo.training.description",
+  "lang": "en",
+  "text": "Sauna practitioner training in Finnish sauna rituals and smoke sauna culture in Sipoo, Finland: intro course, seasonal retreats and a 15-day full training.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "seo.training.og_alt",
+  "lang": "en",
+  "text": "A sauna practitioner holding a birch vihta in a candle-lit smoke sauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.brand",
+  "lang": "en",
+  "text": "Saunotus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.brand_sub",
+  "lang": "en",
+  "text": "Sauna practitioner training",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.nav.label",
+  "lang": "en",
+  "text": "Training sections",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.nav.what",
+  "lang": "en",
+  "text": "Saunotus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.nav.paths",
+  "lang": "en",
+  "text": "Paths",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.nav.dates",
+  "lang": "en",
+  "text": "Dates & prices",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.nav.stay",
+  "lang": "en",
+  "text": "Your stay",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.nav.faq",
+  "lang": "en",
+  "text": "FAQ",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.nav.cta",
+  "lang": "en",
+  "text": "Ask a question",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.lang_switch",
+  "lang": "en",
+  "text": "Suomeksi",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.hero.eyebrow",
+  "lang": "en",
+  "text": "Sauna practitioner training · Finland",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.hero.title",
+  "lang": "en",
+  "text": "Learn the art of Finnish saunotus",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.hero.text",
+  "lang": "en",
+  "text": "Immersive sauna practitioner training in traditional Finnish sauna rituals, authentic smoke sauna culture and the living practice of saunotus in Finland.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.hero.cta",
+  "lang": "en",
+  "text": "Explore training paths",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.hero.cta2",
+  "lang": "en",
+  "text": "Ask a question",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.hero.alt",
+  "lang": "en",
+  "text": "A sauna practitioner holding a birch vihta in a candle-lit smoke sauna with guests on the benches",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.hero.fact1",
+  "lang": "en",
+  "text": "Sipoo, around 40 minutes east of Helsinki",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.hero.fact2",
+  "lang": "en",
+  "text": "Small groups, held in English",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.hero.fact3",
+  "lang": "en",
+  "text": "Accommodation, meals and airport transport included",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.what.kicker",
+  "lang": "en",
+  "text": "The tradition",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.what.title",
+  "lang": "en",
+  "text": "What is saunotus?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.what.text",
+  "lang": "en",
+  "text": "Saunotus is a guided multisensory sauna ritual rooted in Finnish cultural heritage. It brings ancient sauna traditions to life through mythology, ritual singing, natural treatments, scents, heat, and löyly — the steam and spirit of the sauna.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 650,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.what.text2",
+  "lang": "en",
+  "text": "This training is rooted in living Finnish sauna tradition, authentic smoke sauna practice and long-term cultural research. Rather than focusing only on performance or entertainment, the training explores sauna as a ritual, cultural and human experience.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 650,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.what.alt",
+  "lang": "en",
+  "text": "A sauna practitioner throwing löyly in the smoke sauna while guests sit on the benches",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.kicker",
+  "lang": "en",
+  "text": "Choose your path",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.title",
+  "lang": "en",
+  "text": "Three ways into the tradition",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.lead",
+  "lang": "en",
+  "text": "From introductory experiences to immersive multi-season training in authentic Finnish sauna culture.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.intro_name",
+  "lang": "en",
+  "text": "Intro course",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.intro_tag",
+  "lang": "en",
+  "text": "3-day introduction",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.intro_text",
+  "lang": "en",
+  "text": "A 3-day introduction into Finnish sauna rituals, meditative steam sessions, and herbal practices. Learn by doing in a small group and build a strong foundation for deeper training.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 450,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.single_name",
+  "lang": "en",
+  "text": "Single retreat",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.single_tag",
+  "lang": "en",
+  "text": "Deep dive into one theme",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.single_text",
+  "lang": "en",
+  "text": "Join one of our three themed retreats held throughout the year. Each retreat offers a different focus, allowing you to deepen your practice step by step.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.full_name",
+  "lang": "en",
+  "text": "Full training",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.full_tag",
+  "lang": "en",
+  "text": "15-day sauna immersion",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.full_text",
+  "lang": "en",
+  "text": "Combines all three retreats into one complete and immersive training experience. Designed for those ready to fully commit, deepen their practice, and step fully into the path.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 450,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.from",
+  "lang": "en",
+  "text": "from",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.more",
+  "lang": "en",
+  "text": "Dates and details",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.how_title",
+  "lang": "en",
+  "text": "How the path works",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.paths.how_text",
+  "lang": "en",
+  "text": "The Intro Course is a short introduction to Finnish sauna rituals, saunotus and guiding practices. After the introduction, you may continue by joining individual seasonal courses separately over time, or complete the entire training pathway across multiple seasons and years. The Full Training is an intensive two-week immersion that combines the complete three-course training pathway into one deeper continuous experience.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 1100,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.quote.text",
+  "lang": "en",
+  "text": "Completing all three Sauna Practitioner training modules at Perinnesauna allowed me to truly experience authentic Finnish sauna culture. Each visit to Finland, in every season, brought new understanding of saunotus and sauna healing. I now carry these teachings into my own work in Ireland.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 750,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.quote.text2",
+  "lang": "en",
+  "text": "The journey also inspired me to rediscover Ireland’s own ancient sweat-bathing traditions that were nearly forgotten.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.quote.name",
+  "lang": "en",
+  "text": "Eva, Ireland",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.dates.kicker",
+  "lang": "en",
+  "text": "Dates & prices",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.dates.title",
+  "lang": "en",
+  "text": "Upcoming trainings",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.dates.deposit",
+  "lang": "en",
+  "text": "A {{var:deposit}} reservation fee is paid when booking. The remaining balance is invoiced later.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [
+   "{{var:deposit}}"
+  ],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.intro.label",
+  "lang": "en",
+  "text": "Intro course",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.intro.title",
+  "lang": "en",
+  "text": "3-day introduction to sauna healing",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.intro.text",
+  "lang": "en",
+  "text": "A 3-day introduction into Finnish sauna rituals, meditative steam sessions, and herbal practices. Learn by doing in a small group and build a strong foundation for deeper training.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 450,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.intro.learn_title",
+  "lang": "en",
+  "text": "You will learn",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.intro.l1",
+  "lang": "en",
+  "text": "Opening & closing löyly rituals",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.intro.l2",
+  "lang": "en",
+  "text": "Herbal löyly and birch vihta rituals",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.intro.l3",
+  "lang": "en",
+  "text": "Guiding a meditative sauna experience",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.intro.l4",
+  "lang": "en",
+  "text": "The meaning of löyly — the soul, spirit, and breath of the sauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.intro.single",
+  "lang": "en",
+  "text": "Single room surcharge: {{var:price}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:price}}"
+  ],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.intro.cta",
+  "lang": "en",
+  "text": "Join the Intro Course",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.included.title",
+  "lang": "en",
+  "text": "Included",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.included.i1",
+  "lang": "en",
+  "text": "Accommodation",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.included.i2",
+  "lang": "en",
+  "text": "Daily meals",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.included.i3",
+  "lang": "en",
+  "text": "Airport transportation",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.included.i4",
+  "lang": "en",
+  "text": "Full guidance and support",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.label",
+  "lang": "en",
+  "text": "Single retreat",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.title",
+  "lang": "en",
+  "text": "Deep dive into one theme",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.text",
+  "lang": "en",
+  "text": "Three themed retreats follow the seasons. Join one, or come back season by season to complete the path.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.days",
+  "lang": "en",
+  "text": "5 days",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r1_name",
+  "lang": "en",
+  "text": "Sauna Healing",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r1_tag",
+  "lang": "en",
+  "text": "Ritual, heat, and song",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r1_text",
+  "lang": "en",
+  "text": "Learn the essentials of sauna ritual and elemental healing",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r1_i1",
+  "lang": "en",
+  "text": "Guide a Finnish-style sauna ritual",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r1_i2",
+  "lang": "en",
+  "text": "Basics of smoke sauna heating & sauna building",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r1_i3",
+  "lang": "en",
+  "text": "Elemental healing: theory & practice",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r1_i4",
+  "lang": "en",
+  "text": "Peat and honey body treatments",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r2_name",
+  "lang": "en",
+  "text": "Vihta & Herbs",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r2_tag",
+  "lang": "en",
+  "text": "Relaxation and healing with nature",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r2_text",
+  "lang": "en",
+  "text": "Explore folk sauna healing and Finnish vihta traditions",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r2_i1",
+  "lang": "en",
+  "text": "Vihta (whisk) bathing",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r2_i2",
+  "lang": "en",
+  "text": "Basics of folk healing",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r2_i3",
+  "lang": "en",
+  "text": "Treatments based on väkioppi (elemental theory)",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r2_i4",
+  "lang": "en",
+  "text": "Herbal massage",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r3_name",
+  "lang": "en",
+  "text": "Forest Sauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r3_tag",
+  "lang": "en",
+  "text": "Ritual and healing with nature",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r3_text",
+  "lang": "en",
+  "text": "Ritual and healing in the Finnish forest",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r3_i1",
+  "lang": "en",
+  "text": "The mythology and astrology of the forest",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r3_i2",
+  "lang": "en",
+  "text": "DIY herbal treatments",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.r3_i3",
+  "lang": "en",
+  "text": "Guiding forest sauna ceremonies for groups",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.tba",
+  "lang": "en",
+  "text": "Next dates will be announced soon. Ask us about them.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.ask",
+  "lang": "en",
+  "text": "Ask about dates",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.cta",
+  "lang": "en",
+  "text": "Book now",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.extras_title",
+  "lang": "en",
+  "text": "Optional extras",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.x1_name",
+  "lang": "en",
+  "text": "Apprenticeship Weekend",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.x1_text",
+  "lang": "en",
+  "text": "Stay for an additional 3-day hands-on apprenticeship after the retreat. Assist in sauna sessions and deepen your skills through practical experience.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.x2_name",
+  "lang": "en",
+  "text": "Single room surcharge",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.x2_text",
+  "lang": "en",
+  "text": "Enjoy the comfort and privacy of your own room for the duration of the retreat. Limited availability.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.retreats.every",
+  "lang": "en",
+  "text": "Included in every retreat: accommodation · daily meals & snacks · airport transport · guided training",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.full.label",
+  "lang": "en",
+  "text": "Full training",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.full.title",
+  "lang": "en",
+  "text": "15-day sauna immersion",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.full.text",
+  "lang": "en",
+  "text": "Combines all three retreats into one complete and immersive training experience. Designed for those ready to fully commit, deepen their practice, and step fully into the path.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 450,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.full.modules",
+  "lang": "en",
+  "text": "Sauna Healing · Vihta & Herbs · Forest Sauna Ceremony",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.full.note",
+  "lang": "en",
+  "text": "The second week includes the content of the other two retreats in condensed form.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 250,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.full.single",
+  "lang": "en",
+  "text": "Single room surcharge: {{var:price}}",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [
+   "{{var:price}}"
+  ],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.full.cta",
+  "lang": "en",
+  "text": "Book the Full Training",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.kicker",
+  "lang": "en",
+  "text": "Your stay in Finland",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.title",
+  "lang": "en",
+  "text": "Everything taken care of",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.lead",
+  "lang": "en",
+  "text": "Accommodation, meals and airport transportation are included in the training programs unless otherwise stated. You only need to get yourself to Finland.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.place_title",
+  "lang": "en",
+  "text": "Where",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.place",
+  "lang": "en",
+  "text": "The training takes place at Perinnesauna in Sipoo, Finland, around 40 minutes east of Helsinki in an authentic traditional smoke sauna environment. The Sipoonjoki river flows directly beside the sauna, surrounded by peaceful Finnish countryside and forest.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 650,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.arrive_title",
+  "lang": "en",
+  "text": "Getting here",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.arrive",
+  "lang": "en",
+  "text": "Fly to Helsinki Airport. Airport transportation is included, as is transport between the accommodation and the sauna, so you do not need a car.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.sleep_title",
+  "lang": "en",
+  "text": "Accommodation",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.sleep",
+  "lang": "en",
+  "text": "The accommodation is located a short drive from the sauna at Riddars manor, with private or shared twin rooms depending on the program and availability.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.food_title",
+  "lang": "en",
+  "text": "Food",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.food",
+  "lang": "en",
+  "text": "Breakfast, lunch, snacks and electrolytes during training sessions and sauna practice, as well as dinner, are included. The food is based on nourishing home-style meals inspired by Finnish everyday cooking. Vegetarian / vegan meals and most common dietary requirements can also be accommodated.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 750,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.lang_title",
+  "lang": "en",
+  "text": "Language",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.lang",
+  "lang": "en",
+  "text": "The training is held in English. Traditional sauna songs, chants and ritual expressions are practiced in Finnish; we translate and explore their meanings together.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 450,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.season_title",
+  "lang": "en",
+  "text": "Seasons",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.stay.season",
+  "lang": "en",
+  "text": "Each retreat follows its season. February is the Finnish winter, so pack warm layers, a hat and gloves. In June the nights are light.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.terms.title",
+  "lang": "en",
+  "text": "Booking and cancellation",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.terms.text",
+  "lang": "en",
+  "text": "Registration is binding. The reservation fee is refunded only with a medical certificate preventing participation, but it can be transferred to a later equivalent course free of charge. Course fees are refunded minus a €60 administrative fee if you cancel at least 30 days before the start.",
+  "class": "protected",
+  "kind": "plain",
+  "max_len": 750,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.terms.link",
+  "lang": "en",
+  "text": "Read the full terms",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.kicker",
+  "lang": "en",
+  "text": "Practical questions",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.title",
+  "lang": "en",
+  "text": "Before you join",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.lead",
+  "lang": "en",
+  "text": "A few practical questions we are often asked before joining the training.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.q1",
+  "lang": "en",
+  "text": "Do I need previous sauna experience?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.a1",
+  "lang": "en",
+  "text": "No previous professional experience is required. The training is designed for both beginners and experienced practitioners who wish to deepen their understanding of Finnish sauna culture and saunotus.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 500,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.q2",
+  "lang": "en",
+  "text": "Is the training physically demanding?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.a2",
+  "lang": "en",
+  "text": "The training includes sauna bathing, heat exposure and hands-on practice, but it is designed to be accessible for most participants. If you have any diagnosed medical conditions or concerns related to heat exposure, we recommend consulting your doctor before joining the training. All sauna sessions, treatments and training exercises are guided and supervised, and we take great care in supporting and monitoring the wellbeing of participants throughout the training.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 1200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.q3",
+  "lang": "en",
+  "text": "How many participants are there?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.a3",
+  "lang": "en",
+  "text": "We work in small groups to allow personal guidance, deeper discussion and immersive practice. Group sizes vary depending on the training format and season, but we rarely have more than six participants at the same time.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 550,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.q4",
+  "lang": "en",
+  "text": "Is this a spiritual or religious training?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.a4",
+  "lang": "en",
+  "text": "The training is not connected to any religion or belief system. The approach is grounded in Finnish sauna tradition, human experience, ritual, presence and cultural practice. The training also explores ancient Finnic worldview and traditional Baltic-Finnic cultural heritage, while encouraging participants to reflect on their own relationship with nature, sauna and the surrounding world.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 1000,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.q5",
+  "lang": "en",
+  "text": "Will I receive a certification?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.a5",
+  "lang": "en",
+  "text": "Participants receive recognition of completed training modules. The focus of the training is practical understanding, embodied experience and long-term development in sauna practice.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 500,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.q6",
+  "lang": "en",
+  "text": "What should I bring with me?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.a6",
+  "lang": "en",
+  "text": "We will provide detailed preparation information before the training, but in general participants only need comfortable clothing, swimwear and openness to the experience.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 450,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.q7",
+  "lang": "en",
+  "text": "Is the training suitable for sauna professionals?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.a7",
+  "lang": "en",
+  "text": "Yes. The training is suitable both for newcomers and for experienced sauna practitioners wishing to deepen their understanding of traditional Finnish sauna culture and ritual work.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 450,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.q8",
+  "lang": "en",
+  "text": "How do I pay?",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.faq.a8",
+  "lang": "en",
+  "text": "A {{var:deposit}} reservation fee is paid online when booking. The remaining balance is invoiced later.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [
+   "{{var:deposit}}"
+  ],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.contact.kicker",
+  "lang": "en",
+  "text": "Ask about the training",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.contact.title",
+  "lang": "en",
+  "text": "Tell us about yourself",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.contact.text",
+  "lang": "en",
+  "text": "We personally review all inquiries. Tell us a little about yourself and your interest in Finnish sauna culture and training.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 350,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.contact.cta",
+  "lang": "en",
+  "text": "Email us",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.contact.mail_subject",
+  "lang": "en",
+  "text": "Sauna practitioner training",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.footer.tag",
+  "lang": "en",
+  "text": "Saunotus – Sauna practitioner training · Havuhattu Oy · Smoke sauna in Sipoo",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.footer.site",
+  "lang": "en",
+  "text": "Sipoonjoen Perinnesauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.teachers.kicker",
+  "lang": "en",
+  "text": "Your teachers",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.teachers.title",
+  "lang": "en",
+  "text": "Learn from the keepers of the tradition",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.teachers.laura_role",
+  "lang": "en",
+  "text": "Sauna practitioner, lead teacher",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.teachers.laura_p1",
+  "lang": "en",
+  "text": "Laura Foon, known as Sauna-Akka, is an experienced sauna practitioner, an expert in Baltic-Finnic culture and a trained massage therapist. She is the lead teacher of our trainings and draws on mythology, incantations and rituals, bringing traditional Finnic wisdom to life for people today.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 750,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.teachers.joonas_role",
+  "lang": "en",
+  "text": "Sauna practitioner and host",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.teachers.joonas_p1",
+  "lang": "en",
+  "text": "Joonas Vaarala is a sauna and podcast host, sauna practitioner and trained massage therapist. For years he has hosted the Havuhattu podcast on sauna, Finnic mythology, depth psychology and ecology.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 500,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.teachers.otto_role",
+  "lang": "en",
+  "text": "Sauna host, yoga teacher",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.teachers.otto_p1",
+  "lang": "en",
+  "text": "Otto Kronqvist is a sauna and podcast host and a yoga teacher who trains yoga teachers at Shakta Yoga School. A philosopher and social historian by education, he has more than a decade of experience as a wellbeing entrepreneur.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 600,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.teachers.saara_role",
+  "lang": "en",
+  "text": "Hostess of the sauna, Metsämieli guide",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ },
+ {
+  "key": "page.training.teachers.saara_p1",
+  "lang": "en",
+  "text": "Saara is the hostess of Sipoonjoen Perinnesauna, a teacher and a Metsämieli (forest mind) guide. She organises women’s events at the sauna and co-hosts the Saunan Naiset podcast with Laura.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 500,
+  "placeholders": [],
+  "reason": "Koulutussivut /koulutus/ ja /training/ (Joonas 8.12.2026): kaikki näkyvät tekstit muokattaviksi hallinnassa (tuonti 223)"
+ }
+]

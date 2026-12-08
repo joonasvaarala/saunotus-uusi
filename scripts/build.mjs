@@ -14,6 +14,7 @@ import { validLegacyRedirects, redirectHtml } from '../src/seo-enhance.mjs';
 import { imageTransformsOn } from '../booking/shop/src/product-image.js';
 import { assertNoRenderImageUrls } from './check-image-urls.mjs';
 import { joulu, JOULU_PATH } from '../src/joulu-landing.mjs';
+import { koulutus, training, KOULUTUS_PATH, TRAINING_PATH } from '../src/training-pages.mjs';
 
 const OUT = process.env.DIST || 'dist';
 rmSync(OUT, { recursive: true, force: true });
@@ -76,6 +77,11 @@ write('/404.html', R.notFound());
 // Piilosivu /joulu/ (src/joulu-landing.mjs): ei site.pages-listassa → ei sitemapissa eikä valikoissa; mikään sivu ei linkitä sinne.
 pageFns.set(JOULU_PATH, () => joulu());
 write(JOULU_PATH, joulu());
+// Koulutussivut /koulutus/ (FI) ja /training/ (EN) (src/training-pages.mjs): piilossa hakukoneilta (noindex + robots.txt), ei site.pages-listassa → ei sitemapissa eikä valikoissa.
+pageFns.set(KOULUTUS_PATH, () => koulutus());
+write(KOULUTUS_PATH, koulutus());
+pageFns.set(TRAINING_PATH, () => training());
+write(TRAINING_PATH, training());
 // Hallinnan Tekstit-näkymä lukee tästä, mitkä avaimet päivittyvät sivulle heti (muut vasta seuraavassa julkaisussa). Ei salaisuuksia: vain avainlista.
 // Paketti 11: vanhat WordPress-polut HTML-ohjauksina (aina noindex, eivät sitemap.xml:ään). Nykyiset polut ohitetaan (validLegacyRedirects).
 // Jos sisältöosio (artikkelit) on jo kirjoittanut saman polun, olemassa olevaa sivua ei koskaan korvata ohjauksella.
@@ -102,6 +108,8 @@ if (liveSince) {
       for (const [key, paths] of Object.entries(site.pages)) for (const lang of ['fi', 'en']) if (paths[lang]) write(paths[lang], render[key](lang));
       write('/404.html', R.notFound());
       write(JOULU_PATH, joulu());
+      write(KOULUTUS_PATH, koulutus());
+      write(TRAINING_PATH, training());
       await renderHomePreview(OUT, { write, cacheDir: articleData.cacheDir, log: quiet });
     } finally { txTag.fn = null; undoContent(); taggingRound = false; }
   };
@@ -169,6 +177,6 @@ const alt = (k) => ['fi', 'en'].filter((l) => site.pages[k][l]).map((l) => `<xht
 const xe = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const articleUrls = articles.sitemap.map((u) => `<url><loc>${xe(u.loc)}</loc><lastmod>${u.lastmod}</lastmod>${u.alternates.map((a) => `<xhtml:link rel="alternate" hreflang="${xe(a.hreflang)}" href="${xe(a.href)}"/>`).join('')}</url>`);
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...urls.map((u) => `<url><loc>${abs(u.path)}</loc><lastmod>${today}</lastmod>${alt(u.key)}</url>`), ...articleUrls].join('\n')}\n</urlset>\n`);
-write('/robots.txt', isTest ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /_siirto/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+write('/robots.txt', isTest ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /_siirto/\nDisallow: /koulutus/\nDisallow: /training/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 if (!imageTransformsOn()) assertNoRenderImageUrls(OUT);
 console.log(`build ok: ${urls.length + 1 + articles.pages.length} sivua (sisältöosio ${articles.pages.length}, vanhojen osoitteiden ohjaussivuja ${legacy.length}), ympäristö=${isTest ? 'test (noindex)' : 'prod'}, ${SITE_URL}`);
