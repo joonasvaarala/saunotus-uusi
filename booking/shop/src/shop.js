@@ -20,6 +20,7 @@ import { daySlotsAvailableFirst } from './day-slot-order.js';
 import { usesStartPicker } from './slot-groups.js';
 import { createSlotPicker } from './slot-start-ui.js';
 import { indexShopEvents, missingEventProducts, ensureEventProduct, eventIsFull, eventWaitlistPath, byEventStart } from './event-full.js';
+import { isUnlistedEvent } from './week-live.js';
 import { loadProducts as loadTreatmentProducts, splitCatalog, isListed as treatmentListed, isTreatmentBooking, loadAvailability as loadTreatmentSlots, horizonDays as treatmentHorizon, timeToken as treatmentTimeToken, isRetryable as treatmentRetryable } from './treatments.js';
 import { pickCatalog } from './catalog-audience.js';
 import { heroShort, cardShort, fallbackDesc, leadShort, dayCardExcerpt } from './short-desc.js';
@@ -305,7 +306,7 @@ async function viewList(query) {
   const eventIndex = indexShopEvents(events);
   for (const p of missingEventProducts(state.catalog, events)) state.catalog.push(p);
   if (S.audience === 'business') state.catalog = productsForAudience(state.catalog, 'business');
-  const cat = listedProducts(productsForAudience([...state.catalog, ...state.treatments.filter(treatmentListed)], S.audience));   // linkkikoulutus ja lisätuotteet eivät näy listalla; tuotesivu toimii
+  const cat = listedProducts(productsForAudience([...state.catalog, ...state.treatments.filter(treatmentListed)], S.audience)).filter((p) => !isUnlistedEvent(p));   // linkkikoulutus, lisätuotteet ja piilotapahtumat (UNLISTED_EVENT_SLUGS) eivät näy listalla; tuotesivu ja päivänäkymä toimivat
   const kinds = chipsFor(cat).filter((x) => S.audience !== 'business' || x !== 'tapahtuma');   // tyhjä kategoria ei saa chippiä; yrityksille ei Tapahtumat-chippiä
   const k = kinds.includes(query.get('k')) ? query.get('k') : 'all';
   let list = cat.filter((p) => k === 'all' || kindOf(p) === k);

@@ -196,6 +196,15 @@ test('hoitojen aikaikkuna: myöhäiset viikot eivät hae hoitoja, vihje seuraavi
   assert.equal(eventHint([ev('x', 'X', [occ('2026-11-20', '17:00', '18:00')])], { after: '2026-11-22', now: NOW, hrefs }).length, 0);
 });
 
+test('piilotapahtuma näkyy viikko-ohjelmassa mutta ei viikon jälkeisessä tapahtumavihjeessä', () => {
+  const slug = 'saunotusrituaali-opiskelijan-vetamana';
+  const hidden = ev(slug, 'Saunotusrituaali opiskelijan vetämänä', [occ('2026-11-20', '14:00', '14:30'), occ('2026-11-20', '15:00', '15:30')]);
+  const m = week({ events: [hidden] });
+  assert.deepEqual(day(m, '2026-11-20').events.map((x) => x.name), ['Saunotusrituaali opiskelijan vetämänä'], 'viikkokalenterissa näkyy');
+  const later = ev(slug, 'Saunotusrituaali opiskelijan vetämänä', [occ('2026-12-04', '14:00', '14:30')]);
+  assert.deepEqual(eventHint([later], { after: START, now: NOW, hrefs }), [], 'ei vihjeessä');
+});
+
 test('menneet päivät ja puuttuva haku: publicNone vain ladatulle tulevalle päivälle', () => {
   const m = week({ start: START, today: '2026-11-18', now: Date.parse('2026-11-18T06:00:00Z') });
   assert.equal(day(m, '2026-11-16').past, true);

@@ -69,8 +69,15 @@ export function freeShopEvents(events, now = Date.now()) {
     .sort((a, b) => String(a.occurrences[0].starts_at).localeCompare(String(b.occurrences[0].starts_at)) || String(a.slug).localeCompare(String(b.slug)));
 }
 
-/** Näitä ei nosteta etusivun tapahtumakortteihin; kaupassa (/varaa) ne pysyvät varattavina. */
-export const HOME_UNFEATURED_EVENT_SLUGS = new Set(['naisten-joulusauna']);
+/**
+ * Piilotapahtumat: eivät näy missään tapahtumalistassa (etusivun ja muiden sivujen tapahtumakortit, /varaa/-listan Tapahtumat-välilehti),
+ * mutta suora linkki /varaa/#/tuote/<slug>, päivänäkymä ja etusivun viikko-ohjelma näyttävät ne. Lisää slug tähän, kun tapahtumaa ei mainosteta.
+ */
+export const UNLISTED_EVENT_SLUGS = new Set(['saunotusrituaali-opiskelijan-vetamana']);
+export const isUnlistedEvent = (p) => UNLISTED_EVENT_SLUGS.has(p?.slug);
+
+/** Näitä ei nosteta etusivun tapahtumakortteihin; kaupassa (/varaa) naisten-joulusauna pysyy listalla ja varattavana. */
+export const HOME_UNFEATURED_EVENT_SLUGS = new Set(['naisten-joulusauna', ...UNLISTED_EVENT_SLUGS]);
 
 export function homeEventCards(rows) {
   return (Array.isArray(rows) ? rows : []).filter((ev) => ev && !HOME_UNFEATURED_EVENT_SLUGS.has(ev.slug));

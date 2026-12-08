@@ -126,7 +126,7 @@ test('selectHomeEvents: Sipoonjoen joulusauna etusivulle, Naisten jouluista saun
     e: lib.e, money: lib.money, arrow: 'Varaa →',
     link: (x) => lib.pageHref('book', 'fi', C.shopHash(x.slug)), img: () => '',
   });
-  assert.match(html, /data-hide-events="naisten-joulusauna"/);
+  assert.match(html, /data-hide-events="naisten-joulusauna,saunotusrituaali-opiskelijan-vetamana"/);
   assert.match(html, /href="\/varaa\/#\/tuote\/sipoonjoen-joulusauna"/);
   assert.match(html, /Sipoonjoen joulusauna/);
   assert.match(html, /59/);
@@ -140,4 +140,32 @@ test('kb-vienti ja snapshot: events_shop public_eventsistä, vain julkiset kent�
   const snap = readFileSync(join(repo, 'scripts/kb-snapshot.mjs'), 'utf8');
   assert.match(snap, /if \(Array\.isArray\(raw\.events_shop\)\)/);
   assert.doesNotMatch(snap.slice(snap.indexOf('events_shop')), /'remaining'|'email'|'phone'/);
+});
+
+// Piilotapahtuma (UNLISTED_EVENT_SLUGS): ei kortteihin (FI/EN) eikä /varaa/-listalle, mutta viikko-ohjelma, päivänäkymä ja suora linkki toimivat.
+test('piilotapahtuma saunotusrituaali-opiskelijan-vetamana: ei etusivun korteissa, data-hide-events FI ja EN; kaupan data säilyy', async () => {
+  const W = await import(pathToFileURL(join(repo, 'booking/shop/src/week-live.js')).href);
+  const slug = 'saunotusrituaali-opiskelijan-vetamana';
+  const list = [
+    ev({ product_id: 124, slug, name: 'Saunotusrituaali opiskelijan vetämänä', name_en: 'Sauna ritual led by a student', price: 20 }, [o('2026-12-11T12:00:00Z', '2026-12-11T12:30:00Z'), o('2026-12-11T13:00:00Z', '2026-12-11T13:30:00Z')]),
+    ev({ product_id: 113, slug: 'sipoonjoen-joulusauna', name: 'Sipoonjoen joulusauna', price: 59 }, [o('2026-12-19T12:00:00Z', '2026-12-19T14:00:00Z')]),
+  ];
+  assert.equal(W.isUnlistedEvent({ slug }), true);
+  assert.equal(W.isUnlistedEvent({ slug: 'naisten-joulusauna' }), false, 'naisten-joulusauna pysyy /varaa-listalla');
+  assert.equal(W.isUnlistedEvent(null), false);
+  assert.ok(C.selectShopEvents(list, NOW).some((x) => x.slug === slug), 'kaupan/viikko-ohjelman data sisältää tapahtuman');
+  assert.deepEqual(C.selectHomeEvents(list, NOW).map((x) => x.slug), ['sipoonjoen-joulusauna']);
+  for (const lang of ['fi', 'en']) {
+    const html = C.shopEventsHtml(C.selectHomeEvents(list, NOW), lang, { e: lib.e, money: lib.money, arrow: '→', link: (x) => lib.pageHref('book', lang, C.shopHash(x.slug)), img: () => '' });
+    assert.match(html, /data-hide-events="[^"]*saunotusrituaali-opiskelijan-vetamana[^"]*"/, lang);
+    assert.doesNotMatch(html, /href="[^"]*tuote\/saunotusrituaali-opiskelijan-vetamana"/, lang);
+    assert.doesNotMatch(html, /Saunotusrituaali opiskelijan/, lang);
+  }
+});
+
+test('/varaa-lista suodattaa piilotapahtumat vain listanäkymässä (päivänäkymä ja tuotesivu eivät käytä suodatinta)', () => {
+  const src = readFileSync(join(repo, 'booking/shop/src/shop.js'), 'utf8');
+  assert.equal((src.match(/isUnlistedEvent/g) || []).length, 2, 'import + yksi käyttö');
+  assert.match(src, /const cat = listedProducts\([^\n]*\)\.filter\(\(p\) => !isUnlistedEvent\(p\)\);/);
+  assert.match(src, /import \{ isUnlistedEvent \} from '\.\/week-live\.js';/);
 });
