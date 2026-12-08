@@ -43,7 +43,23 @@ cpSync(join(repo, 'booking/shared/sb.js'), join(A, 'sb.js'));
 // Sivutekstit tietokannasta (§18, src/site-texts.mjs): kaupan avainalueet (ui.*) tiedostoon booking/site-texts.json; paikkamerkit täytetään kaupassa ajoajan datasta. Build on jo tarkistanut paikkamerkit (tuntematon → build kaatuu).
 const siteTexts = await ST.loadSiteTexts();
 ST.setSiteTexts(siteTexts);   // layout() hakee yläpalkin alarivin tx():llä
-(await import(resolve(repo, 'src/content-texts.mjs'))).applyContentTexts(siteTexts, { log: { warn: () => {} } });   // varaus-/tilaussivujen kehys (valikko, alatunniste) käyttää samoja sivutekstejä kuin staattinen sivusto
+const CT = await import(resolve(repo, 'src/content-texts.mjs'));
+CT.applyContentTexts(siteTexts, { log: { warn: () => {} } });   // varaus-/tilaussivujen kehys (valikko, alatunniste) käyttää samoja sivutekstejä kuin staattinen sivusto
+// Muokkaustila koko sivustolle (Joonas 8.12.2026): varaus-, vahvistus-, tilaus- ja maksusivujen kehys (valikko, otsikko, alatunniste) saa data-tx-merkinnät samalla
+// mallitason merkinnällä kuin perussivut (src/live-tag.mjs: tulos on tavu-identtinen merkitsemättömän kanssa) + meta tx-since → build-pages lisää live-texts.js:n,
+// joka lataa kynän vain hallinnan istunnolla. Kaupan oma sisältö (#booking-app) piirretään selaimessa; sen tekstit merkitsee kynä itse (public/js/text-edit.js).
+const LT = await import(resolve(repo, 'src/live-tag.mjs'));
+const CH = await import(resolve(repo, 'src/chrome-texts.mjs'));
+const liveIndex = (await import(resolve(repo, 'src/live-texts.mjs'))).buildLiveIndex();
+const liveSince = siteTexts.generatedAt || null;
+const markedPage = (lang, render) => {
+  const base = render();
+  if (!liveSince) return base;
+  const undo = CT.tagContentTexts(LT.tag); ST.txTag.fn = LT.tag;
+  let tagged; try { tagged = render(); } finally { ST.txTag.fn = null; undo(); }
+  const m = LT.markPage(base, tagged, lang, liveIndex);
+  return m.mode === 'none' ? base : m.html.replace('</head>', `<meta name="tx-since" content="${liveSince}"></head>`);
+};
 writeFileSync(join(A, 'site-texts.json'), JSON.stringify(ST.shopPayload(siteTexts)));
 const cfg = {
   url: process.env.BOOKING_SUPABASE_URL ?? 'http://localhost:4181', anonKey: process.env.BOOKING_ANON_KEY ?? 'anon-demo-key',
@@ -74,13 +90,12 @@ const write = (urlPath, html) => { const f = join(OUT, urlPath, 'index.html'); m
 let pageFallbacks = 0;
 // Peruutusehto on valinnainen: page.*-avain puuttuu ilman verkkoa (site-texts.json sisältää vain ui.*), jolloin tyhjä.
 const cancelRuleText = (lang) => { try { return ST.tx('page.info.cancel_text', lang, { state: siteTexts }); } catch (err) { if (err?.name === 'MissingTextError') return ''; throw err; } };
-const px = (key, lang) => ST.tx(key, lang, { state: siteTexts, fallback: pageDefault(key, lang), log: { warn: (m) => { if (/siirtymäajan varatekstiä/.test(m)) pageFallbacks++; else console.warn(m); } } });
+const px = (key, lang) => ST.tx(key, lang, { state: siteTexts, fallback: pageDefault(key, lang), log: { warn: (m) => { if (ST.txTag.fn) return; if (/siirtymäajan varatekstiä/.test(m)) pageFallbacks++; else console.warn(m); } } });
 const pageSet = (lang) => ({ title: px('page.book.title', lang), text: px('page.book.lead', lang), meta: px('seo.book.title', lang), desc: px('seo.book.description', lang), noscript: px('page.book.noscript', lang), ctitle: px('page.book_confirm.title', lang), cmeta: px('seo.book_confirm.title', lang) });
-const T = { fi: pageSet('fi'), en: pageSet('en') };
 for (const lang of ['fi', 'en']) {
   const other = lang === 'fi' ? 'en' : 'fi';
-  for (const page of ['shop', 'confirm']) {
-    const t = T[lang];
+  for (const page of ['shop', 'confirm']) write(PATHS[lang][page === 'shop' ? 'shop' : 'confirm'], markedPage(lang, () => {
+    const t = pageSet(lang);
     const S = {
       lang, page: page === 'shop' ? 'shop' : 'confirm', shopHref: BASE + PATHS[lang].shop, confirmHref: BASE + PATHS[lang].confirm,
       otherHref: BASE + PATHS[other][page === 'shop' ? 'shop' : 'confirm'],
@@ -98,16 +113,14 @@ for (const lang of ['fi', 'en']) {
       html = html.replace(/<link rel="canonical"[^>]*>(<link rel="alternate"[^>]*>)*/, '').replace('<meta name="description"', '<meta name="robots" content="noindex,nofollow"><meta name="description"');
       html = html.replace(/(<div class="lang"[^>]*>(?:(?!<\/div>).)*?<a href=")[^"]*(")/s, `$1${BASE + PATHS[other].confirm}$2`);
     }
-    write(PATHS[lang][page === 'shop' ? 'shop' : 'confirm'], html);
-  }
+    return html;
+  }));
 }
 
 // 3b) asiakkaan tilaussivu (vaihe A: UI-runko; token vain URL-parametrina ?t=…, ei indeksointia, ei Referer-vuotoa)
 const orderSet = (lang) => ({ title: px('page.order.title', lang), text: px('page.order.lead', lang), meta: px('seo.order.title', lang), noscript: px('page.order.noscript', lang) });
-const OT = { fi: orderSet('fi'), en: orderSet('en') };
-if (pageFallbacks) console.log(`site-texts: ${pageFallbacks} varaus-/tilaussivun tekstiä käyttää repon varatekstiä (avain ei vielä tietokannassa)`);
-for (const lang of ['fi', 'en']) {
-  const t = OT[lang];
+for (const lang of ['fi', 'en']) write(PATHS[lang].order, markedPage(lang, () => {
+  const t = orderSet(lang);
   const other = lang === 'fi' ? 'en' : 'fi';
   const S = { lang, page: 'order', base: BASE, links: LINKS(lang), siteTextsUrl: `${BASE}/booking/site-texts.json`, orderHref: { fi: BASE + PATHS.fi.order, en: BASE + PATHS.en.order }, otherHref: BASE + PATHS[other].order, shopHref: BASE + PATHS[lang].shop, phone: L.phoneDisplay(lang), phoneTel: site.contact.phoneTel, email: site.contact.email };
   const body = R.pageHero({ title: t.title, text: t.text, img: 'ovi-kaiverrus' }, lang, 'book')
@@ -117,18 +130,16 @@ for (const lang of ['fi', 'en']) {
   html = html.replace('</head>', `<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="${BASE}/booking/shop.css"></head>`);
   html = html.replace(/<link rel="canonical"[^>]*>(<link rel="alternate"[^>]*>)*/, '').replace(/<meta name="robots" content="[^"]*">/, '').replace('<meta name="description"', '<meta name="robots" content="noindex,nofollow"><meta name="description"');
   html = html.replace(/(<div class="lang"[^>]*>(?:(?!<\/div>).)*?<a href=")[^"]*(")/s, `$1${BASE + PATHS[other].order}$2`);
-  write(PATHS[lang].order, html);   // polku = sopimus: settings.order_page_path = '/tilaus/' (linkki …/tilaus/?t=<public_token>); EN-sivu /en/order/ (tilauksen locale ohjaa oikeaan kieleen, ks. order.js). Kielivalinta säilyttää ?t= ja ?lang=.
-}
+  return html;   // → PATHS[lang].order; polku = sopimus: settings.order_page_path = '/tilaus/' (linkki …/tilaus/?t=<public_token>); EN-sivu /en/order/ (tilauksen locale ohjaa oikeaan kieleen, ks. order.js). Kielivalinta säilyttää ?t= ja ?lang=.
+}));
 
 // 3b2) maksulinkkisivu /maksa/?p=<link_token> (settings.payment_link_path = '/maksa/'; sähköpostin, hallinnan ja pikakassan maksulinkit) + EN /en/pay/.
 //      Ei indeksointia, ei Referer-vuotoa; pay-link.js kutsuu vismapay-start {link_token} ja ohjaa Visma Payhin. Kielivalinta säilyttää ?p=.
 //      booking_177b: latauksessa vain luku -RPC public_payment_link_info → yhteenveto (summa, tilausnumero, rivit, voimassaolo) tai tila ennen painiketta.
 const PAY_PATHS = { fi: '/maksa/', en: '/en/pay/' };
-for (const lang of ['fi', 'en']) {
+for (const lang of ['fi', 'en']) write(PAY_PATHS[lang], markedPage(lang, () => {
   const o = lang === 'fi' ? 'en' : 'fi';
-  const title = lang === 'fi' ? 'Maksulinkki' : 'Payment link';
-  const lead = lang === 'fi' ? 'Maksa tilauksesi verkossa.' : 'Pay for your order online.';
-  const noscript = lang === 'fi' ? 'Maksaminen vaatii JavaScriptin. Voit myös soittaa meille' : 'Payment requires JavaScript. You can also call us';
+  const title = CH.ct('page.paylink.title', lang), lead = CH.ct('page.paylink.lead', lang), noscript = CH.ct('page.paylink.noscript', lang);   // src/chrome-texts.mjs (tuonti 224)
   const S = { lang, page: 'paylink', base: BASE, links: LINKS(lang), siteTextsUrl: `${BASE}/booking/site-texts.json`, orderHref: { fi: BASE + PATHS.fi.order, en: BASE + PATHS.en.order }, otherHref: BASE + PAY_PATHS[o], phone: L.phoneDisplay(lang), phoneTel: site.contact.phoneTel, email: site.contact.email };
   const body = R.pageHero({ title, text: lead, img: 'ovi-kaiverrus' }, lang, 'book')
     + `<section class="section"><div class="wrap"><div id="pay-link-app" aria-busy="true"><noscript><p>${e(noscript)}: <a href="tel:${site.contact.phoneTel}">${e(L.phoneDisplay(lang))}</a></p></noscript></div></div></section>`
@@ -138,8 +149,9 @@ for (const lang of ['fi', 'en']) {
   html = html.replace(/<link rel="canonical"[^>]*>(<link rel="alternate"[^>]*>)*/, '').replace(/<meta name="robots" content="[^"]*">/, '').replace('<meta name="description"', '<meta name="robots" content="noindex,nofollow"><meta name="description"');
   html = html.replace(/(<div class="lang"[^>]*>(?:(?!<\/div>).)*?<a href=")[^"]*(")/s, `$1${BASE + PAY_PATHS[o]}$2`);   // kielivalinta → toisen kielen maksusivu (JS lisää ?p=)
   if (!html.includes('id="pay-link-app"') || !html.includes('noindex')) throw new Error(`maksulinkkisivu ${PAY_PATHS[lang]} ei rakentunut oikein`);
-  write(PAY_PATHS[lang], html);
-}
+  return html;
+}));
+if (pageFallbacks) console.log(`site-texts: ${pageFallbacks} varaus-/tilaus-/maksusivun tekstiä käyttää repon varatekstiä (avain ei vielä tietokannassa)`);
 
 // 3c) lahjakorttisivu (/lahjakortti/, /en/gift-card/): myynti- ja saldolohkot piilossa kunnes gift.js näkee sale_enabled / redeem_enabled = true (muuten sivu on ennallaan: Johku-linkit)
 for (const lang of ['fi', 'en']) {

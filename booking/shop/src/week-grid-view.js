@@ -37,7 +37,9 @@ const link = (cls, href, label, ...c) => h('a', { class: cls, href, target: '_bl
 const nbsp = (s) => String(s).replace(/ /g, ' ');
 
 /** Viikonpäivän lyhenne päivän omasta wd:stä (1 = ma … 7 = su), ei sarakkeen indeksistä. */
-const dayShort = (T, wd) => String(T.daysLong[wd - 1]).slice(0, T.lang === 'en' ? 3 : 2);
+// Buildin merkintäkierros (src/live-tag.mjs) käärii tekstit tunnisteisiin; lyhenne lasketaan ilman niitä (muuten sivu ei täsmää ja avaimet jäävät merkitsemättä).
+const unmark = (s) => String(s).replace(/\uE000\d+\uE001|\uE002/g, '');
+const dayShort = (T, wd) => unmark(T.daysLong[wd - 1]).slice(0, T.lang === 'en' ? 3 : 2);
 const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 /** FI 16.11., EN 16 Nov. */
 export const dayMonth = (ds, lang = 'fi') => (ds ? (lang === 'en' ? `${+ds.slice(8)} ${EN_MONTHS[+ds.slice(5, 7) - 1]}` : `${+ds.slice(8)}.${+ds.slice(5, 7)}.`) : '');

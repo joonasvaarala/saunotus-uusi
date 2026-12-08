@@ -1,0 +1,122 @@
+[
+ {
+  "key": "ui.site.brand_word",
+  "lang": "fi",
+  "text": "SAUNOTUS",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Muokkaustila koko sivustolle (Joonas 8.12.2026): viimeiset kovakoodatut sivupohjan tekstit muokattaviksi; teksti = sivulla nyt näkyvä (tuonti 224)"
+ },
+ {
+  "key": "ui.site.brand_word",
+  "lang": "en",
+  "text": "SAUNOTUS",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Muokkaustila koko sivustolle (Joonas 8.12.2026): viimeiset kovakoodatut sivupohjan tekstit muokattaviksi; teksti = sivulla nyt näkyvä (tuonti 224)"
+ },
+ {
+  "key": "ui.articles.label",
+  "lang": "fi",
+  "text": "Saunatietoa",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Muokkaustila koko sivustolle (Joonas 8.12.2026): viimeiset kovakoodatut sivupohjan tekstit muokattaviksi; teksti = sivulla nyt näkyvä (tuonti 224)"
+ },
+ {
+  "key": "ui.articles.label",
+  "lang": "en",
+  "text": "Sauna knowledge",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Muokkaustila koko sivustolle (Joonas 8.12.2026): viimeiset kovakoodatut sivupohjan tekstit muokattaviksi; teksti = sivulla nyt näkyvä (tuonti 224)"
+ },
+ {
+  "key": "page.paylink.title",
+  "lang": "fi",
+  "text": "Maksulinkki",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Muokkaustila koko sivustolle (Joonas 8.12.2026): viimeiset kovakoodatut sivupohjan tekstit muokattaviksi; teksti = sivulla nyt näkyvä (tuonti 224)"
+ },
+ {
+  "key": "page.paylink.title",
+  "lang": "en",
+  "text": "Payment link",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Muokkaustila koko sivustolle (Joonas 8.12.2026): viimeiset kovakoodatut sivupohjan tekstit muokattaviksi; teksti = sivulla nyt näkyvä (tuonti 224)"
+ },
+ {
+  "key": "page.paylink.lead",
+  "lang": "fi",
+  "text": "Maksa tilauksesi verkossa.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Muokkaustila koko sivustolle (Joonas 8.12.2026): viimeiset kovakoodatut sivupohjan tekstit muokattaviksi; teksti = sivulla nyt näkyvä (tuonti 224)"
+ },
+ {
+  "key": "page.paylink.lead",
+  "lang": "en",
+  "text": "Pay for your order online.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Muokkaustila koko sivustolle (Joonas 8.12.2026): viimeiset kovakoodatut sivupohjan tekstit muokattaviksi; teksti = sivulla nyt näkyvä (tuonti 224)"
+ },
+ {
+  "key": "page.paylink.noscript",
+  "lang": "fi",
+  "text": "Maksaminen vaatii JavaScriptin. Voit myös soittaa meille",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Muokkaustila koko sivustolle (Joonas 8.12.2026): viimeiset kovakoodatut sivupohjan tekstit muokattaviksi; teksti = sivulla nyt näkyvä (tuonti 224)"
+ },
+ {
+  "key": "page.paylink.noscript",
+  "lang": "en",
+  "text": "Payment requires JavaScript. You can also call us",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Muokkaustila koko sivustolle (Joonas 8.12.2026): viimeiset kovakoodatut sivupohjan tekstit muokattaviksi; teksti = sivulla nyt näkyvä (tuonti 224)"
+ },
+ {
+  "key": "ui.admin.texts.pencil_pick_key",
+  "lang": "fi",
+  "text": "Sama teksti on käytössä useassa kohdassa. Valitse muokattava teksti:",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Muokkaustila koko sivustolle (Joonas 8.12.2026): viimeiset kovakoodatut sivupohjan tekstit muokattaviksi; teksti = sivulla nyt näkyvä (tuonti 224)"
+ },
+ {
+  "key": "ui.admin.texts.pencil_saved_later",
+  "lang": "fi",
+  "text": "Julkaistu. Tämä kohta päivittyy sivulle, kun lataat sivun uudelleen (osa kohdista vasta seuraavan julkaisun jälkeen).",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 400,
+  "placeholders": [],
+  "reason": "Muokkaustila koko sivustolle (Joonas 8.12.2026): viimeiset kovakoodatut sivupohjan tekstit muokattaviksi; teksti = sivulla nyt näkyvä (tuonti 224)"
+ }
+]

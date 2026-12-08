@@ -5,7 +5,9 @@ import { abs, href } from '../lib.mjs';
 export const cfg = JSON.parse(readFileSync(new URL('../../content/articles.json', import.meta.url), 'utf8'));
 export const LANGS = ['fi', 'en'];
 export const t = (lang, key, vars = {}) => String(cfg.ui[lang][key] ?? '').replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
-export const label = (lang) => cfg.label[lang];
+// Osion nimi on sivuteksti ui.articles.label (src/chrome-texts.mjs asettaa koukun; ilman sitä content/articles.json).
+export const labelText = { fn: null };
+export const label = (lang) => (labelText.fn ? labelText.fn(lang) : cfg.label[lang]);
 
 // Tagin URL-tunnus: pienet kirjaimet, diakriitit pois (ä→a, ö→o), muut merkit → '-'
 export const tagSlug = (tag) => String(tag).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'x';
