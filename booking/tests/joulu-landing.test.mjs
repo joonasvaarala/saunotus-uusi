@@ -3,7 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { jouluBody, JOULU_BUY, joulu } from '../../src/joulu-landing.mjs';
-import { site } from '../../src/lib.mjs';
+import { site, BASE } from '../../src/lib.mjs';
+const stripBase = (h) => (BASE ? h.split(`href="${BASE}/`).join('href="/') : h);
 
 const body = jouluBody();
 const text = body.replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -30,9 +31,9 @@ test('turvenaamiokortti: 88 € yliviivattu, 79 €, kuvausrivi otsikon alla', (
   assert.ok(li.indexOf('</h3><p class="inc">Sisältää yleisen savusaunavuoron sekä turvenaamion ja jalkakylvyn kahdelle.</p>') > 0);
 });
 test('ostolinkit: ?paketti=<koodi>, utm-merkintä, joulusauna kauppaan', () => {
-  for (const c of ['xmas26_arkivuoro_2', 'xmas26_entry_2', 'xmas26_peat_mask_2']) assert.ok(body.includes(`href="/lahjakortti/?paketti=${c}#gift-app" data-utm`), c);
-  assert.ok(body.includes('href="/varaa/#/tuote/sipoonjoen-joulusauna" data-utm'));
-  assert.ok(body.includes('href="/lahjakortti/#gift-app" data-utm'));
+  for (const c of ['xmas26_arkivuoro_2', 'xmas26_entry_2', 'xmas26_peat_mask_2']) assert.ok(stripBase(body).includes(`href="/lahjakortti/?paketti=${c}#gift-app" data-utm`), c);
+  assert.ok(stripBase(body).includes('href="/varaa/#/tuote/sipoonjoen-joulusauna" data-utm'));
+  assert.ok(stripBase(body).includes('href="/lahjakortti/#gift-app" data-utm'));
 });
 test('ei luonnosmerkintöjä', () => {
   for (const bad of ['Luonnos', 'luonnos', 'ehdotus', 'Ehdotus', 'vahvistetaan', 'tarkistetaan', 'ei julkaistu']) assert.ok(!text.includes(bad), bad);
@@ -46,7 +47,10 @@ test('hinnat: 29–500, ei muita hintoja kuin sovitut', () => {
 test('sivu: ei sitemapissa, ei noindex, ei site.pages-listassa, canonical /joulu/', () => {
   assert.ok(!Object.values(site.pages).some((p) => p.fi === '/joulu/' || p.en === '/joulu/'));
   const html = joulu();
-  assert.ok(!/name="robots"/.test(html.replace('content="noindex,nofollow"', '')) || /SITE_ENV=test/.test(process.env.SITE_ENV || 'x'));
+  // Testiympäristössä (GitHub Pages, SITE_ENV=test) koko sivusto on noindex; tuotannossa /joulu/ ei saa olla noindex (mainokset ohjaavat sinne).
+  const robots = html.match(/<meta name="robots" content="([^"]*)"/);
+  if (process.env.SITE_ENV === 'test') assert.ok(!robots || robots[1] === 'noindex,nofollow', robots && robots[1]);
+  else assert.ok(!robots, 'tuotannossa /joulu/ ei saa olla noindex');
   assert.ok(/<link rel="canonical" href="[^"]*\/joulu\/">/.test(html));
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
 });
