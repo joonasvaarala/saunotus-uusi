@@ -12,6 +12,7 @@
     "images": "node scripts/optimize-images.mjs",
     "hero": "node scripts/optimize-hero.mjs",
     "images:joulu": "node scripts/optimize-joulu.mjs",
+    "images:koulutus": "node scripts/optimize-koulutus.mjs",
     "build": "node scripts/build.mjs",
     "build:test": "bash scripts/build-site.sh test",
     "dev": "node scripts/serve.mjs dist 4173",
