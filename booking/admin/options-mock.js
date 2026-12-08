@@ -18,6 +18,7 @@ import { viewsMockHandlers } from './views-mock.js';   // YHT-08: Resurssit, Kal
 const MOCK_COMPANY_ORDER_NO = 7002;   // HALL-TILAUS-01: yritystilaus + peruutuspyyntö kokeilutilassa
 const MOCK_MIXED_PAY_ORDER_NO = 7001;   // maksutavat: sekamaksu (lahjakortti + verkkomaksu) ja peruttu verkkomaksu, joka ei kuulu erittelyyn
 import { refundWatchHandlers } from './refund-watch-mock.js';
+import { priceCounter, counterLine, todayHelsinki } from './pos-pricing.js';   // booking_392: sama hintalogiikka kuin palvelimen _counter_price
 const TZ = 'Europe/Helsinki';
 const todayHel = (now = new Date()) => now.toLocaleDateString('sv-SE', { timeZone: TZ });
 const addDays = (ds, n) => { const d = new Date(`${ds}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -920,16 +921,29 @@ export function createAdminMock({ now = new Date(), delay = 0, perms = PERMS, ro
     admin_pos_checkout: (a) => {
       need('pos.use');
       const items = Array.isArray(a.p_items) ? a.p_items : [];
-      if (items.some((r) => Object.keys(r).some((k) => k !== 'product_id' && k !== 'quantity'))) throw err('price_locked', 'Hintaa ei voi antaa');
       const lines = [];
       let total = 0;
+      const inPos = (p) => !!p?.config?.pos_enabled;
       for (const r of items) {
+        // Peilaa booking._counter_lines (booking_392): tuote- ja unbooked-riveillä sallitaan persons / hours / price_variant_id, mitään muuta hintakenttää ei.
+        const unbooked = r.unbooked === true;
+        const allowed = unbooked ? ['product_id', 'quantity', 'unbooked', 'note', 'persons', 'hours', 'price_variant_id'] : ['product_id', 'quantity', 'persons', 'hours', 'price_variant_id'];
+        if (Object.keys(r).some((k) => !allowed.includes(k))) throw err('price_locked', 'Hintaa tai verokantaa ei voi antaa ostoskorissa');
         const p = product(r.product_id);
-        if (!p || !p.config?.pos_enabled || ['gift_card', 'season_card'].includes(p.category)) throw err('not_counter_product', 'Tuote ei ole pikakassassa');
-        const line = Math.round(p.price * r.quantity * 100) / 100;
-        total += line;
-        lines.push({ product_id: p.id, name: p.name, quantity: r.quantity, unit_price: p.price, vat_rate: p.vat_rate, line_total: line });
+        if (!p || !p.active || ['gift_card', 'season_card'].includes(p.category)) throw err('not_counter_product', 'Tuotetta ei voi myydä kassalla');
+        if (!unbooked && !inPos(p)) throw err('not_counter_product', 'Tuote ei ole pikakassassa');
+        const qty = Number(r.quantity);
+        if (!Number.isInteger(qty) || qty < 1 || qty > 20) throw err('invalid_items', 'Määrän pitää olla 1–20');
+        if (unbooked && String(r.note ?? '').length > 200) throw err('invalid_items', 'Rivihuomautus on liian pitkä');
+        if (unbooked && String(r.note ?? '').includes('<')) throw err('invalid_items', 'Rivihuomautus ei ole kelvollinen');
+        const calc = priceCounter(p, { persons: r.persons ?? null, hours: r.hours ?? null, variantId: r.price_variant_id ?? null }, todayHelsinki());
+        if (!calc.ok) throw err(calc.code, calc.message);
+        const ln = counterLine(calc.pricing, qty);
+        total += ln.line_total;
+        const opts = r.persons != null || r.hours != null || r.price_variant_id != null || calc.pricing.price_variant_id != null || ln.quantity !== qty;
+        lines.push({ product_id: p.id, name: p.name, quantity: ln.quantity, unit_price: ln.unit_price, vat_rate: p.vat_rate, line_total: ln.line_total, ...(unbooked ? { unbooked: true, note: r.note || null } : {}), ...(opts ? { pricing: { ...calc.pricing, quantity_requested: qty } } : {}) });
       }
+      total = Math.round(total * 100) / 100;
       const raw = a.p_email == null ? '' : String(a.p_email).trim().toLowerCase();
       if (raw && (raw.length > 254 || !EMAIL_RE.test(raw))) throw err('invalid_email', 'Sähköposti ei ole kelvollinen');
       const customerId = raw ? ensurePosCustomer(raw) : null;
