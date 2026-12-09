@@ -22,7 +22,7 @@ import { createSlotPicker } from './slot-start-ui.js';
 import { indexShopEvents, missingEventProducts, ensureEventProduct, eventIsFull, eventWaitlistPath, byEventStart } from './event-full.js';
 import { isUnlistedEvent } from './week-live.js';
 import { nothingToPay } from './nothing-due.js';
-import { loadProducts as loadTreatmentProducts, splitCatalog, isListed as treatmentListed, isTreatmentBooking, loadAvailability as loadTreatmentSlots, horizonDays as treatmentHorizon, timeToken as treatmentTimeToken, isRetryable as treatmentRetryable } from './treatments.js';
+import { loadProducts as loadTreatmentProducts, splitCatalog, isListed as treatmentListed, isTreatmentBooking, loadAvailability as loadTreatmentSlots, blockOf as treatmentBlockOf, horizonDays as treatmentHorizon, timeToken as treatmentTimeToken, isRetryable as treatmentRetryable } from './treatments.js';
 import { pickCatalog } from './catalog-audience.js';
 import { heroShort, cardShort, fallbackDesc, leadShort, dayCardExcerpt } from './short-desc.js';
 import { createTreatmentViews } from './treatment-ui.js';
@@ -531,16 +531,16 @@ function treatItem({ r, p }, ds) {
     h('div', { class: 'bk-slot-main' }, h('strong', { class: 'bk-time', text: title }), h('span', { class: 'bk-price', text: priceText(p) })),
     h('div', { class: 'bk-slot-side' }, h('a', { class: 'btn sm', href: bk(`/tuote/${p.slug}?n=1&d=${ds}&t=${treatmentTimeToken(r.time)}`) }, t.choose, h('span', { class: 'sr', text: ` ${title}, ${pname(p)}` }))));
 }
-// Hoidot päivänäkymässä: vain tuotteet joilla on vapaita aikoja valittuna päivänä (public_treatment_availability, 1 hlö; yksi haku / tuote valitun päivän 14 pv ikkunalle,
-// enintään kaksi hakua kerrallaan, ei pollausta). Kortit lisätään sitä mukaa kun haku valmistuu, mutta aina tuotejärjestyksessä; ajat näytetään vasta kun kortti avataan.
+// Hoidot päivänäkymässä: vain tuotteet joilla on vapaita aikoja valittuna päivänä (public_treatment_availability, 1 hlö; yksi haku / tuote valitun päivän 7 pv lohkolle
+// (treatments.js blockOf, sama lohko kuin etusivun viikko-ohjelmassa → saman viikon päivät ja etusivulta tulo eivät hae uudelleen), ei pollausta). Kortit lisätään sitä mukaa kun haku valmistuu, mutta aina tuotejärjestyksessä; ajat näytetään vasta kun kortti avataan.
 let treatDayToken = 0;
 async function fillTreatments(box, results, ds, today, tmax, openSlug, onToggle, rulesFree) {
   const token = ++treatDayToken, list = box.querySelector('ul'), status = box.querySelector('.bk-treat-status');
   let shown = 0, failed = null;
-  // Valitun päivän 14 pv ikkuna, ei koko 120 pv varausjaksoa joka tuotteelle.
-  const from = ds < today ? today : ds;
-  const end = addDays(ds, 13);
-  const until = end < tmax ? end : tmax;
+  // Valitun päivän 7 pv lohko (alkaa tänään tai 7 pv:n välein siitä), ei liukuvaa 14 pv ikkunaa: ennen jokainen päivän vaihto haki joka tuotteelle uuden 14 pv välin.
+  const [bs, be] = treatmentBlockOf(ds < today ? today : ds, today);
+  const from = bs < today ? today : bs;
+  const until = be < tmax ? be : tmax;
   await Promise.all(state.treatments.filter(treatmentListed).map(async (p, ord) => {
     let by;
     try { by = await loadTreatmentSlots(p, 1, from, until); } catch (e) { failed = failed || e; return; }

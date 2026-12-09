@@ -13,9 +13,10 @@ const SECTIONS = { fi: '/saunatietoa/', en: '/en/sauna-knowledge/' };
 const T_URL = 'https://joonasvaarala.github.io/saunotus-uusi', P_URL = 'https://saunotus.fi';
 const { checkDist } = await import('../../scripts/check-articles.mjs');
 
+// Sivutekstien välimuisti eristetään (SITE_TEXTS_CACHE_DIR): CI palauttaa .cache/site-texts-kansioon DEV:n tekstit (data-tx-merkityt linkit), jolloin tulos riippuisi välimuistista.
 function build(name, env) {
   const dist = join(work, name);
-  const r = spawnSync('node', ['scripts/build.mjs'], { cwd: root, encoding: 'utf8', env: { PATH: process.env.PATH, HOME: process.env.HOME, DIST: dist, ARTICLES_CACHE_DIR: join(work, 'cache-' + name), ARTICLES_STATE_FILE: join(work, name + '-state.json'), ...env } });
+  const r = spawnSync('node', ['scripts/build.mjs'], { cwd: root, encoding: 'utf8', env: { PATH: process.env.PATH, HOME: process.env.HOME, DIST: dist, ARTICLES_CACHE_DIR: join(work, 'cache-' + name), ARTICLES_STATE_FILE: join(work, name + '-state.json'), SITE_TEXTS_CACHE_DIR: join(work, 'site-texts-' + name), ...env } });
   assert.equal(r.status, 0, `build ${name} kaatui:\n${r.stdout}\n${r.stderr}`);
   return { dist, out: r.stdout + r.stderr };
 }
