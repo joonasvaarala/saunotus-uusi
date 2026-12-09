@@ -166,11 +166,39 @@ export const priceFor = (p, n) => {
 
 // ---- vapaus ----
 // → Map<'YYYY-MM-DD', [{ start: ISO, end: ISO, time: 'HH:MM', total }]> (järjestetty). Rivit: { session_date, starts_at, ends_at, status:'available', total, … } (vain vapaat alkuajat).
-// Haku on raskas (0,3–1,7 s / 14 pv) → välimuisti (lupaus + TTL) tuote + henkilömäärä + väli -avaimella, väli pilkotaan ≤ 14 pv:n osiin, ei pollausta.
+// Haku on raskas (0,3–1,7 s / 14 pv; palvelin laskee jokaisen alkuajan erikseen) → välimuisti (lupaus + TTL) tuote + henkilömäärä + väli -avaimella, ei pollausta.
+// booking_396 (kuorman kevennys 9.12.2026): haut tasataan tänään-päivästä alkaviin 7 päivän lohkoihin (tänään…+6, +7…+13, …; samat kuin etusivun viikko-ohjelman jaksot),
+// puuttuvat vierekkäiset lohkot haetaan kahden lohkon (14 pv) kutsuina, ja valmiit vastaukset säilyvät sessionStoragessa saman TTL:n ajan, joten etusivu, päivänäkymä,
+// tuotesivu ja maksusivu jakavat samat haut sivulatausten yli. Tulos on sama kuin ennen: rivit rajataan aina pyydettyyn väliin (palvelin laskee jokaisen päivän itsenäisesti).
 // Virhe (rate_limited, busy, bad_range) heitetään ApiErrorina (code = BK001-detail).
+export const BLOCK_DAYS = 7;
+const STORE_KEY = 'saunotus.treatAvail.v1';
 const cache = new Map();
-export const clearCache = () => cache.clear();
+const store = () => { try { return globalThis.sessionStorage || null; } catch { return null; } };
+const readStore = () => { try { return JSON.parse(store()?.getItem(STORE_KEY) || '{}') || {}; } catch { return {}; } };
+const fresh = (c) => Date.now() - c.at < POLICY.cacheMs;
+// sessionStoragesta vain tuoreet, valmiit vastaukset (lupaus ratkeaa heti)
+for (const [k, c] of Object.entries(readStore())) {
+  if (c && typeof c.at === 'number' && fresh(c) && Array.isArray(c.rows) && c.from && c.to) cache.set(k, { at: c.at, from: c.from, to: c.to, p: Promise.resolve(c.rows) });
+}
+function persist(k, entry, rows) {
+  const st = store(); if (!st) return;
+  try {
+    const all = readStore();
+    for (const [ck, c] of Object.entries(all)) if (!c || !fresh(c)) delete all[ck];
+    all[k] = { at: entry.at, from: entry.from, to: entry.to, rows };
+    st.setItem(STORE_KEY, JSON.stringify(all));
+  } catch { /* täysi tai estetty tallennus: muistinvarainen välimuisti riittää */ }
+}
+export const clearCache = () => { cache.clear(); try { store()?.removeItem(STORE_KEY); } catch { /* ei tallennusta */ } };
 const addDay = (ds, n) => { const d = new Date(`${ds}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const dayDiff = (a, b) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 864e5);
+const todayKey = () => dayKey(Date.now());
+/** Päivän ds lohko [alku, loppu] (7 pv, ankkurina tämä päivä Helsingin aikaa). Päivänäkymä hakee valitun päivän lohkon. */
+export function blockOf(ds, today = todayKey()) {
+  const s = addDay(today, Math.floor(dayDiff(today, ds) / BLOCK_DAYS) * BLOCK_DAYS);
+  return [s, addDay(s, BLOCK_DAYS - 1)];
+}
 // Palvelin sallii vain yhden raskaan haun kerrallaan (rinnakkaiset haut → 'busy'): kaikki haut jonotetaan, 'busy' yritetään uudelleen (enintään 3 kertaa).
 // Vain yksi raskas haku kerrallaan: vapautuva paikka siirretään suoraan jonon seuraavalle (ei välitilaa, jossa uusi kutsu ehtisi väliin).
 let activeRequests = 0;
@@ -188,19 +216,46 @@ const callAvailability = (p, persons, from, to) => concurrent(async () => {
     catch (e) { if (apiCode(e) !== 'busy' || tries >= 3) throw e; await sleep(750 * (tries + 1)); }
   }
 });
+const rowDay = (r) => r.session_date || dayKey(r.starts_at);
+const within = (rows, from, to) => rows.filter((r) => rowDay(r) >= from && rowDay(r) <= to);
+// tuore välimuistirivi, joka kattaa koko välin (sama tai laajempi haku) → rivit rajattuna väliin; muuten null
+function cached(p, persons, from, to) {
+  const hit = cache.get(`${p.id}|${persons}|${from}|${to}`);
+  if (hit && fresh(hit)) return hit.p;
+  for (const [ck, c] of cache) { if (ck.startsWith(`${p.id}|${persons}|`) && c.from <= from && c.to >= to && fresh(c)) return c.p.then((rows) => within(rows, from, to)); }
+  return null;
+}
 function fetchChunk(p, persons, from, to) {
-  const k = `${p.id}|${persons}|${from}|${to}`, hit = cache.get(k);
-  if (hit && Date.now() - hit.at < POLICY.cacheMs) return hit.p;
-  // jo haettu laajempi väli (esim. päivänäkymän koko ikkuna) kattaa tämän → ei uutta hakua
-  for (const [ck, c] of cache) { if (ck.startsWith(`${p.id}|${persons}|`) && c.from <= from && c.to >= to && Date.now() - c.at < POLICY.cacheMs) return c.p.then((rows) => rows.filter((r) => (r.session_date || dayKey(r.starts_at)) >= from && (r.session_date || dayKey(r.starts_at)) <= to)); }
-  const pr = callAvailability(p, persons, from, to).then((rows) => (Array.isArray(rows) ? rows : []));
-  cache.set(k, { at: Date.now(), p: pr, from, to });
-  pr.catch(() => cache.delete(k));
-  return pr;
+  const hit = cached(p, persons, from, to); if (hit) return hit;
+  const k = `${p.id}|${persons}|${from}|${to}`;
+  const entry = { at: Date.now(), from, to };
+  entry.p = callAvailability(p, persons, from, to).then((rows) => (Array.isArray(rows) ? rows : []));
+  cache.set(k, entry);
+  entry.p.then((rows) => { if (cache.get(k) === entry) persist(k, entry, rows); }, () => { if (cache.get(k) === entry) cache.delete(k); });
+  return entry.p;
+}
+// Haettavat välit: tänään tai myöhemmin alkava monipäiväinen väli → 7 pv lohkot (välimuistissa olevat ohitetaan), puuttuvat vierekkäiset lohkot pareittain yhteen kutsuun.
+// Yksittäinen päivä, jota mikään haku ei kata (maksusivun suora linkki), haetaan sellaisenaan. Menneisyyteen alkava väli: vanha ≤ 14 pv:n pilkonta.
+function plan(p, persons, from, to) {
+  const today = todayKey();
+  if (from < today) { const out = []; for (let a = from; a <= to; a = addDay(a, POLICY.maxRangeDays + 1)) out.push([a, [addDay(a, POLICY.maxRangeDays), to].sort()[0]]); return out; }
+  if (from === to) return [[from, to]];
+  const blocks = [];
+  for (let s = blockOf(from, today)[0]; s <= to; s = addDay(s, BLOCK_DAYS)) blocks.push([s, addDay(s, BLOCK_DAYS - 1)]);
+  const out = [];
+  let run = null;
+  const per = Math.max(1, Math.floor((POLICY.maxRangeDays + 1) / BLOCK_DAYS));   // 15 pv / 7 = 2 lohkoa kutsua kohden
+  for (const [s, e] of blocks) {
+    const a = s < from ? from : s, b = e > to ? to : e;
+    if (cached(p, persons, a, b)) { if (run) out.push(run), run = null; out.push([a, b, true]); continue; }
+    if (run && run.n < per) { run[1] = e; run.n++; } else { if (run) out.push(run); run = [s, e]; run.n = 1; }
+  }
+  if (run) out.push(run);
+  return out;
 }
 export async function loadAvailability(p, persons, from, to) {
   const rows = [];
-  for (let a = from; a <= to; a = addDay(a, POLICY.maxRangeDays + 1)) rows.push(...await fetchChunk(p, persons, a, [addDay(a, POLICY.maxRangeDays), to].sort()[0]));
+  for (const [a, b] of plan(p, persons, from, to)) rows.push(...within(await fetchChunk(p, persons, a, b), from, to));
   const byDay = new Map();
   for (const r of rows) {
     const start = r.starts_at; if (!start) continue;
