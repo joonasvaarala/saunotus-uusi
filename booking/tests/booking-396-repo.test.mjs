@@ -44,3 +44,15 @@ test('booking_396b: vain tuotanto, manual-kansiossa tavu-identtisenä (911c5531�
   assert.match(sql, /jobname = 'booking_waitlist_sweep'\), schedule := '\*\/3 \* \* \* \*'\)/);
   assert.match(sql, /-- Palautus:/);
 });
+
+test('booking_397: vain tuotanto, manual-kansiossa tavu-identtisenä (b1e201ac…), calendar_export */5 -> */15, sisältää palautuksen', () => {
+  const b = buf('booking/supabase/manual/booking_397_calendar_export_15m.sql');
+  assert.equal(md5(b), 'b1e201ace69284fceb0f220032a13723');
+  const sql = b.toString('utf8');
+  assert.match(sql, /VAIN TUOTANTO, ei DEViin/);
+  assert.match(sql, /jobname = 'booking_calendar_export'\), schedule := '\*\/15 \* \* \* \*'\)/);
+  assert.match(sql, /-- Palautus:/);
+  assert.match(sql, /jobname = 'booking_calendar_export'\), schedule := '\*\/5 \* \* \* \*'\)/);
+  const all = readdirSync(join(root, MIG)).filter((f) => f.endsWith('.sql'));
+  assert.equal(all.filter((f) => /_booking_397/.test(f)).length, 0, '397 ei ole migraatioketjussa');
+});
