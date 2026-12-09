@@ -24,4 +24,6 @@ Hoitojen saatavuushaku (`public_treatment_availability`, `booking/shop/src/treat
 - Valvonta (Hetzner, `~/valvonta`, Varmistaja): `uptime.sh` (5 min) ja `sync_watch.sh` (15 min) kutsuvat molemmat `rpc/ops_health`;
   vartin tasalla kutsuja tulee kaksi samalla sekunnilla. Ehdotus: `uptime.sh`-kohde `supabase-rest-db` → `rpc/public_settings` (kevyt), ja
   `sync_watch.sh` ajetaan `*/10`. Tällöin `ops_health` kerran 10 minuutissa, ei tuplakutsuja.
-- Varauskalenterin vienti (`booking_calendar_export`, pg_cron */5) → luonnos `booking_397` (vain tuotanto, */15), Bottiavustus ajaa.
+- Varauskalenterin vienti (`booking_calendar_export`, pg_cron, jobid 48) → `booking/supabase/manual/booking_397_calendar_export_15m.sql`
+  (vain tuotanto, */5 → */15). Bottiavustus ajoi vain tuotantoon 9.12.2026 klo 18.30 (Suomen aikaa); DEViin ei ajettu. Ei migraatioketjussa.
+  Lähdetiedoston otsikossa lukee vielä "EI AJETTU MIHINKÄÄN" (luonnosvaihe); tiedosto on repossa tavu-identtisenä ajetun kanssa (md5 b1e201ac…).
