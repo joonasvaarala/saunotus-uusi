@@ -19,7 +19,7 @@ export function phoneOk(v) {
  * Asiakastietojen tarkistus. vals: kenttien arvot (trimmattu), opts: { kind: 'private'|'company', invoiceMethod: 'einvoice'|'pdf'|'online' }.
  * Palauttaa virheet [{ field, key }]: field = kentän id/name, key = tekstiavain kaupan sanakirjassa (T). Tyhjä lista = kunnossa.
  */
-export function validateCustomer(vals, { kind = 'private', invoiceMethod = 'einvoice' } = {}) {
+export function validateCustomer(vals, { kind = 'private', invoiceMethod = 'pdf' } = {}) {
   const v = (k) => String(vals[k] ?? '').trim();
   const errs = [];
   const add = (field, key) => errs.push({ field, key });

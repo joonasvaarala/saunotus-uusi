@@ -4,3 +4,8 @@ export const paysByInvoice = (booking) =>
 
 export const formPaysOnline = (customer) =>
   customer.kind !== 'company' || customer.invoiceMethod() === 'online';
+
+// KOO-35 (11.12.2026): julkinen kauppa tarjoaa yrityksille toistaiseksi vain PDF-laskun (oletus) ja verkkomaksun.
+// Verkkolasku ('einvoice') on pois julkisilta lomakkeilta; palvelin (booking._clean_company) hyväksyy sen edelleen suoralla API-kutsulla,
+// hallinta ei käytä tätä listaa. Verkkolasku palaa takaisin lisäämällä 'einvoice' listan alkuun.
+export const PUBLIC_INVOICE_METHODS = Object.freeze(['pdf', 'online']);

@@ -55,7 +55,7 @@ import { formatWhenRange, formatWhenList, spansDays } from './when-range.js';
 import { createTrainingSignup, isTrainingProduct, listedProducts } from './training-signup.js';
 import { isTrainingCategory, sessionDateText, trainingSessions, scheduleRows, trainingDateText } from './training-dates.js';
 import { customerInvoiceLock } from './invoice-lock.js';
-import { formPaysOnline, paysByInvoice } from './company-pay.js';
+import { formPaysOnline, paysByInvoice, PUBLIC_INVOICE_METHODS } from './company-pay.js';
 import { clockFromIso } from './clock.js';
 import { cardAnchor } from './card-link.js';
 import { bindLangLinks, restoreDraft } from './lang-switch.js';
@@ -888,15 +888,17 @@ const opt = (id, label, attrs) => field(id, label, { required: false, ...attrs }
 // Asiakastiedot: yksityinen / yritys + nimi, sähköposti, puhelin. read(form, msg) validoi (virhe → msg + fokus, palauttaa null) ja palauttaa { kind, name, email, phone, company }.
 function customerFields({ onChange } = {}) {
   let kind = 'private';
-  let invoiceMethod = 'einvoice';   // booking_175/187: verkkolasku (oletus), PDF-lasku tai Maksa verkossa; OVT vain verkkolaskulla
+  let invoiceMethod = PUBLIC_INVOICE_METHODS[0];   // booking_175/187 + KOO-35: PDF-lasku (oletus) tai Maksa verkossa; verkkolasku ei ole julkisesti valittavissa (PUBLIC_INVOICE_METHODS)
+  const einvoiceOn = PUBLIC_INVOICE_METHODS.includes('einvoice');
   const kindInputs = [['private', t.kindPrivate], ['company', t.kindCompany]].map(([k, label]) => h('label', { class: 'bk-kind' }, h('input', { type: 'radio', name: 'kind', value: k, checked: k === 'private' || null, onchange: () => setKind(k) }), ' ', label));
   const nameText = h('span', { text: t.name });
   const nameLabel = h('label', { for: 'name' }, nameText, reqMark());
-  const einvoiceBox = h('div', { class: 'bk-einvoice', id: 'bk-einvoice-fields', 'data-testid': 'einvoice-fields' },
+  const einvoiceBox = einvoiceOn ? h('div', { class: 'bk-einvoice', id: 'bk-einvoice-fields', 'data-testid': 'einvoice-fields' },
     h('h4', { text: t.einvoiceDetailsTitle }),
-    field('einvoice_address', t.einvoiceAddress, { maxlength: 40 }), field('einvoice_operator', t.einvoiceOperator, { maxlength: 40, hint: t.einvoiceDetailsHint }));
-  const methodInputs = [['einvoice', t.invoiceMethodEinvoice], ['pdf', t.invoiceMethodPdf], ['online', t.invoiceMethodOnline]].map(([m, label]) =>
-    h('label', { class: 'bk-kind' }, h('input', { type: 'radio', name: 'invoice_method', value: m, checked: m === 'einvoice' || null, 'data-testid': `invoice-method-${m}`, onchange: () => setInvoiceMethod(m) }), ' ', label));
+    field('einvoice_address', t.einvoiceAddress, { maxlength: 40 }), field('einvoice_operator', t.einvoiceOperator, { maxlength: 40, hint: t.einvoiceDetailsHint })) : null;
+  const methodLabels = { einvoice: t.invoiceMethodEinvoice, pdf: t.invoiceMethodPdf, online: t.invoiceMethodOnline };
+  const methodInputs = PUBLIC_INVOICE_METHODS.map((m) =>
+    h('label', { class: 'bk-kind' }, h('input', { type: 'radio', name: 'invoice_method', value: m, checked: m === invoiceMethod || null, 'data-testid': `invoice-method-${m}`, onchange: () => setInvoiceMethod(m) }), ' ', methodLabels[m]));
   const companyBox = h('fieldset', { class: 'bk-company', id: 'bk-company', hidden: true },
     h('legend', { text: t.companyTitle }),
     field('company_name', t.companyName, { maxlength: 200, autocomplete: 'organization' }), field('business_id', t.businessId, { maxlength: 20, inputmode: 'text', autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false', placeholder: '1234567-8', hint: t.businessIdHint }),
@@ -905,11 +907,11 @@ function customerFields({ onChange } = {}) {
     h('fieldset', { class: 'bk-kinds bk-invoice-method' }, h('legend', { text: t.invoiceMethodLabel }), h('div', { class: 'bk-kindrow' }, methodInputs)),
     einvoiceBox,
     opt('reference', t.buyerReference, { maxlength: 100 }),
-    h('p', { class: 'bk-note', 'data-testid': 'company-method-note', text: t.companyInvoiceMethodNote }));
+    h('p', { class: 'bk-note', 'data-testid': 'company-method-note', text: t.companyPdfNote }));
   const methodNote = companyBox.querySelector('[data-testid="company-method-note"]');
   function setInvoiceMethod(m) {
-    invoiceMethod = m === 'pdf' ? 'pdf' : m === 'online' ? 'online' : 'einvoice'; einvoiceBox.hidden = invoiceMethod !== 'einvoice';
-    if (methodNote) methodNote.textContent = invoiceMethod === 'online' ? t.companyOnlineNote : t.companyInvoiceMethodNote;
+    invoiceMethod = PUBLIC_INVOICE_METHODS.includes(m) ? m : PUBLIC_INVOICE_METHODS[0]; if (einvoiceBox) einvoiceBox.hidden = invoiceMethod !== 'einvoice';
+    if (methodNote) methodNote.textContent = invoiceMethod === 'online' ? t.companyOnlineNote : invoiceMethod === 'pdf' ? t.companyPdfNote : t.companyInvoiceMethodNote;
     for (const id of ['einvoice_address', 'einvoice_operator']) { const el = document.getElementById(id); if (el) el.required = kind === 'company' && invoiceMethod === 'einvoice'; }
     if (onChange) onChange();
   }
@@ -1277,7 +1279,7 @@ async function viewCheckout(ruleId, ds, productId, via) {
     if (free()) { payNote.hidden = payExtra.hidden = true; return; }   // maksuton varaus: ei maksuohjetta
     payNote.hidden = false;
     if (!paysOnline()) {   // booking_187 K4: laskulla maksettava yritys ei näe pitotilan nappia eikä ohjetta
-      payNote.textContent = t.companyInvoiceMethodNote;
+      payNote.textContent = t.companyPdfNote;
       payExtra.hidden = true;
       return;
     }

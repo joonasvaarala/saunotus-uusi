@@ -1,0 +1,12 @@
+[
+ {
+  "key": "ui.shop.company_pdf_note",
+  "lang": "fi",
+  "text": "Varaus vahvistetaan ja lasku lähetetään sähköpostiisi PDF-laskuna. Tilausta ei ole vielä maksettu.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [],
+  "reason": "KOO-35: verkkolasku pois julkisesta kaupasta toistaiseksi, yrityksen laskutus vain PDF-laskuna (uusi FI-avain; EN Kääntäjälle, oletus koodissa)"
+ }
+]

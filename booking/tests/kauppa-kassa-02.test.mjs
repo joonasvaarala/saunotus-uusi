@@ -26,13 +26,15 @@ test('validateCustomer: tyhjä lomake antaa oman viestin kullekin kentälle, kel
 
 test('validateCustomer: yritys → y-tunnus, postinumero ja OVT omilla viesteillään; verkkolaskukentät vain verkkolaskulla', () => {
   const co = { ...ok, company_name: 'Testi Oy', business_id: '0112038-9', street: 'Testitie 1', zip: '00100', city: 'Helsinki', einvoice_address: '003701120389', einvoice_operator: 'TESTOP' };
-  assert.deepEqual(validateCustomer(co, { kind: 'company' }), []);
+  assert.deepEqual(validateCustomer(co, { kind: 'company', invoiceMethod: 'einvoice' }), []);
   assert.deepEqual(keys(validateCustomer({}, { kind: 'company', invoiceMethod: 'pdf' })).slice(0, 5), ['company_name:reqCompanyName', 'business_id:reqBusinessId', 'street:reqStreet', 'zip:reqZip', 'city:reqCity']);
   assert.deepEqual(keys(validateCustomer({ ...co, business_id: '1234567-2' }, { kind: 'company', invoiceMethod: 'pdf' })), ['business_id:invalidBusinessId']);
   assert.deepEqual(keys(validateCustomer({ ...co, zip: '1234' }, { kind: 'company' })), ['zip:invalidZip']);
-  assert.deepEqual(keys(validateCustomer({ ...co, einvoice_address: '1234' }, { kind: 'company' })), ['einvoice_address:invalidOvt']);
-  assert.deepEqual(keys(validateCustomer({ ...co, einvoice_address: '', einvoice_operator: '' }, { kind: 'company' })), ['einvoice_address:reqOvt', 'einvoice_operator:reqOperator']);
-  assert.deepEqual(keys(validateCustomer({ ...co, einvoice_operator: 'x!' }, { kind: 'company' })), ['einvoice_operator:invalidOperator']);
+  // KOO-35: oletus on PDF-lasku → OVT-kenttiä ei vaadita eikä tarkisteta (verkkolasku ei ole julkisesti valittavissa)
+  assert.deepEqual(validateCustomer({ ...co, einvoice_address: '', einvoice_operator: '' }, { kind: 'company' }), []);
+  assert.deepEqual(keys(validateCustomer({ ...co, einvoice_address: '1234' }, { kind: 'company', invoiceMethod: 'einvoice' })), ['einvoice_address:invalidOvt']);
+  assert.deepEqual(keys(validateCustomer({ ...co, einvoice_address: '', einvoice_operator: '' }, { kind: 'company', invoiceMethod: 'einvoice' })), ['einvoice_address:reqOvt', 'einvoice_operator:reqOperator']);
+  assert.deepEqual(keys(validateCustomer({ ...co, einvoice_operator: 'x!' }, { kind: 'company', invoiceMethod: 'einvoice' })), ['einvoice_operator:invalidOperator']);
   assert.deepEqual(validateCustomer({ ...co, einvoice_address: '', einvoice_operator: '' }, { kind: 'company', invoiceMethod: 'online' }), []);
   assert.deepEqual(validateCustomer({ ...co, business_id: '' }, { kind: 'private' }), [], 'yrityskenttiä ei tarkisteta yksityisasiakkaalta');
 });
