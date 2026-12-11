@@ -97,16 +97,16 @@ test('rollback: palauttaa tuotannon rungot ja pudottaa apufunktion vasta F5–F7
   assert.match(sql, /invoice_method='online'/);
 });
 
-test('kauppa: kolme radiota, online piilottaa OVT:n, huomautus ja nappi vaihtuvat', () => {
+test('kauppa: radiot luetaan PUBLIC_INVOICE_METHODS-listasta, online piilottaa OVT:n, huomautus ja nappi vaihtuvat', () => {
   const shop = rd('booking/shop/src/shop.js');
   const i18n = rd('booking/shop/src/i18n.js');
   const tr = rd('booking/shop/src/treatment-ui.js');
-  assert.match(shop, /\['online', t\.invoiceMethodOnline\]/);
+  assert.match(shop, /online: t\.invoiceMethodOnline/);
   assert.match(shop, /data-testid': `invoice-method-\$\{m\}`/);
   assert.match(shop, /einvoiceBox\.hidden = invoiceMethod !== 'einvoice'/);
   assert.match(shop, /el\.required = kind === 'company' && invoiceMethod === 'einvoice'/);
   assert.match(shop, /invoice_method: invoiceMethod, einvoice_address: ei \? normOvt/);
-  assert.match(shop, /invoiceMethod === 'online' \? t\.companyOnlineNote : t\.companyInvoiceMethodNote/);
+  assert.match(shop, /invoiceMethod === 'online' \? t\.companyOnlineNote : invoiceMethod === 'pdf' \? t\.companyPdfNote : t\.companyInvoiceMethodNote/);
   assert.match(shop, /invoiceMethod: \(\) => invoiceMethod/);
   assert.match(shop, /paysOnline\(\) && hmode\.on \? ht\(S\.lang, 'checkout\.button'\) : t\.book/);
   assert.match(shop, /paysByInvoice\(b\)/);

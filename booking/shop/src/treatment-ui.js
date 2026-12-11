@@ -319,7 +319,7 @@ export function createTreatmentViews(c) {
       });
       holder.replaceChildren(h('div', { class: 'bk-review' }, head, lead, holdExtra, dl,
         h('p', { class: 'bk-totalrow' }, t.total + ': ', h('strong', { class: 'bk-total', 'data-testid': 'review-total', text: money(totalNow()) }), ' ', h('small', { text: t.vatIncl })),
-        !onlinePay && cust.kind === 'company' ? h('p', { class: 'bk-pay bk-paynow', 'data-testid': 'review-invoice-note', text: t.companyInvoiceMethodNote }) : null,
+        !onlinePay && cust.kind === 'company' ? h('p', { class: 'bk-pay bk-paynow', 'data-testid': 'review-invoice-note', text: t.companyPdfNote }) : null,
         onlinePay && cust.kind === 'company' ? h('p', { class: 'bk-pay bk-paynow', 'data-testid': 'review-online-note', text: t.companyOnlineNote }) : null,
         err, h('div', { class: 'bk-actions' }, edit, ok)));
       topBox.hidden = true; revealForm(holder, head);
