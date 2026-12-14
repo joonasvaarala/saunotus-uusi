@@ -16,6 +16,7 @@ import { policyText, privacyDocFor, linkContacts } from './policy-lang.mjs';
 import { weekGrid, trainingUrl } from './week-grid.mjs';
 import { experienceHtml, traditionHtml, infoStrip, companyStrip, homeText, homeBookCta } from './home-front.mjs';
 import { treatmentsBody } from './treatments-page.mjs';
+import { xmasPromoHtml } from './joulu-promo.mjs';
 import { annualHomeHtml, annualRowHtml, annualGiftHtml, annualFooterLink, annualMeta, annualPageBody } from './annual-promo.mjs';
 import { faqFor, policyFor, eventTimeFor } from './kb-en.mjs';
 import { selectHomeEvents, shopEventsHtml, shopHash, eventWaitlistPath, HOME_UNFEATURED_EVENT_SLUGS } from './event-cards.mjs';
@@ -360,7 +361,7 @@ export function home(lang, opt = {}) {
   const faq = sec('faq home-tight', `<header class="center"><h2 class="sec-title">${e(u.faqKicker)}</h2></header><div class="narrow faq">${faqs}</div>`);
   const pre = heroPreload();
   const now = opt.now ?? Date.now();
-  const body = (opt.previewNote ? `<p class="prev-note" role="note">${e(opt.previewNote)}</p>` : '') + hero + choose + wk + sec('home-tight', annualHomeHtml(lang), 'vuosikortti') + tradition + reviewsSection(lang) + homeBookCta(lang) + ev + infoStripSec + comp + faq;
+  const body = (opt.previewNote ? `<p class="prev-note" role="note">${e(opt.previewNote)}</p>` : '') + hero + xmasPromoHtml(lang, now) + choose + wk + sec('home-tight', annualHomeHtml(lang), 'vuosikortti') + tradition + reviewsSection(lang) + homeBookCta(lang) + ev + infoStripSec + comp + faq;
   return layout({ lang, key: 'home', meta: opt.meta || d.meta, preload: pre, body, seo: opt.seo || null, extraCss: art && String(art).includes('home-art') ? homeArticlesCss : '', now });
 }
 
