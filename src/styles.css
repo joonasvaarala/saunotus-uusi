@@ -69,7 +69,7 @@ ul{margin:0 0 1em;padding-left:1.2em}
 .hero.page::after{background:linear-gradient(180deg,rgba(20,14,8,.55),rgba(20,14,8,.7))}
 .hero .in{padding:90px 0 130px;min-height:520px;display:flex;flex-direction:column;justify-content:center}
 /* UX 3 / osa 12: yksi otsikkoserif (Cormorant Garamond); Playfair Display poistettu. Cormorant on pienempi samalla pistekoolla, joten koko on nostettu ja paino 500. */
-.hero h1{font:500 clamp(44px,7vw,76px)/1.04 var(--head);color:#fff;margin:0 0 .45em;max-width:14ch;text-wrap:balance}
+.hero h1{font:500 clamp(44px,7vw,76px)/1.04 var(--head);color:#fff;margin:0 0 .45em;text-wrap:balance}
 .hero p{font-size:19px;max-width:30em;color:#f3ece2}
 .hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
 .hero.page{text-align:center}
@@ -618,3 +618,23 @@ img,video,iframe,embed,object,table{max-width:100%}
 .ak-price{color:var(--gold)}
 /* Live-tekstit (UX-vaihe 3, osa 2): merkintäkääre ei muodosta laatikkoa, joten asettelu pysyy täsmälleen samana kuin ilman käärettä */
 tx-t{display:contents}
+
+/* Etusivun joulumainos (src/joulu-promo.mjs; poistetaan joulun jälkeen) */
+.xm-sec{padding:40px 0 0}
+.xm-sec[hidden]{display:none}
+.xm{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);min-height:380px;background:linear-gradient(90deg,#34110e 0,#5A1F1B 54%);color:#f3ece1;border:1px solid rgba(227,199,154,.38);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(52,17,14,.28)}
+.xm::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:3;background:repeating-linear-gradient(90deg,#E3C79A 0 14px,transparent 14px 26px);opacity:.75}
+.xm-copy{grid-column:1;grid-row:1;position:relative;z-index:2;padding:52px 28px 48px 52px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.xm-photo{grid-column:2;grid-row:1;position:relative;min-height:100%}
+.xm-photo picture{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.xm-photo img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:34% 50%}
+.xm-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#5A1F1B 0,rgba(90,31,27,.82) 10%,rgba(90,31,27,.42) 30%,rgba(52,17,14,.06) 62%),linear-gradient(0deg,rgba(20,8,6,.3),rgba(20,8,6,0) 40%)}
+.xm-kicker{font:600 11px/1 var(--label);letter-spacing:.2em;text-transform:uppercase;color:#E3C79A;margin:0 0 16px}
+.xm-title{font:500 clamp(34px,3.8vw,52px)/1.06 var(--head);color:#fff;margin:0 0 .45em;text-wrap:balance}
+.xm-text{font:400 17px/1.6 var(--body);color:#f3ece1;margin:0 0 1em;max-width:30em}
+.xm-deadline{font:500 22px/1.25 var(--head);color:#E3C79A;margin:0 0 22px}
+.xm-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin:0}
+.xm-more{font:600 11px/1.5 var(--label);letter-spacing:.12em;text-transform:uppercase;color:#F3D9B0;text-decoration:none;border-bottom:1px solid rgba(243,217,176,.5);padding-bottom:2px}
+.xm-more:hover{color:#fff;border-bottom-color:#fff}
+.xm :focus-visible{outline-color:#EDE3D0}
+@media (max-width:899px){.xm-sec{padding:28px 0 0}.xm{grid-template-columns:1fr;min-height:0}.xm-photo{grid-column:1;grid-row:1;height:236px;min-height:0}.xm-photo::after{background:linear-gradient(180deg,rgba(52,17,14,0) 40%,#5A1F1B 100%)}.xm-photo img{object-position:32% 50%}.xm-copy{grid-column:1;grid-row:2;padding:28px 22px 32px}.xm-title{max-width:none}.xm-deadline{font-size:20px}}

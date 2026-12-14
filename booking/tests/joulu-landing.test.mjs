@@ -54,6 +54,7 @@ test('sivu: ei sitemapissa, ei noindex, ei site.pages-listassa, canonical /joulu
   assert.ok(/<link rel="canonical" href="[^"]*\/joulu\/">/.test(html));
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
 });
+// 14.12.2026 (KOO-37): etusivun joulumainos linkittää sivulle, mutta linkki on omassa tiedostossaan (src/joulu-promo.mjs, testi joulumainos-etusivu.test.mjs); sivupohjat ja valikot eivät linkitä.
 test('lähdekoodissa ei linkkiä /joulu/ muista sivupohjista', () => {
   for (const f of ['../../src/render.mjs', '../../src/home-front.mjs', '../../src/annual-promo.mjs', '../../content/site.json', '../../content/pages/gift.json']) {
     assert.ok(!readFileSync(new URL(f, import.meta.url), 'utf8').includes('/joulu/'), f);

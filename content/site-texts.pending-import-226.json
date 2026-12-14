@@ -1,0 +1,62 @@
+[
+ {
+  "key": "ui.site.xmas_kicker",
+  "lang": "fi",
+  "text": "Joululahja · Joulusauna",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Etusivun joulumainos (Joonas 14.12.2026, KOO-37): tekstit joulusivun omista teksteistä; vain FI, joulusivulla ei ole EN-versiota"
+ },
+ {
+  "key": "ui.site.xmas_title",
+  "lang": "fi",
+  "text": "Anna lahjaksi savusaunan lämpöä",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Etusivun joulumainos (Joonas 14.12.2026, KOO-37): tekstit joulusivun omista teksteistä; vain FI, joulusivulla ei ole EN-versiota"
+ },
+ {
+  "key": "ui.site.xmas_text",
+  "lang": "fi",
+  "text": "Kaikkea hyvää ei voi kääriä paperiin. Valitse avoin lahjakortti tai valmis paketti kahdelle – sähköinen kortti tulee sähköpostiin maksun jälkeen, omalla tervehdykselläsi.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 300,
+  "placeholders": [],
+  "reason": "Etusivun joulumainos (Joonas 14.12.2026, KOO-37): tekstit joulusivun omista teksteistä; vain FI, joulusivulla ei ole EN-versiota"
+ },
+ {
+  "key": "ui.site.xmas_deadline",
+  "lang": "fi",
+  "text": "Ehdit jouluaattoon asti.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Etusivun joulumainos (Joonas 14.12.2026, KOO-37): tekstit joulusivun omista teksteistä; vain FI, joulusivulla ei ole EN-versiota"
+ },
+ {
+  "key": "ui.site.xmas_cta",
+  "lang": "fi",
+  "text": "Katso joululahjat",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Etusivun joulumainos (Joonas 14.12.2026, KOO-37): tekstit joulusivun omista teksteistä; vain FI, joulusivulla ei ole EN-versiota"
+ },
+ {
+  "key": "ui.site.xmas_sauna",
+  "lang": "fi",
+  "text": "Tai tule itse: joulusauna 19.–23.12.",
+  "class": "normal",
+  "kind": "plain",
+  "max_len": 200,
+  "placeholders": [],
+  "reason": "Etusivun joulumainos (Joonas 14.12.2026, KOO-37): tekstit joulusivun omista teksteistä; vain FI, joulusivulla ei ole EN-versiota"
+ }
+]
