@@ -1,3 +1,4 @@
+const MOCK_TODAY = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }); // suhteessa nykyhetkeen: mockin päivät (today+21..49) pysyvät tulevina
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, cpSync } from 'node:fs';
@@ -60,7 +61,7 @@ const koulutukset = await import(pathToFileURL(join(tmp, 'views/koulutukset.js')
 const flat = out => { dom.body.replaceChildren(...[out].flat(Infinity)); return dom.body; };
 async function fire(el, event='click') { assert.ok(el, 'control exists'); for(const f of el.listeners[event]||[]) await f({target:el,preventDefault(){},stopPropagation(){}}); }
 function setup() {
-  const mock = createEventsMock({ today:'2026-11-06' });
+  const mock = createEventsMock({ today: MOCK_TODAY });
   const r=mock.state.events.find(p=>p.category==='training').rules[0];
   mock.state.participants.push({reservation_id:9300,order_id:8300,order_no:8300,rule_id:r.id,name:'Participant <img src=x>',email:'test@example.test',persons:1,order_status:'confirmed',payment_status:'unpaid',language:'en'});
   const calls=[];
@@ -72,14 +73,14 @@ const show = async (s, panel='osallistujat') => flat(await koulutukset.render({c
 
 test('cards use category, split Journey by id and hide capacity-only segments',()=>{
  const rows=[{product_id:114,category:'training',rules:[{id:1,date:'2027-03-05',ends_at:'2027-03-09',kind:'rules'}]}, {product_id:121,category:'training',rules:[{id:2,date:'2027-03-05',ends_at:'2027-03-09'}]}, {product_id:9,category:'event',rules:[{id:3,date:'2027-03-05'}]}];
- assert.deepEqual(trainingCards(rows,{group:'training',today:'2026-11-06'}).map(x=>x.p.product_id),[114]);
- assert.deepEqual(trainingCards(rows,{group:'trip',today:'2026-11-06'}).map(x=>x.p.product_id),[121]);
- assert.equal(trainingCards([{...rows[0],rules:[{...rows[0].rules[0],training_segment_only:true}]}],{today:'2026-11-06'}).length,0);
+ assert.deepEqual(trainingCards(rows,{group:'training',today: MOCK_TODAY}).map(x=>x.p.product_id),[114]);
+ assert.deepEqual(trainingCards(rows,{group:'trip',today: MOCK_TODAY}).map(x=>x.p.product_id),[121]);
+ assert.equal(trainingCards([{...rows[0],rules:[{...rows[0].rules[0],training_segment_only:true}]}],{today: MOCK_TODAY}).length,0);
 });
 test('legacy rule JSON is enriched with hidden segments and true shared availability',()=>{
  const products=[{product_id:114,category:'training',rules:[{id:1,date:'2027-01-01'},{id:2,date:'2027-02-01'}]}];
  const enriched=enrichTrainingProducts(products,[{rule_id:1,training_segment_only:false,seats_remaining:0},{rule_id:2,training_segment_only:true,seats_remaining:6}]);
- assert.deepEqual(trainingCards(enriched,{today:'2026-11-06'}).map(x=>x.r.id),[1]);
+ assert.deepEqual(trainingCards(enriched,{today: MOCK_TODAY}).map(x=>x.r.id),[1]);
  assert.equal(enriched[0].rules[0].seats_remaining,0);assert.equal(products[0].rules[0].seats_remaining,undefined);
 });
 test('full course stays current through last segment and its shared retreat dates are selectable',()=>{
