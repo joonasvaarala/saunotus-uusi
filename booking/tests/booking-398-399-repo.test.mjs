@@ -48,3 +48,16 @@ test('hallinnan tapahtumajono näyttää expired-tilan tekstinä Vanhentunut / E
     for (const lang of ['fi', 'en']) assert.notEqual(EVENT_QUEUE_TEXTS[lang][s], undefined, `${lang}:${s}`);
   }
 });
+
+test('booking_400: PROD-nimellä, md5 täsmää; hyvityslasku ei erääny, PDF-lasku lähtee automaattisesti', () => {
+  const b = buf(`${MIG}/20261211185111_booking_400_invoice_pdf_autosend_credit_overdue.sql`);
+  assert.equal(md5(b), 'c51b28470dc3cbfcd2c4562adc468d43');
+  const sql = b.toString('utf8');
+  for (const f of ['admin_list_invoices', 'admin_send_invoice', 'invoices_lock_trg', 'orders_invoice_draft_trg']) {
+    assert.match(sql, new RegExp('function booking\\.' + f + '\\(', 'i'), f);
+  }
+  const all = readdirSync(join(root, MIG)).filter((f) => f.endsWith('.sql')).sort();
+  assert.equal(all.filter((f) => f.includes('_booking_400_')).length, 1);
+  assert.ok(all.indexOf('20261211174902_booking_399_svc_apply_discount_close_claim.sql') < all.indexOf('20261211185111_booking_400_invoice_pdf_autosend_credit_overdue.sql'));
+});
+
