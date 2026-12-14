@@ -1,5 +1,6 @@
 // Joonas 6.11.2026 (t1367u, t1370u): koulutukset omana hallinnan osionaan (#/koulutukset), koulutuksen tuotetekstit muokattavissa
 // suoraan koulutuksen Tekstit-välilehdellä (kb.products, admin_update_product) ja "Verkossa"-merkki ei perustu Johku-kenttään booking_url.
+const MOCK_TODAY = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }); // suhteessa nykyhetkeen: mockin päivät (today+21..49) pysyvät tulevina
 import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -98,7 +99,7 @@ test('päänavigaatio: Koulutukset omana pääkohtana Tarjonnan jälkeen (Joonas
 });
 
 function mockCtx() {
-  const m = createEventsMock({ today: '2026-11-06', resources: EVENT_MOCK_RESOURCES });
+  const m = createEventsMock({ today: MOCK_TODAY, resources: EVENT_MOCK_RESOURCES });
   const calls = [];
   const products = m.state.events.map((p) => ({ id: p.product_id, slug: p.slug, name: p.name, category: p.category, short_description: p.category === 'training' ? '<p>Lyhyt</p>' : null, short_description_en: null, description: p.category === 'training' ? '<p>Kuvaus</p>' : null, description_en: '<p>Description</p>' }));
   sb.setRpcOverride(async (fn, args) => {

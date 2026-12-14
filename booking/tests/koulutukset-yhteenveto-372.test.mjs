@@ -1,5 +1,6 @@
 // UX-vaihe 3 / osa 10 (#66): Koulutukset-yhteenveto (booking_372, vain luku), täyttöaste, avoin saatava ja viestin vastaanottajat.
 // Ei verkkoa eikä tietokantaa; mikään ei lähetä viestiä eikä kirjaa maksuja. SQL-testi t372 ajetaan paikallisessa PG17:ssä.
+const MOCK_TODAY = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Helsinki' }); // suhteessa nykyhetkeen: mockin päivät (today+21..49) pysyvät tulevina
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdtempSync, cpSync } from 'node:fs';
@@ -60,7 +61,7 @@ const MIG = 'booking/supabase/migrations/20261203212136_booking_372_training_ove
 const ROLL = 'booking/supabase/rollbacks/20261203212136_booking_372_ROLLBACK.sql';
 
 function setup({ withOverview = true } = {}) {
-  const mock = createEventsMock({ today: '2026-11-06' });
+  const mock = createEventsMock({ today: MOCK_TODAY });
   const calls = [];
   sb.setRpcOverride(async (fn, a) => {
     calls.push([fn, a]);
