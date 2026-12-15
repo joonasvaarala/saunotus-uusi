@@ -1,7 +1,8 @@
 // bot-gateway: Oton botin kapea yhdyskäytävä (koodari_otto.md §1–3). Ydin ilman Supabasea ja ilman Denon palvelinta.
 // Kaikki tietokantatyö tehdään public.botgw_call -funktiossa (botgw.call, migraatiot 20261025145539 + 20261025151402,
 // uutiskirjeluonnokset 20261114214038_booking_315, vuorojen sulku 20261115145705_booking_321,
-// vuorolista ja ohje 20261116065919_booking_327, sulun avaus 20261116081050_booking_328):
+// vuorolista ja ohje 20261116065919_booking_327, sulun avaus 20261116081050_booking_328,
+// yleinen svc-reitti svc_list/svc_describe/svc 20261215153848_booking_403 + 20261215153849_booking_404):
 // henkilö tulee avainriviltä, scopet, rajat, idempotenssi, validoinnit, vuoromuutokset (shift_apply_change -> shift_outbox)
 // ja kirjaukset (shift_change_log, audit_log, botgw.call_log). Tämä ydin tekee vain:
 //   * kytkin BOTGW_DISABLED=1 -> 503 (tietokantaa ei kutsuta)
@@ -107,6 +108,10 @@ const TIME_RE = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d{1,6})?)?(Z|z|[+-]
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i;
 const CAL_NAME_RE = /^[^&?\-]+$/;
 const SPACE_CODE_RE = /^[a-z0-9_]+$/; // booking.resources.code
+// Yleinen svc-reitti (booking_403/404): toiminnon nimi; sallitut/estetyt ratkaisee tietokanta (botgw.svc_denylist).
+const SVC_FN_RE = /^svc_[a-z0-9_]{1,60}$/;
+// svc-tulokset, jotka botgw.svc_call palauttaa {ok:false, error, ...} -muodossa -> 422 sellaisenaan (fn, sqlstate, message, data).
+export const SVC_422 = ["svc_error", "svc_rejected"];
 
 const f = (type: FieldType, opts: Omit<FieldSpec, "type"> = {}): FieldSpec => ({ type, ...opts });
 const uuid = { t: "uuid" } as const;
@@ -299,6 +304,13 @@ export const ACTIONS: Record<string, ActionSpec> = {
   },
   // ohje (booking_327, scope me): avaimen sallitut toiminnot ja parametrit; ei parametreja.
   help: { write: false, fields: {} },
+  // Yleinen svc-reitti (booking_403/404, Joonas 15.12.2026 t2110u). Tietokanta (botgw.svc_call) tarkistaa scopen
+  // (svc.read / svc.call), estolistan, parametrien nimet ja tyypit pg_catalogista, pakottaa p_actor = bot:<client>,
+  // käyttää p_preview=true jos toiminto tukee esikatselua eikä sitä annettu, vaatii request_id:n muutoksiin ja kirjaa
+  // call_logiin ja audit_logiin. Edge tarkistaa vain muodon; params välitetään sellaisenaan (objekti, enintään 15 kB).
+  svc_list: { write: false, fields: { q: f(str(60)) } },
+  svc_describe: { write: false, fields: { fn: f(str(63, SVC_FN_RE), REQ) } },
+  svc: { write: true, fields: { fn: f(str(63, SVC_FN_RE), REQ), params: f({ t: "object", maxBytes: 15_000 }) } },
   // vuorojen sulku (booking_321, scope sessions.close): vain käsisulku booking.svc_create_space_block -funktiolla.
   // Avaus onnistuu session_open-toiminnolla vain botin omiin sulkuihin; poistoa ei ole. Kaksi muotoa: (space_id | space) + starts_at + ends_at, tai rule_id + date
   // (aika säännöstä; starts_at/ends_at ohittavat sen). Varauksellinen vuoro -> tietokanta palauttaa
@@ -583,6 +595,12 @@ export function createHandler(deps: GatewayDeps): (req: Request) => Promise<Resp
       if (typeof d.request_id === "string") reqId = d.request_id;
       logLine(action, 409, `db:${d.error}`, reqId);
       return json(409, d);
+    }
+    // svc-reitin toiminnon virhe tai liiketoimintahylkäys (botgw.svc_call on jo kirjannut call_logiin): 422 sellaisenaan.
+    if (isPlainObject(d) && d.ok === false && typeof d.error === "string" && SVC_422.includes(d.error)) {
+      if (typeof d.request_id === "string") reqId = d.request_id;
+      logLine(action, 422, `db:${d.error}`, reqId);
+      return json(422, d);
     }
     if (!isPlainObject(d) || d.ok !== true) {
       return fail({ status: 500, error: "internal_error", logCode: "edge:bad_db_response" });

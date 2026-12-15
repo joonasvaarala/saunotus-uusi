@@ -120,3 +120,15 @@ Scope `sessions.close` (ei uutta scopea, avainta ei muuteta). Tarkistukset: test
     (vastaus sellaisenaan; tietokanta kirjaa yrityksen call_logiin, edge ei kutsu log_failurea).
   - tuntematon sulku → 404 `not_found: block`; tietokannan 22023 → 400.
 - Poistoa ei ole.
+
+## Yleinen svc-reitti (booking_403 + booking_404, Joonas 15.12.2026 klo 17.31, Bottiavustus t2110u)
+Scopet `svc.read` (svc_list, svc_describe) ja `svc.call` (svc); myönnetty otto-grok-botille booking_404:ssä (avain ennallaan).
+Tietokanta: public.botgw_call ohjaa toiminnot svc/svc_list/svc_describe funktioon botgw.svc_call; muut ennallaan botgw.call.
+- Sallittu: kaikki booking/public.svc_*-funktiot (vain IN-parametrit), myös tulevat, ellei nimi osu botgw.svc_denylist-tauluun (LIKE). Estolistaa muokkaa vain Bottiavustus migraatiolla.
+- `svc_list {q?}` → {count, functions:[{fn, write, preview, args:[{name, type, required}], description}]}
+- `svc_describe {fn}` → {variants:[{fn, schema, write, preview, description, args:[{name, type, required, default}]}]}
+- `svc {fn, params?, request_id?}`: params-nimet ilman p_-etuliitettä (myös p_-muoto käy); tyypit ja oletukset pg_catalogista; arvot EXECUTE ... USING (ei raakaa SQL:ää).
+  p_actor pakotetaan 'bot:<client>'. p_preview=true, jos toiminto tukee sitä eikä sitä annettu (vastaus preview_forced). Muutos (ei esikatselu, ei svc_list_/svc_get_) vaatii request_id:n,
+  idempotentti (duplicate), rajat 20/min ja 300/vrk, audit_log (action svc:<fn>) + call_log (detail: write, preview, result ≤ 8 kB).
+  → 200 {ok:true, fn, preview, preview_forced, data, request_id}; toiminnon poikkeus → {ok:false, error:"svc_error", sqlstate, message}; toiminnon {ok:false} → {ok:false, error:"svc_rejected", data}. Edge palauttaa nämä 422:na sellaisenaan.
+- Estetty (403 forbidden): mm. svc_staff_upsert, svc_staff_set_active, svc_find_auth_user, svc_call_button_*, svc_johku_sync_*, svc_gift_cards_johku_upsert, svc_import_settlement_csv, svc_voucher_claim_reminders, svc_notify_voucher_claim_problems sekä varalla nimimallit (permission, role, grant, auth, user, bot_, key, secret, vault, token, password, cron, migration, schema, function, setting, config).
