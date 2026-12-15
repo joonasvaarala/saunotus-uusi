@@ -12,6 +12,7 @@ import {
   type RpcName,
   type RpcResult,
   sha256Hex,
+  SVC_422,
   validateArgs,
 } from "./core.ts";
 
@@ -393,11 +394,15 @@ const SUCCESS: Record<string, Record<string, unknown>> = {
   // vuorojen sulku (booking_321)
   session_open: { block_id: 554, request_id: RID },
   session_close: { space: "savusauna", starts_at: "2026-11-16T16:00", ends_at: "2026-11-16T19:00", reason: "ARGVALUE-123", request_id: RID },
+  // yleinen svc-reitti (booking_403/404)
+  svc_list: { q: "gift" },
+  svc_describe: { fn: "svc_cancel_booking" },
+  svc: { fn: "svc_add_order_note", params: { order_no: 12, note: "ARGVALUE-123" }, request_id: RID },
 };
 
 Deno.test("jokaiselle spec-toiminnolle on onnistumistesti", () => {
   assertEquals(Object.keys(SUCCESS).sort(), Object.keys(ACTIONS).sort());
-  assertEquals(Object.keys(ACTIONS).length, 34); // 23 (v1) + 4 (v2 §1b) + 3 (uutiskirjeluonnokset, booking_315) + session_close (booking_321) + sessions_list, help (booking_327) + session_open (booking_328)
+  assertEquals(Object.keys(ACTIONS).length, 37); // 23 (v1) + 4 (v2 §1b) + 3 (uutiskirjeluonnokset, booking_315) + session_close (booking_321) + sessions_list, help (booking_327) + session_open (booking_328) + svc_list, svc_describe, svc (booking_403)
 });
 
 for (const [action, args] of Object.entries(SUCCESS)) {
@@ -887,4 +892,189 @@ Deno.test("session_open: onnistuu ja already:true välitetään 200:na", async (
   assertEquals(r2.res.status, 200);
   assertEquals(r2.body, { ok: true, data: already });
   assertEquals(r2.calls.length, 1);
+});
+
+// ---------- yleinen svc-reitti (booking_403/404, BOT-63) ----------
+Deno.test("svc_list, svc_describe ja svc: toiminnot ja kirjoitusmerkintä", () => {
+  assertEquals(ACTIONS.svc_list.write, false);
+  assertEquals(ACTIONS.svc_describe.write, false);
+  assertEquals(ACTIONS.svc.write, true);
+  assertEquals(SVC_422, ["svc_error", "svc_rejected"]);
+});
+
+Deno.test("svc_list ja svc_describe: validointi ennen tietokantaa", () => {
+  assertEquals(validateArgs("svc_list", {}), null);
+  assertEquals(validateArgs("svc_list", { q: "gift" }), null);
+  assertEquals(validateArgs("svc_list", { q: "x".repeat(61) }), "too_long:q");
+  assertEquals(validateArgs("svc_list", { q: 5 }), "bad_arg:q");
+  assertEquals(validateArgs("svc_list", { fn: "svc_x" }), "unknown_arg:fn");
+  assertEquals(validateArgs("svc_describe", {}), "missing_arg:fn");
+  assertEquals(validateArgs("svc_describe", { fn: "" }), "missing_arg:fn");
+  assertEquals(validateArgs("svc_describe", { fn: "svc_cancel_booking" }), null);
+  assertEquals(validateArgs("svc_describe", { fn: "svc_cancel_booking", params: {} }), "unknown_arg:params");
+});
+
+Deno.test("svc: fn-nimen muoto (vain svc_[a-z0-9_]{1,60})", () => {
+  assertEquals(validateArgs("svc", {}), "missing_arg:fn");
+  assertEquals(validateArgs("svc", { fn: "svc_cancel_booking", params: { order_no: 1 }, request_id: RID }), null);
+  // Postgresin nimiraja on 63 merkkiä: svc_ + 59 on suurin sallittu, str(63) hylkää pidemmän ennen regexiä
+  assertEquals(validateArgs("svc", { fn: "svc_" + "a".repeat(59) }), null);
+  assertEquals(validateArgs("svc", { fn: "svc_" + "a".repeat(60) }), "too_long:fn");
+  const bad = [
+    "cancel_booking", // ei svc_-etuliitettä
+    "svc_", // tyhjä runko
+    "svc_" + "a".repeat(61), // liian pitkä regexille
+    "SVC_cancel", // isot kirjaimet
+    "svc_x; drop table booking.orders", // raaka SQL
+    "svc_x(1)", // sulut
+    "booking.svc_cancel_booking", // skeema
+    "public.svc_x",
+    "svc_x-y",
+    "svc_x\nselect 1",
+    "../svc_x",
+  ];
+  for (const fn of bad) {
+    const e = validateArgs("svc", { fn });
+    assert(e === "bad_arg:fn" || e === "too_long:fn", `${JSON.stringify(fn)} -> ${e}`);
+  }
+  assertEquals(validateArgs("svc", { fn: 5 }), "bad_arg:fn");
+  assertEquals(validateArgs("svc", { fn: null }), "missing_arg:fn");
+  assertEquals(validateArgs("svc", { fn: "x".repeat(64) }), "too_long:fn");
+});
+
+Deno.test("svc: params on objekti, enintään 15 000 tavua; ylimääräiset kentät kielletty", () => {
+  assertEquals(validateArgs("svc", { fn: "svc_x" }), null); // params valinnainen
+  assertEquals(validateArgs("svc", { fn: "svc_x", params: {} }), null);
+  assertEquals(validateArgs("svc", { fn: "svc_x", params: [1] }), "bad_arg:params");
+  assertEquals(validateArgs("svc", { fn: "svc_x", params: "p_actor" }), "bad_arg:params");
+  assertEquals(validateArgs("svc", { fn: "svc_x", params: null }), "bad_arg:params");
+  assertEquals(validateArgs("svc", { fn: "svc_x", params: 7 }), "bad_arg:params");
+  // raja tavuissa JSON.stringify(params): {"a":"…"} = 8 tavua + merkkijono
+  const ok = { a: "x".repeat(15_000 - 8) };
+  assertEquals(new TextEncoder().encode(JSON.stringify(ok)).length, 15_000);
+  assertEquals(validateArgs("svc", { fn: "svc_x", params: ok }), null);
+  const over = { a: "x".repeat(15_000 - 7) };
+  assertEquals(validateArgs("svc", { fn: "svc_x", params: over }), "too_long:params");
+  // monitavuiset merkit lasketaan tavuina
+  assertEquals(validateArgs("svc", { fn: "svc_x", params: { a: "ä".repeat(7_500) } }), "too_long:params");
+  // muita kenttiä ei ole (ei raakaa SQL:ää, ei actor-ohitusta edgessä)
+  for (const k of ["sql", "query", "actor", "p_actor", "schema", "preview"]) {
+    assertEquals(validateArgs("svc", { fn: "svc_x", [k]: "x" }), `unknown_arg:${k}`, k);
+  }
+  assertEquals(validateArgs("svc", { fn: "svc_x", request_id: "ei-uuid" }), "bad_arg:request_id");
+});
+
+Deno.test("svc: välitetään botgw_callille sellaisenaan, ei arvoja lokiin", async () => {
+  const args = { fn: "svc_add_order_note", params: { order_no: 12, note: "ARGVALUE-123" }, request_id: RID };
+  const inner = { ok: true, fn: "svc_add_order_note", preview: false, preview_forced: false, data: { ok: true }, request_id: RID };
+  const { res, body, calls, out } = await run(req({ action: "svc", args }), { data: inner });
+  assertEquals(res.status, 200);
+  assertEquals(body, inner);
+  assertEquals(calls, [{ fn: "botgw_call", args: { p_key_hash: await sha256Hex(KEY), p_action: "svc", p_args: args } }]);
+  assert(!out.includes("ARGVALUE-123"));
+});
+
+Deno.test("svc_list ja svc_describe: välitetään sellaisenaan 200:na", async () => {
+  for (const [action, args] of [["svc_list", { q: "gift" }], ["svc_describe", { fn: "svc_cancel_booking" }]] as const) {
+    const data = { ok: true, data: { count: 1, functions: [] } };
+    const { res, body, calls } = await run(req({ action, args }), { data });
+    assertEquals(res.status, 200, action);
+    assertEquals(body, data);
+    assertEquals(calls.map((c) => c.fn), ["botgw_call"]);
+    assertEquals((calls[0].args as { p_action: string }).p_action, action);
+  }
+});
+
+Deno.test("svc: virheellinen syöte -> 400 ilman botgw_callia", async () => {
+  const bad: [string, Record<string, unknown>, string][] = [
+    ["svc", { fn: "drop_table" }, "bad_arg:fn"],
+    ["svc", { fn: "svc_x", params: [1] }, "bad_arg:params"],
+    ["svc", { fn: "svc_x", sql: "select 1" }, "unknown_arg:sql"],
+    ["svc_describe", {}, "missing_arg:fn"],
+    ["svc_list", { q: "x".repeat(61) }, "too_long:q"],
+  ];
+  for (const [action, args, err] of bad) {
+    const { res, body, calls } = await run(req({ action, args }));
+    assertEquals(res.status, 400, action + err);
+    assertEquals(body.error, err);
+    assert(!calls.some((c) => c.fn === "botgw_call"), action);
+  }
+});
+
+Deno.test("svc: liian iso params -> 400 too_long ennen tietokantaa; yli 16 kB runko -> 413", async () => {
+  const r1 = await run(req({ action: "svc", args: { fn: "svc_x", params: { a: "x".repeat(15_100) } } }));
+  assertEquals(r1.res.status, 400);
+  assertEquals(r1.body.error, "too_long:params");
+  assert(!r1.calls.some((c) => c.fn === "botgw_call"));
+  const r2 = await run(req({ action: "svc", args: { fn: "svc_x", params: { a: "x".repeat(MAX_BODY_BYTES) } } }));
+  assertEquals(r2.res.status, 413);
+  assert(!r2.calls.some((c) => c.fn === "botgw_call"));
+});
+
+Deno.test("svc: svc_error ja svc_rejected -> 422 sellaisenaan, request_id lokiin, ei log_failurea", async () => {
+  const cases = [
+    { ok: false, error: "svc_error", fn: "svc_cancel_order", sqlstate: "P0001", message: "tilaus on jo peruttu", request_id: RID },
+    { ok: false, error: "svc_rejected", fn: "svc_cancel_order", preview: false, data: { ok: false, reason: "paid" }, request_id: RID },
+  ];
+  for (const data of cases) {
+    const args = { fn: "svc_cancel_order", params: { order_no: 1 }, request_id: RID };
+    const { res, body, calls, out } = await run(req({ action: "svc", args }), { data });
+    assertEquals(res.status, 422, data.error);
+    assertEquals(body, data);
+    assertEquals(calls.map((c) => c.fn), ["botgw_call"]);
+    assertMatch(out, new RegExp(`"action":"svc".*"status":422.*"result":"db:${data.error}"`));
+  }
+});
+
+Deno.test("422 vain svc_error/svc_rejected: muut ok:false -> 500, ok:true -> 200, 409-lista ennallaan", async () => {
+  const other = await run(req({ action: "svc", args: { fn: "svc_x" } }), { data: { ok: false, error: "svc_other" } });
+  assertEquals(other.res.status, 500);
+  assertEquals(other.body, { ok: false, error: "internal_error" });
+  const noErr = await run(req({ action: "svc", args: { fn: "svc_x" } }), { data: { ok: false } });
+  assertEquals(noErr.res.status, 500);
+  const biz = await run(req({ action: "svc", args: { fn: "svc_x" } }), { data: { ok: false, error: "has_reservations" } });
+  assertEquals(biz.res.status, 409);
+  const dup = await run(req({ action: "svc", args: { fn: "svc_x", request_id: RID } }), { data: { ok: true, duplicate: true, request_id: RID, fn: "svc_x", data: {} } });
+  assertEquals(dup.res.status, 200);
+  // 422 ei vuoda muille toiminnoille uutta tilaa: svc_error myös me-toiminnolla on 422 (tietokanta palauttaa sen vain svc-reitiltä)
+  assertEquals(SVC_422.includes("has_reservations"), false);
+});
+
+Deno.test("svc: tietokannan poikkeukset -> HTTP (forbidden 403, not_found 404, väärät argumentit 400, raja 429)", async () => {
+  const args = { fn: "svc_staff_upsert", params: {}, request_id: RID };
+  const cases: [RpcError, number, string][] = [
+    [{ code: "42501", message: "forbidden: svc_staff_upsert ei ole botin käytössä (Hallinnan käyttäjätunnukset ja roolit)" }, 403, "forbidden: svc_staff_upsert ei ole botin käytössä (Hallinnan käyttäjätunnukset ja roolit)"],
+    [{ code: "42501", message: "forbidden:svc.call" }, 403, "forbidden:svc.call"],
+    [{ code: "P0002", message: "not_found: toimintoa svc_x ei ole" }, 404, "not_found: toimintoa svc_x ei ole"],
+    [{ code: "22023", message: "unknown_arg:foo (katso svc_describe)" }, 400, "unknown_arg:foo (katso svc_describe)"],
+    [{ code: "22023", message: "missing_arg:request_id (pakollinen muutoksissa, uusi UUID)" }, 400, "missing_arg:request_id (pakollinen muutoksissa, uusi UUID)"],
+    [{ code: "BG429", message: "rate_limited" }, 429, "rate_limited"],
+  ];
+  for (const [error, status, msg] of cases) {
+    const { res, body, calls } = await run(req({ action: "svc", args }), { error });
+    assertEquals(res.status, status, error.message);
+    assertEquals(body.error, msg);
+    assertEquals(calls[1]?.fn, "botgw_log_failure");
+  }
+});
+
+Deno.test("svc: BOTGW_DISABLED ja avain koskevat myös svc-toimintoja", async () => {
+  for (const action of ["svc", "svc_list", "svc_describe"]) {
+    const off = await run(req({ action, args: { fn: "svc_x" } }), {}, true);
+    assertEquals(off.res.status, 503, action);
+    assertEquals(off.calls.length, 0);
+    const noKey = await run(req({ action, args: { fn: "svc_x" } }, { key: null }));
+    assertEquals(noKey.res.status, 401, action);
+    assertEquals(noKey.calls.length, 0);
+  }
+});
+
+Deno.test("svc: tuntemattomat ja vaaralliset toimintonimet -> 400 unknown_action ilman botgw_callia", async () => {
+  for (const action of ["svc_delete", "svc_drop", "svc_sql", "svc_exec", "svc_call", "svc_denylist", "svc_grant", "svc_set_scope", "sql", "rpc", "function_deploy", "secrets_set", "svc ", "SVC", "svc_list ", "svc_describe_all"]) {
+    assert(!(action in ACTIONS), action);
+    const { res, body, calls } = await run(req({ action, args: { fn: "svc_x" } }));
+    assertEquals(res.status, 400, action);
+    assert(body.error === "unknown_action" || body.error === "bad_action", `${action}: ${body.error}`);
+    assert(!calls.some((c) => c.fn === "botgw_call"), action);
+  }
 });
