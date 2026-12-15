@@ -530,6 +530,8 @@ jobs:
       - run: node --test booking/tests/joulu-sivutekstit.test.mjs
       # Etusivun joulumainos (KOO-37, tuonti 226): paikka, linkit, FI-only, piiloutuminen 25.12.2026.
       - run: node --test booking/tests/joulumainos-etusivu.test.mjs
+      # booking_401–402 (KOO-41): lisärivi menneelle tilaukselle + lahjakortin arvonkorotus maksulinkillä (jo ajettu DEV+PROD) repoon.
+      - run: node --test booking/tests/booking-401-402-repo.test.mjs
       # Koulutussivut /koulutus/ ja /training/ (piilossa: noindex + robots.txt, ei sitemapissa, ei linkkejä muualta); ilmoittautumislinkit, hinnat ja päivät, tuonti 223.
       - run: node --test booking/tests/koulutus-sivut.test.mjs
       # UX-vaihe 3 / osa 11 (#55, #80, #81): lisäpalvelut pikkukortteina, lahjakortin koodi ja PDF heti, maksunapin teksti. Ei migraatiota; tekstit pending-import-214.
