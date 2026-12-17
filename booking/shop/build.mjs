@@ -212,6 +212,10 @@ let changed = 0;
       out = out.replace('</body>', `${out.includes('/booking/config.js') ? '' : `<script src="${BASE}/booking/config.js"></script>`}<script type="module" src="${BASE}/booking/catalog-names-boot.js"></script></body>`);
     }
     // Tuotekortin kuva elävästä katalogista (public_product_images). Esirenderöity kuva jää, jos haku epäonnistuu.
+    // KOO-46: Tapahtumat-sivu hakee tapahtumat-kategorian tuotteet selaimessa (events-page.js).
+    if (out.includes('data-tapahtumat-page') && !out.includes('/booking/events-page.js')) {
+      out = out.replace('</body>', `${out.includes('/booking/config.js') ? '' : `<script src="${BASE}/booking/config.js"></script>`}<script type="module" src="${BASE}/booking/events-page.js"></script></body>`);
+    }
     if (out.includes('data-product-image') && !out.includes('/booking/product-cards-live.js')) {
       out = out.replace('</body>', `${out.includes('/booking/config.js') ? '' : `<script src="${BASE}/booking/config.js"></script>`}<script type="module" src="${BASE}/booking/product-cards-live.js"></script></body>`);
     }
