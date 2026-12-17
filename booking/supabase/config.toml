@@ -105,3 +105,7 @@ verify_jwt = false   # tunnistus x-bot-key (sha256 vs Edge-salaisuus tai botgw c
 # Cron ajastetaan erikseen Joonaksen hyväksynnällä (Bottiavustus); tässä PR:ssä ei cronia.
 [functions.refund-dispatch]
 verify_jwt = false
+
+# KOO-44: kuukausiraportti kirjanpitäjälle (XLSX + PDF). pg_cron booking_monthly_report (vain PROD) kutsuu; tunnistus x-sync-secret.
+[functions.monthly-report-dispatch]
+verify_jwt = false
