@@ -30,6 +30,8 @@ export type NormalizedInvoice = {
   currency: string;
   lines: InvoiceLine[];
   notes?: string;
+  /** booking_411 (KOO-45): hallinnan valitsema kanava. 'email' = sähköpostilasku, vaikka asiakkaalla olisi verkkolaskuosoite. */
+  dispatch_channel?: "email" | "einvoice" | null;
 };
 
 export type BuildOptions = { vatStatus?: string | number | null; bankAccount?: string | null };
@@ -95,7 +97,11 @@ export function buildProcountorInvoice(invoice: NormalizedInvoice, opts: BuildOp
   const einvoiceOperator = blank(customer.einvoice_operator);
   const email = blank(customer.email);
   let channel: BuiltInvoice["channel"] = null;
-  if (einvoiceAddress || einvoiceOperator) {
+  if (invoice?.dispatch_channel === "email") {
+    // booking_411: sähköpostilasku Procountorin EMAIL-kanavalla (Procountor lähettää laskun sähköpostilla).
+    if (email) channel = "EMAIL";
+    else errors.push("channel_missing");
+  } else if (einvoiceAddress || einvoiceOperator) {
     if (!einvoiceAddress || !einvoiceOperator) errors.push("einvoice_incomplete");
     else channel = "ELECTRONIC_INVOICE";
   } else if (email) channel = "EMAIL";

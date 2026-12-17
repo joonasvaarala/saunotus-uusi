@@ -33,3 +33,10 @@ commit;
 -- PALAUTUS (verkkolaskut takaisin PDF-sähköpostiin, booking_400):
 -- update booking.settings set value = to_jsonb('dry_run'::text) where key = 'invoice_dispatch_mode';
 -- update booking.integration_config set mode = 'off' where key = 'procountor';
+
+-- KOO-45 (booking_411): tämä sama käyttöönotto ohjaa Procountoriin myös sähköpostilaskut (EMAIL-kanava).
+-- Sähköpostilasku lähtee Procountorin kautta vain, kun MOLEMMAT ovat live: invoice_dispatch_mode ja procountor.mode.
+-- Jos vain toinen on live, sähköpostilaskut lähtevät kuten ennen omana PDF-sähköpostina (ei tuplalähetystä).
+-- Ennen käyttöönottoa PDF-sähköpostina lähteneitä veloituslaskuja ei lähetetä Procountoriin (already_sent_pdf).
+-- Hyvityslaskut pysyvät PDF-sähköpostina. Maksusynkronoinnin ajastus: procountor_invoice_payment_sync_cron_PROD_ONLY.sql
+-- (ajetaan vasta, kun KOO-45:n invoice-dispatch on julkaistu ja tämä käyttöönotto on tehty).

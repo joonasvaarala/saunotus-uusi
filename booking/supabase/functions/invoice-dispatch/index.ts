@@ -1,12 +1,15 @@
 // invoice-dispatch: lukee booking.invoices-jonon (invoice_dispatch_claim) ja välittää verkkolaskut.
 // dry_run (oletus): ei verkkokutsua. live: Procountor (ks. core.ts ja docs/procountor-integraatio.md, KOO-42).
 // PDF-sähköposti on erillinen send-emails-polku.
+// booking_411 (KOO-45): Procountor-livessä myös sähköpostilaskut tulevat jonoon (dispatch_channel = email → EMAIL-kanava).
+// action=sync_payments: maksutila Procountorista (payments.ts).
 // Kutsu: POST + x-sync-secret, kuten send-emails. verify_jwt=false.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { providerFor, type NormalizedInvoice } from "../_shared/invoice_provider.ts";
 import { apiPrefix, ProcountorClient, readCreds } from "../procountor-sync/client.ts";
 import { realDb } from "../procountor-sync/handler.ts";
 import { dispatchLive, type DispatchOutcome } from "./core.ts";
+import { syncPayments, type Candidate } from "./payments.ts";
 
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
 
@@ -17,6 +20,41 @@ Deno.serve(async (req) => {
   const bk = sb.schema("booking");
   const ok = await bk.rpc("_cron_secret_ok", { p_secret: req.headers.get("x-sync-secret") });
   if (ok.error || ok.data !== true) return json({ ok: false, error: "unauthorized" }, 401);
+  let payload: any = {};
+  try { payload = await req.json(); } catch { payload = {}; }
+
+  // booking_411 (KOO-45): maksutilan synkronointi Procountorista. Vain kun molemmat tilat ovat live ja tunnukset ovat olemassa.
+  if (payload?.action === "sync_payments") {
+    const db = realDb(createClient, Deno.env);
+    const cfg = await db.config();
+    const modeRow0 = await bk.from("settings").select("value").eq("key", "invoice_dispatch_mode").maybeSingle();
+    const dispatchMode = typeof modeRow0.data?.value === "string" ? modeRow0.data.value : "dry_run";
+    const creds0 = readCreds(Deno.env);
+    if (dispatchMode !== "live" || cfg.mode !== "live" || !creds0) {
+      return json({ ok: true, action: "sync_payments", skipped: "not_live", dispatch_mode: dispatchMode, procountor_mode: cfg.mode });
+    }
+    const settings0 = cfg.settings ?? {};
+    const client0 = new ProcountorClient(creds0, settings0.environment === "prod" ? "prod" : "pts", apiPrefix(String(settings0.api_prefix ?? "")));
+    const pdb = {
+      candidates: async (limit: number) => {
+        const r = await bk.rpc("invoice_procountor_payment_candidates", { p_limit: limit });
+        if (r.error) throw new Error(r.error.message);
+        return (r.data ?? []) as Candidate[];
+      },
+      markPaid: async (id: number, providerRef: string, paidDate: string | null, status: string) => {
+        const r = await bk.rpc("invoice_procountor_mark_paid", { p_id: id, p_provider_ref: providerRef, p_paid_date: paidDate, p_procountor_status: status });
+        if (r.error) throw new Error(r.error.message);
+        return r.data ?? {};
+      },
+    };
+    try {
+      const stats = await syncPayments(pdb, client0, 200);
+      return json({ ok: true, action: "sync_payments", ...stats });
+    } catch (e) {
+      return json({ ok: false, action: "sync_payments", error: String((e as Error).message ?? e).slice(0, 300) }, 500);
+    }
+  }
+
   const modeRow = await bk.from("settings").select("value").eq("key", "invoice_dispatch_mode").maybeSingle();
   const mode = typeof modeRow.data?.value === "string" ? modeRow.data.value : "dry_run";
 
