@@ -172,7 +172,18 @@ export async function buildReportPdf(rep: any, kind: string, lang = "fi", tfn: T
   }
 
   const t = rep.totals ?? {};
-  const summary: string[][] = [
+  // KOO-44 korjaus 3: kuukausiraportissa (totals.split_counts) tuotemyynnin kappalemäärät ilman pelkkiä lahjakorttiostotositteita,
+  // ja lahjakorttien kappalemäärät omina riveinään. Hallinnan PDF pysyy ennallaan.
+  const split = t.split_counts === true;
+  const summary: string[][] = split ? [
+    [TX("ui.admin.reports.product_sales_count"), String(t.product_receipts ?? 0)],
+    [TX("ui.admin.reports.product_refund_count"), String(t.product_refund_receipts ?? 0)],
+    [TX("ui.admin.reports.pdf_sales"), eur(t.gross)],
+    [TX("ui.admin.reports.pdf_refunds"), eur(t.refunds_gross)],
+    [TX("ui.admin.reports.pdf_after"), eur(t.net_after_refunds ?? t.gross_after_refunds)],
+    [TX("ui.admin.reports.pdf_of_which_vat"), eur(t.vat_after_refunds)],
+    [TX("ui.admin.reports.pdf_ex_vat"), eur(t.net_ex_vat_after_refunds)],
+  ] : [
     [TX("ui.admin.reports.sales_count"), String(t.receipts ?? 0)],
     [TX("ui.admin.reports.refund_count"), String(t.refund_receipts ?? 0)],
     [TX("ui.admin.reports.pdf_sales"), eur(t.gross)],
@@ -182,6 +193,10 @@ export async function buildReportPdf(rep: any, kind: string, lang = "fi", tfn: T
     [TX("ui.admin.reports.pdf_ex_vat"), eur(t.net_ex_vat_after_refunds)],
   ];
   if (Math.abs(Number(t.rounding ?? 0)) >= 0.005) summary.push([TX("ui.admin.reports.cash_rounding"), eur(t.rounding)]);
+  if (split) {
+    summary.push([TX("ui.admin.reports.gc_sales_count"), String(t.gift_card_receipts ?? 0)]);
+    if (Number(t.gift_card_refund_receipts ?? 0) > 0) summary.push([TX("ui.admin.reports.gc_refund_count"), String(t.gift_card_refund_receipts)]);
+  }
   table(title, ["", TX("ui.admin.reports.col_gross")], [0, 515], summary);
   const prodHead = [TX("ui.admin.reports.col_product"), TX("ui.admin.reports.col_count"), TX("ui.admin.reports.col_net"), TX("ui.admin.reports.col_gross"), TX("ui.admin.reports.col_vat_eur"), TX("ui.admin.reports.col_vat_pct")];
   const prodCols = [0, 210, 270, 350, 430, 515];
