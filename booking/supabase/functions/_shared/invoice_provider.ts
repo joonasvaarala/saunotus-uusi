@@ -1,4 +1,4 @@
-// Verkkolaskun lähetysrajapinta. Procountor-agentti korvaa dryRunProviderin oikealla asiakkaalla.
+// Verkkolaskun lähetysrajapinta, dry_run-tila. Live-tila (Procountor) on invoice-dispatch/core.ts (KOO-42).
 // Tämä kerros ei tunne Procountorin osoitetta eikä tunnuksia.
 
 export interface NormalizedInvoice {
@@ -10,7 +10,12 @@ export interface NormalizedInvoice {
     einvoice_operator?: string | null;
     email?: string | null;
     address?: string | null;
+    street?: string | null;
+    zip?: string | null;
+    city?: string | null;
+    country?: string | null;
   };
+  kind?: string | null;
   number?: string | null;
   date: string;
   due_date: string;

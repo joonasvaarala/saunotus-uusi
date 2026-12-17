@@ -284,3 +284,31 @@ Konkreettinen lista. Arvoja ei kirjoiteta repoon eikä chattiin.
 - `booking/supabase/functions/procountor-sync/` — `client.ts`, `invoice.ts`, `handler.ts`, `index.ts`.
 - Hallinta: `booking/admin/views/settings.js` ja `booking/admin/procountor-texts.js`. Tilakortin tekstit: `content/site-texts.pending-import-11.json` (tuotu PR #82:ssa, älä muuta). Lomakkeen uudet avaimet: `content/site-texts.pending-import-15.json`. Tilan muokkaus: `booking/supabase/migrations/20261019010300_booking_103_procountor_settings.sql`.
 - SQL-testi: `booking/supabase/tests/talous/t77_procountor.sql` (ei CI-ajossa; `run.sh` ajaa vain `[0-9]*.test.sql`).
+
+## 11. Verkkolaskutuksen käyttöönotto tuotannossa (KOO-42, 17.12.2026)
+
+Joonas hyväksyi 17.12.2026, että verkkolaskut välitetään Procountorin kautta. Päivän myyntikirjaus (daily_enabled) ei kuulu tähän, ja se pysyy pois päältä.
+
+Polku: hallinta "Lähetä verkkolasku" tai automaattilähetys → `_invoice_queue_dispatch` (tila `queued`, kun `invoice_dispatch_mode = live`) → cron `booking_invoice_dispatch` (joka minuutti, vain kun jonossa on rivejä) → edge `invoice-dispatch` → `invoice-dispatch/core.ts` `dispatchLive` → `procountor-sync/handler.ts` `deliverInvoice` (POST /invoices → approve → send). Vaiheet tallentuvat `booking.accounting_exports`-tauluun avaimella `invoice:booking-invoice:<laskun id>`, joten uusi yritys jatkaa tallennetusta vaiheesta eikä luo toista laskua. `provider_ref` = Procountorin laskun id.
+
+Lähtee oikeasti vain, kun kaikki nämä ovat voimassa:
+
+1. `booking.settings.invoice_dispatch_mode = 'live'`
+2. `booking.integration_config.procountor.mode = 'live'` ja `settings.environment = 'prod'`
+3. `settings.vat_status` (GET /vats/default) ja `settings.bank_account` (laskun IBAN, oltava Procountorissa)
+4. Edge-salaisuudet `PROCOUNTOR_CLIENT_ID`, `PROCOUNTOR_CLIENT_SECRET`, `PROCOUNTOR_API_KEY`, `PROCOUNTOR_REDIRECT_URI` (= `https://saunotus.fi/hallinta/`, täsmälleen)
+
+Muuten tulos on `dry_run` tai `failed` (syy `dispatch_error`-kentässä), eikä Procountoria kutsuta.
+
+booking_406: `invoice_normalized` antaa osoitteen osina (`street`, `zip`, `city`, `country`) ja laskun lajin (`kind`). Procountorin verkkolasku vaatii nämä. `admin_set_procountor_settings` vaatii tilassa live ALV-tilan; tilikartta vaaditaan vain, kun päiväkirjaus on päällä.
+
+Rajaukset:
+
+- Hyvityslaskua (kind = credit tai negatiivinen summa) ei välitetä verkkolaskuna (`credit_einvoice_unsupported`). Lähetä se PDF:nä, kunnes Procountorin hyvityskäsittely on testattu.
+- 5xx tai verkkokatko laskun luonnissa → `failed: post_unconfirmed`. Tarkista Procountorista, syntyikö lasku, ennen kuin painat "Yritä uudelleen".
+- PDF-automaattilähetys (booking_400): kun `invoice_dispatch_mode = live` ja `invoice_einvoice_auto_send = false`, verkkolaskuasiakkaan lasku jää luonnokseksi ja lähetetään napista. PDF-laskuasiakkaat saavat PDF:n kuten ennenkin.
+- Procountor numeroi laskun itse; meidän numero kulkee kentässä `originalInvoiceNumber` ja viite `bankReferenceCode`-kentässä.
+
+Käyttöönotto: `booking/supabase/manual/procountor_einvoice_live_PROD_ONLY.sql` (vain tuotanto, Bottiavustus, palautus tiedoston lopussa). Lukutesti koneelta: `booking/scripts/procountor-probe.mjs` (vain GET; luonnos vain `CONFIRM_DRAFT=1 --create-draft`, kanava NO_SENDING, ei hyväksyntää eikä lähetystä).
+
+API-avain luodaan Procountorissa: oikean yläkulman Perustiedot (Basics) -valikko → API client keys → New API key → client id → Create → kopioi avain. Yrityksen pääkäyttäjä voi luoda avaimen myös tekniselle API-käyttäjälle. Laskutettavat rajapinnat sallitaan kohdassa Hallinta → Yrityksen tiedot → Käyttöasetukset → Lisäasetukset → API-rajapinnat.

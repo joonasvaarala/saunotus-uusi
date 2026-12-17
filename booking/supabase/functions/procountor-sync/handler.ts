@@ -154,7 +154,7 @@ export async function handle(req: Request, deps: { db: Db; env: Env; fetchImpl?:
   }
 }
 
-export function realDb(createClient: (url: string, key: string, opts: unknown) => any, env: Env): Db {
+export function realDb(createClient: (url: string, key: string, opts: any) => any, env: Env): Db {
   const sb = createClient(env.get("SUPABASE_URL")!, env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
   const bk = sb.schema("booking");
   const unwrap = async (p: Promise<RpcResult>) => {
