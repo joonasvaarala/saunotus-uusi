@@ -17,8 +17,8 @@ const dispatch = readFileSync(join(root, 'supabase/functions/invoice-dispatch/in
 const probe = readFileSync(join(root, 'scripts/procountor-probe.mjs'), 'utf8');
 const ci = readFileSync(join(repo, '.github/workflows/pages.yml'), 'utf8');
 
-test('booking_406 ei muuta asetuksia, tiloja eikä lippuja', () => {
-  assert.ok(m406name);
+test('booking_406_procountor_einvoice_prep ei muuta asetuksia, tiloja eikä lippuja', () => {
+  assert.equal(m406name, '20261217152204_booking_406_procountor_einvoice_prep.sql');   // PROD-version aikaleima
   assert.doesNotMatch(outside, /\bupdate\s+booking\./i);   // ei datamuutoksia funktioiden ulkopuolella
   assert.doesNotMatch(outside, /\binsert\s+into\b/i);
   assert.equal((sql.match(/create or replace function/gi) || []).length, 2);
