@@ -89,11 +89,13 @@ function normalizeProcountor(raw, prev) {
     if (code && !/^[0-9A-Za-z]{1,20}$/.test(code)) throw err('invalid_setting', 'Tilinumero ei kelpaa');
     if (code) clearing[k] = code;
   }
-  if (mode === 'live' && (!/^[0-9]{1,4}$/.test(vat) || Object.keys(sales).length === 0 || Object.keys(clearing).length === 0)) {
+  // booking_406: tilit vaaditaan vain päivän myyntikirjaukselle; verkkolaskujen välitys tarvitsee ALV-tilan.
+  const daily = Object.prototype.hasOwnProperty.call(raw, 'daily_enabled') ? raw.daily_enabled === true : prev.daily_enabled === true;
+  if (mode === 'live' && (!/^[0-9]{1,4}$/.test(vat) || (daily && (Object.keys(sales).length === 0 || Object.keys(clearing).length === 0)))) {
     throw err('live_incomplete', 'live vaatii ALV-tilan, myyntitilin ja maksutavan tilin');
   }
   return {
-    mode, environment, daily_enabled: raw.daily_enabled === true, api_prefix: prefix, vat_status: vat, approved_by: approved, bank_account: bank,
+    mode, environment, daily_enabled: daily, api_prefix: prefix, vat_status: vat, approved_by: approved, bank_account: bank,
     accounts: { rounding, vat_rounding: vatRounding, sales_by_vat: sales, clearing_by_method: clearing },
   };
 }
