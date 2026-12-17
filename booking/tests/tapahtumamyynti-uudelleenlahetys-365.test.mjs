@@ -30,7 +30,7 @@ test('canResendConfirmation: oikeus, tila, natiivi, kumppanikoodi ja osoite', ()
   for (const status of ['pending', 'draft', 'cancelled', 'expired']) assert.equal(R.canResendConfirmation(order({ status }), can), false, status);
   assert.equal(R.canResendConfirmation(order(), all('payments.manage')), false, 'ilman bookings.manage-oikeutta ei näy');
   assert.equal(R.canResendConfirmation(order(), undefined), false);
-  assert.equal(R.canResendConfirmation(order({ is_native: false }), can), false, 'ulkoinen tilaus');
+  assert.equal(R.canResendConfirmation(order({ is_native: false }), can), true, 'Johku-tuotu tilaus (KOO-43)');
   assert.equal(R.canResendConfirmation(order({ voucher_claims: [{ status: 'open' }] }), can), false, 'kumppanikoodin tilaus');
   assert.equal(R.canResendConfirmation(order({ voucher_claims: [{ status: 'cancelled' }] }), can), true, 'peruttu koodi ei estä');
   for (const email of [null, '', 'ei-osoite', 'a@b']) assert.equal(R.canResendConfirmation(order({ customer: { email } }), can), false, String(email));

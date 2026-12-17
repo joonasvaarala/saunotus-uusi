@@ -42,7 +42,7 @@ begin
       ('admin_save_message', '9925847b4aabd7fb96e5879200ce009d'), ('admin_list_messages', '309300121f4842a014699ad37c1b2d1d'),
       ('messages_dispatch', '4b1f94601e23d9dc3eec34bcd5b4dc08'), ('_message_fill', 'eae5c17cb2bb22dedaecb7b30b37398c'),
       ('_customer_message_fill', 'b12d3ef761252af915624e6f0180d2c6'), ('_message_vars', 'ff9b0170dbb11ef34a15e34f55d51808'),
-      ('_message_pick', 'b822d87ac383e99c0154800336c300da'), ('admin_event_message_send', '8b6fe3b35ed026a74642463883fffc74'),
+      ('_message_pick', 'b822d87ac383e99c0154800336c300da'), ('admin_event_message_send', '2596413d8eb3bbb4d6665e039e111997'),
       ('admin_customer_message_send', '9a7d3c9459999804c02733371436623a'), ('admin_set_staff_role', '7a82f38ab73470c401fbd4c1813de5cf'),
       ('svc_staff_set_active', '3727958e1d185f70740590eb547e38f3'), ('svc_staff_upsert', '64b0179ecdcfdc3d049880dfdfe11e8b'),
       ('admin_list_staff', 'b1925905a71ffdef0e30c26bd7318725'), ('admin_upsert_staff', '4b9cac84cfafa145c40f6bbe07c84cb3'),

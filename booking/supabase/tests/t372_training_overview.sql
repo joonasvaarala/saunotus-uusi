@@ -31,7 +31,7 @@ begin
   perform pg_temp.ck(md5(pg_get_functiondef('booking.admin_training_people(bigint)'::regprocedure)) = '8dd1e68b0384b1aa3be365738ea68e57', 'A1 admin_training_people ennallaan');
   perform pg_temp.ck(md5(pg_get_functiondef('booking.admin_training_work_list()'::regprocedure)) = '21da7e9055f3e94c6a8c3925cb47f8f3', 'A2 admin_training_work_list ennallaan');
   perform pg_temp.ck(md5(pg_get_functiondef('booking.admin_training_work_get(bigint)'::regprocedure)) = '6a241c252991ad93b015d275d40f9f37', 'A3 admin_training_work_get ennallaan');
-  perform pg_temp.ck(md5(pg_get_functiondef('booking._training_message_recipients(bigint)'::regprocedure)) = '811153a13a5064a7b8c4777edbc73cca', 'A4 _training_message_recipients ennallaan');
+  perform pg_temp.ck(md5(pg_get_functiondef('booking._training_message_recipients(bigint)'::regprocedure)) = '029e8ef9e80b1a6931c77992548cb8e6', 'A4 _training_message_recipients = booking_409 (KOO-43)');
   perform pg_temp.ck(md5(pg_get_functiondef('booking._event_rule_json(bigint)'::regprocedure)) = '76bf01e7e2f1641613f0bc0c30ed0bc9', 'A5 _event_rule_json ennallaan');
   perform pg_temp.ck(md5(pg_get_functiondef('booking._training_option_seats_left(bigint)'::regprocedure)) = 'd671a38a757294d90085e5489e1b54f6', 'A6 _training_option_seats_left ennallaan');
   perform pg_temp.ck(md5(pg_get_functiondef('booking.admin_training_message_preview(bigint,jsonb)'::regprocedure)) = '3c2c3590eb57441dd8f75813965d548d', 'A7 admin_training_message_preview ennallaan');
@@ -171,7 +171,7 @@ begin
   -- Johku-tuotu tilaus: ei vastaanottaja, ei no_email, näkyy external-luvuissa; summat pysyvät Maksut-välilehden mukaisina
   update booking.orders set external_source = 'johku', external_id = 't372-' || id where id = oid3;
   o := booking.admin_training_overview(false, r2); row_r2 := o->'rows'->0;
-  perform pg_temp.ck((row_r2->>'external_orders')::int = 1 and (row_r2->>'email_recipients')::int = 0 and (row_r2->>'no_email_orders')::int = 0 and (row_r2->>'participants')::int = 1, 'G0a Johku-tilaus: external 1, ei vastaanottajaa, ei "ilman sähköpostia"');
+  perform pg_temp.ck((row_r2->>'external_orders')::int = 1 and (row_r2->>'email_recipients')::int = 1 and (row_r2->>'no_email_orders')::int = 0 and (row_r2->>'participants')::int = 1, 'G0a Johku-tilaus: external 1, nyt vastaanottaja (KOO-43)');
   perform pg_temp.ck((row_r2->>'due_external')::numeric = (row_r2->>'due_total')::numeric and (row_r2->>'paid_total')::numeric = 50, 'G0b Johku-tilaus: summat ennallaan, due_external = due_total');
   perform pg_temp.ck((o->'totals'->>'external_orders')::int = 1 and (o->'totals'->>'due_external')::numeric = (row_r2->>'due_total')::numeric, 'G0c totals.external_orders / due_external');
   o := booking.admin_training_overview(false, r); row_r := o->'rows'->0;
