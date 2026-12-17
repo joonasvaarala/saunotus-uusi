@@ -14,7 +14,13 @@ export type DispatchOutcome = { status: "sent" | "dry_run" | "failed"; error: st
 type Normalized = SharedInvoice & {
   kind?: string | null;
   customer: SharedInvoice["customer"] & { street?: string | null; zip?: string | null; city?: string | null; country?: string | null };
+  dispatch_channel?: string | null;
 };
+
+/** Tämän päivän päivämäärä Suomessa (vvvv-kk-pp). */
+export function helsinkiToday(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
 
 const s = (v: unknown) => (v == null ? "" : String(v).trim());
 
@@ -48,6 +54,7 @@ export function toProcountorInvoice(inv: Normalized): PcInvoice {
     currency: s(inv?.currency),
     lines,
     notes: opt(inv?.notes),
+    dispatch_channel: inv?.dispatch_channel === "email" ? "email" : inv?.dispatch_channel === "einvoice" ? "einvoice" : null,
   };
 }
 
@@ -72,6 +79,12 @@ export async function dispatchLive(args: {
 }): Promise<DispatchOutcome> {
   const { row } = args;
   if (isCredit(row.invoice)) return { status: "failed", error: "credit_einvoice_unsupported: lähetä hyvityslasku PDF:nä", provider_ref: null };
+  // booking_411: Procountor hylkää laskun, jonka eräpäivä on lähetyspäivä tai mennyt (DUE_DATE_PASSED_OR_TOO_CLOSE).
+  // Merkitään epäonnistuneeksi ennen Procountor-kutsua, jotta syy näkyy hallinnassa selvästi.
+  const due = s(row.invoice?.due_date);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(due) && due <= helsinkiToday()) {
+    return { status: "failed", error: `due_date_too_close: eräpäivä ${due} on lähetyspäivä tai mennyt; korjaa eräpäivä ja yritä uudelleen`, provider_ref: null };
+  }
   const forceDryRun = args.procountorMode !== "live" || !args.client;
   const out = await deliverInvoice({
     db: args.db,

@@ -121,7 +121,8 @@ test('provider on dry_run-rajapinta ilman Procountor-kutsua', () => {
   const edge = read('supabase/functions/invoice-dispatch/index.ts');
   assert.match(edge, /invoice_dispatch_claim/);
   assert.match(edge, /providerFor/);
-  assert.doesNotMatch(edge, /procountor\.com|PROCOUNTOR_/i);
+  // KOO-45: tietokantafunktioiden nimet invoice_procountor_* ovat sallittuja, Procountor-osoite ja -salaisuudet eivät.
+  assert.doesNotMatch(edge, /procountor\.com|PROCOUNTOR_(CLIENT|API|REDIRECT)/i);
 });
 
 test('mock: luonnos, verkkolasku dry_run, hyvitys ja virheellinen y-tunnus', async () => {
