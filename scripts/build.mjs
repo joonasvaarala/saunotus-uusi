@@ -15,6 +15,8 @@ import { imageTransformsOn } from '../booking/shop/src/product-image.js';
 import { assertNoRenderImageUrls } from './check-image-urls.mjs';
 import { joulu, JOULU_PATH } from '../src/joulu-landing.mjs';
 import { koulutus, training, KOULUTUS_PATH, TRAINING_PATH } from '../src/training-pages.mjs';
+import { tapahtumatPage, TAPAHTUMAT_PATH, setEventsPageCatalog, refreshEventsPageEvents } from '../src/tapahtumat-page.mjs';
+import { liveCatalogRows } from '../src/catalog-live.mjs';
 
 const OUT = process.env.DIST || 'dist';
 rmSync(OUT, { recursive: true, force: true });
@@ -62,6 +64,8 @@ const render = {
 // Artikkelisivut ennen perussivuja (navigaatiolinkki). Etusivun tuotekortit: public_catalog + public_product_images, epäonnistuminen → kb-snapshot.
 const articles = await renderForBuild(articleData, OUT, { write });
 await refreshLiveCatalog();
+setEventsPageCatalog(liveCatalogRows());
+await refreshEventsPageEvents();
 await refreshProductImages();
 const urls = [];
 for (const [key, paths] of Object.entries(site.pages)) {
@@ -82,6 +86,9 @@ pageFns.set(KOULUTUS_PATH, () => koulutus());
 write(KOULUTUS_PATH, koulutus());
 pageFns.set(TRAINING_PATH, () => training());
 write(TRAINING_PATH, training());
+// KOO-46: Tapahtumat-sivu /tapahtumat/ (FI). Sitemapissa ja footerissa (FI); ei päävalikkoon, koska ylimääräinen kohta työntää ylätunnisteen yli 1200 px leveydellä.
+pageFns.set(TAPAHTUMAT_PATH, () => tapahtumatPage());
+write(TAPAHTUMAT_PATH, tapahtumatPage());
 // Hallinnan Tekstit-näkymä lukee tästä, mitkä avaimet päivittyvät sivulle heti (muut vasta seuraavassa julkaisussa). Ei salaisuuksia: vain avainlista.
 // Paketti 11: vanhat WordPress-polut HTML-ohjauksina (aina noindex, eivät sitemap.xml:ään). Nykyiset polut ohitetaan (validLegacyRedirects).
 // Jos sisältöosio (artikkelit) on jo kirjoittanut saman polun, olemassa olevaa sivua ei koskaan korvata ohjauksella.
@@ -110,6 +117,7 @@ if (liveSince) {
       write(JOULU_PATH, joulu());
       write(KOULUTUS_PATH, koulutus());
       write(TRAINING_PATH, training());
+      write(TAPAHTUMAT_PATH, tapahtumatPage());
       await renderHomePreview(OUT, { write, cacheDir: articleData.cacheDir, log: quiet });
     } finally { txTag.fn = null; undoContent(); taggingRound = false; }
   };
@@ -176,7 +184,7 @@ const today = new Date().toISOString().slice(0, 10);
 const alt = (k) => ['fi', 'en'].filter((l) => site.pages[k][l]).map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${abs(site.pages[k][l])}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${abs(site.pages[k].fi)}"/>`;
 const xe = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const articleUrls = articles.sitemap.map((u) => `<url><loc>${xe(u.loc)}</loc><lastmod>${u.lastmod}</lastmod>${u.alternates.map((a) => `<xhtml:link rel="alternate" hreflang="${xe(a.hreflang)}" href="${xe(a.href)}"/>`).join('')}</url>`);
-write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...urls.map((u) => `<url><loc>${abs(u.path)}</loc><lastmod>${today}</lastmod>${alt(u.key)}</url>`), ...articleUrls].join('\n')}\n</urlset>\n`);
+write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...urls.map((u) => `<url><loc>${abs(u.path)}</loc><lastmod>${today}</lastmod>${alt(u.key)}</url>`), `<url><loc>${abs(TAPAHTUMAT_PATH)}</loc><lastmod>${today}</lastmod></url>`, ...articleUrls].join('\n')}\n</urlset>\n`);
 write('/robots.txt', isTest ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /_siirto/\nDisallow: /koulutus/\nDisallow: /training/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 if (!imageTransformsOn()) assertNoRenderImageUrls(OUT);
 console.log(`build ok: ${urls.length + 1 + articles.pages.length} sivua (sisältöosio ${articles.pages.length}, vanhojen osoitteiden ohjaussivuja ${legacy.length}), ympäristö=${isTest ? 'test (noindex)' : 'prod'}, ${SITE_URL}`);

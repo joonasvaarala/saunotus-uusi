@@ -14,6 +14,8 @@ export function setLiveCatalog(rows) {
   for (const r of rows) if (r && typeof r.slug === 'string' && r.slug) bySlug.set(r.slug, r);
 }
 export const clearLiveCatalog = () => { bySlug = new Map(); };
+/** Haetut public_catalog-rivit tai null, jos hakua ei tehty / se epäonnistui (KOO-46: Tapahtumat-sivun esirenderöinti). */
+export const liveCatalogRows = () => (bySlug.size ? [...bySlug.values()] : null);
 
 /** public_catalog-nimi tälle slugille. Tyhjä, jos riviä ei haettu tai nimikenttä on tyhjä. */
 export function liveCatalogName(slug, lang) {
