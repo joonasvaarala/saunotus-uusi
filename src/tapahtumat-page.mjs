@@ -15,7 +15,6 @@ export const TAPAHTUMAT_TEXTS = Object.freeze({
   heroText: 'Saunottajien ohjaamia iltoja, juhlia ja perinnetapahtumia savusaunan lämmössä. Katso tulevat tapahtumat ja varaa paikkasi.',
   heroCta: 'Katso tapahtumat',
   kicker: 'Tulevat tapahtumat',
-  lead: 'Lista päivittyy automaattisesti, kun uusia tapahtumia lisätään.',
   metaTitle: 'Tapahtumat | Sipoonjoen Perinnesauna',
   metaDescription: 'Sipoonjoen Perinnesaunan tapahtumat: saunottajien ohjaamat saunaillat, joulusaunat ja perinnejuhlat. Katso tulevat päivät ja varaa paikkasi.',
   loading: 'Ladataan tapahtumia…',
@@ -104,7 +103,7 @@ export function tapahtumatPage(now = Date.now()) {
     texts: { empty: T.empty, error: T.error, errorCta: T.errorCta, noDates: T.noDates, book: T.book, full: T.full, waitlist: T.waitlist },
   };
   const body = hero
-    + `<section class="section" id="tapahtumalista"><div class="wrap"><header class="center"><p class="kicker">${e(T.kicker)}</p><h2 class="sec-title">${e(T.title)}</h2><div class="divider">${icon('ikoni-ornamentti', 34)}</div><p class="lead">${e(T.lead)}</p></header>`
+    + `<section class="section" id="tapahtumalista"><div class="wrap"><header class="center"><p class="kicker">${e(T.kicker)}</p><h2 class="sec-title">${e(T.title)}</h2><div class="divider">${icon('ikoni-ornamentti', 34)}</div></header>`
     + `<div data-tapahtumat-page data-tp-texts="${e(JSON.stringify(cfg))}" aria-live="polite">${eventsPageListHtml(rows)}</div>`
     + `<p class="center tp-more"><a class="btn light sm" href="${e(pageHref('book', 'fi'))}">${e(T.all)}</a></p></div></section>`;
   return layout({
