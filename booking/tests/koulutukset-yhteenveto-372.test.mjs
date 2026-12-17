@@ -183,7 +183,8 @@ test('jakso: mittarit, avoin saatava ja Muokkaa kertoja ja tekstejä -linkki; vi
   assert.ok(!/Tilat Tilat/.test(t));
   const m = text(await detail(s, 'viestit'));
   assert.match(m, /Viesti menee 2 vastaanottajalle/);
-  assert.match(m, /Johku-tuotujen tilausten osallistujille \(1\)/);
+  assert.doesNotMatch(m, /Johku-tuotujen tilausten osallistujille/); // KOO-43: Johku-osallistujat saavat viestin, huomautusta ei näytetä
+  assert.match(m, /Viesti menee 2 vastaanottajalle/);
   assert.ok(s.calls.every(([fn]) => !/message_send/.test(fn)), 'viestiä ei lähetetä katselussa');
 });
 

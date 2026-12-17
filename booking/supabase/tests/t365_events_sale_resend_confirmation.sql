@@ -130,7 +130,8 @@ begin
   v := pg_temp.as_user(u_stf, format('booking.admin_resend_confirmation(%s)', o_draft));
   perform pg_temp.ck(v ->> 'msg' = 'Vahvistuksen voi lähettää vain vahvistetulle tilaukselle', 'B10: luonnostilaus hylätään');
   v := pg_temp.as_user(u_stf, format('booking.admin_resend_confirmation(%s)', o_ext));
-  perform pg_temp.ck(v ->> 'msg' = 'Ulkoisen tilauksen vahvistusta ei lähetetä täältä', 'B11: ulkoinen tilaus hylätään');
+  -- KOO-43 (booking_409): Johku-tuodun tilauksen vahvistuksen voi nyt lähettää uudelleen.
+  perform pg_temp.ck((v ->> 'ok')::boolean and v ->> 'msg' is null, 'B11: ulkoinen (Johku) tilaus sallitaan (KOO-43): ' || coalesce(v::text, ''));
   v := pg_temp.as_user(u_stf, format('booking.admin_resend_confirmation(%s)', o_partner));
   perform pg_temp.ck(v ->> 'msg' = 'Kumppanikoodin tilaukselle lähtee oma vastaanottoviesti', 'B12: kumppanikoodin tilaus hylätään');
   v := pg_temp.as_user(u_stf, format('booking.admin_resend_confirmation(%s)', o_bad));

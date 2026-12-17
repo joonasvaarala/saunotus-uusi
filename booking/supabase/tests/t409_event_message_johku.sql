@@ -120,6 +120,82 @@ begin
   perform pg_temp.ck((res ->> 'recipient_count')::int = 5, 'F2: recipient_count 5 peruutuksen jälkeen');
 end $t$;
 
+
+-- ===== KOO-43 laajennus: koulutusviesti, asiakasviesti ja vahvistuksen uudelleenlähetys =====
+create function pg_temp.ornos(p jsonb) returns text language sql as $$
+  select coalesce(string_agg(e ->> 'order_no', ',' order by (e ->> 'order_no')::bigint), '') from jsonb_array_elements(p -> 'recipients') e $$;
+
+do $t$
+declare
+  u_mgr uuid := test.mk_staff('t409b-mgr@example.test', 'manager');
+  d date := date '2027-05-13';
+  p bigint; v_rule bigint; res jsonb; o jsonb;
+  r_j bigint; r_jc bigint; o_shop text; o_j text; o_jc text; v_ids text; n0 int; n1 int; v_ord bigint;
+begin
+  update booking.settings set value = '400'::jsonb where key = 'booking_horizon_days';
+  update booking.settings set value = '"pay_later"'::jsonb where key = 'public_payment_mode';
+  update booking.settings set value = 'true'::jsonb where key = 'events.sale_enabled';
+  update booking.integration_config set mode = 'dry_run' where key = 'resend';
+
+  perform test.login(u_mgr); reset role;
+  p := (booking.admin_product_create('{"name":"t409 Koulutus","name_en":"t409 Training","price":200,"vat_rate":25.5,"category":"training","active":true}'::jsonb)->>'id')::bigint;
+  perform booking.admin_update_product_config(p, '{"bookable":true,"shop_visible":true,"course_price":1950,"deposit_amount":570}');
+  v_rule := (booking.admin_event_rule_upsert(null, p, jsonb_build_object('date', d, 'start_time', '10:00', 'duration_minutes', 480, 'max_persons', 6))->>'id')::bigint;
+  perform test.logout();
+  perform pg_temp.ck(v_rule is not null, 'G0: koulutusjakso luotu');
+
+  perform test.login(u_mgr); res := booking.admin_training_person_add(v_rule, '{"name":"Koulutus Kauppa","email":"t409b-shop@example.com","language":"fi"}'); perform test.logout();
+  -- Johku-koulutustilaus, jonka varauksella on rule_id (kuten tuotannon 13819 / 12534)
+  perform test.login(u_mgr); res := booking.admin_training_person_add(v_rule, '{"name":"Koulutus Johku","email":"t409b-j@example.com","language":"fi"}'); perform test.logout();
+  v_ord := (res ->> 'order_id')::bigint;
+  select r.id into r_j from booking.reservations r where r.order_id = v_ord and r.rule_id = v_rule limit 1;
+  update booking.orders set external_source = 'johku', external_id = 't409b-j', status = 'completed' where id = v_ord;
+  -- Johku-koulutus, peruttu varaus
+  perform test.login(u_mgr); res := booking.admin_training_person_add(v_rule, '{"name":"Koulutus Johku Peruttu","email":"t409b-jc@example.com","language":"fi"}'); perform test.logout();
+  select r.id into r_jc from booking.reservations r where r.order_id = (res ->> 'order_id')::bigint and r.rule_id = v_rule limit 1;
+  update booking.orders set external_source = 'johku', external_id = 't409b-jc' where id = (select order_id from booking.reservations where id = r_jc);
+  update booking.reservations set status = 'cancelled', cancelled_at = now() where id = r_jc;
+
+  select o.order_no::text into o_shop from booking.orders o join booking.customers c on c.id = o.customer_id where c.email = 't409b-shop@example.com';
+  select o.order_no::text into o_j from booking.reservations x join booking.orders o on o.id = x.order_id where x.id = r_j;
+  select o.order_no::text into o_jc from booking.reservations x join booking.orders o on o.id = x.order_id where x.id = r_jc;
+
+  -- G: koulutusviestin vastaanottajat (esikatselu ja lähetys käyttävät tätä)
+  select string_agg(e ->> 'order_id', ',') into v_ids from jsonb_array_elements(booking._training_message_recipients(v_rule)) e;
+  perform pg_temp.ck((select count(*) from jsonb_array_elements(booking._training_message_recipients(v_rule)) e) = 2
+    and exists (select 1 from jsonb_array_elements(booking._training_message_recipients(v_rule)) e join booking.orders o on o.id = (e ->> 'order_id')::bigint where o.order_no::text = o_j)
+    and exists (select 1 from jsonb_array_elements(booking._training_message_recipients(v_rule)) e join booking.orders o on o.id = (e ->> 'order_id')::bigint where o.order_no::text = o_shop)
+    and not exists (select 1 from jsonb_array_elements(booking._training_message_recipients(v_rule)) e join booking.orders o on o.id = (e ->> 'order_id')::bigint where o.order_no::text = o_jc),
+    'G1: koulutusviestin vastaanottajissa kauppa + Johku, ei peruttu Johku');
+  perform test.login(u_mgr);
+  res := booking.admin_training_message_preview(v_rule, '{"fi":{"subject":"Hei","body":"Tervetuloa koulutukseen"},"en":{"subject":"Hi","body":"Welcome to the course"}}'::jsonb);
+  perform pg_temp.ck(jsonb_array_length(res -> 'recipients') = 2
+    and exists (select 1 from jsonb_array_elements(res -> 'recipients') e join booking.orders o on o.id = (e ->> 'order_id')::bigint where o.order_no::text = o_j),
+    'G2: koulutusviestin esikatselu sisältää Johku-tilauksen');
+  o := booking.admin_training_overview(true, v_rule, null);
+  perform pg_temp.ck((o -> 'rows' -> 0 ->> 'email_recipients')::int = 2, 'G3: yhteenveto email_recipients 2: ' || coalesce(o -> 'rows' -> 0 ->> 'email_recipients', ''));
+  perform test.logout();
+
+  -- H: asiakasviesti päivän ja tuotteen perusteella (esikatselu)
+  perform test.login(u_mgr);
+  res := booking.admin_customer_message_send(d, d, array[p], 'Hei', 'Teksti FI', 'Hi', 'Text EN', false);
+  perform test.logout();
+  perform pg_temp.ck(position(o_j in pg_temp.ornos(res)) > 0 and position(o_shop in pg_temp.ornos(res)) > 0 and position(o_jc in pg_temp.ornos(res)) = 0,
+    'H1: asiakasviestin esikatselu: kauppa + Johku, ei peruttu Johku: ' || pg_temp.ornos(res));
+  perform pg_temp.ck((res ->> 'sent')::boolean = false, 'H2: esikatselu ei lähetä');
+
+  -- I: yksittäisen tilauksen vahvistuksen uudelleenlähetys
+  select count(*) into n0 from booking.email_outbox where order_id = (select order_id from booking.reservations where id = r_j) and kind = 'order_confirmation';
+  perform test.login(u_mgr);
+  begin
+    res := booking.admin_resend_confirmation((select order_id from booking.reservations where id = r_j));
+  exception when others then res := jsonb_build_object('err', sqlerrm);
+  end;
+  perform test.logout();
+  select count(*) into n1 from booking.email_outbox where order_id = (select order_id from booking.reservations where id = r_j) and kind = 'order_confirmation';
+  perform pg_temp.ck((res ->> 'ok')::boolean and n1 = n0 + 1, 'I1: Johku-tilauksen vahvistus jonottuu uudelleen: ' || coalesce(res::text, ''));
+end $t$;
+
 select count(*) filter (where ok) as pass, count(*) filter (where not ok) as fail from t409_r;
 select case when ok then 'PASS ' else 'FAIL ' end || label from t409_r;
 rollback;

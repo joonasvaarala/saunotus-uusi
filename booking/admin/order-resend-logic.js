@@ -5,10 +5,11 @@ export const RESENDABLE_STATUSES = ['confirmed', 'completed'];
 const PARTNER_CLAIM = ['open', 'processing', 'problem', 'redeemed'];
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
-/** Näytetäänkö "Lähetä vahvistus uudelleen" tilauksen ⋯-valikossa. Vaatii bookings.manage:n, vahvistetun natiivitilauksen ja kelvollisen osoitteen. */
+/** Näytetäänkö "Lähetä vahvistus uudelleen" tilauksen ⋯-valikossa. Vaatii bookings.manage:n, vahvistetun tilauksen ja kelvollisen osoitteen.
+ *  KOO-43 (booking_409): myös Johku-tuodut tilaukset (is_native = false), koska palvelin sallii ne nyt. */
 export function canResendConfirmation(m, can = () => false) {
   if (!m || typeof can !== 'function' || !can('bookings.manage')) return false;
-  if (!RESENDABLE_STATUSES.includes(m.status) || m.is_native === false) return false;
+  if (!RESENDABLE_STATUSES.includes(m.status)) return false;
   if ((m.voucher_claims || []).some((v) => PARTNER_CLAIM.includes(v?.status))) return false;
   return EMAIL_RE.test(String(m.customer?.email || '').trim());
 }

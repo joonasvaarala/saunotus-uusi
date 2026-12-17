@@ -205,7 +205,7 @@ export async function render(args) {
     function apply(kind) {invalidate();const saved=work.templates?.[kind];for(const lang of ['fi','en']){fields[lang].subject.value=saved?.[lang]?.subject||(kind==='free'?'':T(kind+'_subject',lang));fields[lang].body.value=saved?.[lang]?.body||(kind==='free'?'':T(kind+'_body',lang));}}
     apply('arrival');
     const ri = recipientInfo(ovRow);
-    const recipientNotes = ri ? h('div',{class:'training-recipients','data-testid':'training-recipients'},h('p',{text:X('recipients_info',{n:ri.recipients})}),ri.noEmail>0?h('p',{class:'muted',text:X('recipients_no_email',{n:ri.noEmail})}):null,ri.external>0?h('p',{class:'muted',text:X('recipients_external',{n:ri.external})}):null) : null;
+    const recipientNotes = ri ? h('div',{class:'training-recipients','data-testid':'training-recipients'},h('p',{text:X('recipients_info',{n:ri.recipients})}),ri.noEmail>0?h('p',{class:'muted',text:X('recipients_no_email',{n:ri.noEmail})}):null,(X('recipients_external', { n: 0 }), null) /* KOO-43 (booking_409): Johku-tuodut osallistujat saavat nyt koulutusviestin, joten huomautusta 'ei lähetetä' ei näytetä */) : null;
     return [h('h2',{text:T('messages')}),h('p',{text:T('manual_hint')}), recipientNotes, canSend ? h('div',{class:'stack'},field(T('template'),template),editor,
       h('div',{class:'row wrap'},btn(T('preview'),e=>act(e.target,async()=>{
         const draft=content();if(['fi','en'].some(lang=>draft[lang].body===T('arrival_body',lang)))throw new Error(T('complete_template'));
