@@ -1,6 +1,6 @@
 // monthly-report-dispatch (KOO-44): kuukausiraportti kirjanpitäjälle XLSX-taulukkona ja PDF:nä.
 // Puhdas logiikka (riippuvuudet annetaan), jotta sen voi testata ilman verkkoa.
-import { buildXlsx } from "./xlsx.ts";
+import { buildXlsx, parseCsv } from "./xlsx.ts";
 
 export const PREVIEW_TO = "savusauna@saunotus.fi";
 
@@ -43,11 +43,18 @@ const SHEETS: [string, string][] = [
   ["giftcards", "Lahjakortit"], ["fees", "Maksuvälittäjän provisiot"], ["johku_refunds", "Johku-hyvitykset"],
 ];
 
+// KOO-44 korjaus 5: provisiovälilehti jätetään pois, jos yhdellekään riville ei ole kirjattu provisiota (kaikki rivit "puuttuu" tai ei rivejä).
+export function feesRecorded(feesCsv: string): boolean {
+  const rows = parseCsv(String(feesCsv ?? "")).filter((r) => r.some((c) => c.trim() !== ""));
+  const data = rows.slice(1);
+  return data.some((r) => (r[3] ?? "").trim() !== "puuttuu" || (r[6] ?? "").trim() !== "");
+}
+
 export async function buildAttachments(d: any, pdf: (r: any) => Promise<Uint8Array>, formats: string[]) {
   const from = String(d.from), to = String(d.to);
   const out: { filename: string; bytes: Uint8Array; content_type: string }[] = [];
   if (formats.includes("xlsx")) {
-    const sheets = SHEETS.map(([k, name]) => ({ name, csv: String(d.csv?.[k] ?? "") }));
+    const sheets = SHEETS.filter(([k]) => k !== "fees" || feesRecorded(String(d.csv?.fees ?? ""))).map(([k, name]) => ({ name, csv: String(d.csv?.[k] ?? "") }));
     out.push({ filename: `kuukausiraportti_${from}_${to}.xlsx`, bytes: buildXlsx(sheets), content_type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
   }
   if (formats.includes("pdf")) {
@@ -56,11 +63,11 @@ export async function buildAttachments(d: any, pdf: (r: any) => Promise<Uint8Arr
   return out;
 }
 
-export function mailText(month: string, preview: boolean): { subject: string; text: string } {
+export function mailText(month: string, preview: boolean, feesSheet = true): { subject: string; text: string } {
   const subject = `${preview ? "ESIKATSELU: " : ""}Kuukausiraportti ${month} – Sipoonjoen Perinnesauna`;
   const text = [
     "Hei,", "",
-    `Liitteenä kuukausiraportti ${month}: taulukko (XLSX, välilehdet Yhteenveto, Maksutavat, Tapahtumat, ALV-tositteet, Lahjakortit, Maksuvälittäjän provisiot ja Johku-hyvitykset) sekä kuukausiraportti PDF-muodossa.`,
+    `Liitteenä kuukausiraportti ${month}: taulukko (XLSX, välilehdet Yhteenveto, Maksutavat, Tapahtumat, ALV-tositteet, Lahjakortit, ${feesSheet ? "Maksuvälittäjän provisiot ja " : ""}Johku-hyvitykset) sekä kuukausiraportti PDF-muodossa.`,
     ...(preview ? ["", "Tämä on esikatselu, jota ei ole lähetetty kirjanpitäjälle."] : []),
     "", "Ystävällisin terveisin", "Tapio", "Sipoonjoen Perinnesauna",
   ].join("\n");
@@ -104,7 +111,7 @@ export async function run(req: Req, deps: Deps): Promise<{ status: number; body:
   const c = await deps.claim(kind, month, recipients);
   if (!c?.claimed) return { status: 200, body: { ok: true, mode: "skipped", reason: c?.reason ?? "not_claimed", month, resend_id: c?.resend_id ?? null } };
 
-  const { subject, text } = mailText(month, preview);
+  const { subject, text } = mailText(month, preview, feesRecorded(String(d.csv?.fees ?? "")));
   const idem = preview ? `monthly-report-preview-${month}-a${c.attempts ?? 1}` : `monthly-report-${month}`;
   try {
     const res = await deps.fetchFn("https://api.resend.com/emails", {

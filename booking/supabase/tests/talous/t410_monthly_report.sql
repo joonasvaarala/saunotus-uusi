@@ -32,13 +32,16 @@ select case when test.code('select booking.svc_monthly_report_data(''2026-13'')'
 -- sarakkeet ja sisältö samat kuin hallinnan viennit
 select test.login(test.mk_staff('t410-admin2@example.test', 'admin'));
 select 'summary', case when (select j->'csv'->>'summary' from t410_d) = booking.admin_report_csv('2026-11-01','2026-11-30','summary')->>'content' then 'ok' else 'FAIL' end
-union all select 'methods', case when (select j->'csv'->>'methods' from t410_d) = booking.admin_report_csv('2026-11-01','2026-11-30','methods')->>'content' then 'ok' else 'FAIL' end
+-- booking_412: Montonio-rivi nimetään "Montonio"
+union all select 'methods', case when replace(replace((select j->'csv'->>'methods' from t410_d), chr(10) || 'Montonio;', chr(10) || 'Maksa verkossa;'), chr(10) || 'Montonio;', chr(10) || 'Pay online;') = booking.admin_report_csv('2026-11-01','2026-11-30','methods')->>'content' or (select j->'csv'->>'methods' from t410_d) = booking.admin_report_csv('2026-11-01','2026-11-30','methods')->>'content' then 'ok' else 'FAIL' end
 union all select 'transactions', case when (select j->'csv'->>'transactions' from t410_d) = booking.admin_report_csv('2026-11-01','2026-11-30','lines')->>'content' then 'ok' else 'FAIL' end
 union all select 'vat', case when (select j->'csv'->>'vat' from t410_d) = booking.admin_report_csv('2026-11-01','2026-11-30','vat')->>'content' then 'ok' else 'FAIL' end
 union all select 'johku_refunds', case when (select j->'csv'->>'johku_refunds' from t410_d) = booking.admin_report_csv('2026-11-01','2026-11-30','johku_refunds')->>'content' then 'ok' else 'FAIL' end
-union all select 'giftcards', case when (select j->'csv'->>'giftcards' from t410_d) = booking.admin_report_gift_cards('all','csv','2026-11-01','2026-11-30')->>'content' then 'ok' else 'FAIL' end
+-- booking_412: lahjakortit rajataan kuukauden loppuun ja ALV 0 %, joten ei enää sama kuin hallinnan nykytilan vienti (ks. t412)
+union all select 'giftcards', case when (select j->'csv'->>'giftcards' from t410_d) like chr(65279) || 'osio;koodi;ostaja;%' then 'ok' else 'FAIL' end
 union all select 'fees', case when (select j->'csv'->>'fees' from t410_d) = booking.admin_report_provider_fees('2026-11-01','2026-11-30','csv')->>'content' then 'ok' else 'FAIL' end
-union all select 'report(pdf)', case when (select j->'report' from t410_d) = booking.admin_report_month('2026-11') then 'ok' else 'FAIL' end;
+-- booking_412: report sisältää lisäksi totals.split_counts ja kappalemäärät, ja by_method-label Montonio
+union all select 'report(pdf)', case when ((select j->'report' from t410_d) #- '{totals,split_counts}' #- '{totals,product_receipts}' #- '{totals,gift_card_receipts}' #- '{totals,product_refund_receipts}' #- '{totals,gift_card_refund_receipts}') - 'by_method' = booking.admin_report_month('2026-11') - 'by_method' then 'ok' else 'FAIL' end;
 
 -- claim / mark
 select test.service();

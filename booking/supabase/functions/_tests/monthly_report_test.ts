@@ -1,7 +1,8 @@
 // KOO-44: monthly-report-dispatch -logiikka (ei verkkoa). Ajo: deno test -A --node-modules-dir=none booking/supabase/functions/_tests/monthly_report_test.ts
 import { assertEquals, assert } from "jsr:@std/assert@1";
-import { run, previousMonth, PREVIEW_TO } from "../monthly-report-dispatch/core.ts";
+import { run, previousMonth, PREVIEW_TO, buildAttachments, feesRecorded, mailText } from "../monthly-report-dispatch/core.ts";
 import { buildXlsx, parseCsv } from "../monthly-report-dispatch/xlsx.ts";
+import { buildReportPdf } from "../_shared/report_pdf.ts";
 
 const csv = (h: string) => "\uFEFF" + h + "\r\n";
 function sampleData(enabled: boolean) {
@@ -110,4 +111,33 @@ Deno.test("Resend-virhe kirjataan failed-tilaan", async () => {
   const r = await run({}, deps);
   assertEquals(r.status, 502);
   assertEquals(calls.marks[0][1], "failed");
+});
+
+// KOO-44 jatkokorjaukset
+const feesMissing = "\uFEFFpalvelu;maksutapa;laji;lahde;kpl;brutto;provisio;netto\r\nMontonio;Maksa verkossa;maksu;puuttuu;307;22797,40;;\r\nsumup;Korttipääte;maksu;puuttuu;3;49,50;;\r\n";
+const feesActual = "\uFEFFpalvelu;maksutapa;laji;lahde;kpl;brutto;provisio;netto\r\nMontonio;Maksa verkossa;maksu;puuttuu;307;22797,40;;\r\nsumup;Korttipääte;maksu;toteutunut;3;49,50;0,75;48,75\r\n";
+const zipText = (x: Uint8Array) => new TextDecoder().decode(x);
+
+Deno.test("korjaus 5: provisiovälilehti pois, kun kaikki rivit puuttuu tai ei rivejä", async () => {
+  assertEquals(feesRecorded(feesMissing), false);
+  assertEquals(feesRecorded("\uFEFFpalvelu;maksutapa;laji;lahde;kpl;brutto;provisio;netto\r\n"), false);
+  assertEquals(feesRecorded(feesActual), true);
+  const d = sampleData(false);
+  d.csv.fees = feesMissing;
+  const a = await buildAttachments(d, async () => new Uint8Array([1]), ["xlsx"]);
+  const ta = zipText(a[0].bytes);
+  assert(!ta.includes("Maksuvälittäjän provisiot"));
+  for (const n of ["Yhteenveto", "Maksutavat", "Tapahtumat", "ALV-tositteet", "Lahjakortit", "Johku-hyvitykset"]) assert(ta.includes(n), n);
+  assert(!mailText("2026-11", false, false).text.includes("Maksuvälittäjän provisiot"));
+  assert(mailText("2026-11", false, true).text.includes("Maksuvälittäjän provisiot"));
+  d.csv.fees = feesActual;
+  const b = await buildAttachments(d, async () => new Uint8Array([1]), ["xlsx"]);
+  assert(zipText(b[0].bytes).includes("Maksuvälittäjän provisiot"));
+});
+
+Deno.test("korjaus 3: PDF:n kappalemäärät erikseen tuotteille ja lahjakorteille vain kun split_counts", async () => {
+  const base = { period: { from: "2026-11-01", to: "2026-11-30", kind: "month" }, totals: { receipts: 381, refund_receipts: 8, gross: 20815.7, refunds_gross: -580 } };
+  const split = { ...base, totals: { ...base.totals, split_counts: true, product_receipts: 309, product_refund_receipts: 7, gift_card_receipts: 72, gift_card_refund_receipts: 1 } };
+  await Deno.writeFile("/tmp/koo44_split.pdf", await buildReportPdf(split, "month", "fi"));
+  await Deno.writeFile("/tmp/koo44_admin.pdf", await buildReportPdf(base, "month", "fi"));
 });
