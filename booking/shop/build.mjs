@@ -151,6 +151,31 @@ for (const lang of ['fi', 'en']) write(PAY_PATHS[lang], markedPage(lang, () => {
   if (!html.includes('id="pay-link-app"') || !html.includes('noindex')) throw new Error(`maksulinkkisivu ${PAY_PATHS[lang]} ei rakentunut oikein`);
   return html;
 }));
+// 3b3) kumppanin salaisella linkillä suojattu lahjakorttien ostosivu /lahjakortit/kumppani/#<token> (KOO-49).
+//      Ei indeksointia (noindex, nofollow), ei Referer-vuotoa, ei sitemapiin, robots.txt Disallow.
+const PARTNER_PORTAL_PATH = '/lahjakortit/kumppani/';
+write(PARTNER_PORTAL_PATH, markedPage('fi', () => {
+  const title = 'Kumppanin lahjakorttitilaus';
+  const lead = 'Tilaa avoimia lahjakortteja laskutussopimuksella.';
+  const S = {
+    lang: 'fi',
+    page: 'partner-portal',
+    base: BASE,
+    orderHref: BASE + PATHS.fi.order,
+    phone: L.phoneDisplay('fi'),
+    phoneTel: site.contact.phoneTel,
+    email: site.contact.email,
+  };
+  const body = R.pageHero({ title, text: lead, img: 'ovi-kaiverrus' }, 'fi', 'gift')
+    + `<section class="section"><div class="wrap"><div id="partner-gift-app" aria-busy="true"><noscript><p>Sivu vaatii JavaScriptin toimiakseen. Ota yhteyttä: <a href="mailto:${e(site.contact.email)}">${e(site.contact.email)}</a></p></noscript></div></div></section>`
+    + `<script src="${BASE}/booking/config.js"></script><script>window.BOOKING_PARTNER_PORTAL=${JSON.stringify(S)}</script><script type="module" src="${BASE}/booking/partner-gift.js"></script>`;
+  let html = R.layout({ lang: 'fi', key: 'gift', meta: { title: `${title} | Sipoonjoen Perinnesauna`, description: lead, og: 'ovi-kaiverrus' }, body });
+  html = html.replace('</head>', `<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="${BASE}/booking/shop.css"></head>`);
+  html = html.replace(/<link rel="canonical"[^>]*>(<link rel="alternate"[^>]*>)*/, '').replace(/<meta name="robots" content="[^"]*">/, '').replace('<meta name="description"', '<meta name="robots" content="noindex, nofollow"><meta name="description"');
+  if (!html.includes('id="partner-gift-app"') || !html.includes('noindex, nofollow')) throw new Error('kumppanin ostosivu ei rakentunut oikein');
+  return html;
+}));
+
 if (pageFallbacks) console.log(`site-texts: ${pageFallbacks} varaus-/tilaus-/maksusivun tekstiä käyttää repon varatekstiä (avain ei vielä tietokannassa)`);
 
 // 3c) lahjakorttisivu (/lahjakortti/, /en/gift-card/): myynti- ja saldolohkot piilossa kunnes gift.js näkee sale_enabled / redeem_enabled = true (muuten sivu on ennallaan: Johku-linkit)

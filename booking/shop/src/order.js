@@ -14,6 +14,7 @@ import { createOrderApi, validToken, wantsMock } from './order-api.js';
 import { cancelViewMode, normCancelPreview, refundConfirmText, refundSuccessLines, isAutoCancelResult } from './order-cancel-logic.js';
 import { createGiftApi } from './gift-api.js';
 import { redeemSection, cardsSection, claimsSection } from './order-gift.js';
+import { renderPartnerOrderResult } from './partner-gift-ui.js';
 import { giftCoverSummary, payableTotal } from './gift-logic.js';
 import { nothingToPay } from './nothing-due.js';
 import { revealForm, revealIfHidden, revealHashOnce } from './gift-ui.js';
@@ -132,12 +133,18 @@ async function main() {
   if (!explicit && want !== L && S.orderHref?.[want] && !params.has('mock')) { location.replace(`${S.orderHref[want]}${location.search}${safeHash}`); return; }
   // Lahjakortit (§13): "Käytä lahjakortti" vain kun redeem_enabled; ostetut kortit vain jos tilauksella on niitä. Puuttuva RPC / virhe → ei mitään näkyviin.
   const gapi = createGiftApi({ rpc: api.mock ? api.rpc : rpc, mock: false });
-  const gift = { redeem: false, cards: [], claims: [] };
+  const gift = { redeem: false, cards: [], claims: [], partner: null };
   async function loadGift() {
-    const [pk, oc] = await Promise.all([gapi.packages().catch(() => null), gapi.orderCards(token).catch(() => null)]);
-    gift.redeem = !!(pk?.ok && pk.redeem_enabled);
+    const rpcFn = api.mock ? api.rpc : rpc;
+    const [pk, oc, pc] = await Promise.all([
+      gapi.packages().catch(() => null),
+      gapi.orderCards(token).catch(() => null),
+      rpcFn('public_get_partner_order_codes', { p_order_token: token }).catch(() => null),
+    ]);
+    gift.partner = pc?.ok && Array.isArray(pc.codes) ? pc : null;
+    gift.redeem = !gift.partner && !!(pk?.ok && pk.redeem_enabled);
     const vc = gift.redeem ? await gapi.orderClaims(token).catch(() => null) : null;   // pyyntöjä haetaan vain kun lunastus on käytössä (muuten ei ylimääräistä RPC-kutsua)
-    gift.cards = oc?.ok && Array.isArray(oc.cards) ? oc.cards : [];
+    gift.cards = gift.partner ? [] : (oc?.ok && Array.isArray(oc.cards) ? oc.cards : []);
     gift.claims = vc?.ok && Array.isArray(vc.claims) ? vc.claims : [];   // kumppanilahjakortit (§13.12): puuttuva RPC / virhe → ei osiota
   }
   // MobilePay (§14): painike vain kun public_payment_options sallii (methods sisältää mobilepayn + order.can_pay_online); testitilan tapa vain testiympäristössä. Puuttuva RPC / virhe → ei painiketta.
@@ -323,7 +330,7 @@ async function main() {
       checking ? null : link ? h('a', { class: 'btn ord-btn', 'data-testid': 'pay-link', href: S.base ? S.base + link.link_path : link.link_path, text: `${payLabel} (${money(unpaid)})` })
         : onBlock ? null : h('button', { type: 'button', class: 'btn light ord-btn', disabled: true, 'data-testid': 'pay-rest', text: `${payLabel} (${money(unpaid)})` }),
       link || onBlock || checking ? null : h('p', { class: 'bk-note', text: t.payRestSoon })) : (refundNote ? h('section', { class: 'ord-card', 'data-testid': 'order-pay' }, h('h3', { text: t.paymentTitle }), refundNote) : null);
-    const giftCards = gift.cards.length ? cardsSection({ S, L, api: gapi, cards: gift.cards }) : null;
+    const giftCards = gift.partner ? renderPartnerOrderResult({ h, data: gift.partner, title: 'Lahjakorttikoodit', showSummary: true }) : (gift.cards.length ? cardsSection({ S, L, api: gapi, cards: gift.cards }) : null);
     const giftUse = !inv.locked && !byInvoice && gift.redeem && unpaid > 0 && !payHidden && !gift.cards.length && ['confirmed', 'pending'].includes(o.status) ? redeemSection({ L, api: gapi, token, onApplied: reloadAfterGift, onClaimed: reloadAfterClaim, onFail: (code) => { if (['order_expired', 'order_preliminary', 'payment_in_progress'].includes(code)) holdCtl?.poll(true); } }) : null;
     const claimBox = gift.claims.length ? claimsSection({ S, L, api: gapi, token, claims: gift.claims, notice, onChanged: reloadAfterClaim }) : null;
     notice = null;

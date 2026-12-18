@@ -3,7 +3,7 @@
 // data = booking.email_outbox_claim()-rivi (ks. docs/talous-integraatiot.md): { kind, locale, to_name, order{order_no, order_url, total, items[], reservations[]}, receipt{receipt_no, kind, text_body, total, issued_at}, payment{amount, link_url, link_expires_at} }.
 // FI + EN, HTML (taulukkopohjainen, inline-tyylit, sähköpostiyhteensopiva) + tekstiversio. Ei ulkoisia riippuvuuksia (puhdas funktio, testattu node --test).
 // Tyyli: tumma vihreä + hiekka, ei sinistä. Logo: sivuston /img/logo-kuitti.png (osoite johdetaan tilauslinkistä; muuten LOGO_FALLBACK).
-export type Kind = "order_confirmation" | "payment_link" | "payment_link_reminder" | "receipt" | "refund_receipt" | "cancel_request_ack" | "order_change" | "gift_card_buyer" | "gift_card_recipient" | "voucher_claim_received" | "voucher_claim_problem" | "business_quote_ack" | "business_quote_notify" | "invoice_pdf" | "product_message" | "waitlist_spot_freed" | "waitlist_joined" | "annual_card_code" | "unpaid_booking_cancelled" | "event_message" | "reservation_cancelled";
+export type Kind = "order_confirmation" | "payment_link" | "payment_link_reminder" | "receipt" | "refund_receipt" | "cancel_request_ack" | "order_change" | "gift_card_buyer" | "gift_card_recipient" | "voucher_claim_received" | "voucher_claim_problem" | "business_quote_ack" | "business_quote_notify" | "invoice_pdf" | "product_message" | "waitlist_spot_freed" | "waitlist_joined" | "annual_card_code" | "unpaid_booking_cancelled" | "event_message" | "reservation_cancelled" | "partner_gift_card_codes" | "partner_gift_card_order_staff_fyi";
 export interface Rendered { subject: string; text: string; html: string }
 // Asiakasnäkyvät tekstit: texts.ts (repon oletukset = varateksti) tai tietokannasta (email.*-avaimet, _shared/site_texts.ts). render() ottaa valinnaisen tekstihaun (4. parametri).
 import { makeT, type TFn } from "../_shared/site_texts.ts";
@@ -740,6 +740,100 @@ export function render(kind: Kind, d: any, locale?: string, t: TFn = DEFAULT_T):
       const html = mk(subject, (body || subject).slice(0, 140), h1(subject) + (ownGreeting ? "" : helloRow) + (body ? p(esc(body).replace(/\n/g, "<br>")) : "")
         + (eventLine || whenLine ? box([eventLine, whenLine].filter(Boolean).map((line) => `<span style="font-family:${SANS};font-size:15px;line-height:1.5;color:${INK}">${esc(line)}</span>`).join("<br>")) : "")
         + cardTail);
+      return { subject, text, html };
+    }
+    case "partner_gift_card_codes": {
+      // booking_416: kumppaniportaalin koodilistasähköposti tekstilistana (ei PDF-liitteitä).
+      const pg = d?.partner_gift_cards || {};
+      const codes: string[] = Array.isArray(pg.codes)
+        ? pg.codes.map((x: unknown) => String(x ?? "").trim()).filter(Boolean)
+        : [];
+      const qty = Number(pg.quantity ?? codes.length) || codes.length;
+      const unitCents = Number(pg.unit_price_cents ?? 2900);
+      const unitEur = unitCents % 100 === 0 ? `${unitCents / 100}${NBSP}€` : eur(unitCents / 100, false);
+      const expRaw = String(pg.expires_at ?? "").trim();
+      const validUntil = expRaw ? day(/^\d{4}-\d{2}-\d{2}$/.test(expRaw) ? `${expRaw}T12:00:00Z` : expRaw, false) : "";
+      const ref = String(pg.reference ?? "").trim();
+      const subject = no
+        ? `Lahjakorttikoodit – tilaus #${no} (${qty} kpl)`
+        : `Lahjakorttikoodit (${qty} kpl) – ${SELLER}`;
+      const title = "Lahjakorttikoodit";
+      const metaLines = [
+        `Määrä: ${qty} kpl`,
+        `Arvo: ${unitEur} / lahjakortti`,
+        validUntil ? `Viimeinen voimassaolopäivä: ${validUntil}` : "",
+        no ? `Tilausnumero: #${no}` : "",
+        ref ? `Viite: ${ref}` : "",
+      ].filter(Boolean);
+      const einvoiceNote = "Verkkolasku toimitetaan automaattisesti erikseen.";
+      const codesText = codes.join("\n");
+      const text = textBlock(
+        hello,
+        metaLines.join("\n"),
+        codesText,
+        einvoiceNote,
+        orderUrl && `Tilaus ja CSV-lataus:\n${orderUrl}`,
+        contact,
+        sign,
+      ) + "\n";
+      const codesHtml = codes.length
+        ? box(`<span style="font-family:Consolas,Menlo,monospace;font-size:15px;line-height:1.6;color:${GREEN};font-weight:bold">${codes.map((c) => esc(c)).join("<br>")}</span>`)
+        : "";
+      const html = mk(
+        title,
+        `${qty} kpl × ${unitEur}${validUntil ? `, voimassa ${validUntil} asti` : ""}`,
+        h1(title) + helloRow
+          + p(metaLines.map((l) => esc(l)).join("<br>"))
+          + codesHtml
+          + p(esc(einvoiceNote))
+          + (orderUrl ? button(orderUrl, "Avaa tilaussivu ja CSV-lataus") : "")
+          + tail,
+      );
+      return { subject, text, html };
+    }
+    case "partner_gift_card_order_staff_fyi": {
+      // booking_416: henkilökunnan lyhyt tiedoksi-ilmoitus kumppaniportaalin tilauksesta.
+      const pg = d?.partner_gift_cards || {};
+      const partnerName = String(pg.partner_name ?? "Kumppani").trim() || "Kumppani";
+      const qty = Number(pg.quantity ?? 0) || 0;
+      const unitCents = Number(pg.unit_price_cents ?? 2900);
+      const unitEur = unitCents % 100 === 0 ? `${unitCents / 100}${NBSP}€` : eur(unitCents / 100, false);
+      const totalVal = pg.total_cents != null ? Number(pg.total_cents) / 100 : Number(d?.order?.total ?? 0);
+      const totalEur = eur(totalVal, false);
+      const deliveryEmail = String(pg.delivery_email ?? "").trim();
+      const ref = String(pg.reference ?? "").trim();
+      const expRaw = String(pg.expires_at ?? "").trim();
+      const validUntil = expRaw ? day(/^\d{4}-\d{2}-\d{2}$/.test(expRaw) ? `${expRaw}T12:00:00Z` : expRaw, false) : "";
+      const subject = no
+        ? `Kumppanitilaus #${no}: ${partnerName} (${qty} kpl)`
+        : `Kumppanitilaus: ${partnerName} (${qty} kpl)`;
+      const title = "Kumppanitilaus vastaanotettu";
+      const rows = [
+        `Kumppani: ${partnerName}`,
+        no ? `Tilausnumero: #${no}` : "",
+        `Määrä: ${qty} kpl × ${unitEur}`,
+        `Yhteensä: ${totalEur}`,
+        deliveryEmail ? `Toimitussähköposti: ${deliveryEmail}` : "",
+        ref ? `Viite: ${ref}` : "",
+        validUntil ? `Voimassa asti: ${validUntil}` : "",
+      ].filter(Boolean);
+      const note = "Koodit on aktivoitu ja lähetetty tekstilistana kumppanille. Verkkolasku lähtee automaattisesti.";
+      const text = textBlock(
+        "Tiedoksi: uusi kumppaniportaalin lahjakorttitilaus.",
+        rows.join("\n"),
+        note,
+        orderUrl && `Tilaussivu:\n${orderUrl}`,
+      ) + "\n";
+      const html = mk(
+        title,
+        `${partnerName} · ${qty} kpl · ${totalEur}`,
+        h1(title)
+          + p("Tiedoksi: uusi kumppaniportaalin lahjakorttitilaus.")
+          + box(rows.map((l) => `<span style="font-family:${SANS};font-size:15px;line-height:1.5;color:${INK}">${esc(l)}</span>`).join("<br>"))
+          + p(esc(note))
+          + (orderUrl ? button(orderUrl, "Avaa tilaussivu") : "")
+          + tail,
+      );
       return { subject, text, html };
     }
     case "order_change":
