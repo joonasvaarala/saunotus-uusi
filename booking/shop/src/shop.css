@@ -832,6 +832,26 @@ div.bk-ev-date.is-full{cursor:default}
 .bk-slotpick .bk-slotlist{margin-bottom:10px}
 .bk-slotpick>p{margin:10px 0 0}
 .bk-slotpick .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* booking_416: Kumppaniportaalin lahjakorttien ostosivu & koodilista (KOO-49) */
+.pk-wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.pk-card h2, .pk-card h3 { margin-top: 0; }
+.pk-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.pk-quick-btn { min-width: 74px; }
+.pk-quick-btn.is-active { background: var(--green, #1f3d2b); color: #fff; border-color: var(--green, #1f3d2b); }
+.pk-price-box { margin: 16px 0; padding: 14px 16px; background: var(--sand-light, #f7f2e7); border: 1px solid var(--sand-line, #d9ccb2); border-radius: 8px; }
+.pk-total-row { border-top: 1px solid var(--sand-line, #d9ccb2); padding-top: 10px; margin-top: 8px; font-weight: 700; font-size: 1.08em; }
+.pk-total-val { color: var(--green, #1f3d2b); font-weight: 700; }
+.pk-submit-row { margin-top: 18px; }
+.pk-submit { width: 100%; max-width: 320px; }
+.pk-error { margin-top: 12px; }
+.pk-banner { margin: 0; padding: 14px 16px; background: #e8f1eb; border: 1px solid #b7d2bf; border-radius: 8px; color: #1f3d2b; font-weight: 600; }
+.pk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 12px; }
+.pk-copy-status { font-size: 0.92rem; color: var(--green, #1f3d2b); font-weight: 600; }
+.pk-codes-text { width: 100%; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.98rem; line-height: 1.55; padding: 12px 14px; border: 1px solid var(--sand-line, #d9ccb2); border-radius: 8px; background: #fffdf8; color: #1f3d2b; resize: vertical; }
+.pk-einvoice-note { margin-top: 10px; }
+.pk-footer-actions { display: flex; gap: 10px; }
+.pk-contact { text-align: center; }
+
 /* booking_166: saunarituaali lisäpalvelukorttina LISÄPALVELUT-osiossa (.bk-addon-muoto; vain tämän kortin tyylit; värit #2B3A30 / #F4EFE7 / #7A5530 / #6B5E52) */
 .bk-addon-ritual[hidden],.bk-addon-ritual [hidden],.bk-addons[hidden]{display:none}
 .bk-addon-ritual .bk-rit-annual{color:#6B5E52}
