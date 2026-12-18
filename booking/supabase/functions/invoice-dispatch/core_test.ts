@@ -158,15 +158,25 @@ Deno.test("5xx laskun luonnissa → failed post_unconfirmed (tarkistettava Proco
   assertEquals(m.calls.filter((c) => c.method === "POST" && c.path.endsWith("/invoices")).length, 1);
 });
 
-Deno.test("hyvityslasku ei lähde verkkolaskuna", async () => {
+Deno.test("KOO-48: hyvityslasku lähtee verkkolaskuna negatiivisella summalla", async () => {
   assert(isCredit(normalized({ kind: "credit" }) as any));
   assert(isCredit(normalized({ kind: null, lines: [{ description: "Hyvitys", quantity: -1, unit: "kpl", unit_price_net: 40, vat_rate: 25.5 }] }) as any));
   assert(!isCredit(normalized() as any));
   const m = mock(okRoutes);
   const { db, reserves } = fakeDb({ action: "send", id: 1 });
-  const out = await dispatchLive({ row: { id: 9, invoice: normalized({ kind: "credit" }) as any }, db, client: client(m.f), settings: SETTINGS, procountorMode: "live" });
-  assertEquals(out?.status, "failed");
-  assert(out?.error?.startsWith("credit_einvoice_unsupported"));
-  assertEquals(reserves.length, 0);
-  assertEquals(m.calls.length, 0);
+  const credit = normalized({
+    kind: "credit", number: "L000124", notes: "Hyvitys laskulle L000123",
+    lines: [{ description: "Saunavuoro", quantity: 2, unit: "kpl", unit_price_net: -39.84, unit_price_gross: -50, price_basis: "gross", vat_rate: 25.5 }],
+  });
+  const out = await dispatchLive({ row: { id: 9, invoice: credit as any }, db, client: client(m.f), settings: SETTINGS, procountorMode: "live" });
+  assertEquals(out?.status, "sent");
+  assertEquals(reserves.length, 1);
+  assertEquals(reserves[0].key, "booking-invoice:9");
+  const req = reserves[0].request;
+  assertEquals(req.invoiceChannel, "ELECTRONIC_INVOICE");
+  assertEquals(req.originalInvoiceNumber, "L000124");
+  assertEquals(req.additionalInformation, "Hyvitys laskulle L000123");
+  assertEquals(req.invoiceRows[0].quantity, 2);
+  assertEquals(req.invoiceRows[0].unitPrice, -50);
+  assert(req.invoiceRows[0].quantity * req.invoiceRows[0].unitPrice < 0);
 });

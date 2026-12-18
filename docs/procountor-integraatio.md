@@ -304,7 +304,7 @@ booking_406: `invoice_normalized` antaa osoitteen osina (`street`, `zip`, `city`
 
 Rajaukset:
 
-- Hyvityslaskua (kind = credit tai negatiivinen summa) ei välitetä verkkolaskuna (`credit_einvoice_unsupported`). Lähetä se PDF:nä, kunnes Procountorin hyvityskäsittely on testattu.
+- KOO-48 (booking_413): hyvityslaskut välitetään Procountoriin kuten laskut (verkkolasku tai EMAIL-kanava). Procountorissa lasku on hyvityslasku, kun loppusumma on negatiivinen; meidän hyvitysriveillä määrä on positiivinen ja yksikköhinta negatiivinen. Procountorin API ei tue hyvityksen linkitystä alkuperäiseen laskuun eikä Finvoice-tyyppikoodia; viittaus alkuperäiseen ("Hyvitys laskulle L…") kulkee lisätiedoissa (`additionalInformation`). `originalInvoiceNumber` on hyvityksen oma numeromme (ulkopuolisen järjestelmän numero), kuten veloituslaskuilla. Hyvityksen vanhentunut eräpäivä siirretään Procountor-aineistossa lähetyspäivää seuraavaan päivään (tietokannan eräpäivä ei muutu). Jos hyvityksen tallennettu summa ei ole negatiivinen, välitys epäonnistuu (`credit_not_negative`). Asiakaspalvelun `svc_credit_invoice` ei lähetä hyvitystä asiakkaalle (tarkoituksellista, booking_339); hyvitys lähetetään hallinnasta.
 - 5xx tai verkkokatko laskun luonnissa → `failed: post_unconfirmed`. Tarkista Procountorista, syntyikö lasku, ennen kuin painat "Yritä uudelleen".
 - PDF-automaattilähetys (booking_400): kun `invoice_dispatch_mode = live` ja `invoice_einvoice_auto_send = false`, verkkolaskuasiakkaan lasku jää luonnokseksi ja lähetetään napista. PDF-laskuasiakkaat saavat PDF:n kuten ennenkin.
 - Procountor numeroi laskun itse; meidän numero kulkee kentässä `originalInvoiceNumber` ja viite `bankReferenceCode`-kentässä.
