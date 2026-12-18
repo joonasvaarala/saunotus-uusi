@@ -1,3 +1,4 @@
+// KOO-48: hyvityslaskut (credit) välitetään Procountoriin (ks. prepareCredit).
 // invoice-dispatch: jonon rivin välitys. dry_run ei kutsu Procountoria.
 // live (booking.settings.invoice_dispatch_mode = 'live'): lasku välitetään Procountoriin samalla
 // deliverInvoice-polulla kuin procountor-sync (accounting_exports pitää kirjaa vaiheesta, joten
@@ -58,11 +59,48 @@ export function toProcountorInvoice(inv: Normalized): PcInvoice {
   };
 }
 
-/** Hyvityslaskua (laji credit tai negatiivinen summa) ei välitetä verkkolaskuna ennen kuin Procountorin hyvityskäsittely on testattu. */
+/** Hyvityslasku: laji credit tai negatiivinen rivisumma. KOO-48: hyvitykset välitetään Procountoriin kuten laskut. */
 export function isCredit(inv: Normalized): boolean {
   if (s(inv?.kind) === "credit") return true;
   const total = (inv?.lines ?? []).reduce((a, l) => a + Number(l.quantity) * Number(l.unit_price_net), 0);
   return total < 0;
+}
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+function addDays(iso: string, days: number): string {
+  const d = new Date(iso + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * KOO-48: hyvityslaskun Procountor-muoto.
+ * - Procountorissa lasku on hyvityslasku, kun loppusumma on negatiivinen. Meidän hyvitysriveillä määrä on positiivinen ja
+ *   yksikköhinta negatiivinen (kuten PDF:ssä). Jos rivin summa olisi positiivinen (määrä ja hinta samanmerkkiset), määrä
+ *   käännetään negatiiviseksi, jotta hyvitys ei muutu veloituslaskuksi.
+ * - Procountorin API ei tue hyvityksen linkitystä alkuperäiseen laskuun eikä Finvoice-tyyppikoodia 381; Procountor muodostaa
+ *   verkkolaskun itse. Viittaus alkuperäiseen ("Hyvitys laskulle L…") on hyvityksen lisätiedoissa (additionalInformation).
+ * - Eräpäivä: Procountor hylkää eräpäivän, joka on lähetyspäivä tai mennyt. Hyvityksellä ei peritä mitään, joten vanhentunut
+ *   eräpäivä siirretään Procountor-aineistossa lähetyspäivää seuraavaan päivään (tietokannan eräpäivä ei muutu).
+ */
+export function prepareCredit(pc: PcInvoice, today: string = helsinkiToday()): PcInvoice {
+  const lines = pc.lines.map((l) => {
+    const q = Number(l.quantity), p = Number(l.unit_price_net);
+    if (Number.isFinite(q) && Number.isFinite(p) && q < 0 && p < 0) return { ...l, quantity: Math.abs(q) };
+    if (Number.isFinite(q) && Number.isFinite(p) && q * p > 0) return { ...l, quantity: -Math.abs(q) };
+    return l;
+  });
+  let due = pc.due_date;
+  if (DATE.test(due) && DATE.test(today) && due <= today) {
+    due = addDays(today, 1);
+    if (DATE.test(pc.date) && due < pc.date) due = addDays(pc.date, 1);
+  }
+  return { ...pc, lines, due_date: due };
+}
+
+/** Hyvityksen rivisumma (veroton). */
+export function creditTotalNet(pc: PcInvoice): number {
+  return pc.lines.reduce((a, l) => a + Number(l.quantity) * Number(l.unit_price_net), 0);
 }
 
 export function idempotencyKey(invoiceId: number): string {
@@ -78,18 +116,29 @@ export async function dispatchLive(args: {
   procountorMode: string;
 }): Promise<DispatchOutcome> {
   const { row } = args;
-  if (isCredit(row.invoice)) return { status: "failed", error: "credit_einvoice_unsupported: lähetä hyvityslasku PDF:nä", provider_ref: null };
+  // KOO-48: hyvityslasku välitetään Procountoriin (verkkolasku tai EMAIL-kanava) kuten veloituslasku.
+  const credit = isCredit(row.invoice);
+  const base = toProcountorInvoice(row.invoice);
+  // Tallennettu hyvitys, jonka summa ei ole negatiivinen, on virheellinen: ei korjata arvaamalla.
+  if (credit && !(creditTotalNet(base) < 0)) {
+    return { status: "failed", error: "credit_not_negative: hyvityslaskun summa ei ole negatiivinen; tarkista rivit", provider_ref: null };
+  }
+  const invoice = credit ? prepareCredit(base) : base;
+  if (credit && !(creditTotalNet(invoice) < 0)) {
+    return { status: "failed", error: "credit_not_negative: hyvityslaskun summa ei ole negatiivinen; tarkista rivit", provider_ref: null };
+  }
   // booking_411: Procountor hylkää laskun, jonka eräpäivä on lähetyspäivä tai mennyt (DUE_DATE_PASSED_OR_TOO_CLOSE).
   // Merkitään epäonnistuneeksi ennen Procountor-kutsua, jotta syy näkyy hallinnassa selvästi.
   const due = s(row.invoice?.due_date);
-  if (/^\d{4}-\d{2}-\d{2}$/.test(due) && due <= helsinkiToday()) {
+  // KOO-48: hyvityslaskun vanhentunut eräpäivä on jo siirretty prepareCredit-funktiossa.
+  if (!credit && /^\d{4}-\d{2}-\d{2}$/.test(due) && due <= helsinkiToday()) {
     return { status: "failed", error: `due_date_too_close: eräpäivä ${due} on lähetyspäivä tai mennyt; korjaa eräpäivä ja yritä uudelleen`, provider_ref: null };
   }
   const forceDryRun = args.procountorMode !== "live" || !args.client;
   const out = await deliverInvoice({
     db: args.db,
     client: forceDryRun ? null : args.client,
-    invoice: toProcountorInvoice(row.invoice),
+    invoice,
     idempotencyKey: idempotencyKey(row.id),
     settings: args.settings,
     forceDryRun,
