@@ -107,7 +107,7 @@ test('robots.txt, sitemap, noindex ja synkatut migraatiot 414/415/415b/416', () 
     'booking/supabase/migrations/20261218150426_booking_414_bokun_channel_getyourguide_payment.sql',
     'booking/supabase/migrations/20261218172536_booking_415_partner_gift_card_portal.sql',
     'booking/supabase/migrations/20261218172538_booking_415b_partner_batch_auto_einvoice_compat.sql',
-    'booking/supabase/migrations/20261218200000_booking_416_partner_gift_card_emails.sql',
+    'booking/supabase/migrations/20261218174334_booking_416_partner_gift_card_emails.sql',
   ]) {
     assert.ok(existsSync(resolve(repo, f)), `migraatio puuttuu: ${f}`);
   }
