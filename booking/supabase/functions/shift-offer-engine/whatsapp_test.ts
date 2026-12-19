@@ -2,6 +2,7 @@
 import { assert, assertEquals } from "jsr:@std/assert@1";
 import templates from "../../../../docs/whatsapp-templates.json" with { type: "json" };
 import {
+  isBotStaff,
   GRAPH_API_VERSION,
   KIND_TEMPLATE,
   buildChosenTemplate,
@@ -461,7 +462,7 @@ Deno.test("phone and token redaction keeps the template text and is idempotent",
   assertEquals(bodyParams(once)[0], "lämmitysvuoro");
 });
 
-Deno.test("Joonas and Otto never get a WhatsApp send", async () => {
+Deno.test("bot channel follows only the database bot_channel flag", async () => {
   let calls = 0;
   const fetchImpl: typeof fetch = async () => {
     calls += 1;
@@ -478,10 +479,12 @@ Deno.test("Joonas and Otto never get a WhatsApp send", async () => {
       () => {},
       NOW,
     );
-    assertEquals(result.action, "bot_channel");
-    assertEquals(result.payload, null);
-    assertEquals(result.to, null);
+    assert(result.action !== "bot_channel", "bot_channel=false must not be overridden by staff_id");
   }
+  assertEquals(isBotStaff({ staff_id: joonas, bot_channel: false }), false);
+  assertEquals(isBotStaff({ staff_id: otto }), false);
+  assertEquals(isBotStaff({ staff_id: null, bot_channel: true }), true);
+  assertEquals(isBotStaff({ staff_id: otto, bot_channel: true }), true);
   const flagged = await handleClaimedMessage(
     msg({ bot_channel: true, staff_whatsapp_enabled: true }),
     settings(),
@@ -491,7 +494,7 @@ Deno.test("Joonas and Otto never get a WhatsApp send", async () => {
     NOW,
   );
   assertEquals(flagged.action, "bot_channel");
-  assertEquals(calls, 0);
+  assertEquals(flagged.payload, null);
   const sql = await Deno.readTextFile(
     new URL("../../migrations/20261022024547_shift_offer_bot_channel.sql", import.meta.url),
   );
