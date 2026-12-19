@@ -151,16 +151,9 @@ export type Plan =
 
 const TERMINAL = new Set(["sent", "delivered", "read", "failed", "failed_no_contact", "skipped", "unknown", "bot_channel"]);
 
-// Tuotannon staff.id. Vuoroviestit näille kahdelle eivät lähde WhatsAppiin, vaikka lippu olisi päällä.
-export const BOT_STAFF_IDS = [
-  "5ab2ba62-97b2-4712-b500-a47a898036a5",
-  "2975633f-c53f-48d6-8a38-41cae0be5a83",
-] as const;
-
+// Bottikanava ratkeaa vain tietokannan staff.bot_channel-lipusta (kuten public.shift_offer_is_bot_staff).
 export function isBotStaff(msg: { staff_id: string | null; bot_channel?: boolean }): boolean {
-  if (msg.bot_channel) return true;
-  const id = msg.staff_id?.toLowerCase();
-  return !!id && BOT_STAFF_IDS.some((known) => known === id);
+  return msg.bot_channel === true;
 }
 export const STALE_SEND_LOCK_MS = 10 * 60 * 1000;
 const enc = new TextEncoder();
