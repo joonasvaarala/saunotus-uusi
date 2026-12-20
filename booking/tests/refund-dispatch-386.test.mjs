@@ -25,7 +25,7 @@ test('refund-dispatch: väärä metodi ja ilman salaisuutta', { skip }, async ()
   assert.equal(method.status, 405);
 });
 
-test('refund-dispatch: valitsee auto-rivit, kutsuu claim+käsittelijää, ei koske henkilökunnan riveihin', { skip }, async () => {
+test('refund-dispatch: valitsee kaikki tuetut verkkohyvitykset (auto, botti, henkilökunta), hylkää tukemattomat', { skip }, async () => {
   const { handle } = handleMod;
   const calls = [];
   const claimed = [];
@@ -42,8 +42,9 @@ test('refund-dispatch: valitsee auto-rivit, kutsuu claim+käsittelijää, ei kos
     mode: async () => 'test',
     listRequested: async () => ([
       { id: 11, status: 'requested', provider: 'montonio', created_by: null, reason: 'Asiakkaan peruutus verkossa (tilaus #1)' },
-      { id: 12, status: 'requested', provider: 'visma_pay', created_by: null, reason: 'Asiakkaan peruutus verkossa (tilaus #2)' },
-      { id: 13, status: 'requested', provider: 'montonio', created_by: 'staff', reason: 'Asiakkaan peruutus verkossa (tilaus #3)' },
+      { id: 12, status: 'requested', provider: 'visma_pay', created_by: null, reason: 'Joonas 19.12.2026: vapautunut paikka myyty' },
+      { id: 13, status: 'requested', provider: 'montonio', created_by: 'staff', reason: 'Hallinnan käsin luoma hyvitys' },
+      { id: 14, status: 'requested', provider: 'sumup', created_by: 'staff', reason: 'SumUp ei kuulu dispatchiin' },
     ]),
   };
   const processMontonio = async (row) => { calls.push(['montonio', row.refund_id]); return { result: 'pending' }; };
@@ -55,10 +56,10 @@ test('refund-dispatch: valitsee auto-rivit, kutsuu claim+käsittelijää, ei kos
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.ok, true);
-  assert.equal(body.claimed, 2);
-  assert.deepEqual(body.processed.map((p) => [p.refund_id, p.result]), [[11, 'pending'], [12, 'done']]);
-  assert.deepEqual(claimed, [['montonio_refund_claim', 11], ['vismapay_refund_claim', 12]]);
-  assert.ok(!calls.some((c) => c[1] === 13 || (Array.isArray(c) && c[1]?.p_refund_id === 13)));
+  assert.equal(body.claimed, 3);
+  assert.deepEqual(body.processed.map((p) => [p.refund_id, p.result]), [[11, 'pending'], [12, 'done'], [13, 'pending']]);
+  assert.deepEqual(claimed, [['montonio_refund_claim', 11], ['vismapay_refund_claim', 12], ['montonio_refund_claim', 13]]);
+  assert.ok(!calls.some((c) => c[1] === 14 || (Array.isArray(c) && c[1]?.p_refund_id === 14)));
 });
 
 test('refund-dispatch: mode=off ei kutsu käsittelijää', { skip }, async () => {
@@ -67,7 +68,7 @@ test('refund-dispatch: mode=off ei kutsu käsittelijää', { skip }, async () =>
   const db = {
     rpc: async (fn, args) => fn === '_cron_secret_ok' ? { data: true, error: null } : { data: { claimed: [] }, error: null },
     mode: async () => 'off',
-    listRequested: async () => ([{ id: 1, status: 'requested', provider: 'montonio', created_by: null, reason: 'Asiakkaan peruutus verkossa (tilaus #1)' }]),
+    listRequested: async () => ([{ id: 1, status: 'requested', provider: 'montonio', created_by: null, reason: 'Botti-hyvitys' }]),
   };
   const res = await handle(new Request('http://x', { method: 'POST', headers: { 'x-sync-secret': 'secret' } }), {
     db, env: { get: () => undefined }, processMontonio: async () => { processed = true; return { result: 'done' }; },

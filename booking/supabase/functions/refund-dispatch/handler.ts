@@ -1,8 +1,8 @@
-// booking_386: cron-lähetin asiakkaan automaattiperuutuksen requested-hyvityksille (Montonio / Visma Pay).
+// KOO-54 (alkup. booking_386): cron-lähetin kaikille tuetuille verkkohyvityksille (Montonio / Visma Pay: automaattiperuutus, botti, hallinta).
 // Tunnistus: x-sync-secret + booking._cron_secret_ok (kuten send-emails). Ei uutta maksuvälittäjäintegraatiota:
 // käyttää montonio_refund_claim / vismapay_refund_claim ja olemassa olevia processRefund-käsittelijöitä.
 // Testeissä processMontonio / processVisma injektoidaan; oikeita maksupalvelukutsuja ei tehdä testissä.
-import { pickAutoRefunds, type RefundRow } from "./logic.ts";
+import { pickDispatchableRefunds, type RefundRow } from "./logic.ts";
 
 export type RpcResult = { data: any; error: any };
 export type DispatchDb = {
@@ -34,7 +34,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   } catch (e) {
     return json({ ok: false, error: "list_failed", message: (e as Error).message }, 500);
   }
-  const picked = pickAutoRefunds(rows);
+  const picked = pickDispatchableRefunds(rows);
   const processed: { refund_id: number; provider?: string; result: string; detail?: unknown }[] = [];
 
   for (const row of picked) {

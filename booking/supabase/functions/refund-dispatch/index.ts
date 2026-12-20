@@ -1,4 +1,5 @@
-// booking_386: pg_cron (tai manuaalinen POST) + x-sync-secret. Lukee requested-hyvitykset ja kutsuu olemassa olevia käsittelijöitä.
+// KOO-54 (alkup. booking_386): pg_cron (tai manuaalinen POST) + x-sync-secret.
+// Lukee tuettujen verkkomaksupalvelujen (Montonio / Visma Pay) requested/processing-hyvitykset ja kutsuu olemassa olevia käsittelijöitä.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { handle, type DispatchDb } from "./handler.ts";
 import type { RefundRow } from "./logic.ts";
@@ -18,11 +19,9 @@ function realDb(): DispatchDb {
     mode: (provider) => readMode(provider === "visma_pay" ? "vismapay" : "montonio"),   // integration_config.key: vismapay (ei visma_pay)
     listRequested: async () => {
       const { data, error } = await bk.from("refunds")
-        .select("id,status,provider,created_by,reason,provider_status,updated_at")
+        .select("id,status,provider,provider_refund_id,created_by,reason,provider_status,updated_at")
         .in("status", ["requested", "processing"])
         .in("provider", ["montonio", "visma_pay"])
-        .is("created_by", null)
-        .like("reason", "Asiakkaan peruutus verkossa%")
         .order("id", { ascending: true })
         .limit(50);
       if (error) throw new Error(error.message);
