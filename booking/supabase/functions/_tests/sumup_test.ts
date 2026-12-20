@@ -308,3 +308,29 @@ Deno.test("parituskoodi: 8–9 merkkiä (dokumentaatio)", () => {
   assert(validPairingCode("4WLFDSBF") && validPairingCode("4WLFDSBF1"));
   assert(!validPairingCode("ABC123") && !validPairingCode("ABCDEFGHIJ"));
 });
+
+Deno.test("KOO-52: payments.manage oikeus riittää start/status/cancel/reader_list -toimintoihin", async () => {
+  const { f, calls } = fakeFetch(() => json({ data: { client_transaction_id: "ctx-0052" } }, 201));
+  const { db, calls: dbc } = fakeDb("test", (n) => {
+    if (n === "sumup_pos_prepare") return { data: { payment_id: 52, order_no: "O-52", source_channel: "admin", amount: 40, currency: "EUR", superseded: [] } };
+    return { data: { ok: true } };
+  });
+  const res = await posHandle(post({ action: "start", order_id: 52, reader_id: "rdr_0001", amount: 40 }), { db, env: env(SECRETS), fetch: f, caller: asCaller(staff(["payments.manage"])) });
+  const body = await res.json();
+  assertEquals(res.status, 200);
+  assertEquals(body.payment_id, 52);
+  assertEquals(dbc[0], ["sumup_pos_prepare", { p_order_id: 52, p_reader_id: "rdr_0001", p_actor: "u-1", p_amount: 40 }]);
+  assertEquals(calls[0].body.description, "Tilaus O-52");
+  assertEquals(calls[0].body.total_amount.value, 4000);
+});
+
+Deno.test("KOO-52: virheellinen osamaksu (amount <= 0 tai liikaa desimaaleja) torjutaan 400 invalid_amount", async () => {
+  const { f } = fakeFetch(() => json({}));
+  const { db } = fakeDb("test", () => ({ data: {} }));
+  const r1 = await posHandle(post({ action: "start", order_id: 52, reader_id: "rdr_0001", amount: 0 }), { db, env: env(SECRETS), fetch: f, caller: asCaller(staff(["payments.manage"])) });
+  assertEquals(r1.status, 400);
+  assertEquals((await r1.json()).code, "invalid_amount");
+  const r2 = await posHandle(post({ action: "start", order_id: 52, reader_id: "rdr_0001", amount: 10.123 }), { db, env: env(SECRETS), fetch: f, caller: asCaller(staff(["payments.manage"])) });
+  assertEquals(r2.status, 400);
+  assertEquals((await r2.json()).code, "invalid_amount");
+});

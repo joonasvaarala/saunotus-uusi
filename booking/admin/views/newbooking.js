@@ -21,6 +21,8 @@ import { invoiceHref, openInvoiceAfterBooking } from '../invoice-link.js';
 import { normalizeCode } from '../../shop/src/discount-code-logic.js';
 import { loadCustxTexts } from '../customer-extras-texts.js';
 import { fetchCustomerFlags } from '../customer-extras-api.js';
+import { SUMUP_METHOD, formatCardMethodLabel, sumupMethodLabel } from '../sumup-pos.js';
+import { fetchSumupAvailability, sumupStatusHint, openSumupChargeDialog } from './sumup-pay-dialog.js';
 import { flagFor } from '../customer-extras-logic.js';
 import { newBookingWarning } from './customer-extras.js';
 const clockSpan = (start, end) => (spansDays(start, end) ? formatWhenRange(start, end, getLang() === 'en' ? 'en' : 'fi') : `${fmtTime(start)}–${fmtTime(end)}`);
@@ -178,8 +180,13 @@ export async function render({ ctx, refs, query, reload }) {
     const ui = {}; let paidTouched = false;
     const paid = h('input', { type: 'checkbox', name: 'paid' });
     paid.addEventListener('change', () => { paidTouched = true; });
-    const methodLabel = (m) => (m.code === 'payment_link' ? T('nb.methodPaymentLink') : m.label);
-    const method = h('select', { name: 'method' }, refs.methods.filter((m) => m.active && m.is_manual).map((m) => h('option', { value: m.code, text: methodLabel(m), selected: m.code === 'pay_later' || null })));
+    const canSumup = ctx.can('payments.manage') || ctx.can('pos.use');
+    let suAvail = null;
+    const suHintBox = h('div', { hidden: true, 'data-testid': 'nb-sumup-hint' });
+    const methodLabel = (m) => (m.code === 'payment_link' ? T('nb.methodPaymentLink') : formatCardMethodLabel(m.code, m.label));
+    const method = h('select', { name: 'method' },
+      canSumup ? h('option', { value: SUMUP_METHOD, text: sumupMethodLabel('fi') }) : null,
+      refs.methods.filter((m) => m.active && m.is_manual).map((m) => h('option', { value: m.code, text: methodLabel(m), selected: m.code === 'pay_later' || null })));
     method.addEventListener('change', () => { syncPaidForMethod(); syncGift(); upd(); });
     ui.method = method;
     const codeIn = h('input', { name: 'discount', maxlength: 40, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', placeholder: bookingText('discount_ph'), 'data-testid': 'discount-code' });
@@ -257,9 +264,12 @@ export async function render({ ctx, refs, query, reload }) {
     const paidRow = h('label', { class: 'check big', 'data-testid': 'paid-row' }, paid, h('span', {}, h('strong', { text: T('nb.paid') }), h('small', { text: T('nb.paidHint') })));
     function syncPaidForMethod() {
       const link = isPaymentLinkMethod(method.value);
-      paidRow.hidden = link;
-      paid.disabled = link;
-      if (link) { paid.checked = false; }
+      const su = method.value === SUMUP_METHOD;
+      paidRow.hidden = link || su;
+      paid.disabled = link || su;
+      suHintBox.hidden = !su;
+      suHintBox.replaceChildren(...(su ? [sumupStatusHint(suAvail, ctx, 'fi')].filter(Boolean) : []));
+      if (link || su) { paid.checked = false; }
       else if (!paidTouched) paid.checked = paidDefaultFor(method.value);
     }
     const cf = customerForm({ id: 'nb', reference: false, onKind: (k) => {
@@ -286,6 +296,7 @@ export async function render({ ctx, refs, query, reload }) {
     picker.node.classList.add('nb-sec', 'card');
     paySec = section(T('nb.s5'),
       h('label', { class: 'fld' }, h('span', { class: 'fld-lab', text: T('nb.method') }), method),
+      suHintBox,
       giftWrap,
       h('div', { class: 'nbsearch' }, h('label', { class: 'fld', style: 'flex:1' }, h('span', { class: 'fld-lab', text: bookingText('discount') }), codeIn), codeApply),
       codeStatus, codeRemove,
@@ -341,11 +352,18 @@ export async function render({ ctx, refs, query, reload }) {
         const addonsSel = picker.node.hidden ? [] : picker.value();
         const gift = method.value === 'gift_card';
         const link = isPaymentLinkMethod(method.value);
+        const su = !card && method.value === SUMUP_METHOD;
+        if (su && !suAvail?.ready) {
+          errBox.textContent = 'SumUp-korttipääte ei ole valmis. Valitse toinen maksutapa tai tarkista lukija Asetuksissa.';
+          errBox.hidden = false; revealIfHidden(errBox);
+          saveBtn.disabled = false; saveBtn.textContent = T('nb.save');
+          return;
+        }
         const r = card ? await rpc('admin_create_annual_card_booking', { p_customer_id: st.customer.id, p_rule_id: s.rule_id, p_date: st.date, p_note: f.elements.note.value || null })
           : await rpc('admin_create_booking', {
             p_rule_id: s.rule_id, p_date: st.date, p_persons: n, ...cust,
-            p_payment_method: gift ? 'gift_card' : method.value,
-            p_paid: link ? false : (gift ? !!restSel.value && paid.checked : paid.checked),
+            p_payment_method: gift ? 'gift_card' : (su ? 'pay_later' : method.value),
+            p_paid: (link || su) ? false : (gift ? !!restSel.value && paid.checked : paid.checked),
             p_note: f.elements.note.value || null, p_price: pp.value,
             p_addons: addonsSel.length ? addonsSel : null,
             p_invoice_reference: invoiceRefFor(kindNow(), invRef.value),
@@ -367,8 +385,21 @@ export async function render({ ctx, refs, query, reload }) {
             if (inv?.id) { location.hash = invoiceHref(inv.id); return; }
           } catch (e) { toast(errMsg(e), 'err'); }
         }
-        showCreated(r);
-        formBox.replaceChildren(); st.session = null; loadSessions();
+        if (su && r?.order_id && Number(r.total) > 0) {
+          formBox.replaceChildren(); st.session = null; loadSessions();
+          openSumupChargeDialog({
+            orderId: r.order_id,
+            orderNo: r.order_no,
+            amount: Number(r.total),
+            reader: suAvail.reader,
+            lang: 'fi',
+            onPaid: () => { toast(`Tilaus #${r.order_no} maksettu SumUpilla`); showCreated({ ...r, paid: true }); },
+            onCancel: () => { toast(`Varaus #${r.order_no} luotu maksamattomana`, 'warn'); showCreated(r); },
+          });
+        } else {
+          showCreated(r);
+          formBox.replaceChildren(); st.session = null; loadSessions();
+        }
       } catch (e) {
         errBox.textContent = T('nb.errServer', { msg: errMsg(e) }); errBox.hidden = false; revealIfHidden(errBox);
         saveBtn.disabled = false; saveBtn.textContent = T('nb.save');
@@ -378,6 +409,7 @@ export async function render({ ctx, refs, query, reload }) {
       persSec, custSec, picker.node, paySec, noteSec, bar);
     formBox.replaceChildren(f);
     syncGift(); syncPaidForMethod(); syncCard(); syncInv();
+    if (canSumup) fetchSumupAvailability({ rpc }).then((av) => { suAvail = av; syncPaidForMethod(); });
     // pick() täyttää lomakkeen ja valitsee asiakkaan (sama kuin haun osuman valinta); piirtyy uudelleen vuoroa vaihdettaessa
     if (st.preCustomer && (st.customer ? st.customer.id === st.preCustomer.id : !st.prePicked)) { st.prePicked = true; cs.pick(st.preCustomer); }   // "Uusi asiakas" -painikkeen jälkeen ei esitäytetä uudelleen
     if (reveal) revealForm(f);

@@ -92,3 +92,80 @@ export function suErrorKey(code) {
   };
   return map[code] || 'su_provider_error';
 }
+
+// KOO-52: SumUp Solo -korttipääte kaikissa hallinnan maksuikkunoissa (puhtaat apurit, ei DOMia).
+export const SUMUP_METHOD = 'sumup';
+export const SUMUP_LABEL_FI = 'SumUp-korttipääte';
+export const SUMUP_LABEL_EN = 'SumUp card terminal';
+export const MANUAL_TERMINAL_LABEL_FI = 'Muu maksupääte (kirjaa maksetuksi käsin)';
+export const MANUAL_TERMINAL_LABEL_EN = 'Other card terminal (record manually)';
+
+export function sumupMethodLabel(lang = 'fi') {
+  return lang === 'en' ? SUMUP_LABEL_EN : SUMUP_LABEL_FI;
+}
+
+export function manualTerminalLabel(lang = 'fi') {
+  return lang === 'en' ? MANUAL_TERMINAL_LABEL_EN : MANUAL_TERMINAL_LABEL_FI;
+}
+
+/** Erottaa SumUp Solo -korttipäätteen ja käsin kirjattavan muun maksupäätteen valikoissa. */
+export function formatCardMethodLabel(code, fallbackLabel, lang = 'fi') {
+  if (code === SUMUP_METHOD) return sumupMethodLabel(lang);
+  if (code === 'card_terminal') return manualTerminalLabel(lang);
+  return fallbackLabel || code;
+}
+
+/** admin_get_sumup_status -vastaus → yhtenäinen saatavuustila hallinnan maksuikkunoille. */
+export function sumupAvailability(status) {
+  const mode = status?.mode === 'test' || status?.mode === 'live' ? status.mode : 'off';
+  const enabled = mode === 'test' || mode === 'live';
+  const readers = Array.isArray(status?.readers) ? status.readers : [];
+  const reader = enabled ? defaultReader(readers) : null;
+  return {
+    enabled,
+    mode,
+    readers,
+    reader,
+    ready: enabled && !!reader,
+    reason: !enabled ? 'off' : !reader ? 'no_reader' : null,
+  };
+}
+
+/** Virhekoodi → selkeä käyttäjäviesti hallinnan maksuikkunoissa (FI / EN). */
+export function sumupErrorText(code, fallbackMessage = '', lang = 'fi') {
+  const en = lang === 'en';
+  const fiMap = {
+    sumup_off: 'SumUp-korttipääte ei ole käytössä.',
+    not_configured: 'SumUp-asetukset puuttuvat tai eivät vastaa tilaa. Maksua ei aloitettu.',
+    reader_not_paired: 'SumUp-lukijaa ei ole paritettu.',
+    reader_offline: 'SumUp-lukija ei ole yhteydessä. Tarkista lukijan verkkoyhteys ja yritä uudelleen.',
+    provider_unavailable: 'SumUp ei vastaa juuri nyt. Yritä hetken kuluttua uudelleen.',
+    provider_error: 'SumUp ei hyväksynyt pyyntöä. Yritä uudelleen.',
+    payment_in_progress: 'Tilauksella on jo avoin maksu toisella maksutavalla.',
+    order_not_payable: 'Tilausta ei voi enää maksaa.',
+    order_invoiced: 'Tilaus on laskutettu, eikä sille voi veloittaa uutta korttimaksua.',
+    amount_exceeds_unpaid: 'Summa ylittää tilauksen maksamattoman osuuden.',
+    invalid_amount: 'Virheellinen summa.',
+    nothing_to_pay: 'Tilauksella ei ole maksettavaa.',
+    forbidden: 'Sinulla ei ole oikeutta käyttää SumUp-korttipäätettä.',
+  };
+  const enMap = {
+    sumup_off: 'SumUp card terminal is not enabled.',
+    not_configured: 'SumUp settings are missing or do not match the mode. Payment was not started.',
+    reader_not_paired: 'SumUp reader is not paired.',
+    reader_offline: 'SumUp reader is offline. Check its network connection and try again.',
+    provider_unavailable: 'SumUp is temporarily unavailable. Please try again shortly.',
+    provider_error: 'SumUp rejected the request. Please try again.',
+    payment_in_progress: 'The order already has an open payment with another method.',
+    order_not_payable: 'This order can no longer be paid.',
+    order_invoiced: 'This order is invoiced and cannot be charged by card.',
+    amount_exceeds_unpaid: 'Amount exceeds the unpaid balance.',
+    invalid_amount: 'Invalid amount.',
+    nothing_to_pay: 'There is nothing left to pay on this order.',
+    forbidden: 'You do not have permission to use the SumUp card terminal.',
+  };
+  const map = en ? enMap : fiMap;
+  if (code && map[code]) return map[code];
+  if (fallbackMessage) return String(fallbackMessage);
+  return en ? enMap.provider_error : fiMap.provider_error;
+}

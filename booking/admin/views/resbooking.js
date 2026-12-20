@@ -5,6 +5,8 @@ import { rpc, select } from '../sb.js';
 import { customerForm, customerSearch } from './customerform.js';
 import { warningBox, hasWarning, MISSING_TEXT } from './therapist.js';
 import { addonPicker } from './addons.js';
+import { SUMUP_METHOD, formatCardMethodLabel, sumupMethodLabel } from '../sumup-pos.js';
+import { fetchSumupAvailability, sumupStatusHint, openSumupChargeDialog } from './sumup-pay-dialog.js';
 import { stepper } from '../stepper.js';
 import { availabilityPanel, isSlotProduct } from './availability.js';
 import { resName, catLabel } from './legs.js';
@@ -60,7 +62,12 @@ export async function render({ ctx, refs, query, kind }) {
   const invRef = h('input', { name: 'invref', maxlength: 100 });
   const note = h('textarea', { name: 'note', rows: 2 });
   await loadBookingTexts(rpc).catch(() => false);
-  const method = h('select', { name: 'method' }, refs.methods.filter((m) => m.active && m.is_manual).map((m) => h('option', { value: m.code, text: m.label, selected: m.code === 'pay_later' || null })));
+  const canSumup = !old && (ctx.can('payments.manage') || ctx.can('pos.use'));
+  let suAvail = null;
+  const suHintBox = h('div', { hidden: true, 'data-testid': 'rb-sumup-hint' });
+  const method = h('select', { name: 'method' },
+    canSumup ? h('option', { value: SUMUP_METHOD, text: sumupMethodLabel('fi') }) : null,
+    refs.methods.filter((m) => m.active && m.is_manual).map((m) => h('option', { value: m.code, text: formatCardMethodLabel(m.code, m.label), selected: m.code === 'pay_later' || null })));
   const discountIn = h('input', { name: 'discount', maxlength: 40, autocomplete: 'off', 'data-testid': 'discount-code', placeholder: bookingText('discount_ph') });
   const discountStatus = h('p', { class: 'fld-hint', hidden: true, 'data-testid': 'discount-status' });
   const giftIn = h('input', { name: 'gift', maxlength: 24, autocomplete: 'off', 'data-testid': 'gift-code', placeholder: bookingText('gift_ph') });
@@ -70,7 +77,17 @@ export async function render({ ctx, refs, query, kind }) {
     try { const r = await rpc('admin_check_gift_card', { p_code: giftIn.value }); giftStatus.textContent = r?.ok ? (r.valid_to ? bookingText('gift_ok', { balance: money(r.balance), until: r.valid_to }) : bookingText('gift_ok_open', { balance: money(r.balance) })) : (r?.message || bookingText('gift_need_code')); }
     catch (e) { giftStatus.textContent = errMsg(e); }
   } }), giftStatus);
-  method.addEventListener('change', () => { giftWrap.hidden = method.value !== 'gift_card'; });
+  const syncRbMethod = () => {
+    const su = method.value === SUMUP_METHOD;
+    giftWrap.hidden = method.value !== 'gift_card';
+    paid.disabled = su;
+    if (su) paid.checked = false;
+    if (paid.parentElement) paid.parentElement.hidden = su;
+    suHintBox.hidden = !su;
+    suHintBox.replaceChildren(...(su ? [sumupStatusHint(suAvail, ctx, 'fi')].filter(Boolean) : []));
+  };
+  method.addEventListener('change', syncRbMethod);
+  if (canSumup) fetchSumupAvailability({ rpc }).then((av) => { suAvail = av; syncRbMethod(); });
   const restSel = h('select', { name: 'remainder', 'data-testid': 'gift-remainder' }, h('option', { value: '', text: bookingText('gift_rest_unpaid') }), ...refs.methods.filter((m) => m.active && m.is_manual && m.code !== 'gift_card').map((m) => h('option', { value: m.code, text: m.label })));
   giftWrap.append(field(bookingText('gift_rest_method'), restSel));
   const warnBox = h('div', { class: 'nb-warn', role: 'status', hidden: true, 'data-testid': 'booking-warning' });
@@ -151,6 +168,7 @@ export async function render({ ctx, refs, query, kind }) {
     field('Laskun viite / tilausnumero (valinnainen)', invRef),
     field('Sisäinen huomio', note),
     h('div', { class: 'row wrap' }, field('Maksutapa', method), h('label', { class: 'check' }, paid, ' Maksettu jo')),
+    suHintBox,
     giftWrap, field(bookingText('discount'), discountIn), discountStatus, warnBox,
     canOverride ? ovrBox : null, errBox,
     h('button', { class: 'btn primary', type: 'submit', text: old ? 'Kirjaa vanha varaus' : 'Luo resurssivaraus' }));
@@ -180,8 +198,14 @@ export async function render({ ctx, refs, query, kind }) {
       const yes = await confirmDialog({ title: overN && offN ? bookingText('both_title') : overN ? bookingText('over_title') : bookingText('off_title'), body: [...action.shown.map(noticeText), overN ? bookingText('over_ask') : null, offN ? bookingText('off_ask') : null], yes: bookingText('confirm_yes'), no: bookingText('confirm_no') });
       if (!yes) return;
     }
+    const su = canSumup && method.value === SUMUP_METHOD;
+    if (su && !suAvail?.ready) {
+      errBox.textContent = 'SumUp-korttipääte ei ole valmis. Valitse toinen maksutapa tai tarkista lukija Asetuksissa.';
+      errBox.hidden = false; revealIfHidden(errBox);
+      return;
+    }
     const args = { p_product_id: st.product.id, p_start: start, p_persons: +persons.value, ...(st.customer ? { p_customer_id: st.customer.id } : { p_customer: cf.data() }),
-      p_end: endIso, p_space_id: spaceSel.value ? +spaceSel.value : null, p_payment_method: method.value, p_paid: paid.checked, p_note: note.value || null,
+      p_end: endIso, p_space_id: spaceSel.value ? +spaceSel.value : null, p_payment_method: su ? 'pay_later' : method.value, p_paid: su ? false : paid.checked, p_note: note.value || null,
       p_price: price.value ? +price.value : null, p_override: useOvr, p_override_reason: useOvr ? ovrReason.value.trim() : null,
       p_addons: addonsSel.length ? addonsSel : null, p_parent_reservation_id: parentSel.value ? +parentSel.value : null, p_invoice_reference: invRef.value.trim() || null,
       p_discount_code: normalizeCode(discountIn.value) || null, p_gift_card_code: method.value === 'gift_card' ? giftIn.value.trim() : null,
@@ -190,7 +214,17 @@ export async function render({ ctx, refs, query, kind }) {
     if (ocfg?.options.length) args.p_option_code = optPick?.value || null;   // vain tuotteille joilla vaihtoehtoja (ei parametria muille)
     let r;
     r = await rpc(old ? 'admin_create_old_booking' : 'admin_create_resource_booking', args);
-    if (hasWarning(r)) toast(MISSING_TEXT, 'warn'); else toast(`Varaus luotu (tilaus #${r.order_no})`);
+    if (su && r?.order_id && Number(r.total) > 0) {
+      openSumupChargeDialog({
+        orderId: r.order_id,
+        orderNo: r.order_no,
+        amount: Number(r.total),
+        reader: suAvail.reader,
+        lang: 'fi',
+        onPaid: () => toast(`Tilaus #${r.order_no} maksettu SumUpilla`),
+        onCancel: () => toast(`Varaus #${r.order_no} luotu maksamattomana`, 'warn'),
+      });
+    } else if (hasWarning(r)) toast(MISSING_TEXT, 'warn'); else toast(`Varaus luotu (tilaus #${r.order_no})`);
     result.replaceChildren(...[warningBox(r, { ctx, onDone: () => { result.replaceChildren(); } }), h('div', { class: 'card ok-box', role: 'status' }, h('h3', { text: `Varaus luotu – tilaus #${r.order_no}` }),
       h('p', { text: `${r.product_name}${r.option ? ` – ${optName(r.option)}` : ''}, ${fmtDay(r.starts_at)} ${fmtTime(r.starts_at)}–${fmtTime(r.ends_at)} · ${money(r.total)}${r.legs ? ` · ${r.legs} lisäresurssia` : ''}` }),
       h('div', { class: 'row wrap' }, h('a', { class: 'btn', href: `#/?d=${date.value}`, text: 'Näytä päivänäkymä' }), h('a', { class: 'btn ghost', href: '#/varaukset', text: 'Varaukset' })))].filter(Boolean));

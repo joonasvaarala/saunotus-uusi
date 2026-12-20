@@ -9,7 +9,9 @@ import { GC_STATUSES, GC_SORTS, GC_PAY_METHODS, GC_GREETING_MAX, normalizeGiftCo
 import { reportText } from '../reports-texts.js';
 import { loading, emptyBox, errorBox, pager, selectFld, searchFld, expandRow, actionBtn, formDialog, friendly, methodLabel } from './talous-ui.js';
 import { countActive, filterDrawer } from '../filter-drawer.js';
-import { GC_MODE_LINK, GC_LOCALES, gcLocale, createCardAndLink, tryLink, linkState, step1Error } from '../giftcards-sale-logic.js';
+import { GC_MODE_LINK, GC_MODE_SUMUP, isSumupMode, GC_LOCALES, gcLocale, createCardAndLink, tryLink, linkState, step1Error } from '../giftcards-sale-logic.js';
+import { formatCardMethodLabel, sumupMethodLabel } from '../sumup-pos.js';
+import { fetchSumupAvailability, sumupStatusHint, openSumupChargeDialog } from './sumup-pay-dialog.js';
 import { absLink } from '../talous-api.js';
 
 const fld = (label, ...kids) => h('label', { class: 'fld' }, h('span', { text: label }), ...kids);
@@ -225,8 +227,14 @@ export function createGiftcardsTab({ api, gift, pay = null, ctx, onOpenOrder = (
   // Uusi lahjakortti: maksuton myöntö (syy pakollinen) tai myynti maksutavalla (payments.manage)
   async function createDialog() {
     if (!packages.length) { try { packages = (await gift.packages()).packages; } catch (e) { toast(friendly(e), 'err'); return; } }
+    const suAvail = canPay ? await fetchSumupAvailability() : null;
+    const lang = getLang();
     const pk = (code) => packages.find((p) => p.code === code);
-    const mode = h('select', { name: 'mode', 'data-testid': 'gc-new-mode' }, h('option', { value: 'free', text: t('gc.n.free') }), pay ? h('option', { value: GC_MODE_LINK, text: t('gc.n.mode.link'), disabled: canPay ? null : true }) : null, ...GC_PAY_METHODS.map((m) => h('option', { value: m, text: methodLabel(m), disabled: canPay ? null : true })));
+    const mode = h('select', { name: 'mode', 'data-testid': 'gc-new-mode' }, h('option', { value: 'free', text: t('gc.n.free') }),
+      pay ? h('option', { value: GC_MODE_LINK, text: t('gc.n.mode.link'), disabled: canPay ? null : true }) : null,
+      h('option', { value: GC_MODE_SUMUP, text: sumupMethodLabel(lang), disabled: canPay ? null : true }),
+      ...GC_PAY_METHODS.map((m) => h('option', { value: m, text: formatCardMethodLabel(m, methodLabel(m), lang), disabled: canPay ? null : true })));
+    const suHintBox = h('div', { hidden: true, 'data-testid': 'gc-sumup-hint' });
     const pkgs = packages.filter((p) => p.active !== false);
     const pkg = h('select', { name: 'package', 'data-testid': 'gc-new-package' }, pkgs.map((p) => h('option', { value: p.code, text: p.is_open ? p.name : `${p.name} · ${fmt.money(p.price)}` })));
     const amount = h('input', { name: 'amount', type: 'number', step: '0.01', inputmode: 'decimal', 'data-testid': 'gc-new-amount' }), amountHint = h('small', {});
@@ -258,14 +266,22 @@ export function createGiftcardsTab({ api, gift, pay = null, ctx, onOpenOrder = (
     const monthsInput = h('input', { name: 'months', type: 'number', min: 1, max: 36, inputmode: 'numeric' });
     const locale = h('select', { name: 'locale', 'data-testid': 'gc-new-locale' }, GC_LOCALES.map((l) => h('option', { value: l, text: t(`gc.n.locale.${l}`) })));
     const sync = () => {
-      const p = pk(pkg.value), free = mode.value === 'free', link = mode.value === GC_MODE_LINK;
+      const p = pk(pkg.value), free = mode.value === 'free', link = mode.value === GC_MODE_LINK, su = isSumupMode(mode.value);
       vat.replaceChildren(h('option', { value: '', text: t('gc.n.vatDefault') }));
       vatFld.hidden = true;
       vatHint.textContent = reportText(free ? 'ui.admin.giftcards.vat_free' : 'ui.admin.giftcards.vat_paid');
       amount.disabled = !p?.is_open; amount.required = !!p?.is_open; if (!p?.is_open) amount.value = '';
       amountHint.textContent = !p ? '' : p.is_open ? t('gc.n.range', { min: p.min_amount, max: p.max_amount }) : t('gc.n.fixed', { price: fmt.money(p.price) });
       noteLab.textContent = free ? t('gc.n.noteFree') : t('gc.n.note'); note.required = free; buyerBox.hidden = free; channel.closest('label').hidden = free;
-      hint.textContent = t(free ? 'gc.n.freeHint' : link ? 'gc.n.linkHint' : 'gc.n.payHint') + (canPay ? '' : ` ${t('gc.n.needPay')}`);
+      hint.textContent = su
+        ? (lang === 'en' ? 'Gift card is activated and emailed only after the SumUp terminal payment succeeds (0% VAT).' : 'Lahjakortti aktivoituu ja lähetetään vasta SumUp-korttipäätemaksun onnistuttua (ALV 0 %).')
+        : t(free ? 'gc.n.freeHint' : link ? 'gc.n.linkHint' : 'gc.n.payHint') + (canPay ? '' : ` ${t('gc.n.needPay')}`);
+      suHintBox.hidden = !su;
+      suHintBox.replaceChildren(...(su ? [sumupStatusHint(suAvail, ctx, lang)].filter(Boolean) : []));
+      if (submitBtn) {
+        submitBtn.disabled = su && !suAvail?.ready;
+        submitBtn.textContent = su ? (lang === 'en' ? 'Charge on SumUp reader' : 'Lähetä SumUp-päätteelle') : t('gc.n.submit');
+      }
       const rec = sel('dlv') === 'recipient', later = rec && sel('when') === 'later', months = Math.min(12, Math.trunc(+monthsInput.value) || p?.valid_months || 6), today = helsinkiNow().date;
       dlvBox.querySelector('[data-testid=gc-new-dlv-hint]').textContent = t(rec ? 'gc.n.dlv.recipientHint' : 'gc.n.dlv.buyerHint');
       recEmailFld.hidden = !rec; whenBox.hidden = !rec; whenFields.hidden = !later; coverFld.hidden = !rec;
@@ -274,7 +290,7 @@ export function createGiftcardsTab({ api, gift, pay = null, ctx, onOpenOrder = (
     dlvBox.addEventListener('change', () => sync()); whenBox.addEventListener('change', () => sync());
     mode.addEventListener('change', sync); pkg.addEventListener('change', sync); monthsInput.addEventListener('input', sync);
     // Kaksi vaihetta samassa dialogissa: 1 Kortti ja maksu → 2 Toimitus ja tervehdys (HALL-LAHJAKORTIT-01). Vaiheet ovat saman lomakkeen osia, joten arvot säilyvät edestakaisin.
-    const step1 = h('div', { class: 'stack', 'data-testid': 'gc-new-step1', 'data-step': '1' }, fld(t('gc.n.mode'), mode), fld(t('gc.n.package'), pkg), h('label', { class: 'fld' }, h('span', { text: t('gc.n.amount') }), amount, amountHint), fld(t('gc.n.qty'), qty),
+    const step1 = h('div', { class: 'stack', 'data-testid': 'gc-new-step1', 'data-step': '1' }, fld(t('gc.n.mode'), mode), suHintBox, fld(t('gc.n.package'), pkg), h('label', { class: 'fld' }, h('span', { text: t('gc.n.amount') }), amount, amountHint), fld(t('gc.n.qty'), qty),
       buyerBox, fld(t('gc.n.locale'), locale), h('small', { class: 'muted', text: t('gc.n.localeHint') }), hint);
     const step2 = h('div', { class: 'stack', 'data-testid': 'gc-new-step2', 'data-step': '2', hidden: true }, fld(t('gc.n.recName'), h('input', { name: 'recipient_name', maxlength: 120, 'data-testid': 'gc-new-rec-name' })), dlvBox, recEmailFld, whenBox,
       h('label', { class: 'fld' }, h('span', { text: t('gc.n.greetingCard') }), greeting, counter, errEl('greeting')), coverFld, vatFld, vatHint, fld(t('gc.n.months'), monthsInput),
@@ -295,6 +311,10 @@ export function createGiftcardsTab({ api, gift, pay = null, ctx, onOpenOrder = (
     };
     const d = formDialog(t('gc.n.title'), [stepNo, step1, step2, h('div', { class: 'row wrap' }, backBtn, nextBtn)], t('gc.n.submit'), async (fd) => {
       if (step === 1) { goStep(2); throw Object.assign(new Error('step'), { handled: true }); }   // Enter vaiheessa 1 = Seuraava
+      const chosenMode = fd.get('mode');
+      if (isSumupMode(chosenMode) && !suAvail?.ready) {
+        throw new Error(lang === 'en' ? 'SumUp reader is not ready.' : 'SumUp-korttipääte ei ole valmis.');
+      }
       const p = pk(fd.get('package')), free = fd.get('mode') === 'free', amt = p?.is_open ? Math.round(+fd.get('amount') * 100) / 100 : undefined;
       if (p?.is_open && (!(amt >= p.min_amount && amt <= p.max_amount) || !centsOk(+fd.get('amount')))) throw new Error(t('gc.n.bad.amount', { min: p.min_amount, max: p.max_amount }));
       const note2 = String(fd.get('note') || '').trim();
@@ -320,6 +340,33 @@ export function createGiftcardsTab({ api, gift, pay = null, ctx, onOpenOrder = (
         const key = SERVER_FIELD[e?.code];
         if (key && errs[key]) { setErr(key, text(e.code)); dlvBox.closest('form').querySelector('[aria-invalid=true]')?.focus(); throw Object.assign(e, { handled: true }); }
         throw e;
+      }
+      if (isSumupMode(chosenMode) && out?.res?.order_id) {
+        const ordId = out.res.order_id, ordNo = out.res.order_no, tot = Number(out.res.total || 0);
+        setTimeout(() => {
+          openSumupChargeDialog({
+            orderId: ordId,
+            orderNo: ordNo,
+            amount: tot,
+            reader: suAvail.reader,
+            lang,
+            subtitle: lang === 'en'
+              ? 'Gift card will be activated and sent once the payment is confirmed.'
+              : 'Lahjakortti aktivoituu ja lähetetään, kun maksu on vahvistettu.',
+            onPaid: () => {
+              toast(lang === 'en' ? 'SumUp payment confirmed — gift card activated.' : 'SumUp-maksu vahvistettu — lahjakortti aktivoitu.');
+              load();
+              resultDialog({ ...out, res: { ...out.res, paid: true } }, be);
+            },
+            onCancel: () => {
+              load();
+              toast(lang === 'en'
+                ? 'SumUp payment was not completed. Gift card stays pending and can be paid later from Orders.'
+                : 'SumUp-maksu jäi kesken. Lahjakorttia ei aktivoitu — tilauksen voi veloittaa myöhemmin Tilaukset-näkymästä.', 'warn');
+            },
+          });
+        }, 0);
+        return;
       }
       doneToast(gift, 'admin_create_gift_card'); load(); resultDialog(out, be);
     });

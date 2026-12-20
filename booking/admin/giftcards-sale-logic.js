@@ -3,6 +3,8 @@
 // admin_create_payment_link(sendEmail). Jos linkin luonti epäonnistuu, kortti ja tilaus ovat jo olemassa: linkki luodaan uudelleen vain tilaukselle (ei uutta korttia).
 
 export const GC_MODE_LINK = 'payment_link';   // vain käyttöliittymän valinta; palvelimelle menee 'pay_later'
+export const GC_MODE_SUMUP = 'sumup';          // KOO-52: SumUp Solo -korttipääte (pending/unpaid tilaus → aktivointi vasta maksusta)
+export const isSumupMode = (mode) => mode === GC_MODE_SUMUP;
 export const GC_LOCALES = ['fi', 'en'];
 export const gcLocale = (v) => (GC_LOCALES.includes(v) ? v : 'fi');
 
