@@ -1,6 +1,7 @@
 // Hallinnan kuori: kirjautuminen (Supabase Auth), reititys (hash), roolien mukainen valikko. Näkymät ovat tiedostoissa views/*.js.
 import { signIn, signOut, getSession, onAuthChange, rpc, select, adoptSessionFromHash, setPassword, setRpcOverride, setMockSession } from './sb.js';
 import { startDayAutoRefresh, isEditingElement } from './day-refresh.js';
+import { startOrderBlingWatch } from './order-bling.js';
 import { h, toast, errMsg, todayHel, closeDialogs, skeleton, leaveAllowed, setLeaveGuard } from './ui.js';
 import { icon } from './icons.js';
 import { loadFilterTexts } from './filter-texts.js';
@@ -183,6 +184,11 @@ window.addEventListener('beforeprint', () => { printing = true; });
 window.addEventListener('afterprint', () => { printing = false; });
 window.addEventListener('hashchange', () => dayAutoRefresh.markFresh());
 if (MOCK) window.__dayAutoRefresh = dayAutoRefresh;   // kokeilutila/testit: tick(true) pakottaa kierroksen
+const orderBlingWatch = startOrderBlingWatch({
+  rpc,
+  isActive: () => !!getSession() && !$('shell').hidden,
+});
+if (MOCK) window.__orderBlingWatch = orderBlingWatch;
 
 async function enter() {
   const s = getSession();
@@ -227,6 +233,7 @@ async function enter() {
     $('user-role-full').textContent = navText('ui.admin.nav.role', { role: ctx.roleLabel });
     paintTopBarTexts();
     document.body.dataset.role = role;
+    orderBlingWatch.sync();
     void route();
   } catch (e) { signOut(); showLogin(errMsg(e)); }
 }
@@ -312,7 +319,7 @@ document.addEventListener('keydown', (e) => {
 setupQuickSearch({ input: $('quick-search-input'), panel: $('quick-search-results'),
   toggle: $('quick-search-toggle'), box: $('quick-search-box'), ctx, rpc });
 $('logout').addEventListener('click', () => { if (MOCK) { location.href = location.pathname; return; }
-   signOut(); ctx.refs = null; ctx.role = null; ctx.perms = []; dayModule?.clearDayBundleCache?.(); clearSiteTextsCache(); showLogin(''); });
+   signOut(); ctx.refs = null; ctx.role = null; ctx.perms = []; orderBlingWatch.reset(); dayModule?.clearDayBundleCache?.(); clearSiteTextsCache(); showLogin(''); });
 window.addEventListener('hashchange', route);
 // Sama fragmentti (esim. muistutuslinkki kun lista on jo auki samalla suodattimella) ei laukaise hashchangea,
 // jolloin näkymä jäisi piirtämättä ("ei avaa mitään"). Eri fragmentti vaihtuu selaimen hashchange-tapahtumalla.
@@ -325,7 +332,7 @@ document.addEventListener('click', (ev) => {
   if (!href || href === '#') return;
   if (needsManualRoute(location.hash, href)) { ev.preventDefault(); route(); }
 });
-onAuthChange((s) => { if (!s) { dayModule?.clearDayBundleCache?.(); clearSiteTextsCache(); showLogin(''); } });
+onAuthChange((s) => { if (!s) { orderBlingWatch.reset(); dayModule?.clearDayBundleCache?.(); clearSiteTextsCache(); showLogin(''); } });
 startHallintaVersionWatch({ running: ASSET_VER });
 startHallintaPwa();
 // Kutsulinkki (#access_token=…&type=invite): istunto otetaan käyttöön ja käyttäjä asettaa salasanan ennen hallintaan siirtymistä

@@ -14,6 +14,7 @@ import { createSaveBar } from '../settings-savebar.js';
 import { tx, modeBadge, onOff, stat, toggle, num, textField, card, fold, read, group } from '../settings-widgets.js';
 import { feeRulesCard } from './fee-rules-panel.js';
 import { sumupSettingsCard } from './sumup-settings.js';
+import { blingText, ensureBlingStyles, isOrderBlingEnabled, setOrderBlingEnabled, isOrderBlingSoundEnabled, setOrderBlingSoundEnabled, playOrderBling } from '../order-bling.js';
 
 const MANUAL = ['pay_later', 'card_terminal', 'bank_transfer', 'invoice', 'partner_voucher', 'other'];
 const LIMIT_FIELDS = [
@@ -132,6 +133,32 @@ function procountorForm(cfg, isAdmin, reload) {
     previewOut);
 }
 
+
+function orderBlingCard() {
+  ensureBlingStyles();
+  const sw = toggle(blingText('toggle_label'), blingText('toggle_help'), isOrderBlingEnabled(), { testid: 'order-bling-toggle' });
+  sw.input.addEventListener('change', () => {
+    setOrderBlingEnabled(sw.input.checked);
+  });
+  const soundInput = h('input', { type: 'checkbox', 'data-testid': 'order-bling-sound' });
+  soundInput.checked = isOrderBlingSoundEnabled();
+  soundInput.addEventListener('change', () => {
+    setOrderBlingSoundEnabled(soundInput.checked);
+  });
+  const soundLabel = h('label', { class: 'check bling-sound-opt' }, soundInput, h('span', { text: blingText('sound_label') }));
+  const testBtn = h('button', {
+    class: 'btn sm',
+    type: 'button',
+    text: blingText('test_btn'),
+    'data-testid': 'order-bling-test',
+    onclick: () => playOrderBling({ demo: true, sound: soundInput.checked }),
+  });
+  const actions = h('div', { class: 'row wrap bling-actions' }, testBtn, soundLabel);
+  const el = card(blingText('card_title'), null, sw.row, actions);
+  el.setAttribute('data-testid', 'order-bling-card');
+  return el;
+}
+
 function generalPanel(bundle, bar) {
   const s = bundle.settings || {};
   const seller = sellerOf(s);
@@ -165,6 +192,7 @@ function generalPanel(bundle, bar) {
   return h('div', { class: 'stack', 'data-testid': 'panel-yleiset' },
     notes.length ? h('div', { class: 'warnbox', role: 'status', 'data-testid': 'settings-warn' }, notes.map((key) => h('p', { text: tx(key) }))) : null,
     card(tx('pause_title'), null, pause.row),
+    orderBlingCard(),
     card(tx('company_title'), tx('biz_lead'),
       group(tx('biz_group_public'), shop.node, name.node, phone.node, email.node, web.node, footer.node,
         h('p', { class: 'muted', text: logo ? tx('biz_logo_yes') : tx('biz_logo_no') })),
@@ -310,7 +338,7 @@ export async function render({ ctx, rest, reload }) {
 
   const bar = createSaveBar({ reload });
   let panel = null;
-  if (!seeSettings) panel = h('p', { class: 'muted', text: tx('readonly') });
+  if (!seeSettings) panel = h('div', { class: 'stack' }, h('p', { class: 'muted', text: tx('readonly') }), orderBlingCard());
   else if (bundleFailed || !bundle) panel = h('p', { class: 'err', role: 'alert', text: tx('load_failed') });
   else if (tab === 'yleiset') panel = generalPanel(bundle, bar);
   else if (tab === 'varaukset') panel = bookingPanel(bundle, bar);
