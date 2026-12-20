@@ -11,6 +11,8 @@ import { linkValidityText, linkSubmitOnce } from '../payment-link-logic.js';
 import { linkDeadlineControl } from './link-deadline.js';
 import { invoiceLockReason, orderInvoiceLocked } from '../addon-lock-logic.js';
 import { alt } from '../addon-lock-texts.js';
+import { SUMUP_METHOD, formatCardMethodLabel, sumupMethodLabel } from '../sumup-pos.js';
+import { fetchSumupAvailability, sumupStatusHint, openSumupChargeDialog } from './sumup-pay-dialog.js';
 
 const VAT_CHOICES = [25.5, 13.5, 0]; // Vanhan vapaan rivin valikoima; validointi palvelimella.
 const lockedStop = (order) => {
@@ -57,18 +59,63 @@ export function openOrderPaymentLink({ api, ctx, order, onDone }) {
 export function openOrderRecordPayment({ api, ctx, order, onDone }) {
   if (lockedStop(order)) return null;
   if (!ctx.can('payments.manage') || !order.is_native || !(order.balance?.unpaid > 0)) return null;
+  const lang = getLang();
   const methods = (ctx.refs?.methods || []).filter((m) => m.active && m.is_manual && !['gift_card', 'cash', 'pay_later'].includes(m.code));
   if (!methods.length) { toast(tx('ui.admin.orders.record_no_methods'), 'warn'); return null; }
-  return formDialog(t('btn.recordTitle'), [
-    fld(t('record.method'), h('select', { name: 'method', required: true }, methods.map((m) => h('option', { value: m.code, text: m.label || m.code })))),
+  let suAvail = null;
+  const suHintBox = h('div', { hidden: true, 'data-testid': 'order-record-sumup-hint' });
+  const sel = h('select', { name: 'method', required: true, 'data-testid': 'order-record-method' },
+    h('option', { value: SUMUP_METHOD, text: sumupMethodLabel(lang) }),
+    methods.map((m) => h('option', { value: m.code, text: formatCardMethodLabel(m.code, m.label || m.code, lang) })));
+  sel.value = methods[0].code;
+  const noteFld = fld(t('record.note'), h('input', { name: 'note', maxlength: 200 }));
+  let dlg = null;
+  const sync = () => {
+    const su = sel.value === SUMUP_METHOD;
+    noteFld.hidden = su;
+    suHintBox.hidden = !su;
+    suHintBox.replaceChildren(...(su ? [sumupStatusHint(suAvail, ctx, lang)].filter(Boolean) : []));
+    const btn = dlg?.querySelector('button[type=submit]');
+    if (btn) {
+      btn.disabled = su && !suAvail?.ready;
+      btn.textContent = su ? (lang === 'en' ? 'Charge on SumUp reader' : 'Lähetä SumUp-päätteelle') : t('record.submit');
+    }
+  };
+  sel.addEventListener('change', sync);
+  dlg = formDialog(t('btn.recordTitle'), [
+    fld(t('record.method'), sel),
+    suHintBox,
     fld(t('record.amount'), h('input', { name: 'amount', type: 'number', min: '0.01', max: order.balance.unpaid, step: '0.01', value: order.balance.unpaid, required: true })),
-    fld(t('record.note'), h('input', { name: 'note', maxlength: 200 })),
+    noteFld,
   ], t('record.submit'), async (fd) => {
     const amt = Math.round(Number(fd.get('amount')) * 100) / 100;
     if (!(amt > 0) || amt > order.balance.unpaid + 0.005) throw new Error(t('refund.badAmount'));
+    if (fd.get('method') === SUMUP_METHOD) {
+      if (!suAvail?.ready) throw new Error(lang === 'en' ? 'SumUp reader is not ready.' : 'SumUp-korttipääte ei ole valmis.');
+      setTimeout(() => {
+        openSumupChargeDialog({
+          orderId: order.order_id,
+          orderNo: order.order_no,
+          amount: amt,
+          reader: suAvail.reader,
+          lang,
+          onPaid: (res) => {
+            toast(lang === 'en' ? 'SumUp payment confirmed' : 'SumUp-maksu vahvistettu');
+            onDone?.(res);
+          },
+        });
+      }, 0);
+      return;
+    }
     const result = await api.recordPayment({ orderId: order.order_id, method: fd.get('method'), amount: amt, note: String(fd.get('note') || '').trim() || null });
     doneToast(result, RPC.recordPayment); onDone?.(result);
   });
+  fetchSumupAvailability().then((av) => {
+    suAvail = av;
+    if (av.ready && sel.value === methods[0].code) sel.value = SUMUP_METHOD;
+    sync();
+  });
+  return dlg;
 }
 
 function showAdded({ api, ctx, order, result, onDone, onRecordPayment, onRefund }) {

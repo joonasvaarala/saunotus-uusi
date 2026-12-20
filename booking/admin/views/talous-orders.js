@@ -3,6 +3,8 @@
 import { h, dialog, toast } from '../ui.js';
 import { icon } from '../icons.js';
 import { t, fmt, getLang } from '../talous-i18n.js';
+import { SUMUP_METHOD, formatCardMethodLabel, sumupMethodLabel } from '../sumup-pos.js';
+import { fetchSumupAvailability, sumupStatusHint, openSumupChargeDialog } from './sumup-pay-dialog.js';
 import { formatWhenRange, spansDays } from '../when-range.js';
 import { RPC, absLink } from '../talous-api.js';
 import { redeemFields, redeemSubmit } from './talous-giftcards.js';
@@ -205,8 +207,15 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
     const fromRefs = (ctx.refs?.methods || []).filter((m) => m.is_manual && m.active && m.code !== 'pay_later' && m.code !== 'gift_card' && m.code !== 'cash');
     const methods = fromRefs.length ? fromRefs.map((m) => ({ code: m.code, label: m.label })) : MANUAL.map((c) => ({ code: c, label: null }));
     const amount = h('input', { name: 'amount', type: 'number', step: '0.01', min: '0.01', max: o.balance.unpaid, value: o.balance.unpaid, inputmode: 'decimal', required: true, 'data-testid': 'record-amount' });
+    const lang = getLang();
+    let suAvail = null;
+    const suHintBox = h('div', { hidden: true, 'data-testid': 'record-sumup-hint' });
     // Lahjakortti (sopimus §13.0): admin_record_payment hylkää gift_card-tavan → oma lunastus (admin_redeem_gift_card). Vaatii payments.manage; näkyy vain kun lahjakorttirajapinta on käytössä.
-    const sel = h('select', { name: 'method', 'data-testid': 'record-method' }, methods.map((m) => h('option', { value: m.code, text: methodLabel(m.code, m.label) })), gift && ctx.can('payments.manage') ? h('option', { value: 'gift_card', text: methodLabel('gift_card') }) : null);
+    const sel = h('select', { name: 'method', 'data-testid': 'record-method' },
+      h('option', { value: SUMUP_METHOD, text: sumupMethodLabel(lang) }),
+      methods.map((m) => h('option', { value: m.code, text: formatCardMethodLabel(m.code, methodLabel(m.code, m.label), lang) })),
+      gift && ctx.can('payments.manage') ? h('option', { value: 'gift_card', text: methodLabel('gift_card') }) : null);
+    if (methods.length) sel.value = methods[0].code;
     const noteInput = h('input', { name: 'note', maxlength: 200 });
     // Tuntematon koodi (§13.12): oikotie maksutapaan Kumppanin lahjakortti (ei kuittia); muistiinpanoon maskattu koodi
     // booking_173: myyjäkohtainen maksutapa (Lahjakortti – Kokemuskauppa / Offerilla / Elämyslahjat), muuten vanha partner_voucher
@@ -220,18 +229,47 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
     if (rf) rf.node.hidden = true;
     const submitBtn = () => dlg?.querySelector('button[type=submit]');
     const full = String(amount.value);
+    const noteFld = fld(t('record.note'), noteInput);
     const sync = () => {
-      const g = sel.value === 'gift_card'; if (rf) rf.node.hidden = !g; hintP.hidden = g;
+      const g = sel.value === 'gift_card', su = sel.value === SUMUP_METHOD;
+      if (rf) rf.node.hidden = !g;
+      hintP.hidden = g || su;
+      noteFld.hidden = su;
+      suHintBox.hidden = !su;
+      suHintBox.replaceChildren(...(su ? [sumupStatusHint(suAvail, ctx, lang)].filter(Boolean) : []));
       amount.required = !g; if (g) { if (amount.value === full) amount.value = ''; } else if (amount.value === '') amount.value = full;   // lahjakortti: tyhjä summa = palvelin käyttää pienempää kortin saldosta ja maksamattomasta
-      if (submitBtn()) submitBtn().disabled = g && (!!rf?.isOff() || !!rf?.isUnknown());
+      const btn = submitBtn();
+      if (btn) {
+        btn.disabled = (g && (!!rf?.isOff() || !!rf?.isUnknown())) || (su && !suAvail?.ready);
+        btn.textContent = su ? (lang === 'en' ? 'Charge on SumUp reader' : 'Lähetä SumUp-päätteelle') : t('record.submit');
+      }
     };
     const hintP = h('p', { class: 'muted tl-hint', text: t('record.hint') });
     sel.addEventListener('change', sync); rf?.node.addEventListener('redeem-off', sync); rf?.node.addEventListener('redeem-unknown', sync);
     const dlg = formDialog(t('btn.recordTitle'), [h('p', { class: 'muted', text: api.isMock('recordPayment') ? t('mock.note') : t('live.note') }),
-      fld(t('record.method'), sel), ...(rf ? [rf.node] : []), fld(t('record.amount'), amount),
-      fld(t('record.note'), noteInput), hintP], t('record.submit'),
+      fld(t('record.method'), sel), suHintBox, ...(rf ? [rf.node] : []), fld(t('record.amount'), amount),
+      noteFld, hintP], t('record.submit'),
     async (fd) => {
       const amt = Math.round(+fd.get('amount') * 100) / 100;
+      if (fd.get('method') === SUMUP_METHOD) {
+        if (!suAvail?.ready) throw new Error(lang === 'en' ? 'SumUp reader is not ready.' : 'SumUp-korttipääte ei ole valmis.');
+        if (!(amt > 0) || amt > o.balance.unpaid + 0.005) throw new Error(t('refund.badAmount'));
+        setTimeout(() => {
+          openSumupChargeDialog({
+            orderId: o.order_id,
+            orderNo: o.order_no,
+            amount: amt,
+            reader: suAvail.reader,
+            lang,
+            onPaid: () => {
+              toast(lang === 'en' ? 'SumUp payment confirmed' : 'SumUp-maksu vahvistettu');
+              afterChange({ ok: true }, o.order_id);
+              if (api.annualCardForOrder) api.annualCardForOrder(o.order_id).then((ac) => showAnnualCardDialog(ac)).catch(() => {});
+            },
+          });
+        }, 0);
+        return;
+      }
       if (fd.get('method') === 'gift_card') {
         if (!(amt > 0) && fd.get('amount') !== '') throw new Error(t('gc.o.badAmount'));
         const res = await redeemSubmit({ gift, order: o, code: rf.code(), amount: amt > 0 ? amt : undefined, note: String(fd.get('note') || '').trim() || undefined });
@@ -242,6 +280,11 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
       doneToast(res, RPC.recordPayment); afterChange(res, o.order_id);
       // booking_146: maksu loi vuosikortin → koodi heti näkyviin (iso koodi, kopiointi, voimassaolo, sähköpostin tila)
       if (api.annualCardForOrder) api.annualCardForOrder(o.order_id).then((ac) => showAnnualCardDialog(ac)).catch(() => {});
+    });
+    fetchSumupAvailability().then((av) => {
+      suAvail = av;
+      if (av.ready && sel.value === methods[0]?.code) sel.value = SUMUP_METHOD;
+      sync();
     });
   }
   // ---- työkalupalkki ----

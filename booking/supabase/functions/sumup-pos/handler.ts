@@ -18,7 +18,8 @@ export type Deps = { db: SumupDb; env?: Env; fetch?: Fetch; caller: (req: Reques
 
 const HTTP: Record<string, number> = {
   invalid_param: 400, unauthorized: 401, forbidden: 403, not_found: 404, method_not_allowed: 405,
-  sumup_off: 409, order_not_payable: 409, payment_in_progress: 409, nothing_to_pay: 409, payment_not_pending: 409,
+  invalid_amount: 400, sumup_off: 409, order_not_payable: 409, order_invoiced: 409, amount_exceeds_unpaid: 409,
+  payment_in_progress: 409, nothing_to_pay: 409, payment_not_pending: 409,
   reader_not_paired: 409, ref_conflict: 409, payment_not_started: 409, reader_offline: 409,
   not_configured: 503, provider_unavailable: 503, provider_error: 502,
 };
@@ -33,14 +34,18 @@ const MSG: Record<string, string> = {
   unauthorized: "Kirjaudu uudelleen.",
 };
 const PERM: Record<string, string[]> = {
-  reader_pair: ["settings.edit"], reader_list: ["pos.use"],
-  start: ["pos.use"], status: ["pos.use"], cancel: ["pos.use"],
+  reader_pair: ["settings.edit"], reader_list: ["pos.use", "payments.manage"],
+  start: ["pos.use", "payments.manage"], status: ["pos.use", "payments.manage"], cancel: ["pos.use", "payments.manage"],
   refund: ["payments.refund", "bookings.manage"],
 };
 
 const posInt = (v: unknown): number | null => {
   const n = typeof v === "number" ? v : typeof v === "string" && /^\d{1,18}$/.test(v) ? Number(v) : NaN;
   return Number.isSafeInteger(n) && n > 0 ? n : null;
+};
+const posAmount = (v: unknown): number | null => {
+  const n = typeof v === "number" ? v : typeof v === "string" && /^\d{1,6}(\.\d{1,2})?$/.test(v.trim()) ? Number(v.trim()) : NaN;
+  return Number.isFinite(n) && n > 0 && Math.abs(n - Math.round(n * 100) / 100) < 1e-9 ? Math.round(n * 100) / 100 : null;
 };
 
 export async function handle(req: Request, deps: Deps): Promise<Response> {
@@ -102,7 +107,12 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
       case "start": {
         const orderId = posInt(b?.order_id);
         if (!orderId || !validId(b?.reader_id)) return fail("invalid_param");
-        const prep = await rpc("sumup_pos_prepare", { p_order_id: orderId, p_reader_id: b.reader_id, p_actor: caller.uid });
+        const hasAmount = b?.amount !== undefined && b?.amount !== null && b?.amount !== "";
+        const amt = hasAmount ? posAmount(b.amount) : null;
+        if (hasAmount && !amt) return fail("invalid_amount", {}, "Virheellinen summa");
+        const prepArgs: Record<string, unknown> = { p_order_id: orderId, p_reader_id: b.reader_id, p_actor: caller.uid };
+        if (amt !== null) prepArgs.p_amount = amt;
+        const prep = await rpc("sumup_pos_prepare", prepArgs);
         const paymentId = Number(prep.payment_id);
         // Aiempi yritys saattaa yhä näkyä lukijalla: keskeytetään (virhe ei estä uutta yritystä).
         if (Array.isArray(prep.superseded) && prep.superseded.length) {
@@ -114,7 +124,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
             amountMinor: toMinor(Number(prep.amount)),
             currency: String(prep.currency || "EUR"),
             foreignId: `saunotus-pos-${paymentId}`,
-            description: `Pikakassa ${prep.order_no ?? orderId}`.slice(0, 80),
+            description: `${prep.source_channel && prep.source_channel !== "pikakassa" ? "Tilaus" : "Pikakassa"} ${prep.order_no ?? orderId}`.slice(0, 80),
             returnUrl,
           });
           const ctx = created?.data?.client_transaction_id;
