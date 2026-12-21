@@ -18,7 +18,7 @@ export function countActive(values, defaults) {
   return n;
 }
 
-export function filterDrawer({ search, filters, activeCount, status, testid = 'filters', className = '', open = false }) {
+export function filterDrawer({ search, filters, activeCount, status, testid = 'filters', className = '', open = false, compact = false, compactLabel = null }) {
   const panelId = `filter-panel-${++seq}`;
   const panel = h('div', { class: 'filter-panel', id: panelId, hidden: !open || null, 'data-testid': `${testid}-panel` }, ...nodes(filters));
   const label = h('span', { class: 'filter-toggle-label', 'data-testid': `${testid}-label` });
@@ -32,15 +32,18 @@ export function filterDrawer({ search, filters, activeCount, status, testid = 'f
     'data-testid': `${testid}-toggle`,
     onclick: () => setOpen(btn.getAttribute('aria-expanded') !== 'true'),
   }, label, badge, chev);
-  const root = h('div', { class: `filter-drawer${className ? ` ${className}` : ''}`, 'data-testid': testid },
+  const root = h('div', { class: `filter-drawer${compact ? ' is-compact' : ''}${className ? ` ${className}` : ''}`, 'data-testid': testid },
     h('div', { class: 'filter-drawer-bar' }, ...nodes(search), ...nodes(status), btn), panel);
 
   function paint() {
     const on = btn.getAttribute('aria-expanded') === 'true';
-    label.textContent = filterText(on ? 'ui.admin.filters.hide' : 'ui.admin.filters.show');
+    const fullLabel = filterText(on ? 'ui.admin.filters.hide' : 'ui.admin.filters.show');
+    const compactTxt = typeof compactLabel === 'function' ? compactLabel(on) : compactLabel;
+    label.textContent = compact && compactTxt ? compactTxt : fullLabel;
+    if (compact) btn.setAttribute('aria-label', fullLabel);
     const n = Math.max(0, Math.trunc(Number(typeof activeCount === 'function' ? activeCount() : 0) || 0));
     badge.hidden = n < 1;
-    badge.textContent = n > 0 ? filterText('ui.admin.filters.active', { n: String(n) }) : '';
+    badge.textContent = n > 0 ? (compact ? String(n) : filterText('ui.admin.filters.active', { n: String(n) })) : '';
     root.classList.toggle('is-open', on);
     panel.hidden = !on;
   }

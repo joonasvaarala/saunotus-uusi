@@ -139,13 +139,21 @@ test('kompakti ostoaika ja varausaika (Europe/Helsinki)', () => {
   assert.equal(formatOrderReservationWhen(null, 'fi', now2026), '');
 });
 
-test('CSS: varauspäivämäärä (.tl-when) ei ole boldattu ja mobiilikortin rakenne on ehjä', () => {
+test('CSS: rauhoitettu 3-tasoinen tilauskortti, linjattu lahjakortti-ikoni ja piilotettavat suodattimet', () => {
   const css = readFileSync(new URL('../admin/admin.css', import.meta.url), 'utf8');
   assert.match(css, /\.tl-list\.orders \.tl-when\{[^}]*font-weight:400/);
+  assert.match(css, /\.tl-list\.orders \.tl-item-name\{[^}]*font-weight:500/);
+  assert.match(css, /\.tl-list\.orders \.tl-sum-val\{[^}]*font-weight:500/);
+  assert.match(css, /\.tl-list\.orders \.tl-ordno\{[^}]*font-weight:400/);
+  assert.match(css, /\.tl-list\.orders \.tl-items\{[^}]*align-items:center/);
+  assert.doesNotMatch(css, /\.tl-list\.orders \.tl-items-ico\{[^}]*translateY/);
+  assert.match(css, /\.tl-list\.orders \.tl-badges \.badge\[class\*="pay-"\]::before/);
   assert.match(css, /\.tl-list\.orders \.tl-first\{display:none\}/);
+  assert.match(css, /\.orders-drawer \.filter-drawer-bar>\.tl-search/);
 
   const ordJs = readFileSync(new URL('../admin/views/talous-orders.js', import.meta.url), 'utf8');
   assert.match(ordJs, /'tl-list orders'/);
   assert.match(ordJs, /formatOrderItemsSummary/);
   assert.match(ordJs, /formatOrderReservationWhen/);
+  assert.match(ordJs, /orders-filter-summary/);
 });
