@@ -275,7 +275,8 @@ test('maksutilanapit hakukentän alla: oletus Maksetut + Maksamattomat, Maksutil
   const panel = byTest(tab.node, 'orders-filters-panel');
   assert.equal(byTest(tab.node, 'orders-f-pay'), undefined, 'Maksutila-pudotusvalikko poistettu');
   assert.equal(byTest(tab.node, 'orders-pay-chip'), undefined);
-  assert.equal(panel.contains(group), false, 'napit näkyvät myös kun suodattimet on kiinni');
+  assert.equal(panel.contains(group), true, 'maksutilanapit ovat oletuksena piilossa suodatinpaneelissa');
+  assert.equal(panel.hidden, true, 'suodatinpaneeli on oletuksena kiinni');
   assert.equal(group.getAttribute('role'), 'group');
   assert.equal(group.getAttribute('aria-label'), 'Maksutila');
   const btns = PAYMENT_CODES.map((c) => byTest(tab.node, `orders-pay-btn-${c}`));
@@ -283,13 +284,19 @@ test('maksutilanapit hakukentän alla: oletus Maksetut + Maksamattomat, Maksutil
   assert.deepEqual(btns.map((b) => b.textContent), ['Maksetut', 'Maksamattomat', 'Laskutetut', 'Kaikki', 'Hyvitetyt', 'Peruttu', 'Poistetut']);   // booking_279: Poistetut-nappi
   assert.deepEqual(pressed(tab.node), ['paid', 'unpaid']);
   assert.equal(byTest(tab.node, 'orders-pay-btn-paid').getAttribute('aria-label'), 'Maksutila: Maksetut');
-  assert.equal(byTest(tab.node, 'orders-filters-count').hidden, true);
+  assert.equal(byTest(tab.node, 'orders-filters-count').hidden, false);
+  assert.equal(byTest(tab.node, 'orders-filters-count').textContent, '2');
+  assert.match(byTest(tab.node, 'orders-filter-summary').textContent, /Maksetut, Maksamattomat/);
 
   await tab.load();
   assert.deepEqual(calls.at(-1).paymentFilters, ['paid', 'unpaid']);
   assert.equal(calls.at(-1).search, '');
 
   toggle.dispatch('click');
+  assert.equal(panel.hidden, false);
+  byTest(tab.node, 'orders-filters-apply').dispatch('click');
+  assert.equal(panel.hidden, true);
+  byTest(tab.node, 'orders-filter-summary').dispatch('click');
   assert.equal(panel.hidden, false);
   toggle.dispatch('click');
 
@@ -342,9 +349,10 @@ test('maksutilanapit: monivalinta, Kaikki kumoaa muut, kaikki pois → Kaikki', 
   assert.deepEqual(calls.at(-1).paymentFilters, ['paid', 'invoiced', 'cancelled']);
   await click('paid');
   assert.deepEqual(pressed(tab.node), ['invoiced', 'cancelled']);
-  assert.equal(byTest(tab.node, 'orders-filters-count').hidden, true, 'napit eivät kasvata suodatinlaskuria');
+  assert.equal(byTest(tab.node, 'orders-filters-count').textContent, '2', 'suodatinlaskuri näyttää aktiivisten maksutilojen määrän');
   await click('all');
   assert.deepEqual(pressed(tab.node), ['all']);
+  assert.equal(byTest(tab.node, 'orders-filters-count').hidden, true, 'Kaikki-valinnalla laskuri piiloutuu');
   assert.deepEqual(calls.at(-1).paymentFilters, ['all']);
   await click('all');
   assert.deepEqual(pressed(tab.node), ['all'], 'Kaikki ei sammu itsestään');

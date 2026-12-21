@@ -35,7 +35,8 @@ export const hasOrdersResume = () => resumeState != null;
 export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChange = null, orderView = true }) {
   let resume = onAfterChange ? null : takeOrdersResume();
   const st = { search: '', paymentFilters: [...DEFAULT_PAYMENT_FILTERS], source: '', native: '', dateField: '', from: '', to: '', sortBy: 'created', sortDir: 'desc', limit: 25, offset: 0, ...(resume?.st || {}) };
-  const list = h('ul', { class: 'tl-list orders', 'data-testid': 'orders-list' }), count = h('p', { class: 'muted tl-count', role: 'status', 'data-testid': 'orders-count' }), pagers = [h('div'), h('div')];
+  const list = h('ul', { class: 'tl-list orders', 'data-testid': 'orders-list' }), count = h('p', { class: 'muted tl-count orders-count-bar', role: 'status', 'data-testid': 'orders-count' }), pagers = [h('div', { class: 'tl-pager-top' }), h('div', { class: 'tl-pager-bottom' })];
+  let lastTotal = null, drawerRef = null;
   let seq = 0, reopen = null, autoOpen = false;
   // Työpöydän yhteenvetopaneeli (≥ 1200 px): rivi avaa yhteenvedon listan viereen; kapealla rivi avaa koko tilauksen.
   const viewOn = orderView && !onAfterChange && typeof document !== 'undefined' && typeof globalThis.matchMedia === 'function';
@@ -83,7 +84,9 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
       if (my !== seq) return;
       list.setAttribute('aria-busy', 'false');
       if (st.offset >= r.total && r.total > 0) { st.offset = Math.max(0, Math.floor((r.total - 1) / st.limit) * st.limit); return load(); }
+      lastTotal = r.total;
       count.textContent = r.total ? t('orders.count', { from: fmt.int(st.offset + 1), to: fmt.int(Math.min(st.offset + st.limit, r.total)), total: fmt.int(r.total) }) : '';
+      paintSummary();
       list.replaceChildren(...(r.rows.length ? r.rows.map(orderRow) : [emptyBox(t('orders.none'))]));
       rowsNow = r.rows;
       if (summary?.isOpen()) markRow(summary.current?.order_id);
@@ -94,15 +97,49 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
       pagers[0].replaceChildren(mk()); pagers[1].replaceChildren(mk());
     } catch (e) { if (my === seq) { list.replaceChildren(errorBox(e, load)); count.textContent = ''; pagers.forEach((p) => p.replaceChildren()); } }
   }
-  // Maksutilanapit hakukentän alla (monivalinta, OR). Valittu = täysvihreä, valitsematon = valkoinen vihreällä reunuksella.
+  // Maksutilanapit suodatinpaneelin sisällä (monivalinta, OR). Oletuksena piilossa Suodattimet-napin takana.
   // Kaikki valitsee vain itsensä. Kun viimeisenkin tilan ottaa pois, näytetään kaikki tilaukset ja Kaikki syttyy.
   const payBtns = PAYMENT_FILTERS.map((code) => h('button', { type: 'button', class: 'filter-chip pay-chip', 'data-testid': `orders-pay-btn-${code}`, 'data-filter': code, 'aria-pressed': 'false',
     onclick: () => change({ paymentFilters: togglePaymentFilter(st.paymentFilters, code) }) }));
   const payChips = h('div', { class: 'pay-chips', role: 'group', 'data-testid': 'orders-pay-chips' }, ...payBtns);
+  const payHeading = h('span', { class: 'orders-filter-lab' });
+  const paySection = h('div', { class: 'orders-filter-pay' }, payHeading, payChips);
   const searchNote = h('p', { class: 'muted filter-search-note', 'data-testid': 'orders-search-scope', hidden: true });
+  const filterSummary = h('button', { type: 'button', class: 'orders-filter-summary', 'data-testid': 'orders-filter-summary',
+    onclick: () => drawerRef?.setOpen(drawerRef.button.getAttribute('aria-expanded') !== 'true') });
+  const applyBtn = h('button', { type: 'button', class: 'btn primary orders-filter-apply', 'data-testid': 'orders-filters-apply',
+    onclick: () => drawerRef?.setOpen(false) });
+  function activeFilterCount() {
+    const sel = new Set(normalizePaymentFilters(st.paymentFilters));
+    const payN = sel.has('all') ? 0 : sel.size;
+    return payN + countActive(st, { source: '', native: '', dateField: '', from: '', to: '', sortBy: 'created', sortDir: 'desc', limit: 25 });
+  }
+  function paintSummary() {
+    const en = getLang() === 'en';
+    const sel = normalizePaymentFilters(st.paymentFilters);
+    const labels = sel.map((code) => orderText(`ui.admin.orders.pay_${code}`));
+    const extraParts = [];
+    if (st.source) extraParts.push(sourceLabel(st.source));
+    if (st.native) extraParts.push(t(`nat.${st.native}`));
+    if (st.from || st.to) extraParts.push([st.from, st.to].filter(Boolean).join('–'));
+    const filterPart = [...labels, ...extraParts].join(', ');
+    const totalPart = lastTotal != null
+      ? (en ? `${fmt.int(lastTotal)} ${lastTotal === 1 ? 'order' : 'orders'}` : `${fmt.int(lastTotal)} ${lastTotal === 1 ? 'tilaus' : 'tilausta'}`)
+      : '';
+    filterSummary.replaceChildren(
+      h('span', { class: 'orders-summary-filters', text: filterPart }),
+      totalPart ? h('span', { class: 'orders-summary-sep', 'aria-hidden': 'true', text: ' · ' }) : null,
+      totalPart ? h('span', { class: 'orders-summary-total', text: totalPart }) : null,
+    );
+    applyBtn.textContent = lastTotal != null
+      ? (en ? `Show ${fmt.int(lastTotal)} ${lastTotal === 1 ? 'order' : 'orders'}` : `Näytä ${fmt.int(lastTotal)} ${lastTotal === 1 ? 'tilaus' : 'tilausta'}`)
+      : (en ? 'Close' : 'Sulje');
+  }
   function paintPay() {
     const sel = new Set(normalizePaymentFilters(st.paymentFilters));
-    payChips.setAttribute('aria-label', orderText('ui.admin.orders.pay_filter'));
+    const filterLab = orderText('ui.admin.orders.pay_filter');
+    payHeading.textContent = filterLab;
+    payChips.setAttribute('aria-label', filterLab);
     payChips.setAttribute('data-filters', [...sel].join(','));
     for (const b of payBtns) {
       const code = b.getAttribute('data-filter'), label = orderText(`ui.admin.orders.pay_${code}`);
@@ -113,6 +150,8 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
     const widened = !!String(st.search || '').trim() && isDefaultPaymentFilters(st.paymentFilters);
     searchNote.hidden = !widened;
     searchNote.textContent = widened ? orderText('ui.admin.orders.search_all') : '';
+    paintSummary();
+    drawerRef?.refresh();
   }
   const change = (patch) => { Object.assign(st, patch, { offset: 0 }); paintPay(); load(); };
   // Oikea (ei mock) kirjoitus onnistui → lista + avoin tilaus haetaan uudelleen; Maksut/Raportit-välilehdet merkitään vanhentuneiksi (api.changed)
@@ -122,29 +161,28 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
     reopen = orderId; api.changed(); load();
   };
 
-  // ---- rivi (Vaihtoehto A — Sisältö edellä, KOO-55) ----
+  // ---- rivi (Rauhoitettu kolmitasoinen mobiilikortti + desktop-taulukko) ----
   function orderRow(o) {
     const lang = getLang();
     const inv = orderInvoiceCaption(o);
     const summary = formatOrderItemsSummary(o, lang);
     const whenText = o.first_reservation_at ? formatOrderReservationWhen(o.first_reservation_at, lang) : '';
-    const itemsEl = summary
-      ? h('span', { class: 'tl-items', 'data-testid': 'order-items' },
-          summary.isGiftCard ? h('span', { class: 'tl-items-ico', 'aria-hidden': 'true' }, icon('gift', 15)) : null,
-          h('strong', { class: 'tl-item-name', text: summary.text }),
-          summary.extraText ? h('span', { class: 'tl-item-extra', text: ` ${summary.extraText}` }) : null)
-      : null;
+    const customerLabel = [o.customer_name || '–', o.customer_company].filter(Boolean).join(' · ');
+    const itemsEl = h('span', { class: 'tl-items', 'data-testid': 'order-items' },
+      summary?.isGiftCard ? h('span', { class: 'tl-items-ico', 'aria-hidden': 'true' }, icon('gift', 15)) : null,
+      h('span', { class: 'tl-item-name', text: summary ? summary.text : customerLabel }),
+      summary?.extraText ? h('span', { class: 'tl-item-extra', text: summary.extraText }) : null);
     const whenEl = whenText
-      ? h('span', { class: 'tl-when', 'data-testid': 'order-when' },
-          h('span', { class: 'tl-when-ico', 'aria-hidden': 'true' }, icon('calendar', 14)),
-          h('span', { text: whenText }))
+      ? h('span', { class: 'tl-when', 'data-testid': 'order-when', text: `· ${whenText}` })
       : null;
-    const bodyEl = (itemsEl || whenEl) ? h('span', { class: 'tl-c tl-body' }, itemsEl, whenEl) : null;
+    const bodyEl = h('span', { class: 'tl-c tl-body' }, itemsEl);
     const head = [
       h('span', { class: 'tl-c tl-main' },
         h('span', { class: 'tl-main-line' },
-          h('strong', { text: `#${o.order_no}` }), ' ',
-          h('span', { class: 'tl-name', text: [o.customer_name || '–', o.customer_company].filter(Boolean).join(' · ') }),
+          h('span', { class: 'tl-name', text: customerLabel }), ' ',
+          h('span', { class: 'tl-ordno', text: `#${o.order_no}` }),
+          whenEl ? ' ' : null,
+          whenEl,
           o.johku_order_no ? h('small', { class: 'tl-johku', text: ` Johku #${o.johku_order_no}` }) : null,
           inv ? h('small', { class: 'tl-invoice', 'data-testid': 'order-invoice', text: ` ${inv}` }) : null),
         summary ? h('span', { class: 'tl-main-sub' }, summary.text, summary.extraText ? ` ${summary.extraText}` : '') : null),
@@ -153,10 +191,10 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
         h('span', { class: 'tl-date-full', text: fmt.dt(o.created_at) }),
         h('span', { class: 'tl-date-short', text: formatCompactCreated(o.created_at, lang) })),
       h('span', { class: 'tl-c tl-first' }, h('span', { text: o.first_reservation_at ? fmt.date(o.first_reservation_at) : '–' })),
-      h('span', { class: 'tl-c tl-sum' }, h('strong', { text: fmt.money(o.total_gross) })),
+      h('span', { class: 'tl-c tl-sum' }, h('span', { class: 'tl-sum-val', text: fmt.money(o.total_gross) })),
       h('span', { class: 'tl-c tl-badges' }, payBadge(o.payment_status), sourceBadge(o.source_channel), archivedRowBadge(o)),
     ];
-    const btn = h('button', { type: 'button', class: 'tl-head', 'data-testid': 'order-head', onclick: () => openCard(o) }, head, h('span', { class: 'tl-chev', 'aria-hidden': 'true' }, icon('chev', 20)));
+    const btn = h('button', { type: 'button', class: 'tl-head', 'data-testid': 'order-head', onclick: () => openCard(o) }, head, h('span', { class: 'tl-chev', 'aria-hidden': 'true' }, icon('chev', 18)));
     const row = h('li', { class: isUnpaidRow(o) ? 'tl-row is-unpaid' : 'tl-row', 'data-testid': 'order' }, btn);
     row.dataset.orderId = o.order_id;
     return row;
@@ -317,24 +355,28 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
   const syncDir = () => { dirBtn.replaceChildren(h('span', { class: st.sortDir === 'desc' ? 'tl-down' : 'tl-up', 'aria-hidden': 'true' }, icon('chev', 20)), h('span', { class: 'tl-dirtxt', text: t(`dir.${st.sortDir}`) })); dirBtn.setAttribute('aria-label', `${t('sort.dir')}: ${t(`dir.${st.sortDir}`)}`); dirBtn.dataset.dir = st.sortDir; dirBtn.disabled = st.sortBy === 'payment_status'; };
   syncDir();
   const sortFld = h('div', { class: 'fld tl-sort' }, h('span', { text: t('sort.label') }), h('div', { class: 'tl-sortrow' }, sortSel, dirBtn));
-  const reset = h('button', { type: 'button', class: 'btn ghost', 'data-testid': 'orders-reset', onclick: () => { Object.assign(st, { search: '', paymentFilters: [...DEFAULT_PAYMENT_FILTERS], source: '', native: '', dateField: '', from: '', to: '' }); paintPay(); buildToolbar(); load(); } }, t('filters.reset'));
+  const reset = h('button', { type: 'button', class: 'btn ghost orders-filter-reset', 'data-testid': 'orders-reset', onclick: () => { Object.assign(st, { search: '', paymentFilters: [...DEFAULT_PAYMENT_FILTERS], source: '', native: '', dateField: '', from: '', to: '' }); paintPay(); buildToolbar(); load(); } }, t('filters.reset'));
+  const panelActions = h('div', { class: 'orders-filter-actions' }, reset, applyBtn);
   let toolbar; buildToolbar();
   function buildToolbar() {
     const ss = searchFld(t('orders.searchPh'), 'orders-search', (v) => change({ search: v })); ss.input.value = st.search;
     const drawer = filterDrawer({
       search: ss.node,
-      status: [payChips, searchNote],
+      status: [filterSummary, searchNote],
       testid: 'orders-filters',
       className: 'orders-drawer',
-      activeCount: () => countActive(st, { source: '', native: '', dateField: '', from: '', to: '', sortBy: 'created', sortDir: 'desc', limit: 25 }),
-      filters: [sortFld,
+      compact: true,
+      compactLabel: () => (getLang() === 'en' ? 'Filters' : 'Suodattimet'),
+      activeCount: activeFilterCount,
+      filters: [paySection, sortFld,
         selectFld(t('filters.source'), 'orders-f-src', SOURCES, sourceLabel, st.source, (v) => change({ source: v })),
         selectFld(t('filters.native'), 'orders-f-native', ['native', 'imported'], (c) => t(`nat.${c}`), st.native, (v) => change({ native: v })),
         selectFld(t('filters.dateField'), 'orders-f-datefield', ['start'], (c) => t(`df.${c}`), st.dateField, (v) => change({ dateField: v }), t('df.created')),
         dateFld(t('filters.from'), 'orders-f-from', st.from, (v) => change({ from: v })), dateFld(t('filters.to'), 'orders-f-to', st.to, (v) => change({ to: v })),
-        pageSizeSelect(st.limit, (n) => change({ limit: n })), reset],
+        pageSizeSelect(st.limit, (n) => change({ limit: n })), panelActions],
     });
-    const next = h('form', { class: 'tl-toolbar', role: 'search', onsubmit: (e) => e.preventDefault() }, drawer.node);
+    drawerRef = drawer;
+    const next = h('form', { class: 'tl-toolbar orders-toolbar', role: 'search', onsubmit: (e) => e.preventDefault() }, drawer.node);
     if (toolbar?.parentNode) toolbar.replaceWith(next);   // parentNode: myös ennen kuin välilehti on liitetty sivulle (syvälinkki)
     toolbar = next; paintPay(); return next;
   }
