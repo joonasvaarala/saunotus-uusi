@@ -674,21 +674,23 @@ a.tl-tabbtn{display:inline-flex;align-items:center;justify-content:center;text-d
   .tl-cols.gc{padding:0 13px 4px}.tl-list.gc .tl-sum{text-align:right}
 }
 
-/* Tilaukset — rauhoitettu mobiilinäkymä ja napin takaa aukeavat suodattimet */
+/* Tilaukset — v3 rauhoitettu mobiilinäkymä (360 px puhelin) ja napin takaa aukeavat suodattimet */
 .orders-toolbar{margin:0 0 8px}
-.orders-drawer{gap:8px}
-.orders-drawer .filter-drawer-bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.orders-drawer{gap:6px}
+.orders-drawer .filter-drawer-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .orders-drawer .filter-drawer-bar>.tl-search{flex:1 1 0;min-width:0}
 .orders-drawer .tl-search>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.orders-drawer .tl-search input{height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;padding:0 12px}
-.orders-drawer .filter-toggle{flex:0 0 auto;min-height:42px;padding:0 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--green) 30%,transparent);background:var(--card);color:var(--green);font-size:14px;font-weight:500;gap:6px}
+.orders-drawer .tl-search input{height:38px;min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:13px;padding:0 10px}
+.orders-drawer .filter-toggle{flex:0 0 auto;min-height:38px;height:38px;padding:0 10px;border-radius:9px;border:1px solid color-mix(in srgb,var(--green) 26%,transparent);background:var(--card);color:var(--green);font-size:13px;font-weight:500;gap:5px}
+.orders-drawer .filter-ico{display:inline-flex;align-items:center;justify-content:center}
+.orders-drawer .filter-ico svg{display:block;stroke-width:1.8}
+.orders-drawer .filter-toggle-label,.orders-drawer .filter-chev{display:none}
 .orders-drawer.is-open .filter-toggle{background:var(--okbg)}
-.orders-drawer .filter-toggle-label{font-weight:500}
-.orders-drawer .filter-badge{font-size:12px;font-weight:500;padding:1px 7px;line-height:1.4;background:var(--green);color:var(--card)}
-.orders-filter-summary{flex:1 1 100%;display:block;width:100%;text-align:left;border:0;background:transparent;padding:2px 2px 0;margin:0;font:400 13px/1.35 inherit;color:var(--muted);cursor:pointer}
-.orders-summary-total,.orders-summary-sep{color:color-mix(in srgb,var(--muted) 80%,var(--card))}
+.orders-drawer .filter-badge{font-size:12px;font-weight:500;padding:0 6px;line-height:16px;background:var(--green);color:var(--card)}
+.orders-filter-summary{flex:1 1 100%;display:block;width:100%;text-align:left;border:0;background:transparent;padding:0 2px;margin:0;font:400 12px/1.35 inherit;color:var(--muted);cursor:pointer}
+.orders-summary-total,.orders-summary-sep,.orders-summary-filters{color:color-mix(in srgb,var(--muted) 82%,var(--card))}
 .orders-drawer.is-open .orders-filter-summary{display:none}
-.orders-drawer .filter-panel{background:var(--card);border:1px solid color-mix(in srgb,var(--green) 10%,transparent);border-radius:var(--r);padding:12px;gap:10px}
+.orders-drawer .filter-panel{background:var(--card);border:1px solid color-mix(in srgb,var(--green) 10%,transparent);border-radius:10px;padding:12px;gap:10px}
 .orders-filter-pay{grid-column:1/-1;display:grid;gap:6px}
 .orders-filter-lab{font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .orders-drawer .pay-chips{min-width:0;gap:6px}
@@ -703,59 +705,64 @@ a.tl-tabbtn{display:inline-flex;align-items:center;justify-content:center;text-d
 .tl-pager-bottom .tl-pgof{font-weight:400;font-size:13px;color:var(--muted)}
 .tl-pager-bottom .tl-pageinput{width:56px;padding:5px 6px;font-size:13px;border-radius:8px;border-color:var(--line)}
 
-/* Tilauskortti — rauhoitettu 3-tasoinen mobiilikortti + desktop-taulukko */
-.tl-list.orders{gap:8px}
-.tl-list.orders>.tl-row{border:1px solid color-mix(in srgb,var(--green) 10%,transparent);border-radius:var(--r);background:var(--card)}
+/* Tilauskortti v3 — erilliset kortit (6 px väli), kiinteä ikonisarakkeinen linjaus, tila vain poikkeuksissa */
+.tl-list.orders{gap:6px}
+.tl-list.orders>.tl-row{position:relative;border:1px solid color-mix(in srgb,var(--green) 10%,transparent);border-radius:10px;background:var(--card);overflow:hidden}
 .tl-list.orders>.tl-row.is-unpaid{background:var(--card)}
+.tl-list.orders>.tl-row[data-exception="1"]::before,.tl-list.orders>.tl-row.is-unpaid::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
 .tl-list.orders>.tl-row.is-unpaid>.tl-head:hover{background:color-mix(in srgb,var(--green) 3%,transparent)}
-.tl-list.orders .tl-head{grid-template-columns:minmax(0,1fr) auto 16px;grid-template-areas:"body sum chev" "main main chev" "badges date chev";gap:3px 8px;padding:11px 10px 11px 13px}
+.tl-list.orders .tl-head{grid-template-columns:14px minmax(0,1fr) auto;grid-template-areas:"ico body sum" "ico main date";gap:3px 9px;padding:10px 12px 10px 11px;align-items:start}
+.tl-list.orders .tl-head.has-row2{grid-template-areas:"ico body sum" "ico row2 row2" "ico main date";gap:2px 9px}
+.tl-list.orders .tl-type-ico{grid-area:ico;width:14px;height:19px;display:flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--green) 62%,var(--card))}
+.tl-list.orders .tl-type-ico svg{display:block;stroke-width:1.6}
 .tl-list.orders .tl-body{grid-area:body;min-width:0;display:block}
-.tl-list.orders .tl-items{display:flex;align-items:center;gap:6px;min-width:0;font-size:15px;line-height:20px;color:var(--ink)}
-.tl-list.orders .tl-items-ico{display:inline-flex;align-items:center;justify-content:center;color:color-mix(in srgb,var(--green) 78%,var(--card));flex:none}
-.tl-list.orders .tl-items-ico svg{display:block;stroke-width:1.6}
+.tl-list.orders .tl-items{display:flex;align-items:center;gap:5px;min-width:0;font-size:14px;line-height:19px;color:var(--ink)}
 .tl-list.orders .tl-item-name{font-weight:500;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tl-list.orders .tl-item-extra{font-weight:400;font-size:13px;color:var(--muted);flex:none;white-space:nowrap}
-.tl-list.orders .tl-sum{grid-area:sum;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:15px;line-height:20px;text-align:right}
+.tl-list.orders .tl-item-extra{font-weight:400;font-size:12px;color:var(--muted);flex:none;white-space:nowrap}
+.tl-list.orders .tl-sum{grid-area:sum;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px;line-height:19px;text-align:right}
 .tl-list.orders .tl-sum-val{font-weight:500;color:var(--ink)}
+.tl-list.orders .tl-row2{grid-area:row2;display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.tl-list.orders .tl-when{display:inline;font-size:13px;font-weight:400;line-height:1.35;color:color-mix(in srgb,var(--green) 88%,var(--card));min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-list.orders .tl-when:empty{display:none}
+.tl-list.orders .tl-exc-badge{flex:none;margin-left:auto}
 .tl-list.orders .tl-main{grid-area:main;min-width:0}
-.tl-list.orders .tl-main-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;font-size:14px;line-height:1.35;font-weight:400;color:var(--text)}
+.tl-list.orders .tl-main-line{display:flex;flex-wrap:wrap;align-items:baseline;font-size:13px;line-height:1.35;font-weight:400;color:var(--text)}
 .tl-list.orders .tl-name{font-weight:400;color:var(--text)}
-.tl-list.orders .tl-ordno{font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
-.tl-list.orders .tl-when{display:inline;font-size:13px;font-weight:400;line-height:1.35;color:var(--muted)}
+.tl-list.orders .tl-ordno-sep,.tl-list.orders .tl-ordno{font-size:12px;font-weight:400;color:color-mix(in srgb,var(--muted) 78%,var(--card));font-variant-numeric:tabular-nums}
 .tl-list.orders .tl-main-sub{display:none;margin-top:2px;font-size:13px;color:var(--muted);font-weight:400}
 .tl-list.orders .tl-first{display:none}
-.tl-list.orders .tl-date{grid-area:date;text-align:right;justify-self:end;align-self:end;white-space:nowrap;margin-top:3px}
+.tl-list.orders .tl-date{grid-area:date;text-align:right;justify-self:end;align-self:baseline;white-space:nowrap}
 .tl-list.orders .tl-date-full{display:none}
-.tl-list.orders .tl-date-short{display:inline;font-size:12px;color:color-mix(in srgb,var(--muted) 72%,var(--card));font-variant-numeric:tabular-nums}
-.tl-list.orders .tl-badges{grid-area:badges;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin-top:3px}
-.tl-list.orders .tl-badges .badge{background:transparent;border:0;padding:0;border-radius:0;font-size:13px;font-weight:400;line-height:1.35;display:inline-flex;align-items:center;gap:5px}
-.tl-list.orders .tl-badges .badge.muted{color:var(--muted)}
-.tl-list.orders .tl-badges .badge[class*="pay-"]::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:color-mix(in srgb,var(--muted) 65%,var(--card))}
-.tl-list.orders .tl-badges .badge.pay-paid{color:var(--ok)}
+.tl-list.orders .tl-date-short{display:inline;font-size:12px;color:color-mix(in srgb,var(--muted) 76%,var(--card));font-variant-numeric:tabular-nums}
+.tl-list.orders .tl-badges,.tl-list.orders .tl-chev{display:none}
+.tl-list.orders .tl-exc-badge .badge,.tl-list.orders .tl-badges .badge{background:transparent;border:0;padding:0;border-radius:0;font-size:12px;font-weight:500;line-height:1.35;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.tl-list.orders .tl-badges .badge.muted{color:var(--muted);font-weight:400}
+.tl-list.orders .tl-exc-badge .badge::before,.tl-list.orders .tl-badges .badge[class*="pay-"]::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:var(--gold)}
+.tl-list.orders .tl-badges .badge.pay-paid{color:var(--ok);font-weight:400}
 .tl-list.orders .tl-badges .badge.pay-paid::before{background:color-mix(in srgb,var(--ok) 75%,var(--card))}
-.tl-list.orders .tl-badges .badge.pay-unpaid,.tl-list.orders .tl-badges .badge.pay-pending,.tl-list.orders .tl-badges .badge.pay-partially_paid{color:var(--gold)}
-.tl-list.orders .tl-badges .badge.pay-unpaid::before,.tl-list.orders .tl-badges .badge.pay-pending::before,.tl-list.orders .tl-badges .badge.pay-partially_paid::before{background:color-mix(in srgb,var(--gold) 75%,var(--card))}
-.tl-list.orders .tl-badges .badge.pay-invoiced{color:var(--green)}
-.tl-list.orders .tl-badges .badge.pay-invoiced::before{background:color-mix(in srgb,var(--green) 75%,var(--card))}
-.tl-list.orders .tl-badges .badge.pay-refunded,.tl-list.orders .tl-badges .badge.pay-partially_refunded{color:var(--muted)}
-.tl-list.orders .tl-badges .badge.pay-failed,.tl-list.orders .tl-badges .badge.pay-cancelled{color:var(--err)}
-.tl-list.orders .tl-badges .badge.pay-failed::before,.tl-list.orders .tl-badges .badge.pay-cancelled::before{background:color-mix(in srgb,var(--err) 75%,var(--card))}
+.tl-list.orders .tl-exc-badge .badge.pay-unpaid,.tl-list.orders .tl-exc-badge .badge.pay-pending,.tl-list.orders .tl-exc-badge .badge.pay-partially_paid,.tl-list.orders .tl-badges .badge.pay-unpaid,.tl-list.orders .tl-badges .badge.pay-pending,.tl-list.orders .tl-badges .badge.pay-partially_paid{color:var(--gold)}
+.tl-list.orders .tl-exc-badge .badge.pay-invoiced,.tl-list.orders .tl-badges .badge.pay-invoiced{color:var(--green)}
+.tl-list.orders .tl-exc-badge .badge.pay-invoiced::before,.tl-list.orders .tl-badges .badge.pay-invoiced::before{background:var(--green)}
+.tl-list.orders .tl-exc-badge .badge.pay-refunded,.tl-list.orders .tl-exc-badge .badge.pay-partially_refunded,.tl-list.orders .tl-badges .badge.pay-refunded,.tl-list.orders .tl-badges .badge.pay-partially_refunded{color:var(--muted)}
+.tl-list.orders .tl-exc-badge .badge.pay-refunded::before,.tl-list.orders .tl-exc-badge .badge.pay-partially_refunded::before,.tl-list.orders .tl-badges .badge.pay-refunded::before,.tl-list.orders .tl-badges .badge.pay-partially_refunded::before{background:var(--muted)}
+.tl-list.orders .tl-exc-badge .badge.pay-failed,.tl-list.orders .tl-exc-badge .badge.st-cancelled,.tl-list.orders .tl-badges .badge.pay-failed,.tl-list.orders .tl-badges .badge.pay-cancelled{color:var(--err)}
+.tl-list.orders .tl-exc-badge .badge.pay-failed::before,.tl-list.orders .tl-exc-badge .badge.st-cancelled::before,.tl-list.orders .tl-badges .badge.pay-failed::before,.tl-list.orders .tl-badges .badge.pay-cancelled::before{background:var(--err)}
 .tl-list.orders .tl-badges .badge.src-johku{background:var(--bg);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 35%,transparent);padding:1px 6px;border-radius:999px;font-size:12px}
-.tl-list.orders .tl-chev{color:color-mix(in srgb,var(--muted) 55%,var(--card))}
-.tl-list.orders .tl-chev svg{transform:rotate(-90deg)}
 @media(min-width:900px){
+  .orders-drawer .filter-toggle-label,.orders-drawer .filter-chev{display:inline-flex}
   .orders-count-bar,.tl-pager-top{display:block}
-  .tl-list.orders .tl-head{grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) 120px minmax(0,1.6fr) 24px;grid-template-areas:"main date first sum badges chev";gap:6px 10px;padding:10px 12px}
-  .tl-list.orders .tl-body{display:none}
-  .tl-list.orders .tl-when{display:none}
+  .tl-list.orders .tl-head,.tl-list.orders .tl-head.has-row2{grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) 120px minmax(0,1.6fr) 24px;grid-template-areas:"main date first sum badges chev";gap:6px 10px;padding:10px 12px;align-items:center}
+  .tl-list.orders .tl-type-ico,.tl-list.orders .tl-body,.tl-list.orders .tl-row2{display:none}
   .tl-list.orders .tl-main-line{display:block;font-size:14px}
-  .tl-list.orders .tl-ordno{font-weight:500;color:var(--ink)}
+  .tl-list.orders .tl-ordno{font-size:14px;font-weight:500;color:var(--ink)}
   .tl-list.orders .tl-main-sub{display:block}
   .tl-list.orders .tl-first{display:block}
-  .tl-list.orders .tl-date{text-align:left;justify-self:start;align-self:center;white-space:normal;margin-top:0}
+  .tl-list.orders .tl-date{text-align:left;justify-self:start;align-self:center;white-space:normal}
   .tl-list.orders .tl-date-full{display:inline;font-size:14px}
   .tl-list.orders .tl-date-short{display:none}
-  .tl-list.orders .tl-badges{margin-top:0;gap:4px 10px}
+  .tl-list.orders .tl-badges{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .tl-list.orders .tl-chev{display:grid;color:color-mix(in srgb,var(--muted) 55%,var(--card))}
+  .tl-list.orders .tl-chev svg{transform:rotate(-90deg)}
 }
 
 @media print{
@@ -1502,14 +1509,17 @@ body.shot #shell .nav .lbl{display:inline}
   .ov-listwrap.has-summary{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:14px;align-items:start}
   .ov-listwrap.has-summary .tl-cols{display:none}
   .ov-listwrap.has-summary .tl-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto 24px;grid-template-areas:"main main sum chev" "date first first chev" "badges badges badges chev"}
-  .ov-listwrap.has-summary .tl-list.orders .tl-head{grid-template-columns:minmax(0,1fr) auto 16px;grid-template-areas:"body sum chev" "main main chev" "badges date chev";gap:3px 8px;padding:11px 10px 11px 13px}
+  .ov-listwrap.has-summary .tl-list.orders .tl-head{grid-template-columns:14px minmax(0,1fr) auto;grid-template-areas:"ico body sum" "ico main date";gap:3px 9px;padding:10px 12px 10px 11px;align-items:start}
+  .ov-listwrap.has-summary .tl-list.orders .tl-head.has-row2{grid-template-areas:"ico body sum" "ico row2 row2" "ico main date";gap:2px 9px}
+  .ov-listwrap.has-summary .tl-list.orders .tl-type-ico{display:flex}
   .ov-listwrap.has-summary .tl-list.orders .tl-body{display:block}
-  .ov-listwrap.has-summary .tl-list.orders .tl-when{display:inline}
-  .ov-listwrap.has-summary .tl-list.orders .tl-main-line{display:flex;font-size:14px}
-  .ov-listwrap.has-summary .tl-list.orders .tl-ordno{font-weight:400;color:var(--muted)}
+  .ov-listwrap.has-summary .tl-list.orders .tl-row2{display:flex}
+  .ov-listwrap.has-summary .tl-list.orders .tl-badges,.ov-listwrap.has-summary .tl-list.orders .tl-chev{display:none}
+  .ov-listwrap.has-summary .tl-list.orders .tl-main-line{display:flex;font-size:13px}
+  .ov-listwrap.has-summary .tl-list.orders .tl-ordno{font-size:12px;font-weight:400;color:var(--muted)}
   .ov-listwrap.has-summary .tl-list.orders .tl-main-sub,.ov-listwrap.has-summary .tl-list.orders .tl-first,.ov-listwrap.has-summary .tl-list.orders .tl-date-full{display:none}
   .ov-listwrap.has-summary .tl-list.orders .tl-date-short{display:inline}
-  .ov-listwrap.has-summary .tl-list.orders .tl-date{text-align:right;justify-self:end;align-self:end;margin-top:3px}
+  .ov-listwrap.has-summary .tl-list.orders .tl-date{text-align:right;justify-self:end;align-self:baseline}
   .ov-listwrap.has-summary .ov-summary:not([hidden]){display:grid}
 }
 .tl-row.is-selected{border-color:var(--green);box-shadow:inset 4px 0 0 var(--green)}
