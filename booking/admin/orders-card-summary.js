@@ -89,6 +89,7 @@ export function formatOrderItemsSummary(order, lang = 'fi') {
   return {
     text,
     extraText,
+    kind: first.kind || 'product',
     isGiftCard: first.kind === 'gift_card',
   };
 }
@@ -119,4 +120,20 @@ export function formatOrderReservationWhen(iso, lang = 'fi', now = new Date()) {
   const wd = WD_FI[p.wd] || '';
   const yr = p.year !== curYear ? `${p.year}` : '';
   return `${wd} ${p.day}.${p.month}.${yr} klo ${p.hour}.${p.minute}`;
+}
+
+export function orderRowIcon(order, summary = null) {
+  const kind = summary?.kind || (Array.isArray(order?.items_preview) ? order.items_preview[0]?.kind : null);
+  if (kind === 'gift_card') return 'gift';
+  if (kind === 'training') return 'school';
+  if (kind === 'reservation') return 'calendar';
+  if (!kind && (order?.first_reservation_at || Number(order?.reservation_count) > 0)) return 'calendar';
+  return 'tag';
+}
+
+export function isOrderStatusException(order) {
+  if (!order) return false;
+  if (order.archived_at) return true;
+  if (order.status === 'cancelled' || order.status === 'expired') return true;
+  return order.payment_status != null && order.payment_status !== 'paid';
 }

@@ -22,7 +22,7 @@ import { orderInvoiceCaption } from '../order-invoice-label.js';
 import { isWide, stepIndex } from '../order-view-logic.js';
 import { archivedBadge } from '../order-delete-logic.js';
 import { deleteText } from '../order-delete-texts.js';
-import { formatOrderItemsSummary, formatCompactCreated, formatOrderReservationWhen } from '../orders-card-summary.js';
+import { formatOrderItemsSummary, formatCompactCreated, formatOrderReservationWhen, orderRowIcon, isOrderStatusException } from '../orders-card-summary.js';
 
 export const ORDER_SORTS = ['created', 'order_no', 'total', 'payment_status', 'first_reservation'];
 const VAT_CHOICES = [25.5, 13.5, 0];
@@ -127,9 +127,9 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
       ? (en ? `${fmt.int(lastTotal)} ${lastTotal === 1 ? 'order' : 'orders'}` : `${fmt.int(lastTotal)} ${lastTotal === 1 ? 'tilaus' : 'tilausta'}`)
       : '';
     filterSummary.replaceChildren(
-      h('span', { class: 'orders-summary-filters', text: filterPart }),
-      totalPart ? h('span', { class: 'orders-summary-sep', 'aria-hidden': 'true', text: ' · ' }) : null,
       totalPart ? h('span', { class: 'orders-summary-total', text: totalPart }) : null,
+      totalPart && filterPart ? h('span', { class: 'orders-summary-sep', 'aria-hidden': 'true', text: ' · ' }) : null,
+      h('span', { class: 'orders-summary-filters', text: filterPart }),
     );
     applyBtn.textContent = lastTotal != null
       ? (en ? `Show ${fmt.int(lastTotal)} ${lastTotal === 1 ? 'order' : 'orders'}` : `Näytä ${fmt.int(lastTotal)} ${lastTotal === 1 ? 'tilaus' : 'tilausta'}`)
@@ -161,32 +161,42 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
     reopen = orderId; api.changed(); load();
   };
 
-  // ---- rivi (Rauhoitettu kolmitasoinen mobiilikortti + desktop-taulukko) ----
+  // ---- rivi (v3: erilliset kortit + tilaustyypin ikoni + tila vain poikkeuksissa; desktopilla 6-sarakkeinen taulukko) ----
   function orderRow(o) {
     const lang = getLang();
     const inv = orderInvoiceCaption(o);
     const summary = formatOrderItemsSummary(o, lang);
+    const rowIcon = orderRowIcon(o, summary);
     const whenText = o.first_reservation_at ? formatOrderReservationWhen(o.first_reservation_at, lang) : '';
+    const hasExc = isOrderStatusException(o);
     const customerLabel = [o.customer_name || '–', o.customer_company].filter(Boolean).join(' · ');
+    const typeIcoEl = h('span', { class: 'tl-type-ico', 'data-testid': 'order-type-icon', 'data-icon': rowIcon, 'aria-hidden': 'true' }, icon(rowIcon, 14));
     const itemsEl = h('span', { class: 'tl-items', 'data-testid': 'order-items' },
-      summary?.isGiftCard ? h('span', { class: 'tl-items-ico', 'aria-hidden': 'true' }, icon('gift', 15)) : null,
       h('span', { class: 'tl-item-name', text: summary ? summary.text : customerLabel }),
       summary?.extraText ? h('span', { class: 'tl-item-extra', text: summary.extraText }) : null);
-    const whenEl = whenText
-      ? h('span', { class: 'tl-when', 'data-testid': 'order-when', text: `· ${whenText}` })
+    const excEl = hasExc
+      ? h('span', { class: 'tl-exc-badge', 'data-testid': 'order-exception-badge' },
+          archivedRowBadge(o) || payBadge(o.payment_status))
+      : null;
+    const hasRow2 = !!(whenText || excEl);
+    const row2El = hasRow2
+      ? h('span', { class: 'tl-c tl-row2' },
+          h('span', { class: 'tl-when', 'data-testid': 'order-when', text: whenText }),
+          excEl)
       : null;
     const bodyEl = h('span', { class: 'tl-c tl-body' }, itemsEl);
     const head = [
+      typeIcoEl,
       h('span', { class: 'tl-c tl-main' },
         h('span', { class: 'tl-main-line' },
-          h('span', { class: 'tl-name', text: customerLabel }), ' ',
+          h('span', { class: 'tl-name', text: customerLabel }),
+          h('span', { class: 'tl-ordno-sep', 'aria-hidden': 'true', text: ' · ' }),
           h('span', { class: 'tl-ordno', text: `#${o.order_no}` }),
-          whenEl ? ' ' : null,
-          whenEl,
           o.johku_order_no ? h('small', { class: 'tl-johku', text: ` Johku #${o.johku_order_no}` }) : null,
           inv ? h('small', { class: 'tl-invoice', 'data-testid': 'order-invoice', text: ` ${inv}` }) : null),
         summary ? h('span', { class: 'tl-main-sub' }, summary.text, summary.extraText ? ` ${summary.extraText}` : '') : null),
       bodyEl,
+      row2El,
       h('span', { class: 'tl-c tl-date' },
         h('span', { class: 'tl-date-full', text: fmt.dt(o.created_at) }),
         h('span', { class: 'tl-date-short', text: formatCompactCreated(o.created_at, lang) })),
@@ -194,8 +204,8 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
       h('span', { class: 'tl-c tl-sum' }, h('span', { class: 'tl-sum-val', text: fmt.money(o.total_gross) })),
       h('span', { class: 'tl-c tl-badges' }, payBadge(o.payment_status), sourceBadge(o.source_channel), archivedRowBadge(o)),
     ];
-    const btn = h('button', { type: 'button', class: 'tl-head', 'data-testid': 'order-head', onclick: () => openCard(o) }, head, h('span', { class: 'tl-chev', 'aria-hidden': 'true' }, icon('chev', 18)));
-    const row = h('li', { class: isUnpaidRow(o) ? 'tl-row is-unpaid' : 'tl-row', 'data-testid': 'order' }, btn);
+    const btn = h('button', { type: 'button', class: hasRow2 ? 'tl-head has-row2' : 'tl-head', 'data-testid': 'order-head', onclick: () => openCard(o) }, head, h('span', { class: 'tl-chev', 'aria-hidden': 'true' }, icon('chev', 18)));
+    const row = h('li', { class: isUnpaidRow(o) ? 'tl-row is-unpaid' : 'tl-row', 'data-testid': 'order', 'data-exception': hasExc ? '1' : null }, btn);
     row.dataset.orderId = o.order_id;
     return row;
   }
@@ -367,6 +377,7 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
       className: 'orders-drawer',
       compact: true,
       compactLabel: () => (getLang() === 'en' ? 'Filters' : 'Suodattimet'),
+      toggleIcon: 'sliders',
       activeCount: activeFilterCount,
       filters: [paySection, sortFld,
         selectFld(t('filters.source'), 'orders-f-src', SOURCES, sourceLabel, st.source, (v) => change({ source: v })),

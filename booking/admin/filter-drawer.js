@@ -18,7 +18,7 @@ export function countActive(values, defaults) {
   return n;
 }
 
-export function filterDrawer({ search, filters, activeCount, status, testid = 'filters', className = '', open = false, compact = false, compactLabel = null }) {
+export function filterDrawer({ search, filters, activeCount, status, testid = 'filters', className = '', open = false, compact = false, compactLabel = null, toggleIcon = null }) {
   const panelId = `filter-panel-${++seq}`;
   const panel = h('div', { class: 'filter-panel', id: panelId, hidden: !open || null, 'data-testid': `${testid}-panel` }, ...nodes(filters));
   const label = h('span', { class: 'filter-toggle-label', 'data-testid': `${testid}-label` });
@@ -31,7 +31,7 @@ export function filterDrawer({ search, filters, activeCount, status, testid = 'f
     'aria-controls': panelId,
     'data-testid': `${testid}-toggle`,
     onclick: () => setOpen(btn.getAttribute('aria-expanded') !== 'true'),
-  }, label, badge, chev);
+  }, toggleIcon ? h('span', { class: 'filter-ico', 'aria-hidden': 'true' }, icon(toggleIcon, 16)) : null, label, badge, chev);
   const root = h('div', { class: `filter-drawer${compact ? ' is-compact' : ''}${className ? ` ${className}` : ''}`, 'data-testid': testid },
     h('div', { class: 'filter-drawer-bar' }, ...nodes(search), ...nodes(status), btn), panel);
 
