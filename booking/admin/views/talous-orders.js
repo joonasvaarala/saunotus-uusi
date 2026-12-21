@@ -22,6 +22,7 @@ import { orderInvoiceCaption } from '../order-invoice-label.js';
 import { isWide, stepIndex } from '../order-view-logic.js';
 import { archivedBadge } from '../order-delete-logic.js';
 import { deleteText } from '../order-delete-texts.js';
+import { formatOrderItemsSummary, formatCompactCreated, formatOrderReservationWhen } from '../orders-card-summary.js';
 
 export const ORDER_SORTS = ['created', 'order_no', 'total', 'payment_status', 'first_reservation'];
 const VAT_CHOICES = [25.5, 13.5, 0];
@@ -34,7 +35,7 @@ export const hasOrdersResume = () => resumeState != null;
 export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChange = null, orderView = true }) {
   let resume = onAfterChange ? null : takeOrdersResume();
   const st = { search: '', paymentFilters: [...DEFAULT_PAYMENT_FILTERS], source: '', native: '', dateField: '', from: '', to: '', sortBy: 'created', sortDir: 'desc', limit: 25, offset: 0, ...(resume?.st || {}) };
-  const list = h('ul', { class: 'tl-list', 'data-testid': 'orders-list' }), count = h('p', { class: 'muted tl-count', role: 'status', 'data-testid': 'orders-count' }), pagers = [h('div'), h('div')];
+  const list = h('ul', { class: 'tl-list orders', 'data-testid': 'orders-list' }), count = h('p', { class: 'muted tl-count', role: 'status', 'data-testid': 'orders-count' }), pagers = [h('div'), h('div')];
   let seq = 0, reopen = null, autoOpen = false;
   // Työpöydän yhteenvetopaneeli (≥ 1200 px): rivi avaa yhteenvedon listan viereen; kapealla rivi avaa koko tilauksen.
   const viewOn = orderView && !onAfterChange && typeof document !== 'undefined' && typeof globalThis.matchMedia === 'function';
@@ -121,15 +122,37 @@ export function createOrdersTab({ api, ctx, gift = null, rpc = null, onAfterChan
     reopen = orderId; api.changed(); load();
   };
 
-  // ---- rivi ----
+  // ---- rivi (Vaihtoehto A — Sisältö edellä, KOO-55) ----
   function orderRow(o) {
+    const lang = getLang();
     const inv = orderInvoiceCaption(o);
+    const summary = formatOrderItemsSummary(o, lang);
+    const whenText = o.first_reservation_at ? formatOrderReservationWhen(o.first_reservation_at, lang) : '';
+    const itemsEl = summary
+      ? h('span', { class: 'tl-items', 'data-testid': 'order-items' },
+          summary.isGiftCard ? h('span', { class: 'tl-items-ico', 'aria-hidden': 'true' }, icon('gift', 15)) : null,
+          h('strong', { class: 'tl-item-name', text: summary.text }),
+          summary.extraText ? h('span', { class: 'tl-item-extra', text: ` ${summary.extraText}` }) : null)
+      : null;
+    const whenEl = whenText
+      ? h('span', { class: 'tl-when', 'data-testid': 'order-when' },
+          h('span', { class: 'tl-when-ico', 'aria-hidden': 'true' }, icon('calendar', 14)),
+          h('span', { text: whenText }))
+      : null;
+    const bodyEl = (itemsEl || whenEl) ? h('span', { class: 'tl-c tl-body' }, itemsEl, whenEl) : null;
     const head = [
-      h('span', { class: 'tl-c tl-main' }, h('strong', { text: `#${o.order_no}` }), ' ', h('span', { class: 'tl-name', text: [o.customer_name || '–', o.customer_company].filter(Boolean).join(' · ') }),
-        o.johku_order_no ? h('small', { class: 'tl-johku', text: ` Johku #${o.johku_order_no}` }) : null,
-        inv ? h('small', { class: 'tl-invoice', 'data-testid': 'order-invoice', text: ` ${inv}` }) : null),
-      h('span', { class: 'tl-c tl-date' }, h('small', { class: 'tl-lab', text: t('col.created') }), h('span', { text: fmt.dt(o.created_at) })),
-      h('span', { class: 'tl-c tl-first' }, h('small', { class: 'tl-lab', text: t('col.first') }), h('span', { text: o.first_reservation_at ? fmt.date(o.first_reservation_at) : '–' })),
+      h('span', { class: 'tl-c tl-main' },
+        h('span', { class: 'tl-main-line' },
+          h('strong', { text: `#${o.order_no}` }), ' ',
+          h('span', { class: 'tl-name', text: [o.customer_name || '–', o.customer_company].filter(Boolean).join(' · ') }),
+          o.johku_order_no ? h('small', { class: 'tl-johku', text: ` Johku #${o.johku_order_no}` }) : null,
+          inv ? h('small', { class: 'tl-invoice', 'data-testid': 'order-invoice', text: ` ${inv}` }) : null),
+        summary ? h('span', { class: 'tl-main-sub' }, summary.text, summary.extraText ? ` ${summary.extraText}` : '') : null),
+      bodyEl,
+      h('span', { class: 'tl-c tl-date' },
+        h('span', { class: 'tl-date-full', text: fmt.dt(o.created_at) }),
+        h('span', { class: 'tl-date-short', text: formatCompactCreated(o.created_at, lang) })),
+      h('span', { class: 'tl-c tl-first' }, h('span', { text: o.first_reservation_at ? fmt.date(o.first_reservation_at) : '–' })),
       h('span', { class: 'tl-c tl-sum' }, h('strong', { text: fmt.money(o.total_gross) })),
       h('span', { class: 'tl-c tl-badges' }, payBadge(o.payment_status), sourceBadge(o.source_channel), archivedRowBadge(o)),
     ];
