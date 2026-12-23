@@ -193,6 +193,12 @@ a.vk-card:hover{border-color:var(--vk-c,var(--green))}
 .vk-sale,.vk-tag{font:700 9.5px/1 var(--label);letter-spacing:.06em;padding:3px 7px;border-radius:20px;color:#fff;white-space:nowrap}
 .vk-sale{background:var(--green);color:#f4efe7}
 .vk-tag{background:var(--gold);text-transform:uppercase;letter-spacing:.1em}
+/* Vuorokohtainen hintavariantti-ale (terrakotta #9E3F1E / #FDF3EE; kontrasti #fff/#9E3F1E = 6,6:1) */
+.vk-deal{font:700 9.5px/1 var(--label);letter-spacing:.06em;padding:3px 7px;border-radius:20px;background:#9E3F1E;color:#fff;white-space:nowrap}
+.vk-deal-was{color:#9E3F1E}
+.vk-deal-was s{color:var(--gold)}
+.vk-card.is-deal{background:#FDF3EE;border-color:#C97B5A;border-left-color:#9E3F1E}
+.vk-card.is-deal .vk-p b,.vk-t.is-deal{color:#9E3F1E}
 /* Tila samoin kuin selitteessä: vähän jäljellä = punainen reuna, täynnä = katkoviiva ja yliviivattu aika (ei linkkiä) */
 .vk-card.is-low{border-color:var(--danger);border-left-color:var(--vk-c,var(--green))}
 .vk-card.is-full{background:transparent;box-shadow:none;border-style:dashed;border-color:#a89a8a;border-left:3px solid var(--vk-c,var(--green))}
@@ -262,7 +268,7 @@ a.vk-card:hover{border-color:var(--vk-c,var(--green))}
   .vk-legend{margin-top:16px}
 }
 @media (prefers-reduced-motion:reduce){.vk.is-loading .vk-scroll{transition:none}}
-@media (forced-colors:active){.vk .vk-lh i,.vk .vk-lane i{forced-color-adjust:none;background:CanvasText}.vk-sw,.vk-step{border:1px solid CanvasText}.vk-tab.is-today{border-bottom:3px solid Highlight}.vk-sale,.vk-tag{border:1px solid CanvasText}.vk-card{border:1px solid CanvasText}}
+@media (forced-colors:active){.vk .vk-lh i,.vk .vk-lane i{forced-color-adjust:none;background:CanvasText}.vk-sw,.vk-step{border:1px solid CanvasText}.vk-tab.is-today{border-bottom:3px solid Highlight}.vk-sale,.vk-tag,.vk-deal{border:1px solid CanvasText}.vk-card{border:1px solid CanvasText}}
 /* ritual banner */
 .ritual{position:relative;isolation:isolate;color:#fff;border-radius:18px;overflow:hidden;background:#15110d;margin:0}
 .ritual picture,.ritual picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}

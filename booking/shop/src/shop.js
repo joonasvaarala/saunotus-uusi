@@ -51,6 +51,7 @@ import { RITUAL_TEXTS, RITUAL_ERRORS } from './ritual-addon-texts.js';
 import { oneKey } from './plural.js';
 import { eventText, occurrenceText, occurrenceLabel, findEvent, saleState, upcoming, isMultiDay } from './event-sale.js';
 import { groupEventDays, eventDayLabel } from './event-pick.js';
+import { slotVariantDiscount, bestSlotDiscount, variantBadgeText } from './slot-discount.js';
 import { formatWhenRange, formatWhenList, spansDays } from './when-range.js';
 import { createTrainingSignup, isTrainingProduct, listedProducts } from './training-signup.js';
 import { isTrainingCategory, sessionDateText, trainingSessions, scheduleRows, trainingDateText } from './training-dates.js';
@@ -517,9 +518,15 @@ function dayItem({ r, p }, ds, withName = false) {
   const title = shownWhen(r.starts_at, r.ends_at, `${hm(r.starts_at)}–${hm(r.ends_at)}`);
   const cl = cleanLabel(rlabel(r)), sub = cl && !pname(p).toLowerCase().includes(cl.toLowerCase()) ? cl : '';   // ei toisteta tuotteen nimeä
   const price = r.price_mode === 'per_person' ? `${money(r.unit_price)} ${t.perPerson}` : r.price_mode === 'fixed' ? money(r.base_price) : `${t.from} ${money(r.base_price)}`;
-  return h('li', { class: `bk-slot ${r.status}` },
+  const deal = ok ? slotVariantDiscount(r.price_mode === 'per_person' ? r.unit_price : r.base_price, p.price) : null;
+  const priceEl = deal
+    ? h('span', { class: 'bk-price bk-deal-price', ...qAttrs(ok, p, r, 'day') },
+      h('span', { class: 'bk-deal-badge', text: variantBadgeText(deal.pct, S.lang) }), ' ',
+      h('strong', { class: 'bk-deal-now', text: price }), ' ', h('del', { text: money(deal.was) }))
+    : h('span', { class: 'bk-price', text: price, ...qAttrs(ok, p, r, 'day') });
+  return h('li', { class: `bk-slot ${r.status}${deal ? ' is-deal' : ''}` },
     h('div', { class: 'bk-slot-main' }, h('strong', { class: 'bk-time', text: title }),
-      withName ? h('span', { class: 'bk-prodname' }, h('a', { href: bk(`/tuote/${p.slug}/${ds}`), text: pname(p) })) : null, sub ? h('span', { class: 'bk-sub', text: sub }) : null, h('span', { class: 'bk-price', text: price, ...qAttrs(ok, p, r, 'day') })),
+      withName ? h('span', { class: 'bk-prodname' }, h('a', { href: bk(`/tuote/${p.slug}/${ds}`), text: pname(p) })) : null, sub ? h('span', { class: 'bk-sub', text: sub }) : null, priceEl),
     h('div', { class: 'bk-slot-side' },
       spotBadge(r, p, ok, p.category === 'event' ? t.full : t.waitlistSessionSoldOut),
       ok ? h('a', { class: 'btn sm', href: bk(`/varaa/${r.rule_id}/${ds}/${p.id}?via=day`) }, t.choose, h('span', { class: 'sr', text: ` ${title}, ${pname(p)}` })) : h('a', { class: 'btn sm light bk-waitlist-link', href: bk(`/jono/${r.rule_id}/${ds}/${p.id}?via=day`), text: p.category === 'event' ? t.eventWaitlistCta : t.waitlistJoinShort })));
@@ -694,20 +701,25 @@ async function viewProduct(slug, dateStr, query) {
     const sub = cleanLabel(rlabel(r));
     const action = ok ? t.choose : (training ? '' : t.eventWaitlistCta);
     const left = training && r.remaining != null ? t.freeSpots(r.remaining) : '';
+    const deal = ok && !training ? slotVariantDiscount(r.price_mode === 'per_person' ? r.unit_price : r.base_price, p.price) : null;
+    const dealNow = deal ? `${money(deal.price)}${r.price_mode === 'per_person' ? ` ${t.perPerson}` : ''}` : '';
+    const dealBadge = deal ? variantBadgeText(deal.pct, S.lang) : '';
     const href = training ? (ok ? bk(`/varaa/${r.rule_id}/${ds}/${p.id}`) : null) : bk(ok ? `/varaa/${r.rule_id}/${ds}/${p.id}` : `/jono/${r.rule_id}/${ds}/${p.id}`);
     return h(href ? 'a' : 'div', {
-      class: `bk-ev-time${ok ? '' : ' is-full'}${range || isMultiDay(r) ? ' is-span' : ''}`,
+      class: `bk-ev-time${ok ? '' : ' is-full'}${deal ? ' is-deal' : ''}${range || isMultiDay(r) ? ' is-span' : ''}`,
       href,
       'data-testid': 'event-time',
-      'aria-label': [title, sub, left, ok ? null : t.full, href ? action : null].filter(Boolean).join(', '),
+      'aria-label': [title, sub, deal ? `${dealBadge}, ${dealNow} (${money(deal.was)})` : null, left, ok ? null : t.full, href ? action : null].filter(Boolean).join(', '),
     },
       h('span', { class: 'bk-ev-when', text: title }),
       sub ? h('span', { class: 'bk-ev-sub', text: sub }) : null,
+      deal ? h('span', { class: 'bk-deal-badge', text: dealBadge }) : null,
+      deal ? h('span', { class: 'bk-deal-price' }, h('strong', { class: 'bk-deal-now', text: dealNow }), ' ', h('del', { text: money(deal.was) })) : null,
       left ? h('span', { class: 'bk-ev-sub', 'data-testid': 'training-remaining', text: left }) : null,
       ok ? null : h('span', { class: 'bk-ev-full', text: t.full }),
       action ? h('span', { class: 'bk-ev-go', text: action }) : null);
   }
-  async function fillEventDates(calBox, slotBox) {
+  async function fillEventDates(calBox, slotBox, metaPriceEl) {
     let byDay = {};
     try { byDay = await loadSpan(p.id, today, addDays(today, horizon)); }
     catch { calBox.append(errorBox(t.loadError)); return; }
@@ -732,6 +744,17 @@ async function viewProduct(slug, dateStr, query) {
       return isMultiDay(r) ? occurrenceText(r, S.lang) : '';
     };
     if (course) { drawCourse(calBox, slotBox, days, segByRule); return; }
+    if (!training && metaPriceEl) {
+      const availSlots = days.flatMap((d) => d.slots).filter((r) => r.status === 'available');
+      const allDeal = bestSlotDiscount(availSlots, p.price, (r) => (r.price_mode === 'per_person' ? r.unit_price : r.base_price));
+      if (allDeal) {
+        const nowTxt = `${allDeal.hasHigher ? `${t.from} ` : ''}${money(allDeal.price)}${p.price_type === 'per_person' ? ` ${t.perPerson}` : ''}`;
+        metaPriceEl.replaceChildren(
+          h('strong', { class: 'bk-deal-now', text: nowTxt }), ' ',
+          h('del', { class: 'bk-deal-was', text: money(allDeal.was) }), ' ',
+          h('span', { class: 'bk-deal-badge', text: variantBadgeText(allDeal.pct, S.lang) }));
+      }
+    }
     const mark = () => { for (const b of calBox.querySelectorAll('.bk-ev-date')) b.setAttribute('aria-pressed', b.dataset.date === sel ? 'true' : 'false'); };
     const drawTimes = () => {
       const day = days.find((d) => d.date === sel);
@@ -744,11 +767,13 @@ async function viewProduct(slug, dateStr, query) {
       days.map((day) => {
         const range = dayRange(day);
         const label = range || eventDayLabel(day.date, S.lang);
+        const dayDeal = !day.full && !training ? bestSlotDiscount(day.slots.filter((r) => r.status === 'available'), p.price, (r) => (r.price_mode === 'per_person' ? r.unit_price : r.base_price)) : null;
+        const dayBadge = dayDeal ? variantBadgeText(dayDeal.pct, S.lang) : '';
         return h('button', {
-          type: 'button', class: `bk-ev-date${day.full ? ' is-full' : ''}${range ? ' is-span' : ''}`, 'data-date': day.date, 'data-testid': 'event-date',
-          'aria-pressed': 'false', 'aria-label': day.full ? `${label}, ${t.full}` : label,
+          type: 'button', class: `bk-ev-date${day.full ? ' is-full' : ''}${dayDeal ? ' is-deal' : ''}${range ? ' is-span' : ''}`, 'data-date': day.date, 'data-testid': 'event-date',
+          'aria-pressed': 'false', 'aria-label': [label, dayBadge || null, day.full ? t.full : null].filter(Boolean).join(', '),
           onclick: () => { sel = day.date; history.replaceState(null, '', bk(`/tuote/${slug}/${day.date}`)); mark(); drawTimes(); revealForm(slotBox, slotBox.querySelector('h3')); },
-        }, h('span', { class: 'bk-ev-when', text: label }), day.full ? h('span', { class: 'bk-ev-full', text: t.full }) : null);
+        }, h('span', { class: 'bk-ev-when', text: label }), dayDeal ? h('span', { class: 'bk-deal-badge', text: dayBadge }) : null, day.full ? h('span', { class: 'bk-ev-full', text: t.full }) : null);
       })));
     mark();
     drawTimes();
@@ -787,17 +812,18 @@ async function viewProduct(slug, dateStr, query) {
     const desc = pdesc(p) || '';
     // Joonas 29.10.2026: hinta, lyhyt kuvaus, sitten pitkä kuvaus (Lue lisää, suljettu). Uima-asuohje on pitkässä kuvauksessa
     // ja peruutusehto saman osion lopussa (sama teksti näkyy myös kassalla, legalFields showCancel).
+    const metaPriceEl = h('span', { class: 'bk-meta-price' }, h('strong', { text: training ? `${priceText({ ...p, price: p.deposit_amount ?? p.price })}` : priceText(p) }));
     wrap.replaceChildren(
       h('p', {}, h('a', { href: bk('/'), text: t.backList })),
       h('div', { class: 'bk-prod-layout' },
         h('div', { class: 'bk-facts' },
-          h('p', { class: 'bk-meta' }, h('strong', { text: training ? `${priceText({ ...p, price: p.deposit_amount ?? p.price })}` : priceText(p) }), pdur(p) ? ` · ${pdur(p)}` : ''),
+          h('p', { class: 'bk-meta' }, metaPriceEl, pdur(p) ? ` · ${pdur(p)}` : ''),
           training ? h('p', { class: 'bk-note', 'data-testid': 'training-course-price', text: p.course_price != null ? `${S.lang === 'en' ? 'Course price' : 'Kurssin hinta'} ${money(p.course_price)}. ${S.lang === 'en' ? 'The balance is invoiced later.' : 'Loppusumma laskutetaan myöhemmin.'}` : (S.lang === 'en' ? 'The balance is invoiced later.' : 'Loppusumma laskutetaan myöhemmin.') }) : null,
           leadShort(h, p, S.lang, desc),
           moreInfo(desc, schedBox),
           eventProduct ? null : bookingJump(h, t.pickTime)),
         h('div', { class: 'bk-prod-cal', id: 'valitse-aika' }, h('h3', eventProduct ? { id: 'bk-ev-date-h', text: t.pickDate } : { text: t.pickDate }), calBox, slotBox)));
-    if (eventProduct) { await fillEventDates(calBox, slotBox); return; }
+    if (eventProduct) { await fillEventDates(calBox, slotBox, metaPriceEl); return; }
     let byDay = {};
     try { byDay = await loadMonth(p.id, y, m); } catch (e) { calBox.append(errorBox(t.loadError)); return; }
     const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;

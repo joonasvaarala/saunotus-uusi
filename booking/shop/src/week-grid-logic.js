@@ -8,6 +8,7 @@
 import { addDaysIso, weekdayIso, offerForSlot, JALKIL_ID } from './quiet-offers-logic.js';
 import { rangeLabel, ymdHel, asEventList, cardDates, eventIsFull, eventDisplayName, homeEventCards } from './week-live.js';
 import { catalogDisplayName } from './catalog-names.js';
+import { bestSlotDiscount } from './slot-discount.js';
 
 export const HIDDEN_PUBLIC_SLUGS = Object.freeze(['tunnin-vuoro']);
 export const HIDDEN_CARE_SLUGS = Object.freeze(['saunotusrituaali']);
@@ -113,9 +114,14 @@ export function buildWeek({ start, today, now, rows = null, catalog = null, care
       const free = xs.filter((x) => x.r.status === 'available');
       const low = (x) => (x.r.status === 'available' && Number.isFinite(+x.r.remaining) && +x.r.remaining <= 3 ? +x.r.remaining : null);
       const href = hrefs.product(slug, date);
+      const pubDeal = bestSlotDiscount(free, xs[0].info.cat?.price, (x) => x.r.unit_price ?? x.r.base_price);
       const g = {
         slug, name: careName(name(first, xs[0].info)), href,
-        time: rangeLabel(first.starts_at, last, lang), price: money(first.unit_price ?? first.base_price, lang),
+        time: rangeLabel(first.starts_at, last, lang),
+        price: pubDeal ? money(pubDeal.price, lang) : money(first.unit_price ?? first.base_price, lang),
+        priceKind: pubDeal?.hasHigher ? 'from-per' : 'per',
+        was: pubDeal ? money(pubDeal.was, lang) : '',
+        pct: pubDeal ? String(pubDeal.pct) : '',
         dur: '', low: null, full: !free.length, chips: [],
       };
       if (xs.length === 1) g.low = low(xs[0]);
@@ -172,9 +178,14 @@ export function buildWeek({ start, today, now, rows = null, catalog = null, care
       os.sort((a, b) => String(a.starts_at).localeCompare(String(b.starts_at)));
       const d = days.find((x) => x.date === date);
       const allFull = os.every((o) => o.status === 'full');
-      const price = ev.price != null && Number.isFinite(+ev.price) ? money(ev.price, lang) : '';
+      const evDeal = allFull ? null : bestSlotDiscount(os.filter((o) => o.status === 'available'), ev.price, (o) => o.price);
+      const price = evDeal ? money(evDeal.price, lang) : (ev.price != null && Number.isFinite(+ev.price) ? money(ev.price, lang) : '');
+      const saleTimes = evDeal ? evDeal.discountedSlots.map((o) => rangeLabel(o.starts_at, o.ends_at, lang, now)).filter(Boolean) : [];
       d.events.push({
-        name: careName(eventDisplayName({ slug: ev.slug, productId: ev.product_id, name: ev.name, nameEn: ev.name_en }, catalog, lang)), price, full: allFull,
+        name: careName(eventDisplayName({ slug: ev.slug, productId: ev.product_id, name: ev.name, nameEn: ev.name_en }, catalog, lang)),
+        price, priceKind: evDeal?.hasHigher ? 'from-per' : 'per',
+        was: evDeal ? money(evDeal.was, lang) : '', pct: evDeal ? String(evDeal.pct) : '',
+        saleTimes, full: allFull,
         times: os.map((o) => rangeLabel(o.starts_at, o.ends_at, lang, now)).filter(Boolean), href: hrefs.event(ev.slug, date),
       });
       hasEvents = true;
