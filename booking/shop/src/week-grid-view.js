@@ -6,6 +6,7 @@
 // Ei tunnin vuoroa, ei Saunotusrituaalia sellaisenaan, ei Yrityksille-riviä, ei tiivis/laaja-valitsinta. Rajaukset: week-grid-logic.js.
 import { fillText } from './quiet-offers-logic.js';
 import { nextOffering } from './week-grid-logic.js';
+import { variantBadgeText } from './slot-discount.js';
 
 /** Virtuaalisolmu: { t: tagi, a: attribuutit, c: lapset }. Merkkijono = teksti. */
 export const h = (t, a, ...c) => ({ t, a: a || {}, c: c.flat(Infinity).filter((x) => x != null && x !== false && x !== '') });
@@ -52,22 +53,27 @@ const leftText = (T, n) => (n === 1 ? T.leftOne : fillText(T.leftMany, { n }));
 // Rivin erottaa vain vasemman reunan väri (sama kuin päivänauhan merkissä) ja rivin otsikko; rakenne, koko ja typografia ovat samat.
 // Ilman hrefiä (täysi aika tai alkuajat siruina) kortti on div, muuten koko kortti on linkki.
 function card(cls, href, label, { name, price = null, times = [], dur = '', state = null, more = null }) {
-  const detail = [...times.map((t) => h('span', { class: 'vk-t' }, t)), dur ? h('span', { class: 'vk-dur' }, nbsp(dur)) : null];
+  const detail = [...times.map((t) => (typeof t === 'object' && t ? h('span', { class: `vk-t${t.deal ? ' is-deal' : ''}` }, t.text) : h('span', { class: 'vk-t' }, t))), dur ? h('span', { class: 'vk-dur' }, nbsp(dur)) : null];
   const c = [h('span', { class: 'vk-n' }, name), price ? h('span', { class: 'vk-p' }, price) : null,
     detail.some(Boolean) ? h('span', { class: 'vk-d' }, detail) : null, state ? h('span', { class: 'vk-s' }, state) : null, more];
   return href ? link(`vk-card ${cls}`, href, label, ...c) : h('div', { class: `vk-card ${cls}` }, ...c);
 }
-/** Hinta: «alk. 250 €», «29 € / hlö» tai «144 €». */
-const priceOf = (T, price, kind) => (price ? [kind === 'from' ? `${T.from} ` : '', h('b', {}, nbsp(price)), kind === 'per' ? ` ${T.per}` : ''] : null);
+/** Hinta: «alk. 250 €», «29 € / hlö», «alk. 29,50 € / hlö» tai «144 €». */
+const priceOf = (T, price, kind) => (price ? [kind === 'from' || kind === 'from-per' ? `${T.from} ` : '', h('b', {}, nbsp(price)), kind === 'per' || kind === 'from-per' ? ` ${T.per}` : ''] : null);
 const fullWord = (T) => h('b', { class: 'vk-fullword' }, T.full);
 /** Hiljaisen ajan ale: merkki + normaalihinta yliviivattuna (ruudunlukija saa saman linkin nimestä). */
 const sale = (T, vars) => h('span', { class: 'vk-was', 'aria-hidden': 'true' }, h('span', { class: 'vk-sale' }, fillText(T.quietBadge, vars)), h('s', {}, nbsp(vars.was)));
+/** Vuorokohtainen hintavariantti-ale (terrakotta): merkki + yliviivattu normaalihinta. */
+const dealSale = (T, d) => h('span', { class: 'vk-was vk-deal-was', 'aria-hidden': 'true' }, h('span', { class: 'vk-deal' }, variantBadgeText(d.pct, T.lang)), h('s', {}, nbsp(d.was)));
 
 function publicGroup(g, T, dayName) {
   const label = `${g.name}, ${dayName}`;
-  const cls = `vk-pub${g.full ? ' is-full' : g.low != null ? ' is-low' : ''}`;
-  const body = { name: g.name, price: priceOf(T, g.price, 'per'), times: [g.time], dur: g.dur, state: g.full ? fullWord(T) : g.low != null ? h('span', { class: 'vk-low' }, leftText(T, g.low)) : null };
-  if (!g.chips.length) return card(cls, g.full ? null : g.href, `${g.time} ${label} ${T.newTab}`.trim(), body);
+  const hasDeal = !g.full && !!g.pct;
+  const cls = `vk-pub${g.full ? ' is-full' : g.low != null ? ' is-low' : ''}${hasDeal ? ' is-deal' : ''}`;
+  const st = g.full ? fullWord(T) : [hasDeal ? dealSale(T, g) : null, g.low != null ? h('span', { class: 'vk-low' }, leftText(T, g.low)) : null];
+  const body = { name: g.name, price: priceOf(T, g.price, g.priceKind || 'per'), times: [g.time], dur: g.dur, state: g.full || hasDeal || g.low != null ? st : null };
+  const dealSr = hasDeal ? `, ${variantBadgeText(g.pct, T.lang)}, ${g.price} ${T.per} (${g.was})` : '';
+  if (!g.chips.length) return card(cls, g.full ? null : g.href, `${g.time} ${label}${dealSr} ${T.newTab}`.trim(), body);
   // Useampi alkuaika: kortti ei ole linkki, sirut ovat
   return card(cls, null, null, { ...body, more: h('span', { class: 'vk-chips' }, g.chips.map((c) => {
     if (c.full) return h('span', { class: 'vk-chip is-full' }, c.label, sr(`, ${T.full}`));   // ei linkkiä täydelle ajalle
@@ -122,8 +128,11 @@ function careBlock(day, T, dayName, jump) {
   }
   for (const ev of day.events) {
     // Täysi tapahtuma pysyy linkkinä: tapahtuman sivulla on jonotus (booking_210); «Täynnä, jonoon» kerrotaan tekstinä.
-    out.push(card(`vk-evt${ev.full ? ' is-full' : ''}`, ev.href, `${T.eventTag}: ${ev.name}, ${dayName}${ev.full ? `, ${T.full}, ${T.evFull}` : ''} ${T.newTab}`,
-      { name: ev.name, price: priceOf(T, ev.price, 'per'), times: ev.times, state: [h('span', { class: 'vk-tag' }, T.eventTag), ev.full ? fullWord(T) : null] }));
+    const hasDeal = !ev.full && !!ev.pct;
+    const dealSr = hasDeal ? `, ${variantBadgeText(ev.pct, T.lang)}, ${ev.price} ${T.per} (${ev.was})` : '';
+    const times = ev.times.map((t) => (hasDeal && ev.saleTimes?.includes(t) ? { text: t, deal: true } : t));
+    out.push(card(`vk-evt${ev.full ? ' is-full' : ''}${hasDeal ? ' is-deal' : ''}`, ev.href, `${T.eventTag}: ${ev.name}, ${dayName}${dealSr}${ev.full ? `, ${T.full}, ${T.evFull}` : ''} ${T.newTab}`,
+      { name: ev.name, price: priceOf(T, ev.price, ev.priceKind || 'per'), times, state: [hasDeal ? dealSale(T, ev) : null, h('span', { class: 'vk-tag' }, T.eventTag), ev.full ? fullWord(T) : null] }));
   }
   if (out.length) return out;
   if (day.careLater) return h('p', { class: 'vk-none' }, T.careLater);
