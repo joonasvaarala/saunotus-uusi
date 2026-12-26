@@ -537,7 +537,7 @@ jobs:
       - run: node --test booking/tests/kaupan-nakymat-osa11.test.mjs
       # Hallinnan kolikkosade-tehoste uusille maksetuille verkkokauppatilauksille
       - run: node --test booking/tests/order-bling.test.mjs
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request'
         with:
           path: dist
