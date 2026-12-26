@@ -164,7 +164,7 @@ export function realDb(createClient: (url: string, key: string, opts: any) => an
   };
   return {
     cronOk: async (secret) => {
-      const r = await bk.rpc("_cron_secret_ok", { p_secret: secret });
+      const r = await bk.rpc("_cron_secret_ok_for", { p_secret: secret, p_secret_name: "procountor_sync_cron_secret" });
       return !r.error && r.data === true;
     },
     config: async () => {

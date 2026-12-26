@@ -18,7 +18,7 @@ Deno.serve(async (req) => {
   const url = Deno.env.get("SUPABASE_URL")!;
   const sb = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
   const bk = sb.schema("booking");
-  const ok = await bk.rpc("_cron_secret_ok", { p_secret: req.headers.get("x-sync-secret") });
+  const ok = await bk.rpc("_cron_secret_ok_for", { p_secret: req.headers.get("x-sync-secret"), p_secret_name: "invoice_dispatch_cron_secret" });
   if (ok.error || ok.data !== true) return json({ ok: false, error: "unauthorized" }, 401);
   let payload: any = {};
   try { payload = await req.json(); } catch { payload = {}; }

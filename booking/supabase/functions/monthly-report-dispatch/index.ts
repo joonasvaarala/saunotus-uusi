@@ -13,7 +13,7 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
   const bk = sb.schema("booking");
-  const ok = await bk.rpc("_cron_secret_ok", { p_secret: req.headers.get("x-sync-secret") });
+  const ok = await bk.rpc("_cron_secret_ok_for", { p_secret: req.headers.get("x-sync-secret"), p_secret_name: "monthly_report_cron_secret" });
   if (ok.error || ok.data !== true) return json({ ok: false, error: "unauthorized" }, 401);
   let body: Req = {};
   try { body = await req.json(); } catch { /* tyhjä runko = cron */ }
