@@ -51,7 +51,7 @@ Deno.test("refund-dispatch handler: lähettää botin ja henkilökunnan hyvityks
   const handled: [string, number][] = [];
   const db: DispatchDb = {
     rpc: async (fn, args) => {
-      if (fn === "_cron_secret_ok") return { data: args?.p_secret === "secret", error: null };
+      if (fn === "_cron_secret_ok_for") return { data: args?.p_secret === "secret" && args?.p_secret_name === "refund_dispatch_cron_secret", error: null };
       if (fn === "montonio_refund_claim" || fn === "vismapay_refund_claim") {
         const id = Number(args?.p_refund_id);
         claimed.push([fn, id]);
@@ -89,7 +89,7 @@ Deno.test("refund-dispatch handler: lähettää botin ja henkilökunnan hyvityks
 
 Deno.test("refund-dispatch handler: 401 ilman salaisuutta, 405 väärä metodi, mode=off ei käsittele", async () => {
   const db: DispatchDb = {
-    rpc: async (fn, args) => fn === "_cron_secret_ok" ? { data: args?.p_secret === "secret", error: null } : { data: { claimed: [] }, error: null },
+    rpc: async (fn, args) => fn === "_cron_secret_ok_for" && args?.p_secret_name === "refund_dispatch_cron_secret" ? { data: args?.p_secret === "secret", error: null } : { data: { claimed: [] }, error: null },
     mode: async () => "off",
     listRequested: async () => ([{ id: 1, status: "requested", provider: "montonio", created_by: null, reason: "Botti-hyvitys" }]),
   };

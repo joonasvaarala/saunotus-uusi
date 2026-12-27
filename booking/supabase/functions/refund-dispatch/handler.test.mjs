@@ -10,7 +10,7 @@ const skip = handleMod ? false : 'Node ei tue .ts-tuontia (tarvitaan Node >= 22.
 
 const secretOk = (ok) => ({
   rpc: async (fn, args) => {
-    if (fn === '_cron_secret_ok') return { data: args?.p_secret === 'secret' && ok, error: null };
+    if (fn === '_cron_secret_ok_for') return { data: args?.p_secret === 'secret' && args?.p_secret_name === 'refund_dispatch_cron_secret' && ok, error: null };
     throw new Error(`unexpected rpc ${fn}`);
   },
   listRequested: async () => [],
@@ -32,7 +32,7 @@ test('refund-dispatch: valitsee kaikki tuetut verkkohyvitykset (auto, botti, hen
   const db = {
     rpc: async (fn, args) => {
       calls.push([fn, args]);
-      if (fn === '_cron_secret_ok') return { data: args?.p_secret === 'secret', error: null };
+      if (fn === '_cron_secret_ok_for') return { data: args?.p_secret === 'secret' && args?.p_secret_name === 'refund_dispatch_cron_secret', error: null };
       if (fn === 'montonio_refund_claim' || fn === 'vismapay_refund_claim') {
         claimed.push([fn, args.p_refund_id]);
         return { data: { claimed: [{ refund_id: args.p_refund_id }] }, error: null };
@@ -66,7 +66,7 @@ test('refund-dispatch: mode=off ei kutsu käsittelijää', { skip }, async () =>
   const { handle } = handleMod;
   let processed = false;
   const db = {
-    rpc: async (fn, args) => fn === '_cron_secret_ok' ? { data: true, error: null } : { data: { claimed: [] }, error: null },
+    rpc: async (fn, args) => fn === '_cron_secret_ok_for' && args?.p_secret_name === 'refund_dispatch_cron_secret' ? { data: true, error: null } : { data: { claimed: [] }, error: null },
     mode: async () => 'off',
     listRequested: async () => ([{ id: 1, status: 'requested', provider: 'montonio', created_by: null, reason: 'Botti-hyvitys' }]),
   };

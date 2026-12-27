@@ -25,7 +25,7 @@ const json = (o: unknown, status = 200) =>
 export async function handle(req: Request, deps: Deps): Promise<Response> {
   if (req.method !== "POST") return json({ ok: false, error: "method" }, 405);
   const secret = req.headers.get("x-sync-secret");
-  const auth = await deps.db.rpc("_cron_secret_ok", { p_secret: secret });
+  const auth = await deps.db.rpc("_cron_secret_ok_for", { p_secret: secret, p_secret_name: "refund_dispatch_cron_secret" });
   if (auth.error || auth.data !== true) return json({ ok: false, error: "unauthorized" }, 401);
 
   let rows: RefundRow[] = [];
