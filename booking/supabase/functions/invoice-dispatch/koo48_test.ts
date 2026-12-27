@@ -54,7 +54,7 @@ function mock() {
 const client = (f: any) => new ProcountorClient(readCreds(env)!, "prod", "/supported/api", f, () => 0);
 
 Deno.test("prepareCredit: vanhentunut eräpäivä → huomenna, rivit ennallaan (negatiivinen hinta)", () => {
-  const pc = prepareCredit(toProcountorInvoice(credit() as any), "2026-12-18");
+  const pc = prepareCredit(toProcountorInvoice(credit({ due_date: "2026-12-10" }) as any), "2026-12-18");
   assertEquals(pc.due_date, "2026-12-19");
   assertEquals(pc.lines.map((l) => [l.quantity, l.unit_price_net]), [[1, -199.2], [2, -10.36]]);
   assert(creditTotalNet(pc) < 0);
