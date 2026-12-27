@@ -16,8 +16,6 @@ on:
     - cron: '15 * * * *' # tunneittain: ajastetut artikkelit ilmestyvät, menneet tapahtumapäivät putoavat pois
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
@@ -25,7 +23,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       # Testiympäristön osoite ja julkinen avain: config/env/test.env. Ei tuotannon arvoja tähän työnkulkuun.
       - name: Lataa testiympäristö (Supabase DEV)
         run: bash scripts/build-site.sh --print-env test >> "$GITHUB_ENV"
@@ -33,12 +31,12 @@ jobs:
       - run: python3 -m unittest discover -s scripts/backup -p 'test_*.py'
       - run: python3 -m unittest discover -s booking/tools/johku-sync -p 'test_*.py'
       # Sivutekstit (§18): build hakee public_get_site_texts → .cache/site-texts; haun epäonnistuessa edellisen ajon välimuisti, sitten repon content/site-texts.fallback.json (build ei kaadu; tuntematon paikkamerkki kaataa)
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .cache/site-texts
           key: site-texts-test-${{ github.run_id }}
           restore-keys: site-texts-test-
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
       # sharp (artikkelikuvien avif/webp-versiot) on devDependency; ilman sitä build jatkuu alkuperäisillä kuvilla
@@ -155,7 +153,7 @@ jobs:
       - run: node --test booking/tests/kirjanpito-kaynnistys.test.mjs
       - run: node --test booking/tests/hyvitys-tilakysely.test.mjs
       # .cache/articles: edellinen artikkelisnapshot (RPC-katkon varalta + siirrettyjen slugien tunnistus)
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .cache/articles
           key: articles-test-${{ github.run_id }}
@@ -167,7 +165,7 @@ jobs:
       # booking_177: maksulinkkien kohde (settings.payment_link_path = /maksa/) on oikeasti julkaisussa (ennen 404)
       - run: test -f dist/maksa/index.html && test -f dist/en/pay/index.html && test -f dist/booking/pay-link.js && grep -q 'id="pay-link-app"' dist/maksa/index.html
       # sähköpostipohjat ovat TypeScriptiä (vain tyyppisyntaksia) → testi tarvitsee Noden tyyppien poiston (22.18+)
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - run: node --test booking/supabase/functions/send-emails/templates.test.mjs
@@ -206,7 +204,7 @@ jobs:
       - run: node --test booking/tests/kauppa-dialogi.test.mjs
       # edge-funktioiden Deno-testit: PDF:t samat tavut kuin ennen tekstisiirtoa, tekstihaku (_shared/site_texts.ts), MobilePay-virhetekstit
       # bot-gateway (Oton botin yhdyskäytävä, koodari_otto.md): mock-rpc, kytkin, 16 kB raja, virhemappaus (BG429 -> 429), log_failure, ei avainta/tiivistettä/args-sisältöä lokiin
-      - uses: denoland/setup-deno@v2
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         with:
           deno-version: v2.x
       - run: deno test -A --no-lock --node-modules-dir=none booking/supabase/functions/pdf-golden.test.ts booking/supabase/functions/_tests/site_texts_test.ts booking/supabase/functions/_tests/mobilepay_test.ts booking/supabase/functions/_tests/procountor_test.ts booking/supabase/functions/invoice-dispatch/core_test.ts booking/supabase/functions/invoice-dispatch/koo45_test.ts booking/supabase/functions/invoice-dispatch/koo48_test.ts booking/supabase/functions/_tests/vismapay_test.ts booking/supabase/functions/_tests/montonio_test.ts booking/supabase/functions/_tests/checkoutx_test.ts booking/supabase/functions/_tests/sumup_test.ts booking/supabase/functions/_tests/service_role_auth_test.ts booking/supabase/functions/_tests/booking_calendar_sync_test.ts booking/supabase/functions/booking-calendar-sync/core_test.ts booking/supabase/functions/_tests/johku_sync_test.ts booking/supabase/functions/calendar-sync-v2/core_test.ts booking/supabase/functions/calendar-sync-v2/core_412_test.ts booking/supabase/functions/bot-gateway/core_test.ts booking/supabase/functions/shift-offer-engine/core_test.ts booking/supabase/functions/shift-offer-engine/whatsapp_test.ts booking/supabase/functions/shift-offer-engine/inbound_test.ts booking/supabase/functions/shift-offer-engine/api_test.ts booking/supabase/functions/shift-offer-engine/booking153_test.ts booking/supabase/functions/shift-offer-engine/booking155_test.ts booking/supabase/functions/shift-offer-engine/soefix_test.ts booking/supabase/functions/shift-offer-engine/digestfix_test.ts booking/supabase/functions/shift-offer-engine/wa_account_test.ts booking/supabase/functions/shift-offer-engine/booking274_test.ts booking/supabase/functions/send-emails/staff_notice_test.ts booking/supabase/functions/privacy-storage-cleanup/core_test.ts booking/supabase/functions/receipt-pdf/cache_test.ts booking/supabase/functions/receipt-pdf/qty_test.ts booking/vuoro/vuoro_test.ts booking/vuoro/oma/oma_test.ts booking/supabase/functions/svc-product-image/core_test.ts booking/supabase/functions/bokun-webhook/core_test.ts booking/supabase/functions/bokun-sync/core_test.ts booking/supabase/functions/refund-dispatch/core_test.ts
@@ -539,7 +537,7 @@ jobs:
       - run: node --test booking/tests/kaupan-nakymat-osa11.test.mjs
       # Hallinnan kolikkosade-tehoste uusille maksetuille verkkokauppatilauksille
       - run: node --test booking/tests/order-bling.test.mjs
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         if: github.event_name != 'pull_request'
         with:
           path: dist
@@ -547,9 +545,12 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
