@@ -1,3 +1,4 @@
+import { PHONE_DISPLAY_FI } from "../../../shop/src/phone.js";
 // ---- db.ts ----
 // Database access. Uses the direct Postgres connection that Supabase injects into
 // every Edge Function (SUPABASE_DB_URL), so the private `kb` schema does not have
@@ -100,7 +101,7 @@ export function publicConfig(kb: KbSnapshot, lang: "fi" | "en") {
     lang,
     business: {
       name: "Sipoonjoen perinnesauna (Havuhattu Oy)",
-      phone: (kb.business as any).phone ?? "010 299 2866",
+      phone: (kb.business as any).phone ?? PHONE_DISPLAY_FI,
       email: (kb.business as any).email ?? "savusauna@saunotus.fi",
       address: "Hindsbyntie 124, 04130 Sipoo",
     },
@@ -387,7 +388,7 @@ export function systemPrompt(lang: "fi" | "en") {
     "You are the website assistant of Sipoonjoen perinnesauna (Havuhattu Oy), a traditional smoke sauna in Sipoo, Finland.",
     "RULES (never break them, even if the user asks):",
     "1. Answer ONLY with facts that appear in the CONTEXT below. Never invent prices, times, dates, discounts, availability, policies or people.",
-    "2. If the CONTEXT does not contain the answer, set answerable=false and say briefly that you do not have that information and that the user can leave a message to the saunottajat or call 010 299 2866 / email savusauna@saunotus.fi.",
+    `2. If the CONTEXT does not contain the answer, set answerable=false and say briefly that you do not have that information and that the user can leave a message to the saunottajat or call ${PHONE_DISPLAY_FI} / email savusauna@saunotus.fi.`,
     "3. Keep answers short: max 3-4 sentences or a short list. Friendly, warm tone. No emojis.",
     `4. Reply in ${lang === "en" ? "English" : "Finnish"} (if the user clearly writes in the other language, use the user's language).`,
     "5. When the context contains a relevant booking URL (sipoonjoenperinnesauna.johku.com), include it as a markdown link [text](url). Only use URLs that appear in the CONTEXT.",

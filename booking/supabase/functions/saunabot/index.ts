@@ -10,6 +10,7 @@ import { addUsage, cleanup, enUrl, insertLead, kbSnapshot, logMessages, monthCos
 import { buildDocs, search } from "./lib.ts";
 import { complete, llmConfig, systemPrompt } from "./lib.ts";
 import WIDGET_JS from "./widget_bundle.ts";
+import { PHONE_DISPLAY_EN, PHONE_DISPLAY_FI } from "../../../shop/src/phone.js";
 
 const VERSION = "0.1.0";
 const DEFAULT_ORIGINS = [
@@ -80,14 +81,14 @@ async function limited(buckets: [string, number, number][]) {
 const T = {
   fi: {
     rate: "Olet lähettänyt paljon viestejä lyhyessä ajassa. Kokeile hetken päästä uudelleen tai jätä viesti saunottajille.",
-    fallback: "En valitettavasti löydä tähän varmaa vastausta. Jätä viesti saunottajille tai soita 010 299 2866 (savusauna@saunotus.fi), niin autamme mielellämme.",
+    fallback: `En valitettavasti löydä tähän varmaa vastausta. Jätä viesti saunottajille tai soita ${PHONE_DISPLAY_FI} (savusauna@saunotus.fi), niin autamme mielellämme.`,
     found: "Löysin tästä tietoa:",
     book: "Varaa",
     tooLong: "Viesti on liian pitkä – kirjoita lyhyempi kysymys.",
   },
   en: {
     rate: "You have sent many messages in a short time. Please try again in a moment or leave a message for our sauna hosts.",
-    fallback: "Sorry, I couldn't find a reliable answer to that. Please leave a message for our sauna hosts or call +358 10 299 2866 (savusauna@saunotus.fi) and we'll gladly help.",
+    fallback: `Sorry, I couldn't find a reliable answer to that. Please leave a message for our sauna hosts or call ${PHONE_DISPLAY_EN} (savusauna@saunotus.fi) and we'll gladly help.`,
     found: "Here is what I found:",
     book: "Book",
     tooLong: "Your message is too long – please ask a shorter question.",
