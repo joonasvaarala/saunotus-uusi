@@ -32,7 +32,10 @@ export function redeemSection({ L, api, token, onApplied, onClaimed, bare = fals
     const used = pc
       ? (left > 0 ? tx('pc.done', { source: pc.label, amount: money(r.amount), balance: money(left), date: F.date(pc.validTo) }) : tx('pc.doneEmpty', { source: pc.label, amount: money(r.amount) }))
       : (left > 0 ? tx('o.done', { amount: money(r.amount), balance: money(left) }) : tx('o.doneEmpty', { amount: money(r.amount) }));
-    return [used, r.balance && +r.balance.unpaid <= 0 ? tx('o.paidFull') : r.balance ? tx('o.restDue', { unpaid: money(r.balance.unpaid) }) : ''].filter(Boolean).join(' ');
+    const addons = Array.isArray(r.added_addons) && r.added_addons.length
+      ? (L === 'en' ? 'Included package add-on added to your booking: ' : 'Pakettiin kuuluva lisäpalvelu lisättiin varaukseen: ')
+        + r.added_addons.map((a) => `${pick(a, 'name')} × ${a.quantity}`).join(', ') + '.' : '';
+    return [used, addons, r.balance && +r.balance.unpaid <= 0 ? tx('o.paidFull') : r.balance ? tx('o.restDue', { unpaid: money(r.balance.unpaid) }) : ''].filter(Boolean).join(' ');
   };
 
   // myyjän vahvistus (tuntematon koodi, kumppanilunastus päällä): järjestelmän tunnistus esivalittuna, asiakas vahvistaa tai vaihtaa ennen lähetystä.
