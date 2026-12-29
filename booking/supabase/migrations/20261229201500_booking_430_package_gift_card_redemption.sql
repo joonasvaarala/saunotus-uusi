@@ -314,7 +314,7 @@ begin
           v_n := least(greatest(v_persons - v_used, 0), v_left_uses);
           continue when v_n < 1;
 
-          v_unit := case when coalesce(v_pb ->> 'unit_price', '') ~ '^d+(.d+)?$' then (v_pb ->> 'unit_price')::numeric else it.line_total_gross / v_persons end;
+          v_unit := case when coalesce(v_pb ->> 'unit_price', '') ~ '^\d+(\.\d+)?$' then (v_pb ->> 'unit_price')::numeric else it.line_total_gross / v_persons end;
           v_unit := least(v_unit, it.line_total_gross / v_persons);
           v_cov := least(v_unit, v_cover_max);
           v_amt := least(round(v_n * greatest(v_cov - v_unit_val, 0), 2), v_rem_disc);
@@ -448,7 +448,7 @@ begin
     if v_left_uses < 1 then perform booking._err('gift_card_empty', 'Kortin pääsyt on jo käytetty'); end if;
     v_n := least(greatest(v_persons - v_used, 0), v_left_uses);
     if v_n < 1 then perform booking._err('gift_card_not_applicable', 'Varauksen kaikki henkilöt on jo katettu lahjakortilla'); end if;
-    v_unit := case when coalesce(v_pb ->> 'unit_price', '') ~ '^d+(.d+)?$' then (v_pb ->> 'unit_price')::numeric else it.line_total_gross / v_persons end;
+    v_unit := case when coalesce(v_pb ->> 'unit_price', '') ~ '^\d+(\.\d+)?$' then (v_pb ->> 'unit_price')::numeric else it.line_total_gross / v_persons end;
     v_unit := least(v_unit, it.line_total_gross / v_persons);
     v_cov := least(v_unit, coalesce(pk.redeem_cover_max, v_unit));
     v_card_amt := round(v_n * least(v_cov, pk.redeem_unit_value), 2);
@@ -472,7 +472,7 @@ begin
     perform booking._err('gift_card_not_applicable', 'Tätä lahjakorttia ei voi käyttää yhdessä alennuskoodin kanssa');
   end if;
   v_pb := coalesce(it.price_breakdown, '{}'::jsonb);
-  v_base := case when v_pb ->> 'mode' = 'fixed_plus_extra' and coalesce(v_pb ->> 'base', '') ~ '^d+(.d+)?$'
+  v_base := case when v_pb ->> 'mode' = 'fixed_plus_extra' and coalesce(v_pb ->> 'base', '') ~ '^\d+(\.\d+)?$'
                  then (v_pb ->> 'base')::numeric - coalesce(nullif(v_pb #>> '{quiet,amount}', '')::numeric, 0)
                  else it.line_total_gross end;
   v_base := least(greatest(v_base, 0), coalesce(it.line_total_gross, 0));
