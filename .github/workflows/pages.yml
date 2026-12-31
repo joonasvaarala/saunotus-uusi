@@ -36,7 +36,7 @@ jobs:
           path: .cache/site-texts
           key: site-texts-test-${{ github.run_id }}
           restore-keys: site-texts-test-
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20
       # sharp (artikkelikuvien avif/webp-versiot) on devDependency; ilman sitä build jatkuu alkuperäisillä kuvilla
@@ -165,7 +165,7 @@ jobs:
       # booking_177: maksulinkkien kohde (settings.payment_link_path = /maksa/) on oikeasti julkaisussa (ennen 404)
       - run: test -f dist/maksa/index.html && test -f dist/en/pay/index.html && test -f dist/booking/pay-link.js && grep -q 'id="pay-link-app"' dist/maksa/index.html
       # sähköpostipohjat ovat TypeScriptiä (vain tyyppisyntaksia) → testi tarvitsee Noden tyyppien poiston (22.18+)
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - run: node --test booking/supabase/functions/send-emails/templates.test.mjs
